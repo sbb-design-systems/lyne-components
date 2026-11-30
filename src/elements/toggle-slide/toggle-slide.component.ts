@@ -327,6 +327,60 @@ export class SbbToggleSlideElement<T = string> extends SbbDynamicStylesheetMixin
     }
   }
 
+  private _startPointerSliding(event: PointerEvent): void {
+    this._resetPointerInteraction();
+    this._cancelAnimation();
+    this._beginOperation();
+    this._state = 'pointer-sliding';
+
+    const button = event.currentTarget as HTMLElement;
+    button.setPointerCapture(event.pointerId);
+
+    // Global listener needed although we have pointer capture. Seems more stable than just pointer capture.
+    window.addEventListener('pointerup', () => this._handlePointerUp(), { once: true });
+
+    // We need to store the offset of the pointer relative to the button's left edge.
+    // With this information we can prevent a jump of the button when starting to slide.
+    this._buttonPointerOffsetLeft = event.clientX - button.getBoundingClientRect().left;
+  }
+
+  private _updatePosition(event: PointerEvent): void {
+    const button = event.currentTarget as HTMLElement;
+    const trackRect = button.parentElement!.getBoundingClientRect();
+    const trackLength = trackRect.width - button.clientWidth;
+
+    // Unlikely, but exit if so
+    if (trackLength <= 0) {
+      return;
+    }
+
+    const position = Math.max(
+      0,
+      Math.min(event.clientX - trackRect.left - (this._buttonPointerOffsetLeft ?? 0), trackLength),
+    );
+
+    this._updateFraction(position / trackLength);
+  }
+
+  private _finishPointerSliding(): void {
+    if (
+      this.checked
+        ? this._slideFraction <= 1 - snapThreshold
+        : this._slideFraction >= snapThreshold && !this._immutable()
+    ) {
+      // Animate from snapThreshold to 100% or to 0%
+      this._animateToCheckedState({ target: this.checked ? 0 : 1 });
+      this._validate();
+    } else {
+      this._endOperation();
+      this._animateToCheckedState();
+    }
+  }
+
+  private _resetPointerInteraction(): void {
+    this._buttonPointerOffsetLeft = undefined;
+  }
+
   /** Handles the key down event on the toggle slide element. */
   private _handleKeyDown(event: KeyboardEvent): void {
     preventScrollOnSpacebarPress(event);
@@ -369,38 +423,6 @@ export class SbbToggleSlideElement<T = string> extends SbbDynamicStylesheetMixin
     }
   }
 
-  private _startPointerSliding(event: PointerEvent): void {
-    this._resetPointerInteraction();
-    this._cancelAnimation();
-    this._beginOperation();
-    this._state = 'pointer-sliding';
-
-    const button = event.currentTarget as HTMLElement;
-    button.setPointerCapture(event.pointerId);
-
-    // Global listener needed although we have pointer capture. Seems more stable than just pointer capture.
-    window.addEventListener('pointerup', () => this._handlePointerUp(), { once: true });
-
-    // We need to store the offset of the pointer relative to the button's left edge.
-    // With this information we can prevent a jump of the button when starting to slide.
-    this._buttonPointerOffsetLeft = event.clientX - button.getBoundingClientRect().left;
-  }
-
-  private _finishPointerSliding(): void {
-    if (
-      this.checked
-        ? this._slideFraction <= 1 - snapThreshold
-        : this._slideFraction >= snapThreshold && !this._immutable()
-    ) {
-      // Animate from snapThreshold to 100% or to 0%
-      this._animateToCheckedState({ target: this.checked ? 0 : 1 });
-      this._validate();
-    } else {
-      this._endOperation();
-      this._animateToCheckedState();
-    }
-  }
-
   private _startActivation(): void {
     this._beginOperation();
     this._state = 'keyboard-activation';
@@ -420,6 +442,59 @@ export class SbbToggleSlideElement<T = string> extends SbbDynamicStylesheetMixin
     if (this._state === 'keyboard-activation') {
       this._toggleButtonActiveState(false);
       this._validate();
+    }
+  }
+
+  private _configureConfirmationDialog(): void {
+    if (this.confirmationDialog === this._confirmationDialogElement) {
+      return;
+    }
+
+    if (this._confirmationDialogElement?.isOpen) {
+      this._confirmationDialogElement.close();
+    }
+    this._confirmationDialogAbortController.abort();
+    this._confirmationDialogElement = this.confirmationDialog;
+
+    if (!this._confirmationDialogElement) {
+      return;
+    }
+
+    this._confirmationDialogElement.skipFocusRestoration = true;
+    this._confirmationDialogAbortController = new AbortController();
+    this._confirmationDialogElement.addEventListener('close', (e) => this._dialogCloseHandler(e), {
+      signal: this._confirmationDialogAbortController.signal,
+    });
+  }
+
+  private _dialogCloseHandler(e: Event): void {
+    const result = (e as SbbDialogCloseEvent<boolean | 'true' | 'false'>).result;
+    if (
+      this._state === 'keyboard-activation' &&
+      result !== null &&
+      (result === true || result === 'true')
+    ) {
+      // Continue the activation if the dialog was closed with a positive result.
+      this._animateToCheckedState({
+        target: this.checked ? 0 : 1,
+        onComplete: () => this._finishActivation(),
+      });
+
+      this._confirmationDialogElement?.addEventListener(
+        'focusout',
+        (): void => {
+          // We store the element that receives focus when the dialog is closed
+          this._focusedElementOnDialogClose = document.activeElement;
+        },
+        {
+          once: true,
+          signal: this._confirmationDialogAbortController.signal,
+        },
+      );
+    } else {
+      this._toggleButtonActiveState(false);
+      this._endOperation();
+      this.focus();
     }
   }
 
@@ -490,22 +565,8 @@ export class SbbToggleSlideElement<T = string> extends SbbDynamicStylesheetMixin
     return (await validateEvent.condition.catch(() => false)) && validateResult;
   }
 
-  private _updatePosition(event: PointerEvent): void {
-    const button = event.currentTarget as HTMLElement;
-    const trackRect = button.parentElement!.getBoundingClientRect();
-    const trackLength = trackRect.width - button.clientWidth;
-
-    // Unlikely, but exit if so
-    if (trackLength <= 0) {
-      return;
-    }
-
-    const position = Math.max(
-      0,
-      Math.min(event.clientX - trackRect.left - (this._buttonPointerOffsetLeft ?? 0), trackLength),
-    );
-
-    this._updateFraction(position / trackLength);
+  private _announce(message: string): void {
+    sbbLiveAnnouncer.announce(message, 'assertive');
   }
 
   private _updateFraction(fraction: number): void {
@@ -570,16 +631,6 @@ export class SbbToggleSlideElement<T = string> extends SbbDynamicStylesheetMixin
     this._animationFrame = requestAnimationFrame(animate);
   }
 
-  private _toggleButtonActiveState(active: boolean): void {
-    this.shadowRoot
-      ?.querySelector<SbbButtonStaticElement>('.sbb-toggle-slide__button')
-      ?.['toggleState']('active', active);
-  }
-
-  private _resetPointerInteraction(): void {
-    this._buttonPointerOffsetLeft = undefined;
-  }
-
   private _cancelAnimation(): void {
     if (this._animationFrame !== -1) {
       cancelAnimationFrame(this._animationFrame);
@@ -587,8 +638,11 @@ export class SbbToggleSlideElement<T = string> extends SbbDynamicStylesheetMixin
     }
   }
 
-  private _announce(message: string): void {
-    sbbLiveAnnouncer.announce(message, 'assertive');
+  private _toggleButtonActiveState(active: boolean): void {
+    this.shadowRoot?.querySelector<SbbButtonStaticElement>('.sbb-toggle-slide__button')?.[
+      // During SSR hydration, the button might not be upgraded yet.
+      'toggleState'
+    ]?.('active', active);
   }
 
   /**
@@ -603,59 +657,6 @@ export class SbbToggleSlideElement<T = string> extends SbbDynamicStylesheetMixin
 
   private _handleIconTransitionEnd(): void {
     this.toggleState('icon-transition', false);
-  }
-
-  private _configureConfirmationDialog(): void {
-    if (this.confirmationDialog === this._confirmationDialogElement) {
-      return;
-    }
-
-    if (this._confirmationDialogElement?.isOpen) {
-      this._confirmationDialogElement.close();
-    }
-    this._confirmationDialogAbortController.abort();
-    this._confirmationDialogElement = this.confirmationDialog;
-
-    if (!this._confirmationDialogElement) {
-      return;
-    }
-
-    this._confirmationDialogElement.skipFocusRestoration = true;
-    this._confirmationDialogAbortController = new AbortController();
-    this._confirmationDialogElement.addEventListener('close', (e) => this._dialogCloseHandler(e), {
-      signal: this._confirmationDialogAbortController.signal,
-    });
-  }
-
-  private _dialogCloseHandler(e: Event): void {
-    const result = (e as SbbDialogCloseEvent<boolean | 'true' | 'false'>).result;
-    if (
-      this._state === 'keyboard-activation' &&
-      result !== null &&
-      (result === true || result === 'true')
-    ) {
-      // Continue the activation if the dialog was closed with a positive result.
-      this._animateToCheckedState({
-        target: this.checked ? 0 : 1,
-        onComplete: () => this._finishActivation(),
-      });
-
-      this._confirmationDialogElement?.addEventListener(
-        'focusout',
-        (): void => {
-          // We store the element that receives focus when the dialog is closed
-          this._focusedElementOnDialogClose = document.activeElement;
-        },
-        {
-          once: true,
-          signal: this._confirmationDialogAbortController.signal,
-        },
-      );
-    } else {
-      this._toggleButtonActiveState(false);
-      this._endOperation();
-      this.focus();
-    }
   }
 
   protected override render(): TemplateResult {
