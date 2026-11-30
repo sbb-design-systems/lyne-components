@@ -207,6 +207,7 @@ export class SbbToggleSlideElement<T = string> extends SbbDynamicStylesheetMixin
   public override connectedCallback(): void {
     super.connectedCallback();
 
+    // Synchronizes visual fraction with current state.
     this._updateFraction(this.checked ? 1 : 0);
 
     if (this.hasUpdated) {
@@ -273,15 +274,15 @@ export class SbbToggleSlideElement<T = string> extends SbbDynamicStylesheetMixin
   private _abortOperation(): void {
     this._cancelAnimation();
 
-    if (!this._operation) {
+    if (this._operation) {
+      this._operation.abort();
+    } else {
       // Disabling the control or setting readOnly during a rollback can leave the handle permanently between its endpoint.
       // To prevent this, we need to reset the fraction to the checked state.
       // In this rare case we want to skip the animation.
       this._updateFraction(this.checked ? 1 : 0);
-      return;
     }
 
-    this._operation.abort();
     this._endOperation();
     this._resetPointerInteraction();
     this._toggleButtonActiveState(false);
@@ -321,11 +322,9 @@ export class SbbToggleSlideElement<T = string> extends SbbDynamicStylesheetMixin
 
   /** Called when unintentionally stopped the sliding. */
   private _handlePointerCancel(): void {
-    if (this._state !== 'pointer-sliding' && this._state !== 'keyboard-activation') {
-      return;
+    if (this._state === 'pointer-sliding' || this._state === 'keyboard-activation') {
+      this._abortOperation();
     }
-
-    this._abortOperation();
   }
 
   /** Handles the key down event on the toggle slide element. */
@@ -425,11 +424,7 @@ export class SbbToggleSlideElement<T = string> extends SbbDynamicStylesheetMixin
   }
 
   private async _validate(): Promise<void> {
-    if (
-      this._state !== 'pointer-sliding' &&
-      this._state !== 'keyboard-activation' &&
-      this._state !== 'idle'
-    ) {
+    if (this._state === 'validating') {
       return;
     }
 
@@ -470,7 +465,7 @@ export class SbbToggleSlideElement<T = string> extends SbbDynamicStylesheetMixin
       this._confirmationDialogElement &&
       this._focusedElementOnDialogClose === document.activeElement
     ) {
-      // In the dialog scenario we loose focus to the dialog when it's opened.
+      // In the dialog scenario the focus changes from the toggle slide to the dialog when it's opened.
       // Basically, the dialog restores the focus to the last focused element which would be the toggle-slide.
       // However, the focus restoration happens too early and the screen reader reads the wrong state.
       // So we need to restore the focus after the validation is done.
@@ -665,7 +660,7 @@ export class SbbToggleSlideElement<T = string> extends SbbDynamicStylesheetMixin
 
   protected override render(): TemplateResult {
     return html`
-      <span class="sbb-toggle-slide__call-to-actions" aria-hidden="true">
+      <span class="sbb-toggle-slide__labels" aria-hidden="true">
         <slot @animationend=${this._handleLabelAnimationEnd}></slot>
       </span>
       <span class="sbb-toggle-slide__track" aria-hidden="true">
@@ -679,7 +674,7 @@ export class SbbToggleSlideElement<T = string> extends SbbDynamicStylesheetMixin
         >
           <span
             slot="icon"
-            class="sbb-toggle-slide__icon-wrapper"
+            class="sbb-toggle-slide__icons"
             @transitionend=${this._handleIconTransitionEnd}
           >
             <sbb-icon name="lock-closed-small"></sbb-icon>

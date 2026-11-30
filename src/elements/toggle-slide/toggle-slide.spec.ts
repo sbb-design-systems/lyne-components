@@ -339,6 +339,36 @@ describe(`sbb-toggle-slide`, () => {
       expect(changeSpy.count).to.be.equal(0);
     });
 
+    it('should return to idle state after snapping back', async () => {
+      await slideTo(0.8);
+      await waitForLitRender(element);
+
+      // The released pointer should no longer move the slide button when hovering it.
+      const buttonRect = slideButton().getBoundingClientRect();
+      await sendMouse({
+        type: 'move',
+        position: [
+          Math.round(buttonRect.left + buttonRect.width / 2 + 4),
+          Math.round(buttonRect.top + buttonRect.height / 2),
+        ],
+      });
+
+      expect(fraction()).to.be.equal(0);
+
+      // Further interactions should be possible again.
+      element.focus();
+      await sendKeys({ press: 'Space' });
+      await changeSpy.calledOnce();
+
+      expect(element.checked).to.be.true;
+
+      await slideTo(0);
+      await changeSpy.calledTimes(2);
+
+      expect(element.checked).to.be.false;
+      expect(validateSpy.count).to.be.equal(2);
+    });
+
     it('should not toggle when sliding in the wrong direction', async () => {
       element.checked = true;
       await waitForLitRender(element);
@@ -634,6 +664,31 @@ describe(`sbb-toggle-slide`, () => {
         await changeSpy.calledOnce();
 
         expect(element.checked).to.be.true;
+      });
+
+      it('should ignore sliding while validating', async () => {
+        element.click();
+        await validateSpy.calledOnce();
+
+        expect(fraction()).to.be.equal(1);
+
+        await startSlide();
+        await moveSlideTo(0);
+
+        expect(fraction()).to.be.equal(1);
+
+        await endSlide();
+        await waitForLitRender(element);
+
+        expect(validateSpy.count).to.be.equal(1);
+        expect(slideButton().loading).to.be.true;
+        expect(internals().ariaBusy).to.be.equal('true');
+
+        deferred.resolve(true);
+        await changeSpy.calledOnce();
+
+        expect(element.checked).to.be.true;
+        expect(fraction()).to.be.equal(1);
       });
 
       it('should abort on programmatic change', async () => {
@@ -1015,6 +1070,7 @@ describe(`sbb-toggle-slide`, () => {
       expect(element.checked).to.be.true;
       expect(validateSpy.count).to.be.equal(0);
       expect(changeSpy.count).to.be.equal(0);
+      expect(document.activeElement).to.be.equal(element);
     });
 
     it('should not react to dialog closing when not activated by the toggle slide', async () => {
@@ -1091,6 +1147,211 @@ describe(`sbb-toggle-slide`, () => {
     });
   });
 
+  describe('reconnection', () => {
+    let container: HTMLElement;
+
+    const reconnect = async (): Promise<void> => {
+      element.remove();
+      container.append(element);
+      await waitForLitRender(element);
+    };
+
+    beforeEach(async () => {
+      container = await fixture(html`
+        <div>
+          <sbb-toggle-slide aria-label="Check-in"></sbb-toggle-slide>
+        </div>
+      `);
+      element = container.querySelector('sbb-toggle-slide')!;
+      createSpies();
+    });
+
+    it('should keep the checked state after reconnection', async () => {
+      element.checked = true;
+      await waitForLitRender(element);
+
+      await reconnect();
+
+      expect(element.checked).to.be.true;
+      expect(element).to.match(':state(checked)');
+      expect(internals().ariaChecked).to.be.equal('true');
+      expect(fraction()).to.be.equal(1);
+    });
+
+    it('should apply a programmatic change made while disconnected', async () => {
+      element.remove();
+      element.checked = true;
+      container.append(element);
+      await waitForLitRender(element);
+
+      expect(element).to.match(':state(checked)');
+      expect(internals().ariaChecked).to.be.equal('true');
+      expect(fraction()).to.be.equal(1);
+    });
+
+    it('should be interactive after reconnection', async () => {
+      await reconnect();
+
+      element.focus();
+      await sendKeys({ press: 'Space' });
+      await changeSpy.calledOnce();
+
+      expect(element.checked).to.be.true;
+
+      element.click();
+      await changeSpy.calledTimes(2);
+
+      expect(element.checked).to.be.false;
+
+      await slideTo(1);
+      await changeSpy.calledTimes(3);
+
+      expect(element.checked).to.be.true;
+    });
+
+    it('should abort sliding when removed', async () => {
+      await startSlide();
+      await moveSlideTo(1);
+
+      element.remove();
+      await endSlide();
+      container.append(element);
+      await waitForLitRender(element);
+
+      expect(element.checked).to.be.false;
+      expect(fraction()).to.be.equal(0);
+      expect(validateSpy.count).to.be.equal(0);
+
+      await slideTo(1);
+      await changeSpy.calledOnce();
+
+      expect(element.checked).to.be.true;
+    });
+
+    it('should reset the active state when removed while Space is pressed', async () => {
+      element.focus();
+      await sendKeys({ down: 'Space' });
+
+      expect(slideButton()).to.match(':state(active)');
+
+      element.remove();
+      await sendKeys({ up: 'Space' });
+      container.append(element);
+      await waitForLitRender(element);
+
+      expect(slideButton()).not.to.match(':state(active)');
+      expect(validateSpy.count).to.be.equal(0);
+    });
+
+    it('should reset the position when removed during snap back', async () => {
+      element.style.setProperty('--sbb-toggle-slide-animation-duration', '1s');
+      await slideTo(0.5);
+
+      expect(fraction()).to.be.greaterThan(0);
+
+      await reconnect();
+
+      expect(fraction()).to.be.equal(0);
+
+      await new Promise((resolve) => setTimeout(resolve, 100));
+
+      expect(fraction()).to.be.equal(0);
+    });
+
+    describe('with confirmation dialog', () => {
+      let dialog: SbbDialogElement;
+      let dialogOpenSpy: EventSpy<Event>;
+      let dialogCloseSpy: EventSpy<Event>;
+
+      const confirm = (): void =>
+        dialog.querySelector<HTMLElement>('[sbb-dialog-close="true"]')!.click();
+
+      beforeEach(async () => {
+        container = await fixture(html`
+          <div>
+            <sbb-toggle-slide aria-label="Signal" confirmation-dialog="confirmation-dialog">
+            </sbb-toggle-slide>
+            <sbb-dialog id="confirmation-dialog">
+              <sbb-dialog-content>Do you want to turn on the signal?</sbb-dialog-content>
+              <sbb-dialog-actions>
+                <sbb-button sbb-dialog-close="true">Confirm</sbb-button>
+              </sbb-dialog-actions>
+            </sbb-dialog>
+          </div>
+        `);
+        element = container.querySelector('sbb-toggle-slide')!;
+        dialog = container.querySelector('sbb-dialog')!;
+        createSpies();
+        dialogOpenSpy = new EventSpy(SbbDialogElement.events.open, dialog);
+        dialogCloseSpy = new EventSpy(SbbDialogElement.events.close, dialog);
+      });
+
+      it('should keep the dialog link after reconnection', async () => {
+        await reconnect();
+
+        expect(element.confirmationDialog).to.be.equal(dialog);
+
+        element.click();
+        await dialogOpenSpy.calledOnce();
+        confirm();
+        await changeSpy.calledOnce();
+
+        expect(element.checked).to.be.true;
+        expect(validateSpy.count).to.be.equal(1);
+      });
+
+      it('should close the dialog when removed during activation', async () => {
+        element.click();
+        await dialogOpenSpy.calledOnce();
+
+        element.remove();
+        await dialogCloseSpy.calledOnce();
+
+        expect(dialog.isOpen).to.be.false;
+
+        container.prepend(element);
+        await waitForLitRender(element);
+
+        expect(element.checked).to.be.false;
+        expect(validateSpy.count).to.be.equal(0);
+
+        element.click();
+        await dialogOpenSpy.calledTimes(2);
+        confirm();
+        await changeSpy.calledOnce();
+
+        expect(element.checked).to.be.true;
+      });
+
+      it('should update the dialog link when moved to another root', async () => {
+        const host = document.createElement('div');
+        const shadowRoot = host.attachShadow({ mode: 'open' });
+        container.append(host);
+
+        shadowRoot.append(element);
+        await waitForLitRender(element);
+
+        expect(element.confirmationDialog).to.be.null;
+
+        element.click();
+        await changeSpy.calledOnce();
+
+        expect(element.checked).to.be.true;
+        expect(dialogOpenSpy.count).to.be.equal(0);
+
+        container.prepend(element);
+        await waitForLitRender(element);
+
+        expect(element.confirmationDialog).to.be.equal(dialog);
+
+        element.click();
+        await dialogOpenSpy.calledOnce();
+
+        expect(validateSpy.count).to.be.equal(1);
+      });
+    });
+  });
+
   describe('form association', () => {
     let form: HTMLFormElement;
 
@@ -1146,6 +1407,66 @@ describe(`sbb-toggle-slide`, () => {
       await waitForLitRender(element);
 
       expect(element.checked).to.be.false;
+      expect(changeSpy.count).to.be.equal(0);
+    });
+
+    it('should no longer interpret the checked attribute after user interaction until reset', async () => {
+      element.click();
+      await changeSpy.calledOnce();
+
+      element.toggleAttribute('checked', false);
+      await waitForLitRender(element);
+
+      expect(element.checked).to.be.true;
+
+      form.reset();
+      await waitForLitRender(element);
+
+      expect(element.checked).to.be.false;
+
+      element.toggleAttribute('checked', true);
+      await waitForLitRender(element);
+
+      expect(element.checked).to.be.true;
+      expect(fraction()).to.be.equal(1);
+    });
+
+    it('should still interpret the checked attribute after a rejected validation', async () => {
+      element.addEventListener('validate', (e) => e.preventDefault());
+
+      element.click();
+      await validateSpy.calledOnce();
+      await waitForCondition(() => announceStub.called);
+
+      element.toggleAttribute('checked', true);
+      await waitForLitRender(element);
+
+      expect(element.checked).to.be.true;
+      expect(fraction()).to.be.equal(1);
+      expect(changeSpy.count).to.be.equal(0);
+    });
+
+    it('should abort a pending validation when the checked attribute changes', async () => {
+      const deferred = createDeferred<boolean>();
+      element.addEventListener('validate', (e) =>
+        (e as SbbToggleSlideValidateEvent).preventDefaultConditionally(deferred.promise),
+      );
+
+      element.click();
+      await validateSpy.calledOnce();
+
+      element.toggleAttribute('checked', true);
+      await waitForLitRender(element);
+
+      expect(internals().ariaBusy).to.be.null;
+
+      deferred.resolve(true);
+      await deferred.promise;
+      await waitForLitRender(element);
+
+      expect(element.checked).to.be.true;
+      expect(fraction()).to.be.equal(1);
+      expect(inputSpy.count).to.be.equal(0);
       expect(changeSpy.count).to.be.equal(0);
     });
 

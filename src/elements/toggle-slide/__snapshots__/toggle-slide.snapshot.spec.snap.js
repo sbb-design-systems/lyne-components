@@ -20,7 +20,7 @@ snapshots["sbb-toggle-slide renders DOM"] =
 snapshots["sbb-toggle-slide renders Shadow DOM"] = 
 `<span
   aria-hidden="true"
-  class="sbb-toggle-slide__call-to-actions"
+  class="sbb-toggle-slide__labels"
 >
   <slot>
   </slot>
@@ -34,7 +34,7 @@ snapshots["sbb-toggle-slide renders Shadow DOM"] =
     disabled=""
   >
     <span
-      class="sbb-toggle-slide__icon-wrapper"
+      class="sbb-toggle-slide__icons"
       slot="icon"
     >
       <sbb-icon name="lock-closed-small">

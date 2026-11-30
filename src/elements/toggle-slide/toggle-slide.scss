@@ -140,7 +140,7 @@
   }
 }
 
-.sbb-toggle-slide__call-to-actions {
+.sbb-toggle-slide__labels {
   display: grid;
   align-items: center;
   padding-inline: var(--sbb-toggle-slide-padding-inline);
@@ -184,7 +184,7 @@
 // In order to have a transition between the checked and unchecked icon,
 // we need to have both icons in the DOM and just change their opacity.
 // We stack the two icons on top of each other and use the opacity to show the correct one.
-.sbb-toggle-slide__icon-wrapper {
+.sbb-toggle-slide__icons {
   display: block;
   position: absolute;
   width: var(--sbb-size-icon-ui-small);
