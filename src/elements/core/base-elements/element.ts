@@ -499,6 +499,7 @@ export class SbbElement extends LitElement {
   /**
    * Attaches the shadow root to the custom element registry of this element,
    * as shadow roots use the global registry by default.
+   * @internal
    */
   public override attachShadow(init: ShadowRootInit): ShadowRoot {
     const customElementRegistry = scopedCustomElementRegistryOf(this);
