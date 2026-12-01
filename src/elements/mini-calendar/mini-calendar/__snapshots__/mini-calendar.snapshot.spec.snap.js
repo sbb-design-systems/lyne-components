@@ -3,10 +3,7 @@ export const snapshots = {};
 
 snapshots["sbb-mini-calendar renders DOM"] = 
 `<sbb-mini-calendar orientation="horizontal">
-  <sbb-mini-calendar-month
-    date="2025-01"
-    style="--sbb-mini-calendar-month-offset: 3;"
-  >
+  <sbb-mini-calendar-month date="2025-01">
     <sbb-mini-calendar-day
       date="2025-01-01"
       tabindex="0"

@@ -6,6 +6,7 @@ import {
   i18nCarouselItemAriaLabel,
   isArrowKeyPressed,
   SbbElement,
+  SbbHostStylesController,
   SbbLanguageController,
 } from '../../core.ts';
 import {
@@ -26,6 +27,7 @@ export class SbbCarouselListElement extends SbbElement {
 
   private _currentIndex = 0;
   private _language = new SbbLanguageController(this);
+  private _hostStyles = new SbbHostStylesController(this);
   private _observedCarouselItems: SbbCarouselItemElement[] = [];
 
   private _beforeShowObserver = new IntersectionController(this, {
@@ -111,13 +113,12 @@ export class SbbCarouselListElement extends SbbElement {
     }
 
     const firstItem = carouselItems[0];
-
     if (firstItem.clientHeight > 0) {
-      this.style.setProperty('--sbb-carousel-list-height', `${firstItem.clientHeight}px`);
+      this._hostStyles.set(`--sbb-carousel-list-height`, `${firstItem.clientHeight}px`);
     }
 
     if (firstItem.clientWidth > 0) {
-      this.style.setProperty('--sbb-carousel-list-width', `${firstItem.clientWidth}px`);
+      this._hostStyles.set(`--sbb-carousel-list-width`, `${firstItem.clientWidth}px`);
 
       // We should only observe the items if they have a non-zero width. Otherwise, an unwanted scrolling can happen.
       carouselItems.forEach((item) => {

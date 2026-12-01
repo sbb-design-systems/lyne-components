@@ -16,6 +16,7 @@ import {
   SbbDisabledMixin,
   SbbElement,
   SbbFormAssociatedMixin,
+  SbbHostStylesController,
 } from '../../core.ts';
 import type { SbbToggleOptionElement } from '../toggle-option/toggle-option.component.ts';
 
@@ -68,6 +69,7 @@ export class SbbToggleElement<T = string> extends SbbDisabledMixin(
       : (this.options.find((o) => o.checked)?.value ?? this.options[0]?.value ?? null);
   }
   private _fallbackValue: T | null = null;
+  private _hostStyles = new SbbHostStylesController(this);
 
   /** The child instances of sbb-toggle-option as an array. */
   public get options(): SbbToggleOptionElement<T>[] {
@@ -167,8 +169,9 @@ export class SbbToggleElement<T = string> extends SbbDisabledMixin(
       return;
     }
 
-    this.style?.setProperty('--sbb-toggle-option-left', pillLeft);
-    this.style?.setProperty('--sbb-toggle-option-right', pillRight);
+    this._hostStyles
+      .set('--sbb-toggle-option-left', pillLeft)
+      .set('--sbb-toggle-option-right', pillRight);
 
     // Triggers a layout reflow which is needed to avoid animation glitches.
     // eslint-disable-next-line @typescript-eslint/no-unused-expressions
@@ -257,7 +260,7 @@ export class SbbToggleElement<T = string> extends SbbDisabledMixin(
   }
 
   protected override render(): TemplateResult {
-    return html` <slot @slotchange=${this._updateToggle}></slot> `;
+    return html`<slot @slotchange=${this._updateToggle}></slot>`;
   }
 }
 
