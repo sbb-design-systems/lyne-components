@@ -10,9 +10,9 @@ import {
   i18nFlipCard,
   i18nReverseCard,
   IS_FOCUSABLE_QUERY,
-  SbbDynamicStylesheetMixin,
   SbbElement,
   type SbbElementType,
+  SbbHostStylesController,
   SbbLanguageController,
   SbbPropertyWatcherController,
   screenReaderOnlyStyles,
@@ -29,7 +29,7 @@ import style from './flip-card.scss?inline';
  * @slot - Use the unnamed slot to add a `sbb-flip-card-summary` and a `sbb-flip-card-details` element.
  *
  */
-export class SbbFlipCardElement extends SbbDynamicStylesheetMixin(SbbElement) {
+export class SbbFlipCardElement extends SbbElement {
   public static override readonly elementName: string = 'sbb-flip-card';
   public static override elementDependencies: SbbElementType[] = [SbbSecondaryButtonStaticElement];
   public static override styles: CSSResultGroup = [
@@ -73,6 +73,7 @@ export class SbbFlipCardElement extends SbbDynamicStylesheetMixin(SbbElement) {
   @state() private accessor _flipped = false;
 
   private _language = new SbbLanguageController(this);
+  private _hostStyles = new SbbHostStylesController(this);
   private _cardDetailsResizeObserver = new ResizeController(this, {
     target: null,
     skipInitial: true,
@@ -122,7 +123,7 @@ export class SbbFlipCardElement extends SbbDynamicStylesheetMixin(SbbElement) {
 
   private _setCardDetailsHeight(): any {
     const contentHeight = Math.floor(this._detailsContentElement!.offsetHeight);
-    this.dynamicHostStyles.set(`--sbb-flip-card-details-height`, `${contentHeight}px`);
+    this._hostStyles.set(`--sbb-flip-card-details-height`, `${contentHeight}px`);
   }
 
   private async _accessibilityLabel(): Promise<string> {

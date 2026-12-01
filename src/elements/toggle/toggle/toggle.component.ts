@@ -14,9 +14,9 @@ import {
   type FormRestoreState,
   interactivityChecker,
   SbbDisabledMixin,
-  SbbDynamicStylesheetMixin,
   SbbElement,
   SbbFormAssociatedMixin,
+  SbbHostStylesController,
 } from '../../core.ts';
 import type { SbbToggleOptionElement } from '../toggle-option/toggle-option.component.ts';
 
@@ -28,8 +28,8 @@ import style from './toggle.scss?inline';
  * @slot - Use the unnamed slot to add `<sbb-toggle-option>` elements to the toggle.
  * @overrideType value - (T = string) | null
  */
-export class SbbToggleElement<T = string> extends SbbDynamicStylesheetMixin(
-  SbbDisabledMixin(SbbFormAssociatedMixin(SbbElement)),
+export class SbbToggleElement<T = string> extends SbbDisabledMixin(
+  SbbFormAssociatedMixin(SbbElement),
 ) {
   public static override readonly elementName: string = 'sbb-toggle';
   public static override readonly role = 'radiogroup';
@@ -69,6 +69,7 @@ export class SbbToggleElement<T = string> extends SbbDynamicStylesheetMixin(
       : (this.options.find((o) => o.checked)?.value ?? this.options[0]?.value ?? null);
   }
   private _fallbackValue: T | null = null;
+  private _hostStyles = new SbbHostStylesController(this);
 
   /** The child instances of sbb-toggle-option as an array. */
   public get options(): SbbToggleOptionElement<T>[] {
@@ -168,7 +169,7 @@ export class SbbToggleElement<T = string> extends SbbDynamicStylesheetMixin(
       return;
     }
 
-    this.dynamicHostStyles
+    this._hostStyles
       .set('--sbb-toggle-option-left', pillLeft)
       .set('--sbb-toggle-option-right', pillRight);
 

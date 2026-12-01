@@ -113,7 +113,7 @@ export class SbbSidebarElement extends SbbAnimationCompleteMixin(SbbOpenCloseBas
 
   public override disconnectedCallback(): void {
     super.disconnectedCallback();
-    this.container?.['dynamicHostStyles'].delete(this._buildCssWidthVar());
+    this.container?.['hostStyles'].delete(this._buildCssWidthVar());
     this._container = null;
 
     if (!isServer) {
@@ -290,7 +290,7 @@ export class SbbSidebarElement extends SbbAnimationCompleteMixin(SbbOpenCloseBas
     if (!container) {
       return;
     }
-    const containerHostStylesMap = container['dynamicHostStyles'];
+    const containerHostStylesMap = container['hostStyles'];
 
     if (oldPosition) {
       containerHostStylesMap.delete(this._buildCssWidthVar(oldPosition));

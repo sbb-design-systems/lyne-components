@@ -19,9 +19,9 @@ import {
   isZeroAnimationDuration,
   popoverResetStyles,
   removeAriaOverlayTriggerProperties,
-  SbbDynamicStylesheetMixin,
   SbbEscapableOverlayController,
   SbbFocusTrapController,
+  SbbHostStylesController,
   SbbOpenCloseBaseElement,
   setAriaOverlayTriggerProperties,
 } from '../../core.ts';
@@ -51,9 +51,7 @@ export class SbbPopoverCloseEvent extends Event {
   }
 }
 
-export abstract class SbbPopoverBaseElement extends SbbDynamicStylesheetMixin(
-  SbbOpenCloseBaseElement,
-) {
+export abstract class SbbPopoverBaseElement extends SbbOpenCloseBaseElement {
   public static override styles: CSSResultGroup = [popoverResetStyles, unsafeCSS(style)];
 
   /**
@@ -73,6 +71,7 @@ export abstract class SbbPopoverBaseElement extends SbbDynamicStylesheetMixin(
   private _triggerElement?: HTMLElement | null;
   private _triggerAbortController?: AbortController;
   private _openStateController?: AbortController;
+  private _hostStyles = new SbbHostStylesController(this);
   private _resizeController = new ResizeController(this, {
     target: null,
     callback: () => this._setPopoverPosition(),
@@ -410,7 +409,7 @@ export abstract class SbbPopoverBaseElement extends SbbDynamicStylesheetMixin(
       Math.min(rawArrowXPosition, popoverWidth - borderRadius - ARROW_SIZE),
     );
 
-    this.dynamicHostStyles
+    this._hostStyles
       .set('--_sbb-popover-position-x', `${clampedLeft}px`)
       .set('--_sbb-popover-position-y', `${popoverPosition.top}px`)
       .set('--_sbb-popover-arrow-position-x', `${arrowXPosition}px`)

@@ -13,8 +13,8 @@ import {
   forceType,
   getNextElementIndex,
   isArrowKeyPressed,
-  SbbDynamicStylesheetMixin,
   SbbElement,
+  SbbHostStylesController,
   ɵstateController,
 } from '../../core.ts';
 import { tabGroupCommonStyles } from '../common/styles.ts';
@@ -79,7 +79,7 @@ export class SbbTabChangeEvent extends Event {
  * @slot - Use the unnamed slot to add content to the `sbb-tab-group` via `sbb-tab-label` and `sbb-tab` instances.
  * @event {SbbTabChangeEvent} tabchange - The tabchange event is dispatched when a tab is selected.
  */
-export class SbbTabGroupElement extends SbbDynamicStylesheetMixin(SbbElement) {
+export class SbbTabGroupElement extends SbbElement {
   public static override readonly elementName: string = 'sbb-tab-group';
   public static override styles: CSSResultGroup = [tabGroupCommonStyles, unsafeCSS(style)];
   public static readonly events = {
@@ -87,6 +87,7 @@ export class SbbTabGroupElement extends SbbDynamicStylesheetMixin(SbbElement) {
   } as const;
 
   private _tabGroupElement!: HTMLElement;
+  private _hostStyles = new SbbHostStylesController(this);
   private _tabGroupResizeObserver = new ResizeController(this, {
     target: null,
     skipInitial: true,
@@ -236,7 +237,7 @@ export class SbbTabGroupElement extends SbbDynamicStylesheetMixin(SbbElement) {
       );
     });
 
-    this.dynamicHostStyles.set('--sbb-tab-group-width', `${this._tabGroupElement.clientWidth}px`);
+    this._hostStyles.set('--sbb-tab-group-width', `${this._tabGroupElement.clientWidth}px`);
   }
 
   private _handleKeyDown(evt: KeyboardEvent): void {
@@ -263,7 +264,7 @@ export class SbbTabGroupElement extends SbbDynamicStylesheetMixin(SbbElement) {
    * @internal
    */
   protected setTabContentHeight(contentHeight: number): void {
-    this.dynamicHostStyles.set('--sbb-tab-content-height', `${contentHeight}px`);
+    this._hostStyles.set('--sbb-tab-content-height', `${contentHeight}px`);
   }
 
   protected override render(): TemplateResult {

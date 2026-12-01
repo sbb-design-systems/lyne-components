@@ -13,9 +13,9 @@ import {
   getNextElementIndex,
   isArrowKeyPressed,
   NumberOrNull,
-  SbbDynamicStylesheetMixin,
   SbbElement,
   type SbbHorizontalFrom,
+  SbbHostStylesController,
   SbbMediaMatcherController,
   SbbMediaQueryBreakpointLargeAndAbove,
   SbbMediaQueryBreakpointSmallAndAbove,
@@ -81,12 +81,14 @@ export class SbbStepChangeEvent extends Event {
  * @slot step - Use this slot to provide an `sbb-step`.
  * @event {SbbStepChangeEvent} stepchange - Emits whenever a step was changed.
  */
-export class SbbStepperElement extends SbbDynamicStylesheetMixin(SbbElement) {
+export class SbbStepperElement extends SbbElement {
   public static override readonly elementName: string = 'sbb-stepper';
   public static override styles: CSSResultGroup = [unsafeCSS(style)];
   public static readonly events = {
     stepchange: 'stepchange',
   } as const;
+
+  private _hostStyles = new SbbHostStylesController(this);
 
   /**
    * If the sbb-stepper is used in a sbb-dialog, the marker on the selected element will not appear,
@@ -301,7 +303,7 @@ export class SbbStepperElement extends SbbDynamicStylesheetMixin(SbbElement) {
         ? this.selected.label.offsetLeft + this.selected.label.offsetWidth
         : this._calculateLabelOffsetTop();
 
-    this.dynamicHostStyles.set('--sbb-stepper-marker-size', `${offset}px`);
+    this._hostStyles.set('--sbb-stepper-marker-size', `${offset}px`);
   }
 
   /**
@@ -311,10 +313,7 @@ export class SbbStepperElement extends SbbDynamicStylesheetMixin(SbbElement) {
     if (step && step.shadowRoot) {
       const innerElement: SbbStepElement | null = step.shadowRoot.querySelector('.sbb-step');
       if (innerElement) {
-        this.dynamicHostStyles.set(
-          '--sbb-stepper-content-height',
-          `${innerElement.offsetHeight}px`,
-        );
+        this._hostStyles.set('--sbb-stepper-content-height', `${innerElement.offsetHeight}px`);
       }
     }
   }

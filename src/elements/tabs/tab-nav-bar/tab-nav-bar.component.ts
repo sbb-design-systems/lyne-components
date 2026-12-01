@@ -2,7 +2,7 @@ import { ResizeController } from '@lit-labs/observers/resize-controller.js';
 import { type CSSResultGroup, type PropertyValues, type TemplateResult, unsafeCSS } from 'lit';
 import { property } from 'lit/decorators.js';
 
-import { SbbDynamicStylesheetMixin, SbbElement, SbbNamedSlotListMixin } from '../../core.ts';
+import { SbbElement, SbbHostStylesController, SbbNamedSlotListMixin } from '../../core.ts';
 import { tabGroupCommonStyles, tabLabelCommonStyles } from '../common/styles.ts';
 
 import style from './tab-nav-bar.scss?inline';
@@ -12,9 +12,7 @@ import style from './tab-nav-bar.scss?inline';
  *
  * @slot - Use the unnamed slot to add anchors.
  */
-export class SbbTabNavBarElement extends SbbDynamicStylesheetMixin(
-  SbbNamedSlotListMixin(SbbElement),
-) {
+export class SbbTabNavBarElement extends SbbNamedSlotListMixin(SbbElement) {
   public static override readonly elementName: string = 'sbb-tab-nav-bar';
   public static override styles: CSSResultGroup = [
     tabLabelCommonStyles,
@@ -31,6 +29,7 @@ export class SbbTabNavBarElement extends SbbDynamicStylesheetMixin(
   @property({ reflect: true })
   public accessor size: 's' | 'l' | 'xl' | null = null;
 
+  private _hostStyles = new SbbHostStylesController(this);
   private _resizeController = new ResizeController(this, {
     target: null,
     callback: () => this._onTabGroupElementResize(),
@@ -46,7 +45,7 @@ export class SbbTabNavBarElement extends SbbDynamicStylesheetMixin(
       );
     });
 
-    this.dynamicHostStyles.set('--sbb-tab-group-width', `${this._listElement?.clientWidth}px`);
+    this._hostStyles.set('--sbb-tab-group-width', `${this._listElement?.clientWidth}px`);
   }
 
   protected override firstUpdated(changedProperties: PropertyValues<this>): void {

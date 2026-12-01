@@ -8,7 +8,7 @@ import { globSync, readFileSync } from 'node:fs';
  *
  * Recognized definition sources:
  * - Standard CSS declarations (`--name: value`), JS style objects, and `styleMap` keys
- * - Browser registrations via `@property` and programmatic calls via `setProperty()` or `dynamicHostStyles.set()`
+ * - Browser registrations via `@property` and programmatic calls via `setProperty()` or `_hostStyles.set()`
  * - Documented public or protected APIs marked with `@cssprop`, `@cssproperty`, or `@protected` (in scss files)
  * - Dynamically constructed variable name prefixes (e.g., `#{$state}` or `${id}`)
  *
@@ -53,8 +53,8 @@ const protectedRegex = /@protected\s+(?:\{[^}]*\}\s*)?\[?\s*(--[a-zA-Z0-9_-]+)/g
 /** `element.style.setProperty('--name', value)` */
 const setPropertyRegex = /setProperty\s*\(\s*['"`](--[a-zA-Z0-9_-]+)/g;
 
-/** Start of a `this.dynamicHostStyles.set('--name', value)` call chain. */
-const dynamicHostStylesRegex = /(?<![\w$])dynamicHostStyles(?![\w$])/g;
+/** Start of a `this._hostStyles.set('--name', value)` call chain. */
+const hostStylesRegex = /(?<![\w$])_?hostStyles(?![\w$])/g;
 
 /** A `.set(` call in a chain. */
 const chainedSetRegex = /\s*(?:\?\.|\.)\s*set\s*\(/y;
@@ -170,11 +170,11 @@ function skipCallArguments(content: string, start: number): number {
 }
 
 /**
- * Finds the names set via `dynamicHostStyles.set('--name', value)`. As `set()` returns
- * the map, calls can be chained: `dynamicHostStyles.set('--a', 1).set('--b', 2)`.
+ * Finds the names set via `_hostStyles.set('--name', value)`. As `set()` returns
+ * the map, calls can be chained: `_hostStyles.set('--a', 1).set('--b', 2)`.
  */
-function* findDynamicHostStyleNames(content: string): Generator<string> {
-  for (const start of content.matchAll(dynamicHostStylesRegex)) {
+function* findHostStyleNames(content: string): Generator<string> {
+  for (const start of content.matchAll(hostStylesRegex)) {
     let position = start.index + start[0].length;
     for (;;) {
       chainedSetRegex.lastIndex = position;
@@ -197,7 +197,7 @@ function* findDynamicHostStyleNames(content: string): Generator<string> {
  * Collects the definitions of a file. A variable counts as defined when it is
  * followed by a colon (declaration, `styleMap` key, inline style string, ...),
  * registered via `@property`, documented via `@cssprop`/`@protected`, or written through
- * `setProperty()` or `dynamicHostStyles.set()` (including chained calls).
+ * `setProperty()` or `_hostStyles.set()` (including chained calls).
  */
 function collectDefinitions(content: string, isOwnSource: boolean): void {
   const add = (name: string): void => {
@@ -229,7 +229,7 @@ function collectDefinitions(content: string, isOwnSource: boolean): void {
     add(match[1]);
   }
 
-  for (const name of findDynamicHostStyleNames(content)) {
+  for (const name of findHostStyleNames(content)) {
     add(name);
   }
 

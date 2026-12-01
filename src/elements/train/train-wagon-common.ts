@@ -20,9 +20,9 @@ import {
   i18nWagonLabel,
   i18nWagonLabelNumber,
   omitEmptyConverter,
-  SbbDynamicStylesheetMixin,
   type SbbElement,
   type SbbElementType,
+  SbbHostStylesController,
   SbbLanguageController,
   SbbNamedSlotListMixin,
   type SbbOccupancy,
@@ -89,9 +89,7 @@ export const SbbTrainWagonMixin = <T extends AbstractConstructor<SbbElement>>(
   superClass: T,
 ): AbstractConstructor<SbbTrainWagonMixinType> & T => {
   abstract class SbbTrainWagonMixinElement
-    extends SbbDynamicStylesheetMixin(
-      SbbTrainFormationOrientationMixin(SbbNamedSlotListMixin<SbbIconElement, T>(superClass)),
-    )
+    extends SbbTrainFormationOrientationMixin(SbbNamedSlotListMixin<SbbIconElement, T>(superClass))
     implements Partial<SbbTrainWagonMixinType>
   {
     public static elementDependencies: SbbElementType[] = [
@@ -147,6 +145,7 @@ export const SbbTrainWagonMixin = <T extends AbstractConstructor<SbbElement>>(
     @state() private accessor _view: SbbTrainFormationElement['view'] | null = null;
 
     private _language = new SbbLanguageController(this);
+    private _hostStyles = new SbbHostStylesController(this);
 
     protected constructor(...args: any[]) {
       super(...args);
@@ -252,7 +251,7 @@ export const SbbTrainWagonMixin = <T extends AbstractConstructor<SbbElement>>(
       const path = this._wagonShape();
 
       const availableIconRows = this.label ? 3 : 4;
-      this.dynamicHostStyles
+      this._hostStyles
         .set(
           '--_sbb-train-wagon-clip-shape',
           `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 36' fill='black'%3E%3Cpath d='${path}' /%3E%3C/svg%3E")`,
