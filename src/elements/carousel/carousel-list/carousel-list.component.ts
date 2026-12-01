@@ -112,14 +112,12 @@ export class SbbCarouselListElement extends SbbDynamicStylesheetMixin(SbbElement
     }
 
     const firstItem = carouselItems[0];
-    let styles = '';
-
     if (firstItem.clientHeight > 0) {
-      styles += `--sbb-carousel-list-height: ${firstItem.clientHeight}px;`;
+      this.dynamicHostStyles.set(`--sbb-carousel-list-height`, `${firstItem.clientHeight}px`);
     }
 
     if (firstItem.clientWidth > 0) {
-      styles += `--sbb-carousel-list-width: ${firstItem.clientWidth}px;`;
+      this.dynamicHostStyles.set(`--sbb-carousel-list-width`, `${firstItem.clientWidth}px`);
 
       // We should only observe the items if they have a non-zero width. Otherwise, an unwanted scrolling can happen.
       carouselItems.forEach((item) => {
@@ -129,8 +127,6 @@ export class SbbCarouselListElement extends SbbDynamicStylesheetMixin(SbbElement
       this._observedCarouselItems = carouselItems;
       this._resizeObserverController.unobserve(this);
     }
-
-    this.dynamicStyleSheet?.replaceSync(styles ? `:host { ${styles} }` : '');
   }
 
   private _onKeyDown(evt: KeyboardEvent): void {

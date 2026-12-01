@@ -320,11 +320,14 @@ export class SbbTooltipElement extends SbbDynamicStylesheetMixin(
           (this.trigger as Partial<SbbTooltipDefaultPositions> | null)?.tooltipPositions;
       if (positions?.length) {
         const positionTryFallbacks = positions.slice(1).join(', ');
-        this.dynamicStyleSheet?.replaceSync(
-          `:host {--sbb-overlay-position-area: ${positions[0]};${positionTryFallbacks.length ? ` --sbb-overlay-position-try-fallbacks: ${positionTryFallbacks}};` : ''}`,
-        );
+        this.dynamicHostStyles.set('--sbb-overlay-position-area', positions[0]);
+        if (positionTryFallbacks.length) {
+          this.dynamicHostStyles.set('--sbb-overlay-position-try-fallbacks', positionTryFallbacks);
+        } else {
+          this.dynamicHostStyles.delete('--sbb-overlay-position-try-fallbacks');
+        }
       } else {
-        this.dynamicStyleSheet?.replaceSync(``);
+        this.dynamicHostStyles.clear();
       }
     }
   }
