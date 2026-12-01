@@ -309,11 +309,11 @@ export class SbbClockElement extends SbbDynamicStylesheetMixin(SbbElement) {
     if (!this._clockHandSeconds) {
       return;
     }
-    this._clockHandSeconds.style.animation = '';
+    this.dynamicHostStyles.set('--sbb-clock-seconds-animation-pause', '');
     // Hack to trigger reflow
     // eslint-disable-next-line @typescript-eslint/no-unused-expressions
     this._clockHandSeconds.offsetHeight;
-    this._clockHandSeconds.style.removeProperty('animation');
+    this.dynamicHostStyles.delete('--sbb-clock-seconds-animation-pause');
   }
 
   private _removeEventListeners(): void {

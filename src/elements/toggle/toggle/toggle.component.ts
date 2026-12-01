@@ -14,6 +14,7 @@ import {
   type FormRestoreState,
   interactivityChecker,
   SbbDisabledMixin,
+  SbbDynamicStylesheetMixin,
   SbbElement,
   SbbFormAssociatedMixin,
 } from '../../core.ts';
@@ -27,8 +28,8 @@ import style from './toggle.scss?inline';
  * @slot - Use the unnamed slot to add `<sbb-toggle-option>` elements to the toggle.
  * @overrideType value - (T = string) | null
  */
-export class SbbToggleElement<T = string> extends SbbDisabledMixin(
-  SbbFormAssociatedMixin(SbbElement),
+export class SbbToggleElement<T = string> extends SbbDynamicStylesheetMixin(
+  SbbDisabledMixin(SbbFormAssociatedMixin(SbbElement)),
 ) {
   public static override readonly elementName: string = 'sbb-toggle';
   public static override readonly role = 'radiogroup';
@@ -167,8 +168,8 @@ export class SbbToggleElement<T = string> extends SbbDisabledMixin(
       return;
     }
 
-    this.style?.setProperty('--sbb-toggle-option-left', pillLeft);
-    this.style?.setProperty('--sbb-toggle-option-right', pillRight);
+    this.dynamicHostStyles.set('--sbb-toggle-option-left', pillLeft);
+    this.dynamicHostStyles.set('--sbb-toggle-option-right', pillRight);
 
     // Triggers a layout reflow which is needed to avoid animation glitches.
     // eslint-disable-next-line @typescript-eslint/no-unused-expressions
@@ -257,7 +258,7 @@ export class SbbToggleElement<T = string> extends SbbDisabledMixin(
   }
 
   protected override render(): TemplateResult {
-    return html` <slot @slotchange=${this._updateToggle}></slot> `;
+    return html`<slot @slotchange=${this._updateToggle}></slot>`;
   }
 }
 

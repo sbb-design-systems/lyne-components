@@ -7,7 +7,7 @@ import {
   unsafeCSS,
 } from 'lit';
 
-import { SbbElement, ɵstateController } from '../../core.ts';
+import { SbbDynamicStylesheetMixin, SbbElement, ɵstateController } from '../../core.ts';
 import { sidebarContainerCommonStyle } from '../common/styles.ts';
 import type { SbbSidebarElement } from '../sidebar/sidebar.component.ts';
 
@@ -24,7 +24,7 @@ const MIN_WIDTH_BEFORE_COLLAPSE = 320;
  *
  * @slot - Use the unnamed slot to add `sbb-sidebar` and `sbb-sidebar-content` elements.
  */
-export class SbbSidebarContainerElement extends SbbElement {
+export class SbbSidebarContainerElement extends SbbDynamicStylesheetMixin(SbbElement) {
   public static override readonly elementName: string = 'sbb-sidebar-container';
   public static override styles: CSSResultGroup = [sidebarContainerCommonStyle, unsafeCSS(style)];
 

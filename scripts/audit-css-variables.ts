@@ -8,7 +8,7 @@ import { globSync, readFileSync } from 'node:fs';
  *
  * Recognized definition sources:
  * - Standard CSS declarations (`--name: value`), JS style objects, and `styleMap` keys
- * - Browser registrations via `@property` and programmatic calls via `setProperty()`
+ * - Browser registrations via `@property` and programmatic calls via `setProperty()` or `dynamicHostStyles.set()`
  * - Documented public or protected APIs marked with `@cssprop`, `@cssproperty`, or `@protected` (in scss files)
  * - Dynamically constructed variable name prefixes (e.g., `#{$state}` or `${id}`)
  *
@@ -50,8 +50,9 @@ const cssPropRegex = /@cssprop(?:erty)?\s+(?:\{[^}]*\}\s*)?\[?\s*(--[a-zA-Z0-9_-
 /** Comment annotations like `// @protected --name` or `@protected [--name]`. */
 const protectedRegex = /@protected\s+(?:\{[^}]*\}\s*)?\[?\s*(--[a-zA-Z0-9_-]+)/g;
 
-/** `element.style.setProperty('--name', value)` */
-const setPropertyRegex = /setProperty\(\s*['"`](--[a-zA-Z0-9_-]+)/g;
+/** `element.style.setProperty('--name', value)` or `this.dynamicHostStyles.set('--name', value)` */
+const setPropertyRegex =
+  /(?:setProperty|(?<![\w$])dynamicHostStyles\s*(?:\?\.|\.)\s*set)\s*\(\s*['"`](--[a-zA-Z0-9_-]+)/g;
 
 /**
  * Dynamically composed names, e.g. `--sbb-foo-#{$state}-color` in SCSS or
@@ -137,7 +138,8 @@ function extractMixinContent(
 /**
  * Collects the definitions of a file. A variable counts as defined when it is
  * followed by a colon (declaration, `styleMap` key, inline style string, ...),
- * registered via `@property`, documented via `@cssprop`/`@protected`, or written through `setProperty()`.
+ * registered via `@property`, documented via `@cssprop`/`@protected`, or written through
+ * `setProperty()` or `dynamicHostStyles.set()`.
  */
 function collectDefinitions(content: string, isOwnSource: boolean): void {
   const add = (name: string): void => {

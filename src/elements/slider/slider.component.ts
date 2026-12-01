@@ -14,6 +14,7 @@ import {
   type FormRestoreReason,
   type FormRestoreState,
   SbbDisabledMixin,
+  SbbDynamicStylesheetMixin,
   SbbElement,
   type SbbElementType,
   SbbFormAssociatedMixin,
@@ -30,8 +31,8 @@ import style from './slider.scss?inline';
  * @slot suffix - Use this slot to render an icon on the right side of the input.
  * @event {InputEvent} input - The input event fires when the value has been changed as a direct result of a user action.
  */
-export class SbbSliderElement extends SbbDisabledMixin(
-  SbbReadonlyMixin(SbbFormAssociatedMixin(SbbElement)),
+export class SbbSliderElement extends SbbDynamicStylesheetMixin(
+  SbbDisabledMixin(SbbReadonlyMixin(SbbFormAssociatedMixin(SbbElement))),
 ) {
   public static override readonly elementName: string = 'sbb-slider';
   public static override elementDependencies: SbbElementType[] = [SbbIconElement];
@@ -144,7 +145,7 @@ export class SbbSliderElement extends SbbDisabledMixin(
     if (changedProperties.has('readOnly')) {
       this.internals.ariaReadOnly = Boolean(this.readOnly).toString();
     }
-    this.style?.setProperty('--_sbb-slider-value-fraction', this._valueFraction().toString());
+    this.dynamicHostStyles.set('--_sbb-slider-value-fraction', `${this._valueFraction()}`);
   }
 
   /**

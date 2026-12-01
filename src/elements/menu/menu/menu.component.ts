@@ -25,6 +25,7 @@ import {
   popoverResetStyles,
   removeAriaOverlayTriggerProperties,
   SbbDarkModeController,
+  SbbDynamicStylesheetMixin,
   type SbbElementType,
   SbbEscapableOverlayController,
   SbbFocusTrapController,
@@ -68,7 +69,7 @@ const INTERACTIVE_ELEMENTS = [
  * the `z-index` can be overridden by defining this CSS variable. The default `z-index` of the
  * component is set to `var(--sbb-overlay-default-z-index)` with a value of `1000`.
  */
-export class SbbMenuElement extends SbbOpenCloseBaseElement {
+export class SbbMenuElement extends SbbDynamicStylesheetMixin(SbbOpenCloseBaseElement) {
   public static override readonly elementName: string = 'sbb-menu';
   public static override elementDependencies: SbbElementType[] = [
     SbbDividerElement,
@@ -555,9 +556,9 @@ export class SbbMenuElement extends SbbOpenCloseBaseElement {
           },
         );
 
-    this.style.setProperty('--sbb-menu-position-x', `${menuPosition.left}px`);
-    this.style.setProperty('--sbb-menu-position-y', `${menuPosition.top}px`);
-    this.style.setProperty('--sbb-menu-max-height', menuPosition.maxHeight);
+    this.dynamicHostStyles.set('--sbb-menu-position-x', `${menuPosition.left}px`);
+    this.dynamicHostStyles.set('--sbb-menu-position-y', `${menuPosition.top}px`);
+    this.dynamicHostStyles.set('--sbb-menu-max-height', menuPosition.maxHeight);
   }
 
   private _syncNegative(): void {

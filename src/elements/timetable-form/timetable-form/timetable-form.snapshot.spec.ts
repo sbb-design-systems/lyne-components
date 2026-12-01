@@ -49,7 +49,7 @@ describe(`sbb-timetable-form`, () => {
     });
 
     it('DOM', async () => {
-      await expect(element).dom.to.be.equalSnapshot({ ignoreAttributes: ['style'] });
+      await expect(element).dom.to.be.equalSnapshot();
     });
 
     testA11yTreeSnapshot();

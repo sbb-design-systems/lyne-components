@@ -57,7 +57,7 @@
 }
 
 .sbb-clock__hand-seconds {
-  animation-name: hand-seconds-animation;
+  animation-name: var(--sbb-clock-seconds-animation-pause, hand-seconds-animation);
   animation-duration: 60s;
   animation-timing-function: linear;
   animation-play-state: var(--sbb-clock-animation-play-state, 'paused');

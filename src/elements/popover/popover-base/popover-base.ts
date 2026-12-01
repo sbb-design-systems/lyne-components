@@ -19,6 +19,7 @@ import {
   isZeroAnimationDuration,
   popoverResetStyles,
   removeAriaOverlayTriggerProperties,
+  SbbDynamicStylesheetMixin,
   SbbEscapableOverlayController,
   SbbFocusTrapController,
   SbbOpenCloseBaseElement,
@@ -50,7 +51,9 @@ export class SbbPopoverCloseEvent extends Event {
   }
 }
 
-export abstract class SbbPopoverBaseElement extends SbbOpenCloseBaseElement {
+export abstract class SbbPopoverBaseElement extends SbbDynamicStylesheetMixin(
+  SbbOpenCloseBaseElement,
+) {
   public static override styles: CSSResultGroup = [popoverResetStyles, unsafeCSS(style)];
 
   /**
@@ -407,10 +410,10 @@ export abstract class SbbPopoverBaseElement extends SbbOpenCloseBaseElement {
       Math.min(rawArrowXPosition, popoverWidth - borderRadius - ARROW_SIZE),
     );
 
-    this.style.setProperty('--_sbb-popover-position-x', `${clampedLeft}px`);
-    this.style.setProperty('--_sbb-popover-position-y', `${popoverPosition.top}px`);
-    this.style.setProperty('--_sbb-popover-arrow-position-x', `${arrowXPosition}px`);
-    this.style.setProperty('--_sbb-popover-max-height', popoverPosition.maxHeight);
+    this.dynamicHostStyles.set('--_sbb-popover-position-x', `${clampedLeft}px`);
+    this.dynamicHostStyles.set('--_sbb-popover-position-y', `${popoverPosition.top}px`);
+    this.dynamicHostStyles.set('--_sbb-popover-arrow-position-x', `${arrowXPosition}px`);
+    this.dynamicHostStyles.set('--_sbb-popover-max-height', popoverPosition.maxHeight);
   }
 
   protected abstract renderContent(): TemplateResult;

@@ -7,7 +7,7 @@ import {
 } from 'lit';
 import { property } from 'lit/decorators.js';
 
-import type { DateAdapter } from '../../core.ts';
+import { type DateAdapter, SbbDynamicStylesheetMixin } from '../../core.ts';
 import {
   defaultDateAdapter,
   forceType,
@@ -24,7 +24,7 @@ import style from './mini-calendar-month.scss?inline';
  *
  * @slot - Use the unnamed slot to add `sbb-mini-calendar-day` elements.
  */
-export class SbbMiniCalendarMonthElement<T = Date> extends SbbElement {
+export class SbbMiniCalendarMonthElement<T = Date> extends SbbDynamicStylesheetMixin(SbbElement) {
   public static override readonly elementName: string = 'sbb-mini-calendar-month';
   public static override styles: CSSResultGroup = [unsafeCSS(style)];
 
@@ -65,7 +65,7 @@ export class SbbMiniCalendarMonthElement<T = Date> extends SbbElement {
       const splitDate = this.date.split('-');
       const date = this._dateAdapter.createDate(+splitDate[0], +splitDate[1], 1);
       const offset = this._dateAdapter.getFirstWeekOffset(date);
-      this.style?.setProperty('--sbb-mini-calendar-month-offset', `${offset + 1}`);
+      this.dynamicHostStyles.set('--sbb-mini-calendar-month-offset', `${offset + 1}`);
 
       this._monthLabel = `${this._monthNames[+splitDate[1] - 1]}.`;
       this._yearLabel = String(this._dateAdapter.getYear(date));

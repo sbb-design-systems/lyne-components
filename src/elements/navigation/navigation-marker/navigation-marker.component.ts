@@ -3,6 +3,7 @@ import { type CSSResultGroup, type PropertyValues, type TemplateResult, unsafeCS
 import { property } from 'lit/decorators.js';
 
 import {
+  SbbDynamicStylesheetMixin,
   SbbElement,
   SbbNamedSlotListMixin,
   type WithListChildren,
@@ -18,10 +19,11 @@ import style from './navigation-marker.scss?inline';
  *
  * @slot - Use the unnamed slot to add `sbb-navigation-button`/`sbb-navigation-link` elements into the `sbb-navigation-marker`.
  */
-export class SbbNavigationMarkerElement extends SbbNamedSlotListMixin<
-  SbbNavigationButtonElement | SbbNavigationLinkElement,
-  typeof SbbElement
->(SbbElement) {
+export class SbbNavigationMarkerElement extends SbbDynamicStylesheetMixin(
+  SbbNamedSlotListMixin<SbbNavigationButtonElement | SbbNavigationLinkElement, typeof SbbElement>(
+    SbbElement,
+  ),
+) {
   public static override readonly elementName: string = 'sbb-navigation-marker';
   public static override styles: CSSResultGroup = [unsafeCSS(style)];
   protected override readonly listChildLocalNames = [
@@ -111,7 +113,7 @@ export class SbbNavigationMarkerElement extends SbbNamedSlotListMixin<
       `li:nth-child(${index + 1})`,
     )?.offsetTop;
     if (value != null) {
-      this.style?.setProperty('--sbb-navigation-marker-position-y', `${value}px`);
+      this.dynamicHostStyles.set('--sbb-navigation-marker-position-y', `${value}px`);
     }
   }
 
