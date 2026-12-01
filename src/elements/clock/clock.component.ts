@@ -9,7 +9,7 @@ import {
 import { property } from 'lit/decorators.js';
 import { ref } from 'lit/directives/ref.js';
 
-import { SbbElement } from '../core.ts';
+import { SbbDynamicStylesheetMixin, SbbElement } from '../core.ts';
 
 import clockFaceSVG from './assets/sbb_clock_face.svg?raw';
 import clockHandleHoursSVG from './assets/sbb_clock_hours.svg?raw';
@@ -58,7 +58,7 @@ const ADD_EVENT_LISTENER_OPTIONS: AddEventListenerOptions = {
 /**
  * It displays an analog clock with the classic SBB face.
  */
-export class SbbClockElement extends SbbElement {
+export class SbbClockElement extends SbbDynamicStylesheetMixin(SbbElement) {
   public static override readonly elementName: string = 'sbb-clock';
   public static override styles: CSSResultGroup = [unsafeCSS(style)];
 
@@ -169,7 +169,7 @@ export class SbbClockElement extends SbbElement {
 
     this._setHandsStartingPosition();
 
-    this.style?.setProperty('--sbb-clock-animation-play-state', 'running');
+    this.dynamicHostStyles.set('--sbb-clock-animation-play-state', 'running');
     this._state = 'running';
   }
 
@@ -185,7 +185,7 @@ export class SbbClockElement extends SbbElement {
 
     this._clockHandMinutes?.classList.add('sbb-clock__hand-minutes--no-transition');
 
-    this.style?.setProperty('--sbb-clock-animation-play-state', 'paused');
+    this.dynamicHostStyles.set('--sbb-clock-animation-play-state', 'paused');
     this._state = 'paused';
   }
 
@@ -226,16 +226,19 @@ export class SbbClockElement extends SbbElement {
         (remainingHours - hasRemainingMinutesOrSeconds) * SECONDS_IN_AN_HOUR;
     }
 
-    this.style?.setProperty(
+    this.dynamicHostStyles.set(
       '--sbb-clock-hours-animation-start-angle',
       `${Math.ceil(this._hours * HOURS_ANGLE + this._minutes / 2)}deg`,
     );
-    this.style?.setProperty('--sbb-clock-hours-animation-duration', `${hoursAnimationDuration}s`);
-    this.style?.setProperty(
+    this.dynamicHostStyles.set(
+      '--sbb-clock-hours-animation-duration',
+      `${hoursAnimationDuration}s`,
+    );
+    this.dynamicHostStyles.set(
       '--sbb-clock-seconds-animation-start-angle',
       `${Math.ceil(this._seconds * SBB_SECONDS_ANGLE)}deg`,
     );
-    this.style?.setProperty('--sbb-clock-seconds-animation-duration', `${remainingSeconds}s`);
+    this.dynamicHostStyles.set('--sbb-clock-seconds-animation-duration', `${remainingSeconds}s`);
 
     this._setMinutesHand();
 
@@ -259,8 +262,8 @@ export class SbbClockElement extends SbbElement {
 
   /** Set the starting position for the minutes hand. */
   private _setMinutesHand(): void {
-    this._clockHandMinutes?.style.setProperty(
-      'transform',
+    this.dynamicHostStyles.set(
+      '--sbb-clock-minutes-transform',
       `rotateZ(${Math.ceil(this._minutes * MINUTES_ANGLE)}deg)`,
     );
   }
@@ -275,7 +278,7 @@ export class SbbClockElement extends SbbElement {
       hoursAngle -= FULL_ANGLE;
     }
 
-    this._clockHandHours?.style.setProperty('transform', `rotateZ(${hoursAngle}deg)`);
+    this.dynamicHostStyles.set('--sbb-clock-hours-transform', `rotateZ(${hoursAngle}deg)`);
   }
 
   /** Move the minutes hand to the next value. */
@@ -322,15 +325,15 @@ export class SbbClockElement extends SbbElement {
 
   private _removeHoursAnimationStyles(): void {
     this._clockHandHours?.classList.remove('sbb-clock__hand-hours--initial-hour');
-    this.style.removeProperty('--sbb-clock-hours-animation-start-angle');
-    this.style.removeProperty('--sbb-clock-hours-animation-duration');
+    this.dynamicHostStyles.delete('--sbb-clock-hours-animation-start-angle');
+    this.dynamicHostStyles.delete('--sbb-clock-hours-animation-duration');
   }
 
   private _removeSecondsAnimationStyles(): void {
     this._clockHandSeconds?.classList.remove('sbb-clock__hand-seconds--initial-minute');
     this._clockHandMinutes?.classList.remove('sbb-clock__hand-minutes--no-transition');
-    this.style.removeProperty('--sbb-clock-seconds-animation-start-angle');
-    this.style.removeProperty('--sbb-clock-seconds-animation-duration');
+    this.dynamicHostStyles.delete('--sbb-clock-seconds-animation-start-angle');
+    this.dynamicHostStyles.delete('--sbb-clock-seconds-animation-duration');
   }
 
   protected override render(): TemplateResult {

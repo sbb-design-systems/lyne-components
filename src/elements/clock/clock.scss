@@ -27,6 +27,7 @@
 }
 
 .sbb-clock__hand-minutes {
+  transform: var(--sbb-clock-minutes-transform, rotateZ(0deg));
   transition: transform var(--sbb-disable-animation-duration, 0.2s)
     cubic-bezier(0.4, 2.08, 0.55, 0.44);
 
@@ -36,6 +37,7 @@
 }
 
 .sbb-clock__hand-hours {
+  transform: var(--sbb-clock-hours-transform, rotateZ(0deg));
   animation-name: rotate;
   animation-duration: 43200s;
   animation-iteration-count: infinite;
