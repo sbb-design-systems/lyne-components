@@ -2795,10 +2795,10 @@
   resolved "https://registry.yarnpkg.com/@web/config-loader/-/config-loader-1.0.1.tgz#3b16f07b16f1f814cf948ccacf8590c9832a4090"
   integrity sha512-G8Ws3YKHERDw8iYQ3z6kqguvAv6wRJnqyJDwL+9RPMtBmtnUDRbNiue3Whu9SFpCUkcEt3bTKRXpjXPUj+DbQQ==
 
-"@web/dev-server-core@1.0.4", "@web/dev-server-core@^0.4.1", "@web/dev-server-core@^1.0.3", "@web/dev-server-core@^1.0.4":
-  version "1.0.4"
-  resolved "https://registry.yarnpkg.com/@web/dev-server-core/-/dev-server-core-1.0.4.tgz#3fd254691193dac3dcc7f973ab9785d351511721"
-  integrity sha512-89nMggpNC5typxswsZ0e5U4gznlttpKSK76Lat7LkeouWxjfdVY7a1ZZjoqcLUCagq2n0q/Dn9fojbrw4XhGBw==
+"@web/dev-server-core@1.0.5", "@web/dev-server-core@^0.4.1", "@web/dev-server-core@^1.0.3", "@web/dev-server-core@^1.0.4":
+  version "1.0.5"
+  resolved "https://registry.yarnpkg.com/@web/dev-server-core/-/dev-server-core-1.0.5.tgz#75481580152eda4594b464f6187f62f152fed705"
+  integrity sha512-ljUKKuwDLqUE/f9s25Cg7L9RZNxIP2kkZHzC8eVtFwf+jww5aNdnzVVT4kcMAl1KWjMuUt7KOUlLP8vWjs1Nng==
   dependencies:
     "@types/koa" "^2.11.6"
     "@types/ws" "^7.4.0"
