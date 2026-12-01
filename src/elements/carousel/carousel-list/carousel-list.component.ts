@@ -5,6 +5,7 @@ import { type CSSResultGroup, html, type TemplateResult, unsafeCSS } from 'lit';
 import {
   i18nCarouselItemAriaLabel,
   isArrowKeyPressed,
+  SbbDynamicStylesheetMixin,
   SbbElement,
   SbbLanguageController,
 } from '../../core.ts';
@@ -20,7 +21,7 @@ import style from './carousel-list.scss?inline';
  *
  * @slot - Use the unnamed slot to add `sbb-carousel-item` elements.
  */
-export class SbbCarouselListElement extends SbbElement {
+export class SbbCarouselListElement extends SbbDynamicStylesheetMixin(SbbElement) {
   public static override readonly elementName: string = 'sbb-carousel-list';
   public static override styles: CSSResultGroup = [unsafeCSS(style)];
 
@@ -111,13 +112,14 @@ export class SbbCarouselListElement extends SbbElement {
     }
 
     const firstItem = carouselItems[0];
+    let styles = '';
 
     if (firstItem.clientHeight > 0) {
-      this.style.setProperty('--sbb-carousel-list-height', `${firstItem.clientHeight}px`);
+      styles += `--sbb-carousel-list-height: ${firstItem.clientHeight}px;`;
     }
 
     if (firstItem.clientWidth > 0) {
-      this.style.setProperty('--sbb-carousel-list-width', `${firstItem.clientWidth}px`);
+      styles += `--sbb-carousel-list-width: ${firstItem.clientWidth}px;`;
 
       // We should only observe the items if they have a non-zero width. Otherwise, an unwanted scrolling can happen.
       carouselItems.forEach((item) => {
@@ -127,6 +129,8 @@ export class SbbCarouselListElement extends SbbElement {
       this._observedCarouselItems = carouselItems;
       this._resizeObserverController.unobserve(this);
     }
+
+    this.dynamicStyleSheet?.replaceSync(styles ? `:host { ${styles} }` : '');
   }
 
   private _onKeyDown(evt: KeyboardEvent): void {
