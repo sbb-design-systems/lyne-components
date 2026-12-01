@@ -28,6 +28,7 @@ import {
   type SbbElementType,
   SbbEscapableOverlayController,
   SbbFocusTrapController,
+  SbbHostStylesController,
   SbbInertController,
   SbbLanguageController,
   SbbMediaMatcherController,
@@ -103,6 +104,7 @@ export class SbbMenuElement extends SbbOpenCloseBaseElement {
   private _triggerAbortController!: AbortController;
   private _isPointerDownEventOnMenu: boolean = false;
   private _windowEventsController!: AbortController;
+  private _hostStyles = new SbbHostStylesController(this);
   private _escapableOverlayController = new SbbEscapableOverlayController(this);
   private _focusTrapController = new SbbFocusTrapController(this);
   private _scrollHandler = new SbbScrollController(this);
@@ -555,9 +557,10 @@ export class SbbMenuElement extends SbbOpenCloseBaseElement {
           },
         );
 
-    this.style.setProperty('--sbb-menu-position-x', `${menuPosition.left}px`);
-    this.style.setProperty('--sbb-menu-position-y', `${menuPosition.top}px`);
-    this.style.setProperty('--sbb-menu-max-height', menuPosition.maxHeight);
+    this._hostStyles
+      .set('--sbb-menu-position-x', `${menuPosition.left}px`)
+      .set('--sbb-menu-position-y', `${menuPosition.top}px`)
+      .set('--sbb-menu-max-height', menuPosition.maxHeight);
   }
 
   private _syncNegative(): void {

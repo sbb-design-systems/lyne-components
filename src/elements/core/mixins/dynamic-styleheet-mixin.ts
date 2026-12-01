@@ -9,6 +9,7 @@ export declare class SbbDynamicStylesheetMixinType {
 /**
  * Mixin for encapsulating the dynamic stylesheet logic.
  * This is used in components that need to dynamically update their stylesheets.
+ * @deprecated will be removed with next major release, use `SbbHostStylesController` instead.
  */
 // eslint-disable-next-line @typescript-eslint/naming-convention
 export const SbbDynamicStylesheetMixin = <T extends AbstractConstructor<LitElement>>(

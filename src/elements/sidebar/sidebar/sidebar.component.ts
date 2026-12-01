@@ -113,7 +113,7 @@ export class SbbSidebarElement extends SbbAnimationCompleteMixin(SbbOpenCloseBas
 
   public override disconnectedCallback(): void {
     super.disconnectedCallback();
-    this.container?.style.removeProperty(this._buildCssWidthVar());
+    this.container?.['hostStyles'].delete(this._buildCssWidthVar());
     this._container = null;
 
     if (!isServer) {
@@ -290,9 +290,10 @@ export class SbbSidebarElement extends SbbAnimationCompleteMixin(SbbOpenCloseBas
     if (!container) {
       return;
     }
+    const containerHostStylesMap = container['hostStyles'];
 
     if (oldPosition) {
-      container.style.removeProperty(this._buildCssWidthVar(oldPosition));
+      containerHostStylesMap.delete(this._buildCssWidthVar(oldPosition));
     }
 
     const width = this.offsetWidth;
@@ -301,13 +302,13 @@ export class SbbSidebarElement extends SbbAnimationCompleteMixin(SbbOpenCloseBas
     }
 
     const newValue = `${width}px`;
-    const actualValue = container.style.getPropertyValue(this._buildCssWidthVar());
+    const actualValue = containerHostStylesMap.get(this._buildCssWidthVar());
 
     if (actualValue === newValue) {
       return;
     }
 
-    container.style.setProperty(this._buildCssWidthVar(), newValue);
+    containerHostStylesMap.set(this._buildCssWidthVar(), newValue);
   }
 
   private _buildCssWidthVar(position = this.position): string {

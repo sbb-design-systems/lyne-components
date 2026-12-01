@@ -380,7 +380,9 @@ describe(`sbb-popover`, () => {
       await closeSpy.calledOnce();
       expect(element).to.match(':state(state-closed)');
 
-      const positionBefore = element.style.getPropertyValue('--_sbb-popover-position-y');
+      const positionBefore = getComputedStyle(element).getPropertyValue(
+        '--_sbb-popover-position-y',
+      );
 
       // Change content size after closing — ResizeObserver should be disconnected
       const extraContent = document.createElement('p');
@@ -389,7 +391,9 @@ describe(`sbb-popover`, () => {
 
       await aTimeout(50);
 
-      expect(element.style.getPropertyValue('--_sbb-popover-position-y')).to.equal(positionBefore);
+      expect(getComputedStyle(element).getPropertyValue('--_sbb-popover-position-y')).to.equal(
+        positionBefore,
+      );
     });
 
     it('should not overflow the right viewport edge when trigger is near the right edge', async () => {
@@ -406,7 +410,9 @@ describe(`sbb-popover`, () => {
       expect(element).to.match(':state(state-opened)');
 
       const overlay = element.shadowRoot!.querySelector<HTMLElement>('.sbb-popover')!;
-      const left = parseFloat(element.style.getPropertyValue('--_sbb-popover-position-x'));
+      const left = parseFloat(
+        getComputedStyle(element).getPropertyValue('--_sbb-popover-position-x'),
+      );
       const popoverWidth = overlay.offsetWidth;
 
       expect(left).to.be.greaterThanOrEqual(2);
@@ -426,7 +432,9 @@ describe(`sbb-popover`, () => {
       await openSpy.calledOnce();
       expect(element).to.match(':state(state-opened)');
 
-      const left = parseFloat(element.style.getPropertyValue('--_sbb-popover-position-x'));
+      const left = parseFloat(
+        getComputedStyle(element).getPropertyValue('--_sbb-popover-position-x'),
+      );
 
       expect(left).to.be.greaterThanOrEqual(2);
     });

@@ -17,6 +17,7 @@ import {
   SbbElement,
   type SbbElementType,
   SbbFormAssociatedMixin,
+  SbbHostStylesController,
   SbbReadonlyMixin,
 } from '../core.ts';
 import { SbbIconElement } from '../icon.pure.ts';
@@ -126,6 +127,7 @@ export class SbbSliderElement extends SbbDisabledMixin(
 
   /** Reference to the inner HTMLInputElement with type='range'. */
   private _rangeInput?: HTMLInputElement;
+  private _hostStyles = new SbbHostStylesController(this);
 
   public constructor() {
     super();
@@ -144,7 +146,7 @@ export class SbbSliderElement extends SbbDisabledMixin(
     if (changedProperties.has('readOnly')) {
       this.internals.ariaReadOnly = Boolean(this.readOnly).toString();
     }
-    this.style?.setProperty('--_sbb-slider-value-fraction', this._valueFraction().toString());
+    this._hostStyles.set('--_sbb-slider-value-fraction', `${this._valueFraction()}`);
   }
 
   /**

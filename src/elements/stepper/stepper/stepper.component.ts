@@ -15,6 +15,7 @@ import {
   NumberOrNull,
   SbbElement,
   type SbbHorizontalFrom,
+  SbbHostStylesController,
   SbbMediaMatcherController,
   SbbMediaQueryBreakpointLargeAndAbove,
   SbbMediaQueryBreakpointSmallAndAbove,
@@ -86,6 +87,8 @@ export class SbbStepperElement extends SbbElement {
   public static readonly events = {
     stepchange: 'stepchange',
   } as const;
+
+  private _hostStyles = new SbbHostStylesController(this);
 
   /**
    * If the sbb-stepper is used in a sbb-dialog, the marker on the selected element will not appear,
@@ -300,7 +303,7 @@ export class SbbStepperElement extends SbbElement {
         ? this.selected.label.offsetLeft + this.selected.label.offsetWidth
         : this._calculateLabelOffsetTop();
 
-    this.style.setProperty('--sbb-stepper-marker-size', `${offset}px`);
+    this._hostStyles.set('--sbb-stepper-marker-size', `${offset}px`);
   }
 
   /**
@@ -310,7 +313,7 @@ export class SbbStepperElement extends SbbElement {
     if (step && step.shadowRoot) {
       const innerElement: SbbStepElement | null = step.shadowRoot.querySelector('.sbb-step');
       if (innerElement) {
-        this.style?.setProperty('--sbb-stepper-content-height', `${innerElement.offsetHeight}px`);
+        this._hostStyles.set('--sbb-stepper-content-height', `${innerElement.offsetHeight}px`);
       }
     }
   }

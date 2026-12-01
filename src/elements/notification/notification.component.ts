@@ -15,6 +15,7 @@ import {
   isZeroAnimationDuration,
   SbbElement,
   type SbbElementType,
+  SbbHostStylesController,
   SbbLanguageController,
   type SbbOpenedClosedState,
   SbbReadonlyMixin,
@@ -87,6 +88,7 @@ export class SbbNotificationElement extends SbbIconNameMixin(SbbReadonlyMixin(Sb
   private _notificationElement!: HTMLElement;
   private _resizeObserverTimeout: ReturnType<typeof setTimeout> | null = null;
   private _language = new SbbLanguageController(this);
+  private _hostStyles = new SbbHostStylesController(this);
   private _notificationResizeObserver = new ResizeController(this, {
     target: null,
     skipInitial: true,
@@ -152,7 +154,7 @@ export class SbbNotificationElement extends SbbIconNameMixin(SbbReadonlyMixin(Sb
       return;
     }
     const notificationHeight = `${this._notificationElement.scrollHeight}px`;
-    this.style.setProperty('--sbb-notification-height', notificationHeight);
+    this._hostStyles.set('--sbb-notification-height', notificationHeight);
   }
 
   private _onNotificationResize(): void {

@@ -2,7 +2,7 @@
 export const snapshots = {};
 
 snapshots["sbb-carousel-list renders DOM"] = 
-`<sbb-carousel-list style="--sbb-carousel-list-height: 300px; --sbb-carousel-list-width: 400px;">
+`<sbb-carousel-list>
   <sbb-carousel-item aria-label="1 of 3">
     <img
       alt="SBB image"

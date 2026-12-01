@@ -7,12 +7,13 @@ import {
 } from 'lit';
 import { property } from 'lit/decorators.js';
 
-import type { DateAdapter } from '../../core.ts';
 import {
+  type DateAdapter,
   defaultDateAdapter,
   forceType,
   readConfig,
   SbbElement,
+  SbbHostStylesController,
   SbbPropertyWatcherController,
 } from '../../core.ts';
 import type { SbbMiniCalendarElement } from '../mini-calendar/mini-calendar.component.ts';
@@ -34,6 +35,7 @@ export class SbbMiniCalendarMonthElement<T = Date> extends SbbElement {
   public accessor date: string = '';
 
   private _dateAdapter: DateAdapter<T> = readConfig().datetime?.dateAdapter ?? defaultDateAdapter;
+  private _hostStyles = new SbbHostStylesController(this);
   private _monthNames = this._dateAdapter.getMonthNames('short');
   private _monthLabel: string | null = null;
   private _yearLabel: string | null = null;
@@ -65,7 +67,7 @@ export class SbbMiniCalendarMonthElement<T = Date> extends SbbElement {
       const splitDate = this.date.split('-');
       const date = this._dateAdapter.createDate(+splitDate[0], +splitDate[1], 1);
       const offset = this._dateAdapter.getFirstWeekOffset(date);
-      this.style?.setProperty('--sbb-mini-calendar-month-offset', `${offset + 1}`);
+      this._hostStyles.set('--sbb-mini-calendar-month-offset', `${offset + 1}`);
 
       this._monthLabel = `${this._monthNames[+splitDate[1] - 1]}.`;
       this._yearLabel = String(this._dateAdapter.getYear(date));

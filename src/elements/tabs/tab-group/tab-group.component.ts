@@ -14,6 +14,7 @@ import {
   getNextElementIndex,
   isArrowKeyPressed,
   SbbElement,
+  SbbHostStylesController,
   ɵstateController,
 } from '../../core.ts';
 import { tabGroupCommonStyles } from '../common/styles.ts';
@@ -86,6 +87,7 @@ export class SbbTabGroupElement extends SbbElement {
   } as const;
 
   private _tabGroupElement!: HTMLElement;
+  private _hostStyles = new SbbHostStylesController(this);
   private _tabGroupResizeObserver = new ResizeController(this, {
     target: null,
     skipInitial: true,
@@ -235,7 +237,7 @@ export class SbbTabGroupElement extends SbbElement {
       );
     });
 
-    this.style.setProperty('--sbb-tab-group-width', `${this._tabGroupElement.clientWidth}px`);
+    this._hostStyles.set('--sbb-tab-group-width', `${this._tabGroupElement.clientWidth}px`);
   }
 
   private _handleKeyDown(evt: KeyboardEvent): void {
@@ -262,7 +264,7 @@ export class SbbTabGroupElement extends SbbElement {
    * @internal
    */
   protected setTabContentHeight(contentHeight: number): void {
-    this.style.setProperty('--sbb-tab-content-height', `${contentHeight}px`);
+    this._hostStyles.set('--sbb-tab-content-height', `${contentHeight}px`);
   }
 
   protected override render(): TemplateResult {
