@@ -144,7 +144,7 @@
   "resolutions": {
     "@types/node": "24.19.4",
     "@webcomponents/template-shadowroot": "0.2.1",
-    "@web/dev-server-core": "1.0.4",
+    "@web/dev-server-core": "1.0.5",
     "lit": "3.3.3",
     "playwright": "1.65.1",
     "postcss": "8.5.34"
