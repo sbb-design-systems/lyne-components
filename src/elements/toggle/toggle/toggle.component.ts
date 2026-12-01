@@ -168,8 +168,9 @@ export class SbbToggleElement<T = string> extends SbbDynamicStylesheetMixin(
       return;
     }
 
-    this.dynamicHostStyles.set('--sbb-toggle-option-left', pillLeft);
-    this.dynamicHostStyles.set('--sbb-toggle-option-right', pillRight);
+    this.dynamicHostStyles
+      .set('--sbb-toggle-option-left', pillLeft)
+      .set('--sbb-toggle-option-right', pillRight);
 
     // Triggers a layout reflow which is needed to avoid animation glitches.
     // eslint-disable-next-line @typescript-eslint/no-unused-expressions

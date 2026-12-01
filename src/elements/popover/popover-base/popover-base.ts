@@ -410,10 +410,11 @@ export abstract class SbbPopoverBaseElement extends SbbDynamicStylesheetMixin(
       Math.min(rawArrowXPosition, popoverWidth - borderRadius - ARROW_SIZE),
     );
 
-    this.dynamicHostStyles.set('--_sbb-popover-position-x', `${clampedLeft}px`);
-    this.dynamicHostStyles.set('--_sbb-popover-position-y', `${popoverPosition.top}px`);
-    this.dynamicHostStyles.set('--_sbb-popover-arrow-position-x', `${arrowXPosition}px`);
-    this.dynamicHostStyles.set('--_sbb-popover-max-height', popoverPosition.maxHeight);
+    this.dynamicHostStyles
+      .set('--_sbb-popover-position-x', `${clampedLeft}px`)
+      .set('--_sbb-popover-position-y', `${popoverPosition.top}px`)
+      .set('--_sbb-popover-arrow-position-x', `${arrowXPosition}px`)
+      .set('--_sbb-popover-max-height', popoverPosition.maxHeight);
   }
 
   protected abstract renderContent(): TemplateResult;

@@ -226,19 +226,17 @@ export class SbbClockElement extends SbbDynamicStylesheetMixin(SbbElement) {
         (remainingHours - hasRemainingMinutesOrSeconds) * SECONDS_IN_AN_HOUR;
     }
 
-    this.dynamicHostStyles.set(
-      '--sbb-clock-hours-animation-start-angle',
-      `${Math.ceil(this._hours * HOURS_ANGLE + this._minutes / 2)}deg`,
-    );
-    this.dynamicHostStyles.set(
-      '--sbb-clock-hours-animation-duration',
-      `${hoursAnimationDuration}s`,
-    );
-    this.dynamicHostStyles.set(
-      '--sbb-clock-seconds-animation-start-angle',
-      `${Math.ceil(this._seconds * SBB_SECONDS_ANGLE)}deg`,
-    );
-    this.dynamicHostStyles.set('--sbb-clock-seconds-animation-duration', `${remainingSeconds}s`);
+    this.dynamicHostStyles
+      .set(
+        '--sbb-clock-hours-animation-start-angle',
+        `${Math.ceil(this._hours * HOURS_ANGLE + this._minutes / 2)}deg`,
+      )
+      .set('--sbb-clock-hours-animation-duration', `${hoursAnimationDuration}s`)
+      .set(
+        '--sbb-clock-seconds-animation-start-angle',
+        `${Math.ceil(this._seconds * SBB_SECONDS_ANGLE)}deg`,
+      )
+      .set('--sbb-clock-seconds-animation-duration', `${remainingSeconds}s`);
 
     this._setMinutesHand();
 

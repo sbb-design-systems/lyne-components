@@ -556,9 +556,10 @@ export class SbbMenuElement extends SbbDynamicStylesheetMixin(SbbOpenCloseBaseEl
           },
         );
 
-    this.dynamicHostStyles.set('--sbb-menu-position-x', `${menuPosition.left}px`);
-    this.dynamicHostStyles.set('--sbb-menu-position-y', `${menuPosition.top}px`);
-    this.dynamicHostStyles.set('--sbb-menu-max-height', menuPosition.maxHeight);
+    this.dynamicHostStyles
+      .set('--sbb-menu-position-x', `${menuPosition.left}px`)
+      .set('--sbb-menu-position-y', `${menuPosition.top}px`)
+      .set('--sbb-menu-max-height', menuPosition.maxHeight);
   }
 
   private _syncNegative(): void {
