@@ -1,8 +1,9 @@
-import type { Args, ArgTypes, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import { html, nothing, type TemplateResult } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import { SbbStickyBarElement } from '../container.ts';
 import { sampleImages } from '../core/images.private.ts';
@@ -15,6 +16,27 @@ import '../link.ts';
 import '../title.ts';
 
 import readme from './readme.md?raw';
+
+const meta = preview.meta<Args>({
+  parameters: {
+    actions: {
+      handles: [
+        SbbStickyBarElement.events.beforestick,
+        SbbStickyBarElement.events.stick,
+        SbbStickyBarElement.events.beforeunstick,
+        SbbStickyBarElement.events.unstick,
+      ],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+    layout: 'fullscreen',
+  },
+  decorators: [withActions as Decorator],
+  title: 'elements/Container',
+});
 
 const containerContent = (title: string, isDark: boolean, last = false): TemplateResult => html`
   <sbb-title level="4" ?negative=${isDark}>${title}</sbb-title>
@@ -133,68 +155,68 @@ const BackgroundImageTemplate = ({ 'image-src': imageSrc, ...args }: Args): Temp
   </sbb-container>
 `;
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const Transparent: StoryObj = {
+export const Transparent = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, color: color.options![1] },
-};
+});
 
-export const Milk: StoryObj = {
+export const Milk = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, color: color.options![2] },
-};
+});
 
-export const Midnight: StoryObj = {
+export const Midnight = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, color: color.options![3] },
-};
+});
 
-export const Charcoal: StoryObj = {
+export const Charcoal = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, color: color.options![4] },
-};
+});
 
-export const BackgroundImage: StoryObj = {
+export const BackgroundImage = meta.story({
   render: BackgroundImageTemplate,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     'image-src': sampleImages[9],
   },
-};
+});
 
-export const Expanded: StoryObj = {
+export const Expanded = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, expanded: true },
-};
+});
 
-export const MilkBackgroundExpanded: StoryObj = {
+export const MilkBackgroundExpanded = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, color: color.options![2], 'background-expanded': true },
-};
+});
 
-export const MidnightBackgroundExpanded: StoryObj = {
+export const MidnightBackgroundExpanded = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, color: color.options![3], 'background-expanded': true },
-};
+});
 
-export const CharcoalBackgroundExpanded: StoryObj = {
+export const CharcoalBackgroundExpanded = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, color: color.options![4], 'background-expanded': true },
-};
+});
 
 // Sticky Bar
 
@@ -381,107 +403,107 @@ const WithContentAfterTemplate = ({
   </sbb-container>
 `;
 
-export const StickyBarStandalone: StoryObj = {
+export const StickyBarStandalone = meta.story({
   render: Template,
-};
+});
 
-export const StickyBar: StoryObj = {
+export const StickyBar = meta.story({
   render: StickyTemplate,
   argTypes: stickyBarArgTypes,
   args: stickyBarArgs,
-};
+});
 
-export const StickyBarSizeS: StoryObj = {
+export const StickyBarSizeS = meta.story({
   render: StickyTemplate,
   argTypes: stickyBarArgTypes,
   args: { ...stickyBarArgs, size: size.options![0] },
-};
+});
 
-export const StickyBarSizeM: StoryObj = {
+export const StickyBarSizeM = meta.story({
   render: StickyTemplate,
   argTypes: stickyBarArgTypes,
   args: { ...stickyBarArgs, size: size.options![1] },
-};
+});
 
-export const StickyBarWhite: StoryObj = {
+export const StickyBarWhite = meta.story({
   render: StickyTemplate,
   argTypes: stickyBarArgTypes,
   args: { ...stickyBarArgs, color: color.options![1] },
-};
+});
 
-export const StickyBarWhiteStickyBarWithMilkContainer: StoryObj = {
+export const StickyBarWhiteStickyBarWithMilkContainer = meta.story({
   render: StickyTemplate,
   argTypes: stickyBarArgTypes,
   args: { ...stickyBarArgs, containerColor: color.options![2], color: color.options![1] },
-};
+});
 
-export const StickyBarWhiteWithContainerExpanded: StoryObj = {
+export const StickyBarWhiteWithContainerExpanded = meta.story({
   render: StickyTemplate,
   argTypes: stickyBarArgTypes,
   args: { ...stickyBarArgs, color: color.options![1], containerExpanded: true },
-};
+});
 
-export const StickyBarMilk: StoryObj = {
+export const StickyBarMilk = meta.story({
   render: StickyTemplate,
   argTypes: stickyBarArgTypes,
   args: { ...stickyBarArgs, containerColor: color.options![2] },
-};
+});
 
-export const StickyBarMilkWithWhiteContainer: StoryObj = {
+export const StickyBarMilkWithWhiteContainer = meta.story({
   render: StickyTemplate,
   argTypes: stickyBarArgTypes,
   args: { ...stickyBarArgs, containerColor: color.options![1], color: color.options![2] },
-};
+});
 
-export const StickyBarMilkWithContainerBackgroundExpanded: StoryObj = {
+export const StickyBarMilkWithContainerBackgroundExpanded = meta.story({
   render: StickyTemplate,
   argTypes: stickyBarArgTypes,
   args: { ...stickyBarArgs, containerColor: color.options![2], containerBackgroundExpanded: true },
-};
+});
 
-export const StickyBarMidnight: StoryObj = {
+export const StickyBarMidnight = meta.story({
   render: StickyTemplate,
   argTypes: stickyBarArgTypes,
   args: { ...stickyBarArgs, containerColor: color.options![3] },
-};
+});
 
-export const StickyBarMidnightWithContainerBackgroundExpanded: StoryObj = {
+export const StickyBarMidnightWithContainerBackgroundExpanded = meta.story({
   render: StickyTemplate,
   argTypes: stickyBarArgTypes,
   args: { ...stickyBarArgs, containerColor: color.options![3], containerBackgroundExpanded: true },
-};
+});
 
-export const StickyBarCharcoal: StoryObj = {
+export const StickyBarCharcoal = meta.story({
   render: StickyTemplate,
   argTypes: stickyBarArgTypes,
   args: { ...stickyBarArgs, containerColor: color.options![4] },
-};
+});
 
-export const StickyBarCharcoalWithContainerBackgroundExpanded: StoryObj = {
+export const StickyBarCharcoalWithContainerBackgroundExpanded = meta.story({
   render: StickyTemplate,
   argTypes: stickyBarArgTypes,
   args: { ...stickyBarArgs, containerColor: color.options![4], containerBackgroundExpanded: true },
-};
+});
 
-export const StickyBarShortContent: StoryObj = {
+export const StickyBarShortContent = meta.story({
   render: ShortTemplate,
   argTypes: stickyBarArgTypes,
   args: stickyBarArgs,
-};
+});
 
-export const StickyBarShortContentMilk: StoryObj = {
+export const StickyBarShortContentMilk = meta.story({
   render: ShortTemplate,
   argTypes: stickyBarArgTypes,
   args: { ...stickyBarArgs, containerColor: containerColor.options![2] },
-};
+});
 
-export const StickyBarWithContentAfter: StoryObj = {
+export const StickyBarWithContentAfter = meta.story({
   render: WithContentAfterTemplate,
   argTypes: stickyBarArgTypes,
   args: { ...stickyBarArgs, containerColor: 'milk', color: 'white' },
-};
+});
 
-export const StickyBarControlStickyState: StoryObj = {
+export const StickyBarControlStickyState = meta.story({
   render: WithContentAfterTemplate,
   argTypes: stickyBarArgTypes,
   args: { ...stickyBarArgs, containerColor: 'milk', color: 'white' },
@@ -523,25 +545,4 @@ export const StickyBarControlStickyState: StoryObj = {
         </div>
         ${story()}`,
   ],
-};
-
-const meta: Meta = {
-  parameters: {
-    actions: {
-      handles: [
-        SbbStickyBarElement.events.beforestick,
-        SbbStickyBarElement.events.stick,
-        SbbStickyBarElement.events.beforeunstick,
-        SbbStickyBarElement.events.unstick,
-      ],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-    layout: 'fullscreen',
-  },
-  decorators: [withActions],
-  title: 'elements/Container',
-};
-
-export default meta;
+});

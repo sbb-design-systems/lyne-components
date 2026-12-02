@@ -1,8 +1,9 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import { html, nothing, type TemplateResult } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import type { SbbTrainFormationElement, SbbTrainWagonElement } from '../train.ts';
 
@@ -10,6 +11,21 @@ import readme from './readme.md?raw';
 
 import '../icon.ts';
 import '../train.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: ['click'],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Train',
+});
 
 const trainFormationWrapper = (
   content: TemplateResult,
@@ -777,63 +793,63 @@ const wagonDefaultArgs: Args = {
   orientation: orientation.options![0],
 };
 
-export const TrainFormation: StoryObj = {
+export const TrainFormation = meta.story({
   render: FormationTemplate,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
   },
-};
+});
 
-export const TrainFormationTopView: StoryObj = {
+export const TrainFormationTopView = meta.story({
   render: FormationTemplate,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     view: 'top',
   },
-};
+});
 
-export const TrainFormationVerticalOrientation: StoryObj = {
+export const TrainFormationVerticalOrientation = meta.story({
   render: FormationTemplate,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     orientation: 'vertical',
   },
-};
+});
 
-export const TrainFormationButton: StoryObj = {
+export const TrainFormationButton = meta.story({
   render: ButtonFormationTemplate,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     view: 'top',
   },
-};
+});
 
-export const TrainFormationLink: StoryObj = {
+export const TrainFormationLink = meta.story({
   render: LinkFormationTemplate,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     view: 'top',
   },
-};
+});
 
-export const wagon: StoryObj = {
+export const wagon = meta.story({
   render: WagonTemplate,
   argTypes: wagonDefaultArgTypes,
   args: wagonDefaultArgs,
-};
+});
 
-export const wagonButton: StoryObj = {
+export const wagonButton = meta.story({
   render: WagonButtonTemplate,
   argTypes: wagonDefaultArgTypes,
   args: wagonDefaultArgs,
-};
+});
 
-export const wagonRestaurant: StoryObj = {
+export const wagonRestaurant = meta.story({
   render: WagonIconsTemplate,
   argTypes: wagonDefaultArgTypes,
   args: {
@@ -842,9 +858,9 @@ export const wagonRestaurant: StoryObj = {
     'wagon-class': '',
     occupancy: null,
   },
-};
+});
 
-export const wagonLocomotive: StoryObj = {
+export const wagonLocomotive = meta.story({
   render: WagonTemplate,
   argTypes: wagonDefaultArgTypes,
   args: {
@@ -853,19 +869,4 @@ export const wagonLocomotive: StoryObj = {
     'wagon-class': '',
     occupancy: null,
   },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: ['click'],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Train',
-};
-
-export default meta;
+});

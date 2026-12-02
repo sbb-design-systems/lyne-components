@@ -7,7 +7,7 @@ import {
   unsafeCSS,
 } from 'lit';
 
-import { SbbElement, ɵstateController } from '../../core.ts';
+import { SbbElement, SbbHostStylesController, ɵstateController } from '../../core.ts';
 import { sidebarContainerCommonStyle } from '../common/styles.ts';
 import type { SbbSidebarElement } from '../sidebar/sidebar.component.ts';
 
@@ -44,6 +44,7 @@ export class SbbSidebarContainerElement extends SbbElement {
   }
 
   private _forcedClosedSidebars = new WeakSet<SbbSidebarElement>();
+  protected hostStyles = new SbbHostStylesController(this);
 
   public override connectedCallback(): void {
     super.connectedCallback();

@@ -1,15 +1,32 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import { styleMap } from 'lit/directives/style-map.js';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
+
 import readme from './readme.md?raw';
 
 import '../action-group.ts';
 import '../button.ts';
 import '../link.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: ['click'],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Action Group',
+});
 
 const alignment = (align?: 'start' | 'center' | 'end'): Record<string, string> => {
   switch (align) {
@@ -121,49 +138,49 @@ const basicArgsVerticalFullWidth = {
   verticalFullWidth: true,
 };
 
-export const HorizontalAllocation3_0_0: StoryObj = {
+export const HorizontalAllocation3_0_0 = meta.story({
   render: CommonTemplateThreeElementsAllocation,
   argTypes: basicArgTypes,
   args: { ...basicArgs },
-};
+});
 
-export const HorizontalAllocation1_1_1: StoryObj = {
+export const HorizontalAllocation1_1_1 = meta.story({
   render: TemplateHorizontalAllocation111,
   argTypes: basicArgTypes,
   args: { ...basicArgs },
-};
+});
 
-export const HorizontalAllocation2_0_1: StoryObj = {
+export const HorizontalAllocation2_0_1 = meta.story({
   render: TemplateHorizontalAllocation201,
   argTypes: basicArgTypes,
   args: { ...basicArgs },
-};
+});
 
-export const HorizontalAllocation1_0_2: StoryObj = {
+export const HorizontalAllocation1_0_2 = meta.story({
   render: TemplateHorizontalAllocation102,
   argTypes: basicArgTypes,
   args: { ...basicArgs },
-};
+});
 
-export const Vertical: StoryObj = {
+export const Vertical = meta.story({
   render: CommonTemplateThreeElementsAllocation,
   argTypes: basicArgTypes,
   args: { ...basicArgs, orientation: orientation.options![1] },
-};
+});
 
-export const VerticalFullWidth: StoryObj = {
+export const VerticalFullWidth = meta.story({
   render: TemplateVerticalAllocation300FullWidth,
   argTypes: basicArgTypes,
   args: { ...basicArgsVerticalFullWidth },
-};
+});
 
-export const HorizontalFromLarge: StoryObj = {
+export const HorizontalFromLarge = meta.story({
   render: TemplateVerticalAllocation300FullWidth,
   argTypes: basicArgTypes,
   args: { ...basicArgsVerticalFullWidth, horizontalFrom: horizontalFrom.options![1] },
-};
+});
 
-export const Complex: StoryObj = {
+export const Complex = meta.story({
   render: (): TemplateResult => html`
     <style>
       .action-group {
@@ -201,19 +218,4 @@ export const Complex: StoryObj = {
       <sbb-button class="order-button">Order</sbb-button>
     </sbb-action-group>
   `,
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: ['click'],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Action Group',
-};
-
-export default meta;
+});

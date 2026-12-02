@@ -21,6 +21,7 @@ import {
   removeAriaOverlayTriggerProperties,
   SbbEscapableOverlayController,
   SbbFocusTrapController,
+  SbbHostStylesController,
   SbbOpenCloseBaseElement,
   setAriaOverlayTriggerProperties,
 } from '../../core.ts';
@@ -70,6 +71,7 @@ export abstract class SbbPopoverBaseElement extends SbbOpenCloseBaseElement {
   private _triggerElement?: HTMLElement | null;
   private _triggerAbortController?: AbortController;
   private _openStateController?: AbortController;
+  private _hostStyles = new SbbHostStylesController(this);
   private _resizeController = new ResizeController(this, {
     target: null,
     callback: () => this._setPopoverPosition(),
@@ -407,10 +409,11 @@ export abstract class SbbPopoverBaseElement extends SbbOpenCloseBaseElement {
       Math.min(rawArrowXPosition, popoverWidth - borderRadius - ARROW_SIZE),
     );
 
-    this.style.setProperty('--_sbb-popover-position-x', `${clampedLeft}px`);
-    this.style.setProperty('--_sbb-popover-position-y', `${popoverPosition.top}px`);
-    this.style.setProperty('--_sbb-popover-arrow-position-x', `${arrowXPosition}px`);
-    this.style.setProperty('--_sbb-popover-max-height', popoverPosition.maxHeight);
+    this._hostStyles
+      .set('--_sbb-popover-position-x', `${clampedLeft}px`)
+      .set('--_sbb-popover-position-y', `${popoverPosition.top}px`)
+      .set('--_sbb-popover-arrow-position-x', `${arrowXPosition}px`)
+      .set('--_sbb-popover-max-height', popoverPosition.maxHeight);
   }
 
   protected abstract renderContent(): TemplateResult;

@@ -4,6 +4,7 @@ import { property } from 'lit/decorators.js';
 
 import {
   SbbElement,
+  SbbHostStylesController,
   SbbNamedSlotListMixin,
   type WithListChildren,
   ɵstateController,
@@ -35,6 +36,7 @@ export class SbbNavigationMarkerElement extends SbbNamedSlotListMixin<
   @property({ reflect: true }) public accessor size: 's' | 'l' = 'l';
 
   private _currentActiveAction?: SbbNavigationButtonElement | SbbNavigationLinkElement;
+  private _hostStyles = new SbbHostStylesController(this);
 
   public constructor() {
     super();
@@ -111,7 +113,7 @@ export class SbbNavigationMarkerElement extends SbbNamedSlotListMixin<
       `li:nth-child(${index + 1})`,
     )?.offsetTop;
     if (value != null) {
-      this.style?.setProperty('--sbb-navigation-marker-position-y', `${value}px`);
+      this._hostStyles.set('--sbb-navigation-marker-position-y', `${value}px`);
     }
   }
 

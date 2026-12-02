@@ -1,8 +1,9 @@
-import type { Args, ArgTypes, Meta, StoryContext, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, StoryContext } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 
 import readme from './readme.md?raw';
@@ -11,6 +12,21 @@ import type { SbbTitleElement } from './title.component.ts';
 import '../title.ts';
 
 // we don't need to pass the args.text to the <sbb-title> tag, but Storybook wants all in it.
+const meta = preview.meta<Args>({
+  parameters: {
+    backgroundColor: (context: StoryContext) =>
+      context.args.negative
+        ? 'var(--sbb-background-color-1-negative)'
+        : 'var(--sbb-background-color-1)',
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Title',
+});
+
 const Template = ({ text, ...args }: Args): TemplateResult =>
   html`<sbb-title ${sbbSpread(args)}>${text}</sbb-title>`;
 
@@ -47,77 +63,62 @@ const defaultArgs: Args = {
   'visual-level': undefined,
 };
 
-export const h1: StoryObj = {
+export const h1 = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const h1Negative: StoryObj = {
+export const h1Negative = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     negative: true,
   },
-};
+});
 
-export const h2: StoryObj = {
+export const h2 = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, level: level.options![1] },
-};
+});
 
-export const h3: StoryObj = {
+export const h3 = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, level: level.options![2] },
-};
+});
 
-export const h4: StoryObj = {
+export const h4 = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, level: level.options![3] },
-};
+});
 
-export const h5: StoryObj = {
+export const h5 = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, level: level.options![4] },
-};
+});
 
-export const h6: StoryObj = {
+export const h6 = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, level: level.options![5] },
-};
+});
 
-export const h6VisualLevel: StoryObj = {
+export const h6VisualLevel = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, level: level.options![0], 'visual-level': level.options![5] },
-};
+});
 
-export const leanSize: StoryObj = {
+export const leanSize = meta.story({
   render: LeanTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
   globals: {
     theme: 'lean',
   },
-};
-
-const meta: Meta = {
-  parameters: {
-    backgroundColor: (context: StoryContext) =>
-      context.args.negative
-        ? 'var(--sbb-background-color-1-negative)'
-        : 'var(--sbb-background-color-1)',
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Title',
-};
-
-export default meta;
+});

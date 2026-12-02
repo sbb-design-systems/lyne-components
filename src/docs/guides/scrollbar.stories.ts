@@ -1,9 +1,16 @@
-import type { Args, ArgTypes, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import type { InputType } from 'storybook/internal/types';
 
 import '../../elements/core/styles/features/scrollbar.private.scss';
+
+import preview from '../config/preview.ts';
+
+const meta = preview.meta<Args>({
+  tags: ['!autodocs'],
+  title: 'guides/Scrollbar Stories',
+});
 
 const text: string = `Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt
   ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum.
@@ -62,49 +69,49 @@ const defaultArgs: Args = {
   trackVisible: false,
 };
 
-export const Thin: StoryObj = {
+export const Thin = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const ThinTrackVisible: StoryObj = {
+export const ThinTrackVisible = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, trackVisible: true },
-};
+});
 
-export const ThinNegative: StoryObj = {
+export const ThinNegative = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, negative: true },
-};
+});
 
-export const ThinNegativeTrackVisible: StoryObj = {
+export const ThinNegativeTrackVisible = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, negative: true, trackVisible: true },
-};
+});
 
-export const Thick: StoryObj = {
+export const Thick = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![1] },
-};
+});
 
-export const ThickTrackVisible: StoryObj = {
+export const ThickTrackVisible = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![1], trackVisible: true },
-};
+});
 
-export const ThickNegative: StoryObj = {
+export const ThickNegative = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![1], negative: true },
-};
+});
 
-export const ThickNegativeTrackVisible: StoryObj = {
+export const ThickNegativeTrackVisible = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -113,11 +120,4 @@ export const ThickNegativeTrackVisible: StoryObj = {
     negative: true,
     trackVisible: true,
   },
-};
-
-const meta: Meta = {
-  tags: ['!autodocs'],
-  title: 'guides/Scrollbar Stories',
-};
-
-export default meta;
+});

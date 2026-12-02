@@ -1,9 +1,10 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html, nothing } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import { sampleImages } from '../core/images.private.ts';
 
@@ -11,6 +12,21 @@ import readme from './readme.md?raw';
 import '../teaser-hero.ts';
 import '../chip-label.ts';
 import '../image.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: ['click'],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Teaser Hero',
+});
 
 const accessibilityLabel: InputType = {
   control: {
@@ -130,33 +146,33 @@ const Template = ({
   </sbb-teaser-hero>
 `;
 
-export const defaultTeaser: StoryObj = {
+export const defaultTeaser = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
   },
-};
+});
 
-export const openInNewWindow: StoryObj = {
+export const openInNewWindow = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     target: '_blank',
   },
-};
+});
 
-export const withChip: StoryObj = {
+export const withChip = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     'chip-label': 'Label',
   },
-};
+});
 
-export const chipOnly: StoryObj = {
+export const chipOnly = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -166,19 +182,4 @@ export const chipOnly: StoryObj = {
     content: undefined,
     'link-content': undefined,
   },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: ['click'],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Teaser Hero',
-};
-
-export default meta;
+});

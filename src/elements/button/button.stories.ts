@@ -1,13 +1,13 @@
 import type {
   Decorator,
-  Meta,
   StoryContext,
-  StoryObj,
   WebComponentsRenderer,
 } from '@storybook/web-components-vite';
 import { html, type TemplateResult } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { Args, ArgTypes, InputType } from 'storybook/internal/types';
+
+import preview from '../../docs/config/preview.ts';
 
 import type { SbbButtonElement } from './button/button.component.ts';
 import type { SbbMiniButtonGroupElement } from './mini-button-group/mini-button-group.component.ts';
@@ -19,6 +19,51 @@ import '../form-field.ts';
 import '../notification.ts';
 import '../table.ts';
 import '../title.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [
+    (story: () => WebComponentsRenderer['storyResult'], context: StoryContext) => html`
+      <style>
+        .wrapper {
+          display: flex;
+          flex-direction: column;
+          gap: var(--sbb-spacing-fixed-4x);
+
+          ${
+          context.args.negative
+            ? '--sbb-focus-outline-color: var(--sbb-focus-outline-color-dark); color: var(--sbb-color-1-negative);'
+            : ''
+        };
+
+          sbb-notification {
+            max-width: 800px;
+          }
+
+          table {
+            width: fit-content;
+          }
+        }
+      </style>
+      <div class="wrapper">${story()}</div>
+    `,
+    withActions as Decorator,
+  ],
+  parameters: {
+    backgroundColor: (context: StoryContext) =>
+      context.args.negative
+        ? 'var(--sbb-background-color-1-negative)'
+        : 'var(--sbb-background-color-1)',
+    actions: {
+      handles: ['click'],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Button',
+});
 
 const negative: InputType = {
   control: {
@@ -71,7 +116,7 @@ const controlsHint = html`<sbb-notification
   Use the Storybook controls to see the different sizes and negative mode.
 </sbb-notification>`;
 
-export const Overview: StoryObj = {
+export const Overview = meta.story({
   render: ({ size, negative }: Args) => html`
     <sbb-title ?negative=${negative} visual-level="5">Web component</sbb-title>
     ${tableHeader(
@@ -364,9 +409,9 @@ export const Overview: StoryObj = {
   `,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const LinkButton: StoryObj = {
+export const LinkButton = meta.story({
   render: ({ size, negative }: Args) =>
     html`<sbb-notification
       type="info"
@@ -425,9 +470,9 @@ export const LinkButton: StoryObj = {
     >`,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const StaticButton: StoryObj = {
+export const StaticButton = meta.story({
   render: ({ size, negative }: Args) =>
     html`<sbb-notification type="info" readonly animation="none">
         The static variant can be used in contexts where interactive element is wrapping the button.
@@ -460,7 +505,7 @@ export const StaticButton: StoryObj = {
       ${controlsHint}`,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
 /*
  Mini Button
@@ -473,7 +518,7 @@ const miniButtonGroupSize: InputType = {
   options: ['s', 'm', 'l', 'xl'] satisfies SbbMiniButtonGroupElement['size'][],
 };
 
-export const MiniButton: StoryObj = {
+export const MiniButton = meta.story({
   render: ({ negative }: Args): TemplateResult => html`
     <sbb-table-wrapper>
       <table class="sbb-table sbb-table--unstriped ${negative ? `sbb-table--negative` : ``}">
@@ -559,9 +604,9 @@ export const MiniButton: StoryObj = {
   args: {
     negative: false,
   },
-};
+});
 
-export const MiniButtonGroup: StoryObj = {
+export const MiniButtonGroup = meta.story({
   render: ({ size, negative }: Args): TemplateResult =>
     html`<sbb-mini-button-group size=${size} ?negative=${negative}>
       <sbb-mini-button aria-label="previous" icon-name="chevron-small-left-small"></sbb-mini-button>
@@ -581,49 +626,4 @@ export const MiniButtonGroup: StoryObj = {
     size: undefined,
     negative: false,
   },
-};
-
-const meta: Meta = {
-  decorators: [
-    (story: () => WebComponentsRenderer['storyResult'], context: StoryContext) => html`
-      <style>
-        .wrapper {
-          display: flex;
-          flex-direction: column;
-          gap: var(--sbb-spacing-fixed-4x);
-
-          ${
-          context.args.negative
-            ? '--sbb-focus-outline-color: var(--sbb-focus-outline-color-dark); color: var(--sbb-color-1-negative);'
-            : ''
-        };
-
-          sbb-notification {
-            max-width: 800px;
-          }
-
-          table {
-            width: fit-content;
-          }
-        }
-      </style>
-      <div class="wrapper">${story()}</div>
-    `,
-    withActions as Decorator,
-  ],
-  parameters: {
-    backgroundColor: (context: StoryContext) =>
-      context.args.negative
-        ? 'var(--sbb-background-color-1-negative)'
-        : 'var(--sbb-background-color-1)',
-    actions: {
-      handles: ['click'],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Button',
-};
-
-export default meta;
+});

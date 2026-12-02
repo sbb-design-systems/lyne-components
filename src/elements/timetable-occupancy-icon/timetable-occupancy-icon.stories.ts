@@ -1,13 +1,30 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType, StoryContext } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 
 import readme from './readme.md?raw';
 import '../timetable-occupancy-icon.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    backgroundColor: (context: StoryContext) =>
+      context.args.negative
+        ? 'var(--sbb-background-color-1-negative)'
+        : 'var(--sbb-background-color-1)',
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Timetable Occupancy Icon',
+});
 
 const negative: InputType = {
   control: {
@@ -36,66 +53,50 @@ const Template = (args: Args): TemplateResult => html`
   <sbb-timetable-occupancy-icon ${sbbSpread(args)}></sbb-timetable-occupancy-icon>
 `;
 
-export const HighOccupancy: StoryObj = {
+export const HighOccupancy = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const MediumOccupancy: StoryObj = {
+export const MediumOccupancy = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, occupancy: occupancy.options![1] },
-};
+});
 
-export const LowOccupancy: StoryObj = {
+export const LowOccupancy = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, occupancy: occupancy.options![2] },
-};
+});
 
-export const NoneOccupancy: StoryObj = {
+export const NoneOccupancy = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, occupancy: occupancy.options![3] },
-};
+});
 
-export const HighOccupancyNegative: StoryObj = {
+export const HighOccupancyNegative = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, negative: true },
-};
+});
 
-export const MediumOccupancyNegative: StoryObj = {
+export const MediumOccupancyNegative = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, negative: true, occupancy: occupancy.options![1] },
-};
+});
 
-export const LowOccupancyNegative: StoryObj = {
+export const LowOccupancyNegative = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, negative: true, occupancy: occupancy.options![2] },
-};
+});
 
-export const NoneOccupancyNegative: StoryObj = {
+export const NoneOccupancyNegative = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, negative: true, occupancy: occupancy.options![3] },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    backgroundColor: (context: StoryContext) =>
-      context.args.negative
-        ? 'var(--sbb-background-color-1-negative)'
-        : 'var(--sbb-background-color-1)',
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Timetable Occupancy Icon',
-};
-
-export default meta;
+});

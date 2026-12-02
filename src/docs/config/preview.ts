@@ -4,9 +4,11 @@ import {
   SbbBreakpointUltraMin,
   SbbBreakpointZeroMin,
 } from '@sbb-esta/lyne-design-tokens';
-import type { Preview } from '@storybook/web-components-vite';
+import addonA11y from '@storybook/addon-a11y';
+import addonDocs from '@storybook/addon-docs';
+import addonLinks from '@storybook/addon-links';
+import { definePreview } from '@storybook/web-components-vite';
 import type { Parameters, StoryContext } from 'storybook/internal/types';
-import { makeDecorator } from 'storybook/preview-api';
 
 import leanOffBrandTheme from '../../elements/core/styles/lean-off-brand-theme.scss?inline';
 import leanSafetyTheme from '../../elements/core/styles/lean-safety-theme.scss?inline';
@@ -45,67 +47,6 @@ const themeMap = {
 const themeStyleSheet = new CSSStyleSheet();
 themeStyleSheet.replaceSync(themeMap['standard']);
 document.adoptedStyleSheets.push(themeStyleSheet);
-
-const themeDecorator = makeDecorator({
-  name: 'theme',
-  parameterName: 'theme',
-  skipIfNoParametersOrOptions: false,
-  wrapper: (getStory, context) => {
-    const selectedTheme = context.globals.theme as
-      'standard' | 'off-brand' | 'safety' | 'lean' | 'lean-off-brand' | 'lean-safety';
-
-    themeStyleSheet?.replaceSync(themeMap[selectedTheme]);
-
-    if (selectedTheme.includes('off-brand')) {
-      document.head.appendChild(interFontElement);
-    } else {
-      interFontElement.remove();
-    }
-
-    return getStory(context);
-  },
-});
-
-const lightDarkModeDecorator = makeDecorator({
-  name: 'lightOrDarkMode',
-  parameterName: 'darkMode',
-  skipIfNoParametersOrOptions: false,
-  wrapper: (getStory, context) => {
-    const selectedMode = context.globals.mode as 'light' | 'dark' | 'auto';
-
-    document.documentElement.classList.remove('sbb-dark', 'sbb-light');
-
-    if (selectedMode === 'light') {
-      document.documentElement.classList.add('sbb-light');
-    } else if (selectedMode === 'dark') {
-      document.documentElement.classList.add('sbb-dark');
-    }
-
-    return getStory(context);
-  },
-});
-
-const withBackgroundDecorator = makeDecorator({
-  name: 'withContextSpecificBackgroundColor',
-  parameterName: 'backgroundColor',
-  skipIfNoParametersOrOptions: false,
-  wrapper: (getStory, context, { parameters }) => {
-    const backgroundColor = parameters as (context: StoryContext) => string;
-
-    const rootElement = (context.canvasElement as unknown as HTMLElement).closest<HTMLElement>(
-      '.docs-story, .sb-show-main',
-    )!;
-
-    // If no background function is set, remove background color.
-    if (!backgroundColor) {
-      rootElement.style.removeProperty('background-color');
-    } else {
-      rootElement.style.backgroundColor = backgroundColor(context);
-    }
-
-    return getStory(context);
-  },
-});
 
 const breakpoints = Object.entries({
   zero: { width: SbbBreakpointZeroMin, height: '640px' },
@@ -152,23 +93,6 @@ const parameters: Parameters = {
   },
   viewport: { options: storybookViewports },
   backgrounds: { disable: true },
-  options: {
-    storySort: {
-      method: 'alphabetical',
-      // Story section order.
-      // https://storybook.js.org/docs/react/writing-stories/naming-components-and-hierarchy#sorting-stories
-      order: [
-        'introduction',
-        'guides',
-        ['Theming', 'Layout', 'DateTime', 'Form Support'],
-        'elements',
-        'styles',
-        'experimental',
-        'pages',
-        'internals',
-      ],
-    },
-  },
 };
 
 const forwardedEvents = new WeakSet<Event>();
@@ -184,11 +108,53 @@ const openCloseEventsForwarder = (event: Event): void => {
   }
 };
 
-export default {
+export default definePreview({
+  addons: [addonA11y(), addonDocs(), addonLinks()],
   decorators: [
-    withBackgroundDecorator,
-    lightDarkModeDecorator,
-    themeDecorator,
+    (story, context) => {
+      const backgroundColor = context.parameters.backgroundColor as
+        ((context: StoryContext) => string) | undefined;
+
+      const rootElement = (context.canvasElement as HTMLElement).closest<HTMLElement>(
+        '.docs-story, .sb-show-main',
+      )!;
+
+      // If no background function is set, remove background color.
+      if (!backgroundColor) {
+        rootElement.style.removeProperty('background-color');
+      } else {
+        rootElement.style.backgroundColor = backgroundColor(context);
+      }
+
+      return story();
+    },
+    (story, context) => {
+      const selectedMode = context.globals.mode as 'light' | 'dark' | 'auto';
+
+      document.documentElement.classList.remove('sbb-dark', 'sbb-light');
+
+      if (selectedMode === 'light') {
+        document.documentElement.classList.add('sbb-light');
+      } else if (selectedMode === 'dark') {
+        document.documentElement.classList.add('sbb-dark');
+      }
+
+      return story();
+    },
+    (story, context) => {
+      const selectedTheme = context.globals.theme as
+        'standard' | 'off-brand' | 'safety' | 'lean' | 'lean-off-brand' | 'lean-safety';
+
+      themeStyleSheet.replaceSync(themeMap[selectedTheme]);
+
+      if (selectedTheme.includes('off-brand')) {
+        document.head.appendChild(interFontElement);
+      } else {
+        interFontElement.remove();
+      }
+
+      return story();
+    },
     (story) => {
       const root = document && document.getElementById('storybook-root');
 
@@ -254,4 +220,4 @@ export default {
   },
   parameters,
   tags: ['autodocs'],
-} satisfies Preview;
+});

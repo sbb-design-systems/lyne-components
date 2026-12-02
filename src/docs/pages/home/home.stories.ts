@@ -1,54 +1,39 @@
-import type { Args, ArgTypes, Meta, StoryContext, StoryObj } from '@storybook/web-components-vite';
-import type { InputType } from 'storybook/internal/types';
+import type { Args, StoryContext } from '@storybook/web-components-vite';
+
+import preview from '../../config/preview.ts';
 
 import { homeLoggedInTemplate } from './home-logged-in.ts';
 import { homeTemplate } from './home.ts';
 import readme from './readme.md?raw';
 
-const negative: InputType = {
-  control: {
-    type: 'boolean',
+const meta = preview.meta<Args>({
+  argTypes: {
+    negative: { control: { type: 'boolean' } },
+    expanded: { control: { type: 'boolean' } },
   },
-};
-
-const expanded: InputType = {
-  control: {
-    type: 'boolean',
+  args: {
+    negative: false,
+    expanded: false,
   },
-};
-
-const defaultArgTypes: ArgTypes = {
-  negative,
-  expanded,
-};
-
-const defaultArgs: Args = {
-  negative: false,
-  expanded: false,
-};
-
-export const home: StoryObj = {
-  render: homeTemplate,
-};
-
-export const homeLoggedIn: StoryObj = {
-  render: homeLoggedInTemplate,
-};
-
-const meta: Meta = {
-  argTypes: defaultArgTypes,
-  args: defaultArgs,
   parameters: {
     backgroundColor: (context: StoryContext) =>
       context.args.negative
         ? 'var(--sbb-background-color-1-negative)'
         : 'var(--sbb-background-color-1)',
     docs: {
-      extractComponentDescription: () => readme,
+      description: {
+        component: readme,
+      },
     },
     layout: 'fullscreen',
   },
   title: 'pages/home',
-};
+});
 
-export default meta;
+export const home = meta.story({
+  render: homeTemplate,
+});
+
+export const homeLoggedIn = meta.story({
+  render: homeLoggedInTemplate,
+});

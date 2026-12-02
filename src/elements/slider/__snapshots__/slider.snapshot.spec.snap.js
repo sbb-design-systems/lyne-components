@@ -4,7 +4,6 @@ export const snapshots = {};
 snapshots["sbb-slider renders DOM"] = 
 `<sbb-slider
   id="slider-1"
-  style="--_sbb-slider-value-fraction: 0.01;"
   tabindex="0"
   value="1"
 >
@@ -62,7 +61,6 @@ snapshots["sbb-slider renders with properties DOM"] =
   max="500"
   min="0"
   start-icon="walk-slow-small"
-  style="--_sbb-slider-value-fraction: 0.2;"
   tabindex="0"
   value="100"
 >
@@ -133,7 +131,6 @@ snapshots["sbb-slider renders disabled DOM"] =
   max="500"
   min="0"
   start-icon="walk-slow-small"
-  style="--_sbb-slider-value-fraction: 0.2;"
   tabindex="0"
   value="100"
 >
@@ -204,7 +201,6 @@ snapshots["sbb-slider renders readonly DOM"] =
   min="0"
   readonly=""
   start-icon="walk-slow-small"
-  style="--_sbb-slider-value-fraction: 0.2;"
   tabindex="0"
   value="100"
 >
@@ -273,7 +269,6 @@ snapshots["sbb-slider renders in form DOM"] =
   max="10"
   min="0"
   name="sbb-slider"
-  style="--_sbb-slider-value-fraction: 0.1;"
   tabindex="0"
   value="1"
 >

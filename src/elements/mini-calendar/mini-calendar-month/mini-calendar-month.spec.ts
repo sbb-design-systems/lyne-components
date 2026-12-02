@@ -22,7 +22,9 @@ describe('sbb-mini-calendar-month', () => {
     element = await fixture(html`
       <sbb-mini-calendar-month date="2025-01"></sbb-mini-calendar-month>
     `);
-    expect(element.style.getPropertyValue('--sbb-mini-calendar-month-offset')).to.be.equal('3');
+    expect(
+      getComputedStyle(element).getPropertyValue('--sbb-mini-calendar-month-offset'),
+    ).to.be.equal('3');
   });
 
   it('should have year label visible', async () => {

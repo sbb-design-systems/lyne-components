@@ -1,22 +1,35 @@
-import type {
-  Args,
-  ArgTypes,
-  Decorator,
-  Meta,
-  StoryContext,
-  StoryObj,
-} from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator, StoryContext } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 
 import { SbbPaginatorElement } from './paginator/paginator.component.ts';
 import readme from './readme.md?raw';
 
 import '../paginator.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: [SbbPaginatorElement.events.page],
+    },
+    backgroundColor: (context: StoryContext) =>
+      context.args.negative
+        ? 'var(--sbb-background-color-1-negative)'
+        : 'var(--sbb-background-color-1)',
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Paginator',
+});
 
 const length: InputType = {
   control: {
@@ -134,19 +147,19 @@ const Template = ({ pageSizeOptions, ...args }: Args): TemplateResult => {
   ></sbb-paginator>`;
 };
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const WithPageSizeOptions: StoryObj = {
+export const WithPageSizeOptions = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, length: 1000, pageSizeOptions: pageSizeOptions.options![1] },
-};
+});
 
-export const Disabled: StoryObj = {
+export const Disabled = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -155,9 +168,9 @@ export const Disabled: StoryObj = {
     disabled: true,
     pageSizeOptions: pageSizeOptions.options![1],
   },
-};
+});
 
-export const Negative: StoryObj = {
+export const Negative = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -166,27 +179,27 @@ export const Negative: StoryObj = {
     negative: true,
     pageSizeOptions: pageSizeOptions.options![1],
   },
-};
+});
 
-export const SizeS: StoryObj = {
+export const SizeS = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     size: size.options![0],
   },
-};
+});
 
-export const SizeM: StoryObj = {
+export const SizeM = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     size: size.options![1],
   },
-};
+});
 
-export const PagerPositionEnd: StoryObj = {
+export const PagerPositionEnd = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -195,7 +208,7 @@ export const PagerPositionEnd: StoryObj = {
     pageSizeOptions: pageSizeOptions.options![1],
     'pager-position': 'end',
   },
-};
+});
 
 // sbb-compact-paginator
 
@@ -206,63 +219,44 @@ const CompactTemplate = ({ ...args }: Args): TemplateResult => {
   ></sbb-compact-paginator>`;
 };
 
-export const CompactDefault: StoryObj = {
+export const CompactDefault = meta.story({
   render: CompactTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const CompactNegative: StoryObj = {
+export const CompactNegative = meta.story({
   render: CompactTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, negative: true },
-};
+});
 
-export const CompactDisabled: StoryObj = {
+export const CompactDisabled = meta.story({
   render: CompactTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, disabled: true },
-};
+});
 
-export const CompactDisabledNegative: StoryObj = {
+export const CompactDisabledNegative = meta.story({
   render: CompactTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, negative: true, disabled: true },
-};
+});
 
-export const CompactSizeS: StoryObj = {
+export const CompactSizeS = meta.story({
   render: CompactTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![0] },
-};
+});
 
-export const CompactSizeM: StoryObj = {
+export const CompactSizeM = meta.story({
   render: CompactTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![1] },
-};
+});
 
-export const CompactPagerPositionEnd: StoryObj = {
+export const CompactPagerPositionEnd = meta.story({
   render: CompactTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, 'pager-position': 'end' },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: [SbbPaginatorElement.events.page],
-    },
-    backgroundColor: (context: StoryContext) =>
-      context.args.negative
-        ? 'var(--sbb-background-color-1-negative)'
-        : 'var(--sbb-background-color-1)',
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Paginator',
-};
-
-export default meta;
+});

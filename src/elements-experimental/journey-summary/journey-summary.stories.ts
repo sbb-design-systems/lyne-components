@@ -1,8 +1,9 @@
-import type { Args, ArgTypes, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import {
   futureLeg,
@@ -15,6 +16,17 @@ import readme from './readme.md?raw';
 
 import '@sbb-esta/lyne-elements/button.js';
 import '../journey-summary.ts';
+
+const meta = preview.meta<Args>({
+  parameters: {
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'experimental/Journey Summary',
+});
 
 const disableAnimation: InputType = {
   control: {
@@ -110,7 +122,7 @@ const TemplateNoSlot = ({ trip, tripBack, now, ...args }: Args): TemplateResult 
     ${sbbSpread(args)}
   ></sbb-journey-summary>`;
 
-export const summaryNoSlot: StoryObj = {
+export const summaryNoSlot = meta.story({
   render: TemplateNoSlot,
   argTypes: defaultArgTypes,
   args: {
@@ -125,9 +137,9 @@ export const summaryNoSlot: StoryObj = {
       duration: 60,
     },
   },
-};
+});
 
-export const summary: StoryObj = {
+export const summary = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -142,9 +154,9 @@ export const summary: StoryObj = {
       duration: 120,
     },
   },
-};
+});
 
-export const summaryNoVias: StoryObj = {
+export const summaryNoVias = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -160,9 +172,9 @@ export const summaryNoVias: StoryObj = {
       duration: 120,
     },
   },
-};
+});
 
-export const summaryNoArrivalWalk: StoryObj = {
+export const summaryNoArrivalWalk = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -177,9 +189,9 @@ export const summaryNoArrivalWalk: StoryObj = {
       duration: 120,
     },
   },
-};
+});
 
-export const summaryPosition: StoryObj = {
+export const summaryPosition = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -194,9 +206,9 @@ export const summaryPosition: StoryObj = {
       duration: 120,
     },
   },
-};
+});
 
-export const summaryRoundtrip: StoryObj = {
+export const summaryRoundtrip = meta.story({
   render: TemplateNoSlot,
   argTypes: defaultArgTypes,
   args: {
@@ -221,9 +233,9 @@ export const summaryRoundtrip: StoryObj = {
     },
     'round-trip': true,
   },
-};
+});
 
-export const summaryRoundtripOneJourney: StoryObj = {
+export const summaryRoundtripOneJourney = meta.story({
   render: TemplateNoSlot,
   argTypes: defaultArgTypes,
   args: {
@@ -239,9 +251,9 @@ export const summaryRoundtripOneJourney: StoryObj = {
     },
     'round-trip': true,
   },
-};
+});
 
-export const summaryHeaderLevel: StoryObj = {
+export const summaryHeaderLevel = meta.story({
   render: TemplateNoSlot,
   argTypes: defaultArgTypes,
   args: {
@@ -257,15 +269,4 @@ export const summaryHeaderLevel: StoryObj = {
     },
     'round-trip': true,
   },
-};
-
-const meta: Meta = {
-  parameters: {
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'experimental/Journey Summary',
-};
-
-export default meta;
+});

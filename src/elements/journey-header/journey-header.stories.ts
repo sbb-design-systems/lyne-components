@@ -1,14 +1,30 @@
-import type { Args, ArgTypes, Meta, StoryContext, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, StoryContext } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 
 import type { SbbJourneyHeaderElement } from './journey-header.component.ts';
 import readme from './readme.md?raw';
 
 import '../journey-header.ts';
+
+const meta = preview.meta<Args>({
+  parameters: {
+    backgroundColor: (context: StoryContext) =>
+      context.args.negative
+        ? 'var(--sbb-background-color-1-negative)'
+        : 'var(--sbb-background-color-1)',
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Journey Header',
+});
 
 const origin: InputType = {
   control: {
@@ -69,37 +85,37 @@ const defaultArgs: Args = {
 const Template = (args: Args): TemplateResult =>
   html`<sbb-journey-header ${sbbSpread(args)}></sbb-journey-header>`;
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const VisualLevel4: StoryObj = {
+export const VisualLevel4 = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, 'visual-level': visualLevel.options![3] },
-};
+});
 
-export const VisualLevel6: StoryObj = {
+export const VisualLevel6 = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, 'visual-level': visualLevel.options![5] },
-};
+});
 
-export const RoundTrip: StoryObj = {
+export const RoundTrip = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, 'round-trip': true },
-};
+});
 
-export const Negative: StoryObj = {
+export const Negative = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, negative: true },
-};
+});
 
-export const ShortText: StoryObj = {
+export const ShortText = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -108,19 +124,4 @@ export const ShortText: StoryObj = {
     destination: 'Thun',
     'round-trip': true,
   },
-};
-
-const meta: Meta = {
-  parameters: {
-    backgroundColor: (context: StoryContext) =>
-      context.args.negative
-        ? 'var(--sbb-background-color-1-negative)'
-        : 'var(--sbb-background-color-1)',
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Journey Header',
-};
-
-export default meta;
+});

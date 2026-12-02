@@ -1,4 +1,4 @@
-import { type CSSResultGroup, isServer, nothing, type TemplateResult, unsafeCSS } from 'lit';
+import { type CSSResultGroup, nothing, type TemplateResult, unsafeCSS } from 'lit';
 import { property, state } from 'lit/decorators.js';
 import { when } from 'lit/directives/when.js';
 import { html } from 'lit/static-html.js';
@@ -22,6 +22,7 @@ import {
   omitEmptyConverter,
   type SbbElement,
   type SbbElementType,
+  SbbHostStylesController,
   SbbLanguageController,
   SbbNamedSlotListMixin,
   type SbbOccupancy,
@@ -144,7 +145,7 @@ export const SbbTrainWagonMixin = <T extends AbstractConstructor<SbbElement>>(
     @state() private accessor _view: SbbTrainFormationElement['view'] | null = null;
 
     private _language = new SbbLanguageController(this);
-    private _clipStyleSheet: CSSStyleSheet | null = null;
+    private _hostStyles = new SbbHostStylesController(this);
 
     protected constructor(...args: any[]) {
       super(...args);
@@ -161,17 +162,6 @@ export const SbbTrainWagonMixin = <T extends AbstractConstructor<SbbElement>>(
           },
         }),
       );
-    }
-
-    protected override createRenderRoot(): HTMLElement | DocumentFragment {
-      const renderRoot = super.createRenderRoot();
-
-      if (!isServer) {
-        this._clipStyleSheet = new CSSStyleSheet();
-        (renderRoot as ShadowRoot).adoptedStyleSheets.push(this._clipStyleSheet);
-      }
-
-      return renderRoot;
     }
 
     private _sectorChanged(): void {
@@ -261,12 +251,20 @@ export const SbbTrainWagonMixin = <T extends AbstractConstructor<SbbElement>>(
       const path = this._wagonShape();
 
       const availableIconRows = this.label ? 3 : 4;
-      this._clipStyleSheet?.replaceSync(`:host {
-            --_sbb-train-wagon-clip-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 36' fill='black'%3E%3Cpath d='${path}' /%3E%3C/svg%3E");
-            --_sbb-train-wagon-clip-shape-compartment: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${this.orientation === 'vertical' ? 36 : 84} ${this.orientation === 'vertical' ? 84 : 36}' fill='black'%3E%3Cpath d='${path}'${this.orientation === 'vertical' ? ` transform='rotate(-90, 0, 0) scale(-1, 1)'` : ''} /%3E%3C/svg%3E");
-            --_sbb-train-wagon-attributes-icon-columns: ${Math.ceil(this.listChildren.length / availableIconRows)};
-            --_sbb-train-wagon-attributes-icon-rows: ${availableIconRows};
-          }`);
+      this._hostStyles
+        .set(
+          '--_sbb-train-wagon-clip-shape',
+          `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 36' fill='black'%3E%3Cpath d='${path}' /%3E%3C/svg%3E")`,
+        )
+        .set(
+          '--_sbb-train-wagon-clip-shape-compartment',
+          `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${this.orientation === 'vertical' ? 36 : 84} ${this.orientation === 'vertical' ? 84 : 36}' fill='black'%3E%3Cpath d='${path}'${this.orientation === 'vertical' ? ` transform='rotate(-90, 0, 0) scale(-1, 1)'` : ''} /%3E%3C/svg%3E")`,
+        )
+        .set(
+          '--_sbb-train-wagon-attributes-icon-columns',
+          `${Math.ceil(this.listChildren.length / availableIconRows)}`,
+        )
+        .set('--_sbb-train-wagon-attributes-icon-rows', `${availableIconRows}`);
 
       return html`
         <div class="sbb-train-wagon">

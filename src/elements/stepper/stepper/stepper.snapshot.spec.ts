@@ -25,7 +25,7 @@ describe('sbb-stepper', () => {
     });
 
     it('DOM', async () => {
-      await expect(element).dom.to.be.equalSnapshot({ ignoreAttributes: ['id', 'style'] });
+      await expect(element).dom.to.be.equalSnapshot({ ignoreAttributes: ['id'] });
     });
 
     it('Shadow DOM', async () => {

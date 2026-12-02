@@ -1,17 +1,11 @@
-import type {
-  Args,
-  ArgTypes,
-  Decorator,
-  Meta,
-  StoryContext,
-  StoryObj,
-} from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator, StoryContext } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html, nothing } from 'lit';
 import { styleMap } from 'lit/directives/style-map.js';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import type { SbbFormFieldElement } from '../form-field.ts';
 
@@ -21,6 +15,25 @@ import type { SbbTimeInputElement } from './time-input.component.ts';
 import '../time-input.ts';
 import '../button.ts';
 import '../form-field.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    backgroundColor: (context: StoryContext) =>
+      context.args.negative
+        ? 'var(--sbb-background-color-1-negative)'
+        : 'var(--sbb-background-color-1)',
+    actions: {
+      handles: ['change', 'input'],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Time Input',
+});
 
 const updateOutput = (timeInput: SbbTimeInputElement): void => {
   const exampleParent = timeInput.closest<HTMLDivElement>('div.example-parent');
@@ -223,58 +236,58 @@ const TemplateSbbTimeInput = ({
   </div>
 `;
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: TemplateSbbTimeInput,
   argTypes: { ...formFieldBasicArgsTypes },
   args: { ...formFieldBasicArgs },
-};
+});
 
-export const WithIcons: StoryObj = {
+export const WithIcons = meta.story({
   render: TemplateSbbTimeInput,
   argTypes: { ...formFieldBasicArgsTypes },
   args: { ...formFieldBasicArgsWithIcons },
-};
+});
 
-export const Borderless: StoryObj = {
+export const Borderless = meta.story({
   render: TemplateSbbTimeInput,
   argTypes: { ...formFieldBasicArgsTypes },
   args: {
     ...formFieldBasicArgsWithIcons,
     borderless: true,
   },
-};
+});
 
-export const Disabled: StoryObj = {
+export const Disabled = meta.story({
   render: TemplateSbbTimeInput,
   argTypes: { ...formFieldBasicArgsTypes },
   args: {
     ...formFieldBasicArgsWithIcons,
     disabled: true,
   },
-};
+});
 
-export const Readonly: StoryObj = {
+export const Readonly = meta.story({
   render: TemplateSbbTimeInput,
   argTypes: { ...formFieldBasicArgsTypes },
   args: {
     ...formFieldBasicArgsWithIcons,
     readonly: true,
   },
-};
+});
 
-export const Negative: StoryObj = {
+export const Negative = meta.story({
   render: TemplateSbbTimeInput,
   argTypes: { ...formFieldBasicArgsTypes },
   args: { ...formFieldBasicArgs, negative: true },
-};
+});
 
-export const WithIconsNegative: StoryObj = {
+export const WithIconsNegative = meta.story({
   render: TemplateSbbTimeInput,
   argTypes: { ...formFieldBasicArgsTypes },
   args: { ...formFieldBasicArgsWithIcons, negative: true },
-};
+});
 
-export const BorderlessNegative: StoryObj = {
+export const BorderlessNegative = meta.story({
   render: TemplateSbbTimeInput,
   argTypes: { ...formFieldBasicArgsTypes },
   args: {
@@ -282,9 +295,9 @@ export const BorderlessNegative: StoryObj = {
     borderless: true,
     negative: true,
   },
-};
+});
 
-export const DisabledNegative: StoryObj = {
+export const DisabledNegative = meta.story({
   render: TemplateSbbTimeInput,
   argTypes: { ...formFieldBasicArgsTypes },
   args: {
@@ -292,9 +305,9 @@ export const DisabledNegative: StoryObj = {
     disabled: true,
     negative: true,
   },
-};
+});
 
-export const ReadonlyNegative: StoryObj = {
+export const ReadonlyNegative = meta.story({
   render: TemplateSbbTimeInput,
   argTypes: { ...formFieldBasicArgsTypes },
   args: {
@@ -302,23 +315,4 @@ export const ReadonlyNegative: StoryObj = {
     readonly: true,
     negative: true,
   },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    backgroundColor: (context: StoryContext) =>
-      context.args.negative
-        ? 'var(--sbb-background-color-1-negative)'
-        : 'var(--sbb-background-color-1)',
-    actions: {
-      handles: ['change', 'input'],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Time Input',
-};
-
-export default meta;
+});

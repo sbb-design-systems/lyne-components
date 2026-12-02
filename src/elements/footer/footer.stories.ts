@@ -1,7 +1,8 @@
-import type { Args, ArgTypes, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes } from '@storybook/web-components-vite';
 import { html, type TemplateResult } from 'lit';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 
 import readme from './readme.md?raw';
@@ -13,6 +14,18 @@ import '../link.ts';
 import '../link-list.ts';
 import '../title.ts';
 import '../footer.ts';
+
+const meta = preview.meta<Args>({
+  parameters: {
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+    layout: 'fullscreen',
+  },
+  title: 'elements/Footer',
+});
 
 const variant: InputType = {
   control: {
@@ -224,37 +237,37 @@ const TemplateClockColumns = ({ ...args }): TemplateResult => html`
 /* The Stories                                       */
 /* ************************************************* */
 
-export const FooterClockColumns: StoryObj = {
+export const FooterClockColumns = meta.story({
   render: TemplateClockColumns,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const FooterClockColumnsNegative: StoryObj = {
+export const FooterClockColumnsNegative = meta.story({
   render: TemplateClockColumns,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     negative: true,
   },
-};
+});
 
-export const FooterClockColumnsExpanded: StoryObj = {
+export const FooterClockColumnsExpanded = meta.story({
   render: TemplateClockColumns,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, expanded: true },
-};
+});
 
-export const FooterDefault: StoryObj = {
+export const FooterDefault = meta.story({
   render: TemplateDefault,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     variant: variant.options![0],
   },
-};
+});
 
-export const FooterDefaultNegative: StoryObj = {
+export const FooterDefaultNegative = meta.story({
   render: TemplateDefault,
   argTypes: defaultArgTypes,
   args: {
@@ -262,9 +275,9 @@ export const FooterDefaultNegative: StoryObj = {
     variant: variant.options![0],
     negative: true,
   },
-};
+});
 
-export const FooterDefaultExpanded: StoryObj = {
+export const FooterDefaultExpanded = meta.story({
   render: TemplateDefault,
   argTypes: defaultArgTypes,
   args: {
@@ -272,16 +285,4 @@ export const FooterDefaultExpanded: StoryObj = {
     variant: variant.options![0],
     expanded: true,
   },
-};
-
-const meta: Meta = {
-  parameters: {
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-    layout: 'fullscreen',
-  },
-  title: 'elements/Footer',
-};
-
-export default meta;
+});

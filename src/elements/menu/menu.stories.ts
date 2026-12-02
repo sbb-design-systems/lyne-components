@@ -1,9 +1,10 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import { html, nothing, type TemplateResult } from 'lit';
 import { styleMap } from 'lit/directives/style-map.js';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { SbbMenuElement } from '../menu.ts';
 
 import readme from './readme.md?raw';
@@ -11,6 +12,28 @@ import readme from './readme.md?raw';
 import '../button.ts';
 import '../divider.ts';
 import '../link.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: [
+        SbbMenuElement.events.beforeopen,
+        SbbMenuElement.events.open,
+        SbbMenuElement.events.close,
+        SbbMenuElement.events.beforeclose,
+      ],
+    },
+    docs: {
+      // Setting the iFrame height ensures that the story has enough space when used in the docs section.
+      story: { inline: false, iframeHeight: '400px' },
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Menu',
+});
 
 const iconName: InputType = {
   control: {
@@ -247,60 +270,38 @@ const NoIconsTemplate = (args: Args): TemplateResult => html`
   </sbb-menu>
 `;
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, disabled: true },
-};
+});
 
-export const Nested: StoryObj = {
+export const Nested = meta.story({
   render: NestedTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, disabled: true },
-};
+});
 
-export const CustomContent: StoryObj = {
+export const CustomContent = meta.story({
   render: CustomContentTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, badge: '2' },
-};
+});
 
-export const LongContent: StoryObj = {
+export const LongContent = meta.story({
   render: LongContentTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, 'icon-name': 'tick-small', badge: undefined },
-};
+});
 
-export const Ellipsis: StoryObj = {
+export const Ellipsis = meta.story({
   render: EllipsisTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const NoIcons: StoryObj = {
+export const NoIcons = meta.story({
   render: NoIconsTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, 'hide-icon-space': true },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: [
-        SbbMenuElement.events.beforeopen,
-        SbbMenuElement.events.open,
-        SbbMenuElement.events.close,
-        SbbMenuElement.events.beforeclose,
-      ],
-    },
-    docs: {
-      // Setting the iFrame height ensures that the story has enough space when used in the docs section.
-      story: { inline: false, iframeHeight: '400px' },
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Menu',
-};
-
-export default meta;
+});

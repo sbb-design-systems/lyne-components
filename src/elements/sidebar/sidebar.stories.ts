@@ -1,8 +1,9 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import { html, nothing, type TemplateResult } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import type { SbbIconSidebarElement } from '../icon-sidebar.ts';
 import { SbbSidebarElement } from '../sidebar.ts';
@@ -17,6 +18,28 @@ import '../logo.ts';
 import '../icon-sidebar.ts';
 import '../title.ts';
 import '../tooltip.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: [
+        SbbSidebarElement.events.beforeopen,
+        SbbSidebarElement.events.open,
+        SbbSidebarElement.events.beforeclose,
+        SbbSidebarElement.events.close,
+      ],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+      // Setting the iFrame height ensures that the story has enough space when used in the docs section.
+      story: { inline: false, iframeHeight: '500px' },
+    },
+  },
+  title: 'elements/Sidebar',
+});
 
 const position: InputType = {
   control: {
@@ -304,49 +327,49 @@ const TwoSidebarsTemplate = ({ position: _position, ...args }: Args): TemplateRe
       ${sidebar({ position: 'end', ...args }, 'sidebar-2', 'toggle-button-2')}
     </sbb-sidebar-container>`;
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const Milk: StoryObj = {
+export const Milk = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, color: 'milk' },
-};
+});
 
-export const MilkEnd: StoryObj = {
+export const MilkEnd = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, color: 'milk', position: 'end' },
-};
+});
 
-export const Over: StoryObj = {
+export const Over = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, mode: 'over' },
-};
+});
 
-export const Nested: StoryObj = {
+export const Nested = meta.story({
   render: NestedTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const NestedOver: StoryObj = {
+export const NestedOver = meta.story({
   render: NestedTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, mode: 'over' },
-};
+});
 
-export const NestedEnd: StoryObj = {
+export const NestedEnd = meta.story({
   render: NestedTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, position: 'end' },
-};
+});
 
-export const TwoSidebars: StoryObj = {
+export const TwoSidebars = meta.story({
   render: TwoSidebarsTemplate,
   argTypes: Object.fromEntries(
     Object.entries(defaultArgTypes).filter((entry) => entry[0] !== 'position'),
@@ -355,26 +378,4 @@ export const TwoSidebars: StoryObj = {
     ...Object.fromEntries(Object.entries(defaultArgs).filter((entry) => entry[0] !== 'position')),
     color: 'milk',
   },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: [
-        SbbSidebarElement.events.beforeopen,
-        SbbSidebarElement.events.open,
-        SbbSidebarElement.events.beforeclose,
-        SbbSidebarElement.events.close,
-      ],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-      // Setting the iFrame height ensures that the story has enough space when used in the docs section.
-      story: { inline: false, iframeHeight: '500px' },
-    },
-  },
-  title: 'elements/Sidebar',
-};
-
-export default meta;
+});

@@ -1,15 +1,9 @@
-import type {
-  Args,
-  ArgTypes,
-  Decorator,
-  Meta,
-  StoryContext,
-  StoryObj,
-} from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator, StoryContext } from '@storybook/web-components-vite';
 import { html, nothing, type TemplateResult } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import type { SbbFormFieldElement } from '../form-field.ts';
 
 import { SbbChipElement } from './chip/chip.component.ts';
@@ -20,6 +14,30 @@ import '../chip.ts';
 import '../autocomplete.ts';
 import '../form-field.ts';
 import '../option.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: [
+        SbbChipGroupElement.events.input,
+        SbbChipGroupElement.events.change,
+        SbbChipGroupElement.events.chipinputtokenend,
+        SbbChipElement.events.delete,
+      ],
+    },
+    backgroundColor: (context: StoryContext) =>
+      context.args.negative
+        ? 'var(--sbb-background-color-1-negative)'
+        : 'var(--sbb-background-color-1)',
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Chip',
+});
 
 const disabled: InputType = {
   control: {
@@ -157,86 +175,62 @@ const SeparatorKeysTemplate = (args: Args): TemplateResult => html`
   <span>In this example, the <b>comma</b> will trigger the chip creation</span>
 `;
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const Disabled: StoryObj = {
+export const Disabled = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, disabled: true },
-};
+});
 
-export const Readonly: StoryObj = {
+export const Readonly = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, readonly: true },
-};
+});
 
-export const SizeS: StoryObj = {
+export const SizeS = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![0] },
-};
+});
 
-export const SizeM: StoryObj = {
+export const SizeM = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![1] },
-};
+});
 
-export const SizeL: StoryObj = {
+export const SizeL = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![2] },
-};
+});
 
-export const WithAutocomplete: StoryObj = {
+export const WithAutocomplete = meta.story({
   render: WithAutocompleteTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const WithAutocompleteNegative: StoryObj = {
+export const WithAutocompleteNegative = meta.story({
   render: WithAutocompleteTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, negative: true },
-};
+});
 
-export const WithSeparatorKeys: StoryObj = {
+export const WithSeparatorKeys = meta.story({
   render: SeparatorKeysTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, separatorKeys: [','] },
-};
+});
 
-export const AddOnBlur: StoryObj = {
+export const AddOnBlur = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, addOnBlur: true },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: [
-        SbbChipGroupElement.events.input,
-        SbbChipGroupElement.events.change,
-        SbbChipGroupElement.events.chipinputtokenend,
-        SbbChipElement.events.delete,
-      ],
-    },
-    backgroundColor: (context: StoryContext) =>
-      context.args.negative
-        ? 'var(--sbb-background-color-1-negative)'
-        : 'var(--sbb-background-color-1)',
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Chip',
-};
-
-export default meta;
+});

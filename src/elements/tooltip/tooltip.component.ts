@@ -22,8 +22,8 @@ import {
   readConfig,
   removeAriaElements,
   SbbDisabledMixin,
-  SbbDynamicStylesheetMixin,
   SbbEscapableOverlayController,
+  SbbHostStylesController,
   sbbInputModalityDetector,
   SbbOpenCloseBaseElement,
   sbbOverlayOutsidePointerEventListener,
@@ -60,9 +60,7 @@ const tooltipTriggers = new WeakMap<HTMLElement, SbbTooltipElement>();
  * the `z-index` can be overridden by defining this CSS variable. The default `z-index` of the
  * component is set to `var(--sbb-overlay-default-z-index)` with a value of `1000`.
  */
-export class SbbTooltipElement extends SbbDynamicStylesheetMixin(
-  SbbDisabledMixin(SbbOpenCloseBaseElement),
-) {
+export class SbbTooltipElement extends SbbDisabledMixin(SbbOpenCloseBaseElement) {
   public static override readonly elementName: string = 'sbb-tooltip';
   public static override readonly role = 'tooltip';
   public static override styles: CSSResultGroup = [popoverResetStyles, unsafeCSS(style)];
@@ -161,6 +159,7 @@ export class SbbTooltipElement extends SbbDynamicStylesheetMixin(
   private _triggerElement: HTMLElement | null = null;
   private _triggerAbortController?: AbortController;
   private _openStateController!: AbortController;
+  private _hostStyles = new SbbHostStylesController(this);
   private _escapableOverlayController = new SbbEscapableOverlayController(this);
   private _overlayController = new SbbOverlayPositionController(this);
   private _openTimeout?: ReturnType<typeof setTimeout>;
@@ -320,11 +319,14 @@ export class SbbTooltipElement extends SbbDynamicStylesheetMixin(
           (this.trigger as Partial<SbbTooltipDefaultPositions> | null)?.tooltipPositions;
       if (positions?.length) {
         const positionTryFallbacks = positions.slice(1).join(', ');
-        this.dynamicStyleSheet?.replaceSync(
-          `:host {--sbb-overlay-position-area: ${positions[0]};${positionTryFallbacks.length ? ` --sbb-overlay-position-try-fallbacks: ${positionTryFallbacks}};` : ''}`,
-        );
+        this._hostStyles.set('--sbb-overlay-position-area', positions[0]);
+        if (positionTryFallbacks.length) {
+          this._hostStyles.set('--sbb-overlay-position-try-fallbacks', positionTryFallbacks);
+        } else {
+          this._hostStyles.delete('--sbb-overlay-position-try-fallbacks');
+        }
       } else {
-        this.dynamicStyleSheet?.replaceSync(``);
+        this._hostStyles.clear();
       }
     }
   }

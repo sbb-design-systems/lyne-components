@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args } from '@storybook/web-components-vite';
 import { html, type TemplateResult } from 'lit';
 
 import '../alert.ts';
@@ -10,9 +10,22 @@ import '../notification.ts';
 import '../title.ts';
 import '../lead-container.ts';
 
+import preview from '../../docs/config/preview.ts';
 import { sampleImages } from '../core/images.private.ts';
 
 import readme from './readme.md?raw';
+
+const meta = preview.meta<Args>({
+  parameters: {
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+    layout: 'fullscreen',
+  },
+  title: 'elements/Lead Container',
+});
 
 const content = (): TemplateResult => html`
   <style>
@@ -86,22 +99,10 @@ const WithChipTemplate = (): TemplateResult => html`
   </sbb-lead-container>
 `;
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: DefaultTemplate,
-};
+});
 
-export const WithChip: StoryObj = {
+export const WithChip = meta.story({
   render: WithChipTemplate,
-};
-
-const meta: Meta = {
-  parameters: {
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-    layout: 'fullscreen',
-  },
-  title: 'elements/Lead Container',
-};
-
-export default meta;
+});

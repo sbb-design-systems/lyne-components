@@ -1,9 +1,10 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html, nothing } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sampleImages } from '../core/images.private.ts';
 import { SbbFlipCardElement } from '../flip-card.ts';
 
@@ -13,6 +14,24 @@ import '../chip-label.ts';
 import '../image.ts';
 import '../link.ts';
 import '../title.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [
+    (story) => html`<div style="max-width: 792px;">${story()}</div>`,
+    withActions as Decorator,
+  ],
+  parameters: {
+    actions: {
+      handles: [SbbFlipCardElement.events.flip],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Flip Card',
+});
 
 const imageAlignment: InputType = {
   control: {
@@ -154,65 +173,47 @@ const GridTemplate = (args: Args): TemplateResult =>
     </sbb-flip-card>
   </div>`;
 
-export const ImageAfter: StoryObj = {
+export const ImageAfter = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const ImageBelow: StoryObj = {
+export const ImageBelow = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, imageAlignment: imageAlignment.options![1] },
-};
+});
 
-export const WithChipOnImage: StoryObj = {
+export const WithChipOnImage = meta.story({
   render: WithChipTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const NoImage: StoryObj = {
+export const NoImage = meta.story({
   render: NoImageTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const LongContent: StoryObj = {
+export const LongContent = meta.story({
   render: LongContentTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const LongTitle: StoryObj = {
+export const LongTitle = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     label: 'This is a very long title that should break into multiple lines',
   },
-};
+});
 
-export const Grid: StoryObj = {
+export const Grid = meta.story({
   render: GridTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, imageAlignment: imageAlignment.options![1] },
-};
-
-const meta: Meta = {
-  decorators: [
-    (story) => html`<div style="max-width: 792px;">${story()}</div>`,
-    withActions as Decorator,
-  ],
-  parameters: {
-    actions: {
-      handles: [SbbFlipCardElement.events.flip],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Flip Card',
-};
-
-export default meta;
+});

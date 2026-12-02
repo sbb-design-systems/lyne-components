@@ -8,7 +8,7 @@ import { globSync, readFileSync } from 'node:fs';
  *
  * Recognized definition sources:
  * - Standard CSS declarations (`--name: value`), JS style objects, and `styleMap` keys
- * - Browser registrations via `@property` and programmatic calls via `setProperty()`
+ * - Browser registrations via `@property` and programmatic calls via `setProperty()` or `_hostStyles.set()`
  * - Documented public or protected APIs marked with `@cssprop`, `@cssproperty`, or `@protected` (in scss files)
  * - Dynamically constructed variable name prefixes (e.g., `#{$state}` or `${id}`)
  *
@@ -51,7 +51,16 @@ const cssPropRegex = /@cssprop(?:erty)?\s+(?:\{[^}]*\}\s*)?\[?\s*(--[a-zA-Z0-9_-
 const protectedRegex = /@protected\s+(?:\{[^}]*\}\s*)?\[?\s*(--[a-zA-Z0-9_-]+)/g;
 
 /** `element.style.setProperty('--name', value)` */
-const setPropertyRegex = /setProperty\(\s*['"`](--[a-zA-Z0-9_-]+)/g;
+const setPropertyRegex = /setProperty\s*\(\s*['"`](--[a-zA-Z0-9_-]+)/g;
+
+/** Start of a `this._hostStyles.set('--name', value)` call chain. */
+const hostStylesRegex = /(?<![\w$])_?hostStyles(?![\w$])/g;
+
+/** A `.set(` call in a chain. */
+const chainedSetRegex = /\s*(?:\?\.|\.)\s*set\s*\(/y;
+
+/** The `'--name'` literal as first argument of a call. */
+const firstArgumentNameRegex = /\s*['"`](--[a-zA-Z0-9_-]+)/y;
 
 /**
  * Dynamically composed names, e.g. `--sbb-foo-#{$state}-color` in SCSS or
@@ -135,9 +144,60 @@ function extractMixinContent(
 }
 
 /**
+ * Returns the index after the parenthesis closing the call whose arguments start at `start`
+ * (the index right after the opening parenthesis). String and template literals are skipped.
+ */
+function skipCallArguments(content: string, start: number): number {
+  let depth = 1;
+  let quote: string | undefined;
+  for (let i = start; i < content.length; i++) {
+    const char = content[i];
+    if (quote) {
+      if (char === '\\') {
+        i++;
+      } else if (char === quote) {
+        quote = undefined;
+      }
+    } else if (char === "'" || char === '"' || char === '`') {
+      quote = char;
+    } else if (char === '(') {
+      depth++;
+    } else if (char === ')' && --depth === 0) {
+      return i + 1;
+    }
+  }
+  return content.length;
+}
+
+/**
+ * Finds the names set via `_hostStyles.set('--name', value)`. As `set()` returns
+ * the map, calls can be chained: `_hostStyles.set('--a', 1).set('--b', 2)`.
+ */
+function* findHostStyleNames(content: string): Generator<string> {
+  for (const start of content.matchAll(hostStylesRegex)) {
+    let position = start.index + start[0].length;
+    for (;;) {
+      chainedSetRegex.lastIndex = position;
+      const match = chainedSetRegex.exec(content);
+      if (!match) {
+        break;
+      }
+      const argumentsStart = chainedSetRegex.lastIndex;
+      firstArgumentNameRegex.lastIndex = argumentsStart;
+      const name = firstArgumentNameRegex.exec(content);
+      if (name) {
+        yield name[1];
+      }
+      position = skipCallArguments(content, argumentsStart);
+    }
+  }
+}
+
+/**
  * Collects the definitions of a file. A variable counts as defined when it is
  * followed by a colon (declaration, `styleMap` key, inline style string, ...),
- * registered via `@property`, documented via `@cssprop`/`@protected`, or written through `setProperty()`.
+ * registered via `@property`, documented via `@cssprop`/`@protected`, or written through
+ * `setProperty()` or `_hostStyles.set()` (including chained calls).
  */
 function collectDefinitions(content: string, isOwnSource: boolean): void {
   const add = (name: string): void => {
@@ -167,6 +227,10 @@ function collectDefinitions(content: string, isOwnSource: boolean): void {
 
   for (const match of content.matchAll(setPropertyRegex)) {
     add(match[1]);
+  }
+
+  for (const name of findHostStyleNames(content)) {
+    add(name);
   }
 
   for (const match of content.matchAll(dynamicNameRegex)) {

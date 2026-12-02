@@ -12,6 +12,7 @@ import {
   IS_FOCUSABLE_QUERY,
   SbbElement,
   type SbbElementType,
+  SbbHostStylesController,
   SbbLanguageController,
   SbbPropertyWatcherController,
   screenReaderOnlyStyles,
@@ -72,6 +73,7 @@ export class SbbFlipCardElement extends SbbElement {
   @state() private accessor _flipped = false;
 
   private _language = new SbbLanguageController(this);
+  private _hostStyles = new SbbHostStylesController(this);
   private _cardDetailsResizeObserver = new ResizeController(this, {
     target: null,
     skipInitial: true,
@@ -121,7 +123,7 @@ export class SbbFlipCardElement extends SbbElement {
 
   private _setCardDetailsHeight(): any {
     const contentHeight = Math.floor(this._detailsContentElement!.offsetHeight);
-    this.style?.setProperty('--sbb-flip-card-details-height', `${contentHeight}px`);
+    this._hostStyles.set(`--sbb-flip-card-details-height`, `${contentHeight}px`);
   }
 
   private async _accessibilityLabel(): Promise<string> {
