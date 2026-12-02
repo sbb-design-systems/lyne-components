@@ -1,11 +1,4 @@
-import type {
-  Args,
-  ArgTypes,
-  Decorator,
-  Meta,
-  StoryContext,
-  StoryObj,
-} from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator, StoryContext } from '@storybook/web-components-vite';
 import { html, nothing, type TemplateResult } from 'lit';
 import { choose } from 'lit/directives/choose.js';
 import { repeat } from 'lit/directives/repeat.js';
@@ -13,6 +6,7 @@ import { styleMap } from 'lit/directives/style-map.js';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import { sampleImages } from '../core/images.private.ts';
 
@@ -24,6 +18,23 @@ import '../chip-label.ts';
 import '../card.ts';
 import '../image.ts';
 import '../paginator.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: ['beforeshow', 'show'],
+    },
+    backgroundColor: (context: StoryContext) =>
+      context.args.shadow ? 'var(--sbb-background-color-3)' : 'var(--sbb-background-color-1)',
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Carousel',
+});
 
 const buttonCarouselStyle: Args = {
   height: '300px',
@@ -207,67 +218,50 @@ const teaserTemplate = ({ shadow }: Args): TemplateResult => html`
   </sbb-carousel>
 `;
 
-export const NativeImage: StoryObj = {
+export const NativeImage = meta.story({
   render: Template,
   argTypes: { ...defaultArgTypes },
   args: { ...defaultArgs },
-};
+});
 
-export const NativeImageMobile: StoryObj = {
+export const NativeImageMobile = meta.story({
   render: Template,
   argTypes: { ...defaultArgTypes },
   args: { ...defaultArgs, imgType: imgType.options![1] },
-};
+});
 
-export const SbbImage: StoryObj = {
+export const SbbImage = meta.story({
   render: Template,
   argTypes: { ...defaultArgTypes },
   args: { ...defaultArgs, imgType: imgType.options![2] },
-};
+});
 
-export const Figure: StoryObj = {
+export const Figure = meta.story({
   render: Template,
   argTypes: { ...defaultArgTypes },
   args: { ...defaultArgs, imgType: imgType.options![3] },
-};
+});
 
-export const Link: StoryObj = {
+export const Link = meta.story({
   render: Template,
   argTypes: { ...defaultArgTypes },
   args: { ...defaultArgs, imgType: imgType.options![4] },
-};
+});
 
-export const Button: StoryObj = {
+export const Button = meta.story({
   render: buttonTemplate,
   argTypes: { ...defaultArgTypes },
   args: { ...defaultArgs },
-};
+});
 
-export const ImageAndText: StoryObj = {
+export const ImageAndText = meta.story({
   render: teaserTemplate,
   argTypes: { ...defaultArgTypes },
   args: { ...defaultArgs },
-};
+});
 
-export const NoShadow: StoryObj = {
+export const NoShadow = meta.story({
   render: Template,
   argTypes: { ...defaultArgTypes },
   args: { ...defaultArgs, shadow: false },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: ['beforeshow', 'show'],
-    },
-    backgroundColor: (context: StoryContext) =>
-      context.args.shadow ? 'var(--sbb-background-color-3)' : 'var(--sbb-background-color-1)',
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Carousel',
-};
-
-export default meta;
+});

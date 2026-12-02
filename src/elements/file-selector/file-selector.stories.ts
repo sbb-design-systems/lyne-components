@@ -1,9 +1,10 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import { type TemplateResult } from 'lit';
 import { html, unsafeStatic } from 'lit/static-html.js';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import type { SbbFileChangeEvent, SbbFileSelectorDropzoneElement } from '../file-selector.ts';
 import { SbbFileSelectorElement } from '../file-selector.ts';
@@ -14,6 +15,21 @@ import readme from './readme.md?raw';
 import '../form-field.ts';
 
 /* eslint-disable lit/binding-positions */
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: [SbbFileSelectorElement.events.filechanged],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/File Selector',
+});
+
 const FileSelectorTemplate = ({ tag, ...args }: Args): TemplateResult =>
   html`<${unsafeStatic(tag)} ${sbbSpread(args)}></${unsafeStatic(tag)}>`;
 
@@ -124,41 +140,41 @@ const titleContent: InputType = {
 const defaultArgTypes: ArgTypes = { ...fileSelectorDefaultArgTypes };
 const defaultArgs: Args = { ...fileSelectorDefaultArgs, tag: 'sbb-file-selector' };
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: FileSelectorTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
-export const Disabled: StoryObj = {
+});
+export const Disabled = meta.story({
   render: FileSelectorTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, disabled: true },
-};
-export const Multi: StoryObj = {
+});
+export const Multi = meta.story({
   render: FileSelectorTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, ...fileSelectorMultipleDefaultArgs },
-};
-export const MultiPersistent: StoryObj = {
+});
+export const MultiPersistent = meta.story({
   render: FileSelectorTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, ...fileSelectorMultipleDefaultArgs, 'multiple-mode': 'persistent' },
-};
-export const WithError: StoryObj = {
+});
+export const WithError = meta.story({
   render: FileSelectorTemplateWithError,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
-export const OnlyPDF: StoryObj = {
+});
+export const OnlyPDF = meta.story({
   render: FileSelectorTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, accept: '.pdf' },
-};
-export const MultiSizeS: StoryObj = {
+});
+export const MultiSizeS = meta.story({
   render: FileSelectorTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, ...fileSelectorMultipleDefaultArgs, size: size.options![0] },
-};
+});
 
 const fileSelectorDropzoneArgTypes: ArgTypes = {
   ...fileSelectorDefaultArgTypes,
@@ -171,22 +187,22 @@ const fileSelectorDropzoneArgs: Args = {
   tag: 'sbb-file-selector-dropzone',
 };
 
-export const Dropzone: StoryObj = {
+export const Dropzone = meta.story({
   render: FileSelectorTemplate,
   argTypes: fileSelectorDropzoneArgTypes,
   args: { ...fileSelectorDropzoneArgs },
-};
-export const DropzoneDisabled: StoryObj = {
+});
+export const DropzoneDisabled = meta.story({
   render: FileSelectorTemplate,
   argTypes: fileSelectorDropzoneArgTypes,
   args: { ...fileSelectorDropzoneArgs, disabled: true },
-};
-export const DropzoneMulti: StoryObj = {
+});
+export const DropzoneMulti = meta.story({
   render: FileSelectorTemplate,
   argTypes: fileSelectorDropzoneArgTypes,
   args: { ...fileSelectorDropzoneArgs, ...fileSelectorMultipleDefaultArgs },
-};
-export const DropzoneMultiPersistent: StoryObj = {
+});
+export const DropzoneMultiPersistent = meta.story({
   render: FileSelectorTemplate,
   argTypes: fileSelectorDropzoneArgTypes,
   args: {
@@ -194,34 +210,19 @@ export const DropzoneMultiPersistent: StoryObj = {
     ...fileSelectorMultipleDefaultArgs,
     'multiple-mode': 'persistent',
   },
-};
-export const DropzoneWithError: StoryObj = {
+});
+export const DropzoneWithError = meta.story({
   render: FileSelectorTemplateWithError,
   argTypes: fileSelectorDropzoneArgTypes,
   args: { ...fileSelectorDropzoneArgs },
-};
-export const DropzoneOnlyPDF: StoryObj = {
+});
+export const DropzoneOnlyPDF = meta.story({
   render: FileSelectorTemplate,
   argTypes: fileSelectorDropzoneArgTypes,
   args: { ...fileSelectorDropzoneArgs, accept: '.pdf' },
-};
-export const DropzoneMultiSizeM: StoryObj = {
+});
+export const DropzoneMultiSizeM = meta.story({
   render: FileSelectorTemplate,
   argTypes: fileSelectorDropzoneArgTypes,
   args: { ...fileSelectorDropzoneArgs, ...fileSelectorMultipleDefaultArgs, size: size.options![1] },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: [SbbFileSelectorElement.events.filechanged],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/File Selector',
-};
-
-export default meta;
+});

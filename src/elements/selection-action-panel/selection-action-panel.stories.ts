@@ -1,7 +1,8 @@
-import type { Args, ArgTypes, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes } from '@storybook/web-components-vite';
 import { html, nothing, type TemplateResult } from 'lit';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import type { SbbCheckboxPanelElement } from '../checkbox-panel/checkbox-panel.component.ts';
 import type { SbbRadioButtonElement } from '../radio-button/radio-button.component.ts';
@@ -20,6 +21,17 @@ import '../radio-button-panel.ts';
 import '../selection-expansion-panel.ts';
 
 import readme from './readme.md?raw';
+
+const meta = preview.meta<Args>({
+  parameters: {
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Selection Action Panel',
+});
 
 const input: InputType = {
   control: {
@@ -267,78 +279,67 @@ const WithRadioButtonGroupTemplate = ({
   </sbb-radio-button-group>
 `;
 
-export const WithCheckbox: StoryObj = {
+export const WithCheckbox = meta.story({
   render: Template,
   argTypes: basicArgTypes,
   args: { ...basicArgs },
-};
+});
 
-export const WithRadioButton: StoryObj = {
+export const WithRadioButton = meta.story({
   render: Template,
   argTypes: basicArgTypes,
   args: { ...basicArgs, input: 'radio' },
-};
+});
 
-export const SizeS: StoryObj = {
+export const SizeS = meta.story({
   render: Template,
   argTypes: basicArgTypes,
   args: { ...basicArgs, size: size.options![1] },
-};
+});
 
-export const Checked: StoryObj = {
+export const Checked = meta.story({
   render: Template,
   argTypes: basicArgTypes,
   args: { ...basicArgs, checkedInput: true },
-};
+});
 
-export const Disabled: StoryObj = {
+export const Disabled = meta.story({
   render: Template,
   argTypes: basicArgTypes,
   args: { ...basicArgs, disabledInput: true },
-};
+});
 
-export const Milk: StoryObj = {
+export const Milk = meta.story({
   render: Template,
   argTypes: basicArgTypes,
   args: { ...basicArgs, color: 'milk' },
-};
+});
 
-export const Borderless: StoryObj = {
+export const Borderless = meta.story({
   render: Template,
   argTypes: basicArgTypes,
   args: { ...basicArgs, borderless: true },
-};
+});
 
-export const WithExpansionPanel: StoryObj = {
+export const WithExpansionPanel = meta.story({
   render: WithExpansionPanelTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs },
-};
+});
 
 const groupArgTypes = { ...basicArgTypes };
 const groupArg = { ...basicArgs };
 delete groupArgTypes.input;
 delete groupArg.input;
 
-export const WithCheckboxGroup: StoryObj = {
+export const WithCheckboxGroup = meta.story({
   render: WithCheckboxGroupTemplate,
   argTypes: groupArgTypes,
   args: { ...groupArg, checkedInput: true, disabledInput: true },
-};
+});
 
-export const WithRadioButtonGroup: StoryObj = {
+export const WithRadioButtonGroup = meta.story({
   render: WithRadioButtonGroupTemplate,
   argTypes: groupArgTypes,
   args: { ...groupArg, checkedInput: true, disabledInput: true },
-};
-
-const meta: Meta = {
-  parameters: {
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Selection Action Panel',
-};
-
-export default meta;
+});

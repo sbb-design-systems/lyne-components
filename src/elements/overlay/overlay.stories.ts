@@ -1,9 +1,10 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import { sampleImages } from '../core/images.private.ts';
 
@@ -17,6 +18,28 @@ import '../image.ts';
 import '../link.ts';
 import '../overlay.ts';
 import '../title.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: [
+        SbbOverlayElement.events.beforeopen,
+        SbbOverlayElement.events.open,
+        SbbOverlayElement.events.beforeclose,
+        SbbOverlayElement.events.close,
+      ],
+    },
+    docs: {
+      // Setting the iFrame height ensures that the story has enough space when used in the docs section.
+      story: { inline: false, iframeHeight: '600px' },
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Overlay',
+});
 
 const expanded: InputType = {
   control: {
@@ -118,54 +141,32 @@ const NestedTemplate = ({ negative, ...args }: Args): TemplateResult => html`
   </sbb-overlay>
 `;
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: DefaultTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs },
-};
+});
 
-export const Negative: StoryObj = {
+export const Negative = meta.story({
   render: DefaultTemplate,
   argTypes: basicArgTypes,
   args: {
     ...basicArgs,
     negative: true,
   },
-};
+});
 
-export const Expanded: StoryObj = {
+export const Expanded = meta.story({
   render: DefaultTemplate,
   argTypes: basicArgTypes,
   args: {
     ...basicArgs,
     expanded: true,
   },
-};
+});
 
-export const Nested: StoryObj = {
+export const Nested = meta.story({
   render: NestedTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: [
-        SbbOverlayElement.events.beforeopen,
-        SbbOverlayElement.events.open,
-        SbbOverlayElement.events.beforeclose,
-        SbbOverlayElement.events.close,
-      ],
-    },
-    docs: {
-      // Setting the iFrame height ensures that the story has enough space when used in the docs section.
-      story: { inline: false, iframeHeight: '600px' },
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Overlay',
-};
-
-export default meta;
+});

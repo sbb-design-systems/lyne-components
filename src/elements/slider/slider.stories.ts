@@ -1,8 +1,9 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import { html, nothing, type TemplateResult } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 
 import readme from './readme.md?raw';
@@ -10,6 +11,21 @@ import type { SbbSliderElement } from './slider.component.ts';
 import '../slider.ts';
 import '../form-field.ts';
 import '../icon.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: ['change', 'input'],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Slider',
+});
 
 const changeEventHandler = (event: Event): void => {
   const div: HTMLDivElement = document.createElement('div');
@@ -159,49 +175,49 @@ const formFieldBasicArgs = {
   label: 'Label',
 };
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: TemplateSbbSlider,
   argTypes: { ...basicArgTypes },
   args: { ...basicArgs },
-};
+});
 
-export const WithChangeEvent: StoryObj = {
+export const WithChangeEvent = meta.story({
   render: TemplateSbbSliderChangeEvent,
   argTypes: { ...basicArgTypes },
   args: { ...basicArgs },
-};
+});
 
-export const NoIcons: StoryObj = {
+export const NoIcons = meta.story({
   render: TemplateSbbSlider,
   argTypes: { ...basicArgTypes },
   args: { ...basicArgs, 'start-icon': undefined, 'end-icon': undefined },
-};
+});
 
-export const WithSlottedIcons: StoryObj = {
+export const WithSlottedIcons = meta.story({
   render: TemplateSlottedIcons,
   argTypes: { ...basicArgTypes },
   args: { ...basicArgs, 'start-icon': undefined, 'end-icon': undefined },
-};
+});
 
-export const Disabled: StoryObj = {
+export const Disabled = meta.story({
   render: TemplateSbbSlider,
   argTypes: { ...basicArgTypes },
   args: { ...basicArgs, disabled: true },
-};
+});
 
-export const Readonly: StoryObj = {
+export const Readonly = meta.story({
   render: TemplateSbbSlider,
   argTypes: { ...basicArgTypes },
   args: { ...basicArgs, readonly: true },
-};
+});
 
-export const InFormField: StoryObj = {
+export const InFormField = meta.story({
   render: TemplateSbbSliderInFormField,
   argTypes: { ...formFieldBasicArgsTypes },
   args: formFieldBasicArgs,
-};
+});
 
-export const InFormFieldNoIcons: StoryObj = {
+export const InFormFieldNoIcons = meta.story({
   render: TemplateSbbSliderInFormField,
   argTypes: { ...formFieldBasicArgsTypes },
   args: {
@@ -209,25 +225,10 @@ export const InFormFieldNoIcons: StoryObj = {
     'start-icon': undefined,
     'end-icon': undefined,
   },
-};
+});
 
-export const InFormFieldDisabled: StoryObj = {
+export const InFormFieldDisabled = meta.story({
   render: TemplateSbbSliderInFormField,
   argTypes: { ...formFieldBasicArgsTypes },
   args: { ...formFieldBasicArgs, disabled: true },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: ['change', 'input'],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Slider',
-};
-
-export default meta;
+});

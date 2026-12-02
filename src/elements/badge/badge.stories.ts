@@ -1,4 +1,4 @@
-import type { Args, ArgTypes, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import type { InputType } from 'storybook/internal/types';
@@ -6,7 +6,20 @@ import type { InputType } from 'storybook/internal/types';
 import '../header.ts';
 import '../icon.ts';
 
+import preview from '../../docs/config/preview.ts';
+
 import readme from './readme.md?raw';
+
+const meta = preview.meta<Args>({
+  parameters: {
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Badge',
+});
 
 const badgeContent: InputType = {
   control: {
@@ -69,31 +82,20 @@ const BadgeOnHeaderButtonTemplate = ({
   </sbb-header-button>
 `;
 
-export const BadgeOnIcon: StoryObj = {
+export const BadgeOnIcon = meta.story({
   render: BadgeOnIconTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const BadgeOnIconBefore: StoryObj = {
+export const BadgeOnIconBefore = meta.story({
   render: BadgeOnIconTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, badgePosition: 'before' },
-};
+});
 
-export const BadgeOnHeaderButton: StoryObj = {
+export const BadgeOnHeaderButton = meta.story({
   render: BadgeOnHeaderButtonTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
-
-const meta: Meta = {
-  parameters: {
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Badge',
-};
-
-export default meta;
+});

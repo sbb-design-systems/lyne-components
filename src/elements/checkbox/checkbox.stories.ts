@@ -1,9 +1,10 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 
 import type { SbbCheckboxElement } from './checkbox.component.ts';
@@ -11,6 +12,21 @@ import readme from './readme.md?raw';
 import '../checkbox.ts';
 import '../card.ts';
 import '../button.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: ['change', 'input'],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Checkbox',
+});
 
 const longLabelText = `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer enim elit, ultricies in tincidunt
 quis, mattis eu quam. Nulla sit amet lorem fermentum, molestie nunc ut, hendrerit risus. Vestibulum rutrum elit et
@@ -153,42 +169,42 @@ const TemplateWithForm = (args: Args): TemplateResult => html`
   </form>
 `;
 
-export const defaultUnchecked: StoryObj = {
+export const defaultUnchecked = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
-export const defaultChecked: StoryObj = {
+});
+export const defaultChecked = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, checked: true },
-};
-export const defaultIndeterminate: StoryObj = {
+});
+export const defaultIndeterminate = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, indeterminate: true },
-};
-export const sizeM: StoryObj = {
+});
+export const sizeM = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![2] },
-};
-export const sizeXS: StoryObj = {
+});
+export const sizeXS = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![0] },
-};
-export const longLabel: StoryObj = {
+});
+export const longLabel = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, label: longLabelText },
-};
-export const withIconEnd: StoryObj = {
+});
+export const withIconEnd = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, 'icon-name': 'tickets-class-small' },
-};
-export const checkedWithIconStart: StoryObj = {
+});
+export const checkedWithIconStart = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -197,58 +213,43 @@ export const checkedWithIconStart: StoryObj = {
     'icon-name': 'tickets-class-small',
     'icon-placement': iconPlacement.options![0],
   },
-};
-export const disabledChecked: StoryObj = {
+});
+export const disabledChecked = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, disabled: true, checked: true },
-};
-export const disabledUnchecked: StoryObj = {
+});
+export const disabledUnchecked = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, disabled: true },
-};
-export const disabledIndeterminate: StoryObj = {
+});
+export const disabledIndeterminate = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, disabled: true, indeterminate: true },
-};
+});
 
-export const withForm: StoryObj = {
+export const withForm = meta.story({
   render: TemplateWithForm,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const defaultUncheckedBold: StoryObj = {
+export const defaultUncheckedBold = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, labelBoldClass: true },
-};
+});
 
-export const defaultCheckedBold: StoryObj = {
+export const defaultCheckedBold = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, checked: true, labelBoldClass: true },
-};
+});
 
-export const defaultIndeterminateBold: StoryObj = {
+export const defaultIndeterminateBold = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, indeterminate: true, labelBoldClass: true },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: ['change', 'input'],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Checkbox',
-};
-
-export default meta;
+});

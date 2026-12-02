@@ -1,21 +1,34 @@
-import type {
-  Args,
-  ArgTypes,
-  Decorator,
-  Meta,
-  StoryContext,
-  StoryObj,
-} from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator, StoryContext } from '@storybook/web-components-vite';
 import { html, type TemplateResult } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 
 import readme from './readme.md?raw';
 
 import '../card.ts';
 import '../title.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    backgroundColor: (context: StoryContext) =>
+      context.args.color === 'milk'
+        ? 'var(--sbb-background-color-1)'
+        : 'var(--sbb-background-color-3)',
+    actions: {
+      handles: ['click'],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Card',
+});
 
 const ContentText = (): TemplateResult => html`
   <span class="sbb-text-m">
@@ -266,15 +279,15 @@ const defaultArgsButton = {
   value: 'Value',
 };
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
   },
-};
+});
 
-export const WithBadge: StoryObj = {
+export const WithBadge = meta.story({
   render: TemplateWithBadge,
   argTypes: { ...defaultArgTypes, badgeColor },
   args: {
@@ -282,41 +295,22 @@ export const WithBadge: StoryObj = {
     spacing: spacing.options![2],
     badgeColor: 'charcoal',
   },
-};
+});
 
-export const Link: StoryObj = {
+export const Link = meta.story({
   render: TemplateCardAction,
   argTypes: defaultArgTypesLink,
   args: { ...defaultArgsLink },
-};
+});
 
-export const Button: StoryObj = {
+export const Button = meta.story({
   render: TemplateCardAction,
   argTypes: defaultArgTypesButton,
   args: { ...defaultArgsButton },
-};
+});
 
-export const Multiple: StoryObj = {
+export const Multiple = meta.story({
   render: TemplateCardActionMultipleCards,
   argTypes: { ...defaultArgTypesLink, badgeColor },
   args: { ...defaultArgsLink, badgeColor: 'charcoal' },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    backgroundColor: (context: StoryContext) =>
-      context.args.color === 'milk'
-        ? 'var(--sbb-background-color-1)'
-        : 'var(--sbb-background-color-3)',
-    actions: {
-      handles: ['click'],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Card',
-};
-
-export default meta;
+});

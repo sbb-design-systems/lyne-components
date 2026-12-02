@@ -1,17 +1,11 @@
-import type {
-  Args,
-  ArgTypes,
-  Decorator,
-  Meta,
-  StoryContext,
-  StoryObj,
-} from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator, StoryContext } from '@storybook/web-components-vite';
 import { html, nothing, type TemplateResult } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import { styleMap } from 'lit/directives/style-map.js';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import type { SbbErrorElement } from '../form-field.ts';
 import { SbbOptionElement } from '../option.ts';
 
@@ -21,6 +15,39 @@ import readme from './readme.md?raw';
 import '../autocomplete.ts';
 import '../card.ts';
 import '../form-field.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [
+    withActions as Decorator,
+    (story, context) =>
+      html`<div class=${context.args.ellipsis ? `sbb-options-nowrap` : ``}>${story()}</div>`,
+  ],
+  parameters: {
+    actions: {
+      handles: [
+        SbbAutocompleteElement.events.beforeopen,
+        SbbAutocompleteElement.events.open,
+        SbbAutocompleteElement.events.close,
+        SbbAutocompleteElement.events.beforeclose,
+        'change',
+        'input',
+        SbbOptionElement.events.optionselected,
+      ],
+    },
+    backgroundColor: (context: StoryContext) =>
+      context.args.negative
+        ? 'var(--sbb-background-color-1-negative)'
+        : 'var(--sbb-background-color-1)',
+    docs: {
+      // Setting the iFrame height ensures that the story has enough space when used in the docs section.
+      story: { inline: false, iframeHeight: '500px' },
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Autocomplete',
+});
 
 const negative: InputType = {
   control: {
@@ -473,139 +500,106 @@ const WithActionsTemplate = (args: Args): TemplateResult => html`
   </div>
 `;
 
-export const Basic: StoryObj = {
+export const Basic = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const Negative: StoryObj = {
+export const Negative = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, negative: true },
-};
+});
 
-export const SizeS: StoryObj = {
+export const SizeS = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![1] },
-};
+});
 
-export const OpenAbove: StoryObj = {
+export const OpenAbove = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
   decorators: [aboveDecorator],
-};
+});
 
-export const Borderless: StoryObj = {
+export const Borderless = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, borderless: true },
-};
+});
 
-export const FloatingLabel: StoryObj = {
+export const FloatingLabel = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, floatingLabel: true },
-};
+});
 
-export const WithError: StoryObj = {
+export const WithError = meta.story({
   render: RequiredTemplate,
   argTypes: withGroupsArgTypes,
   args: { ...withGroupsDefaultArgs },
-};
+});
 
-export const Disabled: StoryObj = {
+export const Disabled = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, disabled: true },
-};
+});
 
-export const Readonly: StoryObj = {
+export const Readonly = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, readonly: true },
-};
+});
 
-export const AutoSelectActiveOption: StoryObj = {
+export const AutoSelectActiveOption = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, autoSelectActiveOption: true },
-};
+});
 
-export const RequireSelection: StoryObj = {
+export const RequireSelection = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, requireSelection: true },
-};
+});
 
-export const NoIconSpace: StoryObj = {
+export const NoIconSpace = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, preserveIconSpace: false },
-};
+});
 
-export const Scroll: StoryObj = {
+export const Scroll = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
   decorators: [scrollDecorator],
-};
+});
 
-export const WithOptionGroup: StoryObj = {
+export const WithOptionGroup = meta.story({
   render: OptionGroupTemplate,
   argTypes: withGroupsArgTypes,
   args: { ...withGroupsDefaultArgs },
-};
+});
 
-export const MixedSingleOptionWithOptionGroup: StoryObj = {
+export const MixedSingleOptionWithOptionGroup = meta.story({
   render: MixedTemplate,
   argTypes: withGroupsArgTypes,
   args: { ...withGroupsDefaultArgs },
-};
+});
 
-export const WithEllipsis: StoryObj = {
+export const WithEllipsis = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, ellipsis: true },
-};
+});
 
-export const WithActions: StoryObj = {
+export const WithActions = meta.story({
   render: WithActionsTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
-
-const meta: Meta = {
-  decorators: [
-    withActions as Decorator,
-    (story, context) =>
-      html`<div class=${context.args.ellipsis ? `sbb-options-nowrap` : ``}>${story()}</div>`,
-  ],
-  parameters: {
-    actions: {
-      handles: [
-        SbbAutocompleteElement.events.beforeopen,
-        SbbAutocompleteElement.events.open,
-        SbbAutocompleteElement.events.close,
-        SbbAutocompleteElement.events.beforeclose,
-        'change',
-        'input',
-        SbbOptionElement.events.optionselected,
-      ],
-    },
-    backgroundColor: (context: StoryContext) =>
-      context.args.negative
-        ? 'var(--sbb-background-color-1-negative)'
-        : 'var(--sbb-background-color-1)',
-    docs: {
-      // Setting the iFrame height ensures that the story has enough space when used in the docs section.
-      story: { inline: false, iframeHeight: '500px' },
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Autocomplete',
-};
-
-export default meta;
+});

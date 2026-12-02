@@ -1,8 +1,9 @@
-import type { Args, ArgTypes, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes } from '@storybook/web-components-vite';
 import { html, nothing, type TemplateResult } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import { sampleImages } from '../core/images.private.ts';
 
@@ -14,6 +15,21 @@ import '../chip-label.ts';
 import '../image.ts';
 import '../teaser.ts';
 import '../title.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [(story) => html`<div style="max-width: 760px;">${story()}</div>`],
+  parameters: {
+    actions: {
+      handles: ['click'],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Teaser',
+});
 
 const loremIpsum: string = `Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor
 invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea
@@ -251,55 +267,55 @@ const TemplateStatic = ({
   `;
 };
 
-export const Before: StoryObj = {
+export const Before = meta.story({
   render: TemplateDefault,
   argTypes: linkArgTypes,
   args: { ...linkArgs, alignment: 'before' },
-};
+});
 
-export const BeforeCentered: StoryObj = {
+export const BeforeCentered = meta.story({
   render: TemplateDefault,
   argTypes: linkArgTypes,
   args: { ...linkArgs, alignment: 'before-centered' },
-};
+});
 
-export const After: StoryObj = {
+export const After = meta.story({
   render: TemplateDefault,
   argTypes: linkArgTypes,
   args: { ...linkArgs, alignment: 'after' },
-};
+});
 
-export const AfterCentered: StoryObj = {
+export const AfterCentered = meta.story({
   render: TemplateDefault,
   argTypes: linkArgTypes,
   args: { ...linkArgs },
-};
+});
 
-export const Below: StoryObj = {
+export const Below = meta.story({
   render: TemplateDefault,
   argTypes: linkArgTypes,
   args: { ...linkArgs, alignment: 'below' },
-};
+});
 
-export const SizeL: StoryObj = {
+export const SizeL = meta.story({
   render: TemplateDefault,
   argTypes: linkArgTypes,
   args: { ...linkArgs, size: 'l' },
-};
+});
 
-export const AfterCenteredChip: StoryObj = {
+export const AfterCenteredChip = meta.story({
   render: TemplateDefault,
   argTypes: linkArgTypes,
   args: { ...linkArgs, alignment: 'after-centered', chipContent: 'This is a chip.' },
-};
+});
 
-export const AfterChip: StoryObj = {
+export const AfterChip = meta.story({
   render: TemplateDefault,
   argTypes: linkArgTypes,
   args: { ...linkArgs, alignment: 'after', chipContent: 'This is a chip.' },
-};
+});
 
-export const AfterWithLongContentChip: StoryObj = {
+export const AfterWithLongContentChip = meta.story({
   render: TemplateDefaultFixedWidth,
   argTypes: linkArgTypes,
   args: {
@@ -307,15 +323,15 @@ export const AfterWithLongContentChip: StoryObj = {
     alignment: 'after',
     chipContent: 'This is a chip which has a very long content and should receive ellipsis.',
   },
-};
+});
 
-export const BelowChip: StoryObj = {
+export const BelowChip = meta.story({
   render: TemplateDefault,
   argTypes: linkArgTypes,
   args: { ...linkArgs, alignment: 'below', chipContent: 'This is a chip.' },
-};
+});
 
-export const BelowWithLongContentChip: StoryObj = {
+export const BelowWithLongContentChip = meta.story({
   render: TemplateDefaultFixedWidth,
   argTypes: linkArgTypes,
   args: {
@@ -323,21 +339,21 @@ export const BelowWithLongContentChip: StoryObj = {
     alignment: 'below',
     chipContent: 'This is a chip which has a very long content and should receive ellipsis.',
   },
-};
+});
 
-export const WithButton: StoryObj = {
+export const WithButton = meta.story({
   render: TemplateDefault,
   argTypes: linkArgTypes,
   args: { ...linkArgs, withButton: true, alignment: 'below' },
-};
+});
 
-export const WithLongTextCentered: StoryObj = {
+export const WithLongTextCentered = meta.story({
   render: TemplateDefault,
   argTypes: linkArgTypes,
   args: { ...linkArgs, title: loremIpsum, description: loremIpsum },
-};
+});
 
-export const WithLongTextAfter: StoryObj = {
+export const WithLongTextAfter = meta.story({
   render: TemplateDefault,
   argTypes: linkArgTypes,
   args: {
@@ -346,9 +362,9 @@ export const WithLongTextAfter: StoryObj = {
     description: loremIpsum,
     alignment: 'after',
   },
-};
+});
 
-export const WithLongTextBelow: StoryObj = {
+export const WithLongTextBelow = meta.story({
   render: TemplateDefault,
   argTypes: linkArgTypes,
   args: {
@@ -357,49 +373,34 @@ export const WithLongTextBelow: StoryObj = {
     description: loremIpsum,
     alignment: 'below',
   },
-};
+});
 
-export const WithCustomWidthAndAspectRatio: StoryObj = {
+export const WithCustomWidthAndAspectRatio = meta.story({
   render: TemplateCustom,
   argTypes: linkArgTypes,
   args: { ...linkArgs },
-};
+});
 
-export const List: StoryObj = {
+export const List = meta.story({
   render: TemplateList,
   argTypes: linkArgTypes,
   args: { ...linkArgs },
-};
+});
 
-export const WithSlots: StoryObj = {
+export const WithSlots = meta.story({
   render: TemplateSlots,
   argTypes: linkArgTypes,
   args: { ...linkArgs, chipContent: 'Chip content' },
-};
+});
 
-export const Grid: StoryObj = {
+export const Grid = meta.story({
   render: TemplateGrid,
   argTypes: linkArgTypes,
   args: { ...linkArgs, alignment: 'below' },
-};
+});
 
-export const Static: StoryObj = {
+export const Static = meta.story({
   render: TemplateStatic,
   argTypes: commonArgTypes,
   args: { ...commonArgs },
-};
-
-const meta: Meta = {
-  decorators: [(story) => html`<div style="max-width: 760px;">${story()}</div>`],
-  parameters: {
-    actions: {
-      handles: ['click'],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Teaser',
-};
-
-export default meta;
+});

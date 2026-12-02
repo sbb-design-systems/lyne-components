@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
@@ -6,6 +6,17 @@ import { repeat } from 'lit/directives/repeat.js';
 import '../../elements/link.ts';
 
 import '../../elements/core/styles/features/layout.private.scss';
+
+import preview from '../config/preview.ts';
+
+const meta = preview.meta<Args>({
+  tags: ['!autodocs'],
+  decorators: [(story) => html`<div style="padding-block: 2rem;">${story()}</div>`],
+  parameters: {
+    layout: 'fullscreen',
+  },
+  title: 'guides/Layout Stories',
+});
 
 const PageSpacingTemplate = (): TemplateResult => html`
   <section class="sbb-page-spacing visualized-page-spacing">
@@ -41,29 +52,18 @@ const GridExpandedTemplate = (): TemplateResult => html`
   <p class="sbb-page-spacing-expanded">${Warning()}</p>
 `;
 
-export const PageSpacing: StoryObj = {
+export const PageSpacing = meta.story({
   render: PageSpacingTemplate,
-};
+});
 
-export const PageSpacingExpanded: StoryObj = {
+export const PageSpacingExpanded = meta.story({
   render: PageSpacingExpandedTemplate,
-};
+});
 
-export const Grid: StoryObj = {
+export const Grid = meta.story({
   render: GridTemplate,
-};
+});
 
-export const GridExpanded: StoryObj = {
+export const GridExpanded = meta.story({
   render: GridExpandedTemplate,
-};
-
-const meta: Meta = {
-  tags: ['!autodocs'],
-  decorators: [(story) => html`<div style="padding-block: 2rem;">${story()}</div>`],
-  parameters: {
-    layout: 'fullscreen',
-  },
-  title: 'guides/Layout Stories',
-};
-
-export default meta;
+});

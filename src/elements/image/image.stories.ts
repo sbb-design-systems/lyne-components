@@ -1,10 +1,11 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import { sampleImages } from '../core/images.private.ts';
 
@@ -14,6 +15,24 @@ import readme from './readme.md?raw';
 import '../chip-label.ts';
 import '../link.ts';
 import '../image.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [
+    (story) => html`<div style="max-width: 480px;">${story()}</div>`,
+    withActions as Decorator,
+  ],
+  parameters: {
+    actions: {
+      handles: [SbbImageElement.events.load, SbbImageElement.events.error],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Image',
+});
 
 const ImageTemplate = ({ aspectRatio, borderRadius, ...args }: Args): TemplateResult => html`
   <sbb-image
@@ -188,31 +207,31 @@ const defaultArgs: Args = {
   'performance-mark': '',
 };
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: WithCaptionTemplate,
   argTypes: defaultArgTypes,
   args: defaultArgs,
-};
+});
 
-export const TransparentImage: StoryObj = {
+export const TransparentImage = meta.story({
   render: ImageTemplate,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     'image-src': imageSrc.options![9],
   },
-};
+});
 
-export const NoCaptionNoRadius: StoryObj = {
+export const NoCaptionNoRadius = meta.story({
   render: ImageTemplate,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     borderRadius: 'none',
   },
-};
+});
 
-export const RoundBorderRadius: StoryObj = {
+export const RoundBorderRadius = meta.story({
   render: ImageTemplate,
   argTypes: defaultArgTypes,
   args: {
@@ -220,43 +239,25 @@ export const RoundBorderRadius: StoryObj = {
     borderRadius: 'round',
     aspectRatio: '1-1',
   },
-};
+});
 
-export const SkipLqip: StoryObj = {
+export const SkipLqip = meta.story({
   render: ImageTemplate,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     'skip-lqip': true,
   },
-};
+});
 
-export const WithChip: StoryObj = {
+export const WithChip = meta.story({
   render: WithChipTemplate,
   argTypes: { ...defaultArgTypes, chipPosition },
   args: { ...defaultArgs, chipPosition: chipPosition.options![0] },
-};
+});
 
-export const WithMultipleChips: StoryObj = {
+export const WithMultipleChips = meta.story({
   render: WithMultipleChipsTemplate,
   argTypes: { ...defaultArgTypes, chipPosition },
   args: { ...defaultArgs, chipPosition: chipPosition.options![0] },
-};
-
-const meta: Meta = {
-  decorators: [
-    (story) => html`<div style="max-width: 480px;">${story()}</div>`,
-    withActions as Decorator,
-  ],
-  parameters: {
-    actions: {
-      handles: [SbbImageElement.events.load, SbbImageElement.events.error],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Image',
-};
-
-export default meta;
+});

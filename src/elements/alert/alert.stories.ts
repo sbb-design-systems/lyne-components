@@ -1,9 +1,10 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import { SbbAlertElement, SbbAlertGroupElement } from '../alert.ts';
 
@@ -11,6 +12,27 @@ import readme from './readme.md?raw';
 
 import '../link.ts';
 import '../title.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: [
+        SbbAlertGroupElement.events.empty,
+        SbbAlertElement.events.beforeopen,
+        SbbAlertElement.events.open,
+        SbbAlertElement.events.beforeclose,
+        SbbAlertElement.events.close,
+      ],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Alert',
+});
 
 // Group
 
@@ -70,11 +92,11 @@ const groupArgs: Args = {
   'aria-live': undefined,
 };
 
-export const multipleAlerts: StoryObj = {
+export const multipleAlerts = meta.story({
   render: Template,
   argTypes: groupArgTypes,
   args: { ...groupArgs },
-};
+});
 
 // Alert
 
@@ -178,65 +200,44 @@ const defaultArgs: Args = {
   animation: animation.options![0],
 };
 
-export const defaultAlert: StoryObj = {
+export const defaultAlert = meta.story({
   render: DefaultWithOtherContent,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const sizeS: StoryObj = {
+export const sizeS = meta.story({
   render: WithLink,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![0] },
-};
+});
 
-export const sizeM: StoryObj = {
+export const sizeM = meta.story({
   render: WithLink,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![1] },
-};
+});
 
-export const sizeL: StoryObj = {
+export const sizeL = meta.story({
   render: WithLink,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![2] },
-};
+});
 
-export const withoutCloseButton: StoryObj = {
+export const withoutCloseButton = meta.story({
   render: WithLink,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, readonly: true },
-};
+});
 
-export const withoutLink: StoryObj = {
+export const withoutLink = meta.story({
   render: Default,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const iconAndTitleAsSlot: StoryObj = {
+export const iconAndTitleAsSlot = meta.story({
   render: CustomSlots,
   argTypes: { ...defaultArgTypes },
   args: { ...defaultArgs, 'icon-name': undefined },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: [
-        SbbAlertGroupElement.events.empty,
-        SbbAlertElement.events.beforeopen,
-        SbbAlertElement.events.open,
-        SbbAlertElement.events.beforeclose,
-        SbbAlertElement.events.close,
-      ],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Alert',
-};
-
-export default meta;
+});

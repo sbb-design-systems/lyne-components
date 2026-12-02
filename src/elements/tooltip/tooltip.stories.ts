@@ -1,4 +1,4 @@
-import type { Args, ArgTypes, Meta, StoryObj } from '@storybook/web-components';
+import type { Args, ArgTypes } from '@storybook/web-components';
 import type { Decorator } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
@@ -6,6 +6,7 @@ import { styleMap } from 'lit/directives/style-map.js';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 
 import readme from './readme.md?raw';
@@ -13,6 +14,26 @@ import { SbbTooltipElement } from './tooltip.component.ts';
 
 import '../tooltip.ts';
 import '../button.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: [
+        SbbTooltipElement.events.beforeopen,
+        SbbTooltipElement.events.open,
+        SbbTooltipElement.events.beforeclose,
+        SbbTooltipElement.events.close,
+      ],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Tooltip',
+});
 
 const position: InputType = {
   control: {
@@ -105,67 +126,47 @@ const AttributeTemplate = (args: Args): TemplateResult => html`
   <sbb-button ${sbbSpread(args)}>Button</sbb-button>
 `;
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const AttributeUsage: StoryObj = {
+export const AttributeUsage = meta.story({
   render: AttributeTemplate,
   argTypes: attributeUsageArgTypes,
   args: { ...attributeUsageArgs },
-};
+});
 
-export const LongContent: StoryObj = {
+export const LongContent = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     tooltipMessage: `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer enim elit, ultricies in tincidunt quis, mattis eu quam.`,
   },
-};
+});
 
-export const Below: StoryObj = {
+export const Below = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, position: 'block-end' },
-};
+});
 
-export const Above: StoryObj = {
+export const Above = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, position: 'block-start' },
-};
+});
 
-export const OnTheLeft: StoryObj = {
+export const OnTheLeft = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, position: 'inline-start' },
-};
+});
 
-export const OnTheRight: StoryObj = {
+export const OnTheRight = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, position: 'inline-end' },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: [
-        SbbTooltipElement.events.beforeopen,
-        SbbTooltipElement.events.open,
-        SbbTooltipElement.events.beforeclose,
-        SbbTooltipElement.events.close,
-      ],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Tooltip',
-};
-
-export default meta;
+});

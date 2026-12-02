@@ -1,10 +1,11 @@
-import type { Args, ArgTypes, Meta, StoryContext, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, StoryContext } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html, nothing } from 'lit';
 import type { StyleInfo } from 'lit/directives/style-map.js';
 import { styleMap } from 'lit/directives/style-map.js';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import type { SbbFormFieldElement } from '../form-field.pure.ts';
 import { SbbOptionElement } from '../option.ts';
@@ -15,6 +16,30 @@ import '../autocomplete.ts';
 import '../divider.ts';
 import '../form-field.ts';
 import '../select.ts';
+
+const meta = preview.meta<Args>({
+  parameters: {
+    backgroundColor: (context: StoryContext) =>
+      context.args.negative
+        ? 'var(--sbb-background-color-1-negative)'
+        : 'var(--sbb-background-color-1)',
+    actions: {
+      handles: [
+        'click',
+        SbbOptionElement.events.optionselectionchange,
+        SbbOptionElement.events.optionselected,
+      ],
+    },
+    docs: {
+      // Setting the iFrame height ensures that the story has enough space when used in the docs section.
+      story: { inline: false, iframeHeight: '500px' },
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Option',
+});
 
 const preserveIconSpace: InputType = {
   control: {
@@ -128,23 +153,23 @@ const SelectTemplate = ({ size, ...args }: Args): TemplateResult => html`
   </sbb-form-field>
 `;
 
-export const OptionsAutocomplete: StoryObj = {
+export const OptionsAutocomplete = meta.story({
   render: AutocompleteTemplate,
   argTypes: { ...defaultArgTypes, negative },
   args: { ...defaultArgs, negative: false },
-};
+});
 
-export const OptionsWithIconAutocomplete: StoryObj = {
+export const OptionsWithIconAutocomplete = meta.story({
   render: AutocompleteTemplate,
   argTypes: { ...defaultArgTypes, negative },
   args: { ...defaultArgs, negative: false, 'icon-name': 'unicorn-small' },
-};
+});
 
-export const OptionsSelect: StoryObj = {
+export const OptionsSelect = meta.story({
   render: SelectTemplate,
   argTypes: { ...defaultArgTypes, negative },
   args: { ...defaultArgs, negative: false },
-};
+});
 
 // sbb-optgroup
 
@@ -235,23 +260,23 @@ const TemplateSelect = ({ size, ...args }: Args): TemplateResult => {
   `;
 };
 
-export const OptgroupAutocomplete: StoryObj = {
+export const OptgroupAutocomplete = meta.story({
   render: TemplateAutocomplete,
   argTypes: { ...groupArgTypes, negative },
   args: { ...groupArgs, negative: false },
-};
+});
 
-export const OptgroupSelect: StoryObj = {
+export const OptgroupSelect = meta.story({
   render: TemplateSelect,
   argTypes: { ...groupArgTypes, negative, multiple },
   args: { ...groupArgs, multiple: false, negative: false },
-};
+});
 
-export const OptgroupMultipleSelect: StoryObj = {
+export const OptgroupMultipleSelect = meta.story({
   render: TemplateSelect,
   argTypes: { ...groupArgTypes, negative, multiple },
   args: { ...groupArgs, multiple: true, negative: false },
-};
+});
 
 // sbb-option-hint
 
@@ -308,38 +333,14 @@ const WithAutocompleteGroupTemplate = ({ size, ...args }: Args): TemplateResult 
   </sbb-form-field>
 `;
 
-export const HintAutocomplete: StoryObj = {
+export const HintAutocomplete = meta.story({
   render: WithAutocompleteTemplate,
   argTypes: hintArgTypes,
   args: { ...hintArgs },
-};
+});
 
-export const HintAutocompleteWithGroup: StoryObj = {
+export const HintAutocompleteWithGroup = meta.story({
   render: WithAutocompleteGroupTemplate,
   argTypes: hintArgTypes,
   args: { ...hintArgs, divider: true },
-};
-
-const meta: Meta = {
-  parameters: {
-    backgroundColor: (context: StoryContext) =>
-      context.args.negative
-        ? 'var(--sbb-background-color-1-negative)'
-        : 'var(--sbb-background-color-1)',
-    actions: {
-      handles: [
-        'click',
-        SbbOptionElement.events.optionselectionchange,
-        SbbOptionElement.events.optionselected,
-      ],
-    },
-    docs: {
-      // Setting the iFrame height ensures that the story has enough space when used in the docs section.
-      story: { inline: false, iframeHeight: '500px' },
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Option',
-};
-
-export default meta;
+});

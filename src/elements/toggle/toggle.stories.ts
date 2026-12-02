@@ -1,15 +1,31 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 
 import readme from './readme.md?raw';
 import type { SbbToggleElement } from './toggle/toggle.component.ts';
 
 import '../toggle.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: ['change', 'input'],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Toggle',
+});
 
 const disabled: InputType = {
   control: {
@@ -130,49 +146,49 @@ const SlottedIconTemplate = ({ label, labelTwo, iconName, ...args }: Args): Temp
   </sbb-toggle>
 `;
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: defaultArgs,
-};
+});
 
-export const SizeS: StoryObj = {
+export const SizeS = meta.story({
   render: DefaultTemplate,
   argTypes: { ...defaultArgTypes },
   args: { ...defaultArgs, size: size.options![0] },
-};
+});
 
-export const SizeM: StoryObj = {
+export const SizeM = meta.story({
   render: DefaultTemplate,
   argTypes: { ...defaultArgTypes },
   args: { ...defaultArgs, size: size.options![1] },
-};
+});
 
-export const Disabled: StoryObj = {
+export const Disabled = meta.story({
   render: DefaultTemplate,
   argTypes: { ...defaultArgTypes },
   args: { ...defaultArgs, disabled: true },
-};
+});
 
-export const Even: StoryObj = {
+export const Even = meta.story({
   render: DefaultTemplate,
   argTypes: { ...defaultArgTypes },
   args: { ...defaultArgs, even: true },
-};
+});
 
-export const LabelAndIcon: StoryObj = {
+export const LabelAndIcon = meta.story({
   render: DefaultTemplate,
   argTypes: { ...defaultArgTypes },
   args: { ...defaultArgs, iconName: iconName.options![0] },
-};
+});
 
-export const LabelAndIconSlotted: StoryObj = {
+export const LabelAndIconSlotted = meta.story({
   render: SlottedIconTemplate,
   argTypes: { ...defaultArgTypes },
   args: { ...defaultArgs, iconName: iconName.options![1] },
-};
+});
 
-export const IconsOnly: StoryObj = {
+export const IconsOnly = meta.story({
   render: DefaultTemplate,
   argTypes: { ...defaultArgTypes },
   args: {
@@ -182,9 +198,9 @@ export const IconsOnly: StoryObj = {
     labelTwo: undefined,
     'aria-label': 'Chose between one way and return ticket',
   },
-};
+});
 
-export const DynamicWidth: StoryObj = {
+export const DynamicWidth = meta.story({
   render: DefaultTemplate,
   argTypes: { ...defaultArgTypes },
   args: {
@@ -193,19 +209,4 @@ export const DynamicWidth: StoryObj = {
     labelTwo: 'Schwarzenbach SG, Schloss Schwarzenbach, Wilerstrasse',
     iconName: iconName.options![1],
   },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: ['change', 'input'],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Toggle',
-};
-
-export default meta;
+});

@@ -1,13 +1,25 @@
-import type { Args, ArgTypes, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes } from '@storybook/web-components-vite';
 import { html, nothing, type TemplateResult } from 'lit';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 
 import readme from './readme.md?raw';
 
 import '../title.ts';
 import '../status.ts';
+
+const meta = preview.meta<Args>({
+  parameters: {
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Status',
+});
 
 const type: InputType = {
   control: {
@@ -70,103 +82,103 @@ const TemplateIconSlot = ({ text, 'icon-name': iconName, ...args }: Args): Templ
   </sbb-status>
 `;
 
-export const info: StoryObj = {
+export const info = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const success: StoryObj = {
+export const success = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, type: type.options![1] },
-};
+});
 
-export const warning: StoryObj = {
+export const warning = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, type: type.options![2] },
-};
+});
 
-export const error: StoryObj = {
+export const error = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, type: type.options![3] },
-};
+});
 
-export const pending: StoryObj = {
+export const pending = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, type: type.options![4] },
-};
+});
 
-export const incomplete: StoryObj = {
+export const incomplete = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, type: type.options![5] },
-};
+});
 
-export const notStarted: StoryObj = {
+export const notStarted = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, type: type.options![6] },
-};
+});
 
-export const inProgress: StoryObj = {
+export const inProgress = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, type: type.options![7] },
-};
+});
 
-export const infoWithTitle: StoryObj = {
+export const infoWithTitle = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, title: 'Title' },
-};
+});
 
-export const successWithTitle: StoryObj = {
+export const successWithTitle = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, type: type.options![1], title: 'Success!' },
-};
+});
 
-export const warningWithTitle: StoryObj = {
+export const warningWithTitle = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, type: type.options![2], title: 'Warning!' },
-};
+});
 
-export const errorWithTitle: StoryObj = {
+export const errorWithTitle = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, type: type.options![3], title: 'Error!' },
-};
+});
 
-export const pendingWithTitle: StoryObj = {
+export const pendingWithTitle = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, type: type.options![4], title: 'Pending...' },
-};
+});
 
-export const incompleteWithTitle: StoryObj = {
+export const incompleteWithTitle = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, type: type.options![5], title: 'Incomplete...' },
-};
+});
 
-export const notStartedWithTitle: StoryObj = {
+export const notStartedWithTitle = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, type: type.options![6], title: 'Not started...' },
-};
+});
 
-export const inProgressWithTitle: StoryObj = {
+export const inProgressWithTitle = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, type: type.options![7], title: 'In progress...' },
-};
+});
 
-export const successWithCustomIcon: StoryObj = {
+export const successWithCustomIcon = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -175,21 +187,10 @@ export const successWithCustomIcon: StoryObj = {
     'icon-name': 'pen-small',
     title: 'Success!',
   },
-};
+});
 
-export const successWithCustomIconSlotted: StoryObj = {
+export const successWithCustomIconSlotted = meta.story({
   render: TemplateIconSlot,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, type: 'success', 'icon-name': 'globe-small' },
-};
-
-const meta: Meta = {
-  parameters: {
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Status',
-};
-
-export default meta;
+});

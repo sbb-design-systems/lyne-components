@@ -1,9 +1,10 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import { html, nothing, type TemplateResult } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 
 import type { SbbRadioButtonPanelElement } from './radio-button-panel.component.ts';
@@ -13,6 +14,21 @@ import '../icon.ts';
 import '../title.ts';
 import '../card.ts';
 import '../radio-button-panel.ts';
+
+const meta = preview.meta<Args>({
+  parameters: {
+    decorators: [withActions as Decorator],
+    actions: {
+      handles: ['change', 'input'],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Radio Button Panel',
+});
 
 const value: InputType = {
   control: {
@@ -134,71 +150,56 @@ const StandaloneTemplate = ({ value, ...args }: Args): TemplateResult => html`
   </form>
 `;
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const Checked: StoryObj = {
+export const Checked = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, checked: true },
-};
+});
 
-export const SizeS: StoryObj = {
+export const SizeS = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![1] },
-};
+});
 
-export const Milk: StoryObj = {
+export const Milk = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, color: color.options![1] },
-};
+});
 
-export const Disabled: StoryObj = {
+export const Disabled = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, disabled: true },
-};
+});
 
-export const CheckedDisabled: StoryObj = {
+export const CheckedDisabled = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, checked: true, disabled: true },
-};
+});
 
-export const DefaultBold: StoryObj = {
+export const DefaultBold = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, labelBoldClass: true },
-};
+});
 
-export const CheckedBold: StoryObj = {
+export const CheckedBold = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, checked: true, labelBoldClass: true },
-};
+});
 
-export const StandaloneGroup: StoryObj = {
+export const StandaloneGroup = meta.story({
   render: StandaloneTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
-
-const meta: Meta = {
-  parameters: {
-    decorators: [withActions as Decorator],
-    actions: {
-      handles: ['change', 'input'],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Radio Button Panel',
-};
-
-export default meta;
+});

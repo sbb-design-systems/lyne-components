@@ -1,13 +1,27 @@
-import type { Args, ArgTypes, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes } from '@storybook/web-components-vite';
 import { html, nothing, type TemplateResult } from 'lit';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 
 import type { SbbClockElement } from './clock.component.ts';
 import readme from './readme.md?raw';
 
 import '../clock.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [(story) => html`<div style="max-width: 600px;">${story()}</div>`],
+  parameters: {
+    backgroundColor: () => 'var(--sbb-background-color-3)',
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Clock',
+});
 
 const hours: InputType = { control: { type: 'number', min: 0, max: 23 } };
 const minutes: InputType = { control: { type: 'number', min: 0, max: 59 } };
@@ -35,27 +49,14 @@ const defaultArgs: Args = {
   seconds: undefined,
 };
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const Paused: StoryObj = {
+export const Paused = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, hours: 9, minutes: 10, seconds: 30 },
-};
-
-const meta: Meta = {
-  decorators: [(story) => html`<div style="max-width: 600px;">${story()}</div>`],
-  parameters: {
-    backgroundColor: () => 'var(--sbb-background-color-3)',
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Clock',
-};
-
-export default meta;
+});

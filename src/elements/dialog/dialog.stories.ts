@@ -1,9 +1,10 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html, nothing } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import { sampleImages } from '../core/images.private.ts';
 import type { SbbHeadingLevel } from '../core.ts';
@@ -21,6 +22,28 @@ import '../link.ts';
 import '../option.ts';
 import '../popover.ts';
 import '../stepper.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: [
+        SbbDialogElement.events.beforeopen,
+        SbbDialogElement.events.open,
+        SbbDialogElement.events.beforeclose,
+        SbbDialogElement.events.close,
+      ],
+    },
+    docs: {
+      // Setting the iFrame height ensures that the story has enough space when used in the docs section.
+      story: { inline: false, iframeHeight: '600px' },
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Dialog',
+});
 
 const loremIpsum = `Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
   eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
@@ -270,64 +293,64 @@ const StepperTemplate = ({
   </sbb-dialog>
 `;
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: DefaultTemplate,
   argTypes: basicArgTypes,
   args: basicArgs,
-};
+});
 
-export const DefaultWithCloseButton: StoryObj = {
+export const DefaultWithCloseButton = meta.story({
   render: DefaultTemplate,
   argTypes: basicArgTypes,
   args: {
     ...basicArgs,
     includeCloseButton: true,
   },
-};
+});
 
-export const Negative: StoryObj = {
+export const Negative = meta.story({
   render: DefaultTemplate,
   argTypes: basicArgTypes,
   args: {
     ...basicArgs,
     negative: true,
   },
-};
+});
 
-export const TranslucentBackdrop: StoryObj = {
+export const TranslucentBackdrop = meta.story({
   render: DefaultTemplate,
   argTypes: basicArgTypes,
   args: {
     ...basicArgs,
     backdrop: 'translucent',
   },
-};
+});
 
-export const DisallowBackdropClick: StoryObj = {
+export const DisallowBackdropClick = meta.story({
   render: DefaultTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs, 'backdrop-action': backdropAction.options![1] },
-};
+});
 
-export const LongContent: StoryObj = {
+export const LongContent = meta.story({
   render: LongContentTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs, includeCloseButton: true },
-};
+});
 
-export const NoFooter: StoryObj = {
+export const NoFooter = meta.story({
   render: NoFooterTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs, includeCloseButton: true },
-};
+});
 
-export const Nested: StoryObj = {
+export const Nested = meta.story({
   render: NestedTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs, includeCloseButton: true },
-};
+});
 
-export const Stepper: StoryObj = {
+export const Stepper = meta.story({
   render: StepperTemplate,
   argTypes: {
     ...basicArgTypes,
@@ -347,32 +370,10 @@ export const Stepper: StoryObj = {
     linear: false,
     includeCloseButton: true,
   },
-};
+});
 
-export const CustomDimensions: StoryObj = {
+export const CustomDimensions = meta.story({
   render: DefaultTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs, style: 'height: 400px;' },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: [
-        SbbDialogElement.events.beforeopen,
-        SbbDialogElement.events.open,
-        SbbDialogElement.events.beforeclose,
-        SbbDialogElement.events.close,
-      ],
-    },
-    docs: {
-      // Setting the iFrame height ensures that the story has enough space when used in the docs section.
-      story: { inline: false, iframeHeight: '600px' },
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Dialog',
-};
-
-export default meta;
+});

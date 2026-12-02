@@ -1,10 +1,11 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 
 import type { SbbRadioButtonElement } from './radio-button.component.ts';
@@ -12,6 +13,21 @@ import readme from './readme.md?raw';
 
 import '../radio-button.ts';
 import '../title.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: ['change', 'input'],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Radio Button',
+});
 
 const longLabel: string =
   "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.";
@@ -127,77 +143,62 @@ const StandaloneTemplate = ({ value, labelBoldClass, ...args }: Args): TemplateR
   </form>
 `;
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const SizeS: StoryObj = {
+export const SizeS = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![1] },
-};
+});
 
-export const SizeXS: StoryObj = {
+export const SizeXS = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![0] },
-};
+});
 
-export const Checked: StoryObj = {
+export const Checked = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, checked: true },
-};
+});
 
-export const Disabled: StoryObj = {
+export const Disabled = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, disabled: true },
-};
+});
 
-export const CheckedDisabled: StoryObj = {
+export const CheckedDisabled = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, checked: true, disabled: true },
-};
+});
 
-export const MultilineLabel: StoryObj = {
+export const MultilineLabel = meta.story({
   render: MultilineLabelTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, checked: true },
-};
+});
 
-export const DefaultBold: StoryObj = {
+export const DefaultBold = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, labelBoldClass: true },
-};
+});
 
-export const CheckedBold: StoryObj = {
+export const CheckedBold = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, checked: true, labelBoldClass: true },
-};
+});
 
-export const StandaloneGroup: StoryObj = {
+export const StandaloneGroup = meta.story({
   render: StandaloneTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: ['change', 'input'],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Radio Button',
-};
-
-export default meta;
+});

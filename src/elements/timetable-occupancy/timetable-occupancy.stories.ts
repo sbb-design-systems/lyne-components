@@ -1,13 +1,29 @@
-import type { Args, ArgTypes, Meta, StoryContext, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, StoryContext } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 
 import '../timetable-occupancy.ts';
 
 import readme from './readme.md?raw';
+
+const meta = preview.meta<Args>({
+  parameters: {
+    backgroundColor: (context: StoryContext) =>
+      context.args.negative
+        ? 'var(--sbb-background-color-1-negative)'
+        : 'var(--sbb-background-color-1)',
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Timetable Occupancy',
+});
 
 const negative: InputType = {
   control: {
@@ -41,67 +57,67 @@ const Template = ({ ...args }: Args): TemplateResult => html`
   <sbb-timetable-occupancy ${sbbSpread(args)}></sbb-timetable-occupancy>
 `;
 
-export const NoneNoneOccupancy: StoryObj = {
+export const NoneNoneOccupancy = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, 'first-class-occupancy': 'none', 'second-class-occupancy': 'none' },
-};
+});
 
-export const NoneLowOccupancy: StoryObj = {
+export const NoneLowOccupancy = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, 'first-class-occupancy': 'none', 'second-class-occupancy': 'low' },
-};
+});
 
-export const NoneMediumOccupancy: StoryObj = {
+export const NoneMediumOccupancy = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, 'first-class-occupancy': 'none', 'second-class-occupancy': 'medium' },
-};
+});
 
-export const NoneHighOccupancy: StoryObj = {
+export const NoneHighOccupancy = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, 'first-class-occupancy': 'none', 'second-class-occupancy': 'high' },
-};
+});
 
-export const LowLowOccupancy: StoryObj = {
+export const LowLowOccupancy = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, 'first-class-occupancy': 'low', 'second-class-occupancy': 'low' },
-};
+});
 
-export const LowMediumOccupancy: StoryObj = {
+export const LowMediumOccupancy = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, 'first-class-occupancy': 'low', 'second-class-occupancy': 'medium' },
-};
+});
 
-export const LowHighOccupancy: StoryObj = {
+export const LowHighOccupancy = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, 'first-class-occupancy': 'low', 'second-class-occupancy': 'high' },
-};
+});
 
-export const MediumMediumOccupancy: StoryObj = {
+export const MediumMediumOccupancy = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, 'first-class-occupancy': 'medium', 'second-class-occupancy': 'medium' },
-};
+});
 
-export const MediumHighOccupancy: StoryObj = {
+export const MediumHighOccupancy = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, 'first-class-occupancy': 'medium', 'second-class-occupancy': 'high' },
-};
+});
 
-export const HighHighOccupancy: StoryObj = {
+export const HighHighOccupancy = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, 'first-class-occupancy': 'high', 'second-class-occupancy': 'high' },
-};
+});
 
-export const NoneNoneOccupancyNegative: StoryObj = {
+export const NoneNoneOccupancyNegative = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -110,9 +126,9 @@ export const NoneNoneOccupancyNegative: StoryObj = {
     'second-class-occupancy': 'none',
     negative: true,
   },
-};
+});
 
-export const NoneLowOccupancyNegative: StoryObj = {
+export const NoneLowOccupancyNegative = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -121,9 +137,9 @@ export const NoneLowOccupancyNegative: StoryObj = {
     'second-class-occupancy': 'low',
     negative: true,
   },
-};
+});
 
-export const NoneMediumOccupancyNegative: StoryObj = {
+export const NoneMediumOccupancyNegative = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -132,9 +148,9 @@ export const NoneMediumOccupancyNegative: StoryObj = {
     'second-class-occupancy': 'medium',
     negative: true,
   },
-};
+});
 
-export const NoneHighOccupancyNegative: StoryObj = {
+export const NoneHighOccupancyNegative = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -143,9 +159,9 @@ export const NoneHighOccupancyNegative: StoryObj = {
     'second-class-occupancy': 'high',
     negative: true,
   },
-};
+});
 
-export const LowLowOccupancyNegative: StoryObj = {
+export const LowLowOccupancyNegative = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -154,9 +170,9 @@ export const LowLowOccupancyNegative: StoryObj = {
     'second-class-occupancy': 'low',
     negative: true,
   },
-};
+});
 
-export const LowMediumOccupancyNegative: StoryObj = {
+export const LowMediumOccupancyNegative = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -165,9 +181,9 @@ export const LowMediumOccupancyNegative: StoryObj = {
     'second-class-occupancy': 'medium',
     negative: true,
   },
-};
+});
 
-export const LowHighOccupancyNegative: StoryObj = {
+export const LowHighOccupancyNegative = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -176,9 +192,9 @@ export const LowHighOccupancyNegative: StoryObj = {
     'second-class-occupancy': 'high',
     negative: true,
   },
-};
+});
 
-export const MediumMediumOccupancyNegative: StoryObj = {
+export const MediumMediumOccupancyNegative = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -187,9 +203,9 @@ export const MediumMediumOccupancyNegative: StoryObj = {
     'second-class-occupancy': 'medium',
     negative: true,
   },
-};
+});
 
-export const MediumHighOccupancyNegative: StoryObj = {
+export const MediumHighOccupancyNegative = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -198,9 +214,9 @@ export const MediumHighOccupancyNegative: StoryObj = {
     'second-class-occupancy': 'high',
     negative: true,
   },
-};
+});
 
-export const HighHighOccupancyNegative: StoryObj = {
+export const HighHighOccupancyNegative = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -209,19 +225,4 @@ export const HighHighOccupancyNegative: StoryObj = {
     'second-class-occupancy': 'high',
     negative: true,
   },
-};
-
-const meta: Meta = {
-  parameters: {
-    backgroundColor: (context: StoryContext) =>
-      context.args.negative
-        ? 'var(--sbb-background-color-1-negative)'
-        : 'var(--sbb-background-color-1)',
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Timetable Occupancy',
-};
-
-export default meta;
+});

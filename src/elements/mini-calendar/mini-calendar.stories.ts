@@ -1,9 +1,10 @@
-import type { Args, ArgTypes, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import { defaultDateAdapter } from '../core.ts';
 
@@ -11,6 +12,17 @@ import readme from './readme.md?raw';
 
 import '../tooltip.ts';
 import '../mini-calendar.ts';
+
+const meta = preview.meta<Args>({
+  parameters: {
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Mini Calendar',
+});
 
 const getDayMarker = (date: Date): string => {
   return defaultDateAdapter.getDayOfWeek(date) % 6 === 0 ? 'circle' : '';
@@ -106,29 +118,29 @@ const defaultArgs: Args = {
   withTooltip: false,
 };
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const Vertical: StoryObj = {
+export const Vertical = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, orientation: orientation.options![1] },
-};
+});
 
-export const Offset: StoryObj = {
+export const Offset = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, offset: offset.options![1] },
-};
+});
 
-export const WithTooltip: StoryObj = {
+export const WithTooltip = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, withTooltip: true },
-};
+});
 
 // sbb-mini-calendar-day
 
@@ -182,79 +194,68 @@ const DayTemplate = ({ date, withTooltip, ...args }: Args): TemplateResult => {
   `;
 };
 
-export const DefaultDay: StoryObj = {
+export const DefaultDay = meta.story({
   render: DayTemplate,
   argTypes: dayArgTypes,
   args: { ...dayArgs },
-};
+});
 
-export const Circle: StoryObj = {
+export const Circle = meta.story({
   render: DayTemplate,
   argTypes: dayArgTypes,
   args: { ...dayArgs, marker: marker.options![1] },
-};
+});
 
-export const Target: StoryObj = {
+export const Target = meta.story({
   render: DayTemplate,
   argTypes: dayArgTypes,
   args: { ...dayArgs, marker: marker.options![2] },
-};
+});
 
-export const Slash: StoryObj = {
+export const Slash = meta.story({
   render: DayTemplate,
   argTypes: dayArgTypes,
   args: { ...dayArgs, marker: marker.options![3] },
-};
+});
 
-export const Cross: StoryObj = {
+export const Cross = meta.story({
   render: DayTemplate,
   argTypes: dayArgTypes,
   args: { ...dayArgs, marker: marker.options![4] },
-};
+});
 
-export const Charcoal: StoryObj = {
+export const Charcoal = meta.story({
   render: DayTemplate,
   argTypes: dayArgTypes,
   args: { ...dayArgs, color: color.options![1] },
-};
+});
 
-export const Cloud: StoryObj = {
+export const Cloud = meta.story({
   render: DayTemplate,
   argTypes: dayArgTypes,
   args: { ...dayArgs, color: color.options![2] },
-};
+});
 
-export const Orange: StoryObj = {
+export const Orange = meta.story({
   render: DayTemplate,
   argTypes: dayArgTypes,
   args: { ...dayArgs, color: color.options![3] },
-};
+});
 
-export const Red: StoryObj = {
+export const Red = meta.story({
   render: DayTemplate,
   argTypes: dayArgTypes,
   args: { ...dayArgs, color: color.options![4] },
-};
+});
 
-export const Sky: StoryObj = {
+export const Sky = meta.story({
   render: DayTemplate,
   argTypes: dayArgTypes,
   args: { ...dayArgs, color: color.options![5] },
-};
+});
 
-export const DayWithTooltip: StoryObj = {
+export const DayWithTooltip = meta.story({
   render: DayTemplate,
   argTypes: dayArgTypes,
   args: { ...dayArgs, withTooltip: true },
-};
-
-const meta: Meta = {
-  parameters: {
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Mini Calendar',
-};
-
-export default meta;
+});

@@ -1,15 +1,9 @@
-import type {
-  Args,
-  ArgTypes,
-  Decorator,
-  Meta,
-  StoryContext,
-  StoryObj,
-} from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator, StoryContext } from '@storybook/web-components-vite';
 import { html, nothing, type TemplateResult } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import { sampleImages } from '../core/images.private.ts';
 import type { SbbTeaserProductElement } from '../teaser-product.ts';
@@ -22,6 +16,22 @@ import '../chip-label.ts';
 import '../image.ts';
 import '../teaser-product.ts';
 import '../title.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    backgroundColor: (context: StoryContext) =>
+      context.args.negative
+        ? 'var(--sbb-background-color-1-negative)'
+        : 'var(--sbb-background-color-1)',
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Teaser Product',
+});
 
 const imageAlignment: InputType = {
   control: {
@@ -196,66 +206,50 @@ const WithChipStaticTemplate = ({ withFooter, slottedImg, ...args }: Args): Temp
   </sbb-teaser-product-static>
 `;
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: Template,
   argTypes: linkDefaultArgTypes,
   args: { ...linkDefaultArgs },
-};
+});
 
-export const Negative: StoryObj = {
+export const Negative = meta.story({
   render: Template,
   argTypes: linkDefaultArgTypes,
   args: { ...linkDefaultArgs, negative: true },
-};
+});
 
-export const ImageBefore: StoryObj = {
+export const ImageBefore = meta.story({
   render: Template,
   argTypes: linkDefaultArgTypes,
   args: { ...linkDefaultArgs, 'image-alignment': imageAlignment.options![1] },
-};
+});
 
-export const NoFooter: StoryObj = {
+export const NoFooter = meta.story({
   render: Template,
   argTypes: linkDefaultArgTypes,
   args: { ...linkDefaultArgs, withFooter: false },
-};
+});
 
-export const SlottedImg: StoryObj = {
+export const SlottedImg = meta.story({
   render: Template,
   argTypes: linkDefaultArgTypes,
   args: { ...linkDefaultArgs, slottedImg: true },
-};
+});
 
-export const WithChip: StoryObj = {
+export const WithChip = meta.story({
   render: WithChipTemplate,
   argTypes: linkDefaultArgTypes,
   args: { ...linkDefaultArgs },
-};
+});
 
-export const Static: StoryObj = {
+export const Static = meta.story({
   render: TemplateStatic,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const WithChipStatic: StoryObj = {
+export const WithChipStatic = meta.story({
   render: WithChipStaticTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    backgroundColor: (context: StoryContext) =>
-      context.args.negative
-        ? 'var(--sbb-background-color-1-negative)'
-        : 'var(--sbb-background-color-1)',
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Teaser Product',
-};
-
-export default meta;
+});

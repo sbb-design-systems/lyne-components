@@ -1,8 +1,9 @@
-import type { Args, ArgTypes, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import type { SbbBreadcrumbGroupElement } from '../breadcrumb.ts';
 
@@ -10,6 +11,18 @@ import readme from './readme.md?raw';
 
 import '../button.ts';
 import '../breadcrumb.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [(story) => html` <div style="max-width: 1000px;">${story()}</div> `],
+  parameters: {
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Breadcrumb',
+});
 
 const addBreadcrumb = (event: Event): void => {
   const breadcrumbGroup = (event.target as HTMLElement)
@@ -144,17 +157,17 @@ const GroupTemplate = (args: Args): TemplateResult => html`
   </div>
 `;
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: GroupTemplate,
   argTypes: groupArgTypes,
   args: { ...groupArgs },
-};
+});
 
-export const CollapsedState: StoryObj = {
+export const CollapsedState = meta.story({
   render: GroupTemplate,
   argTypes: groupArgTypes,
   args: { ...groupArgs, numberOfBreadcrumbs: 25 },
-};
+});
 
 const defaultArgTypes: ArgTypes = {
   text,
@@ -189,13 +202,13 @@ const SlottedIconTemplate = ({
   </sbb-breadcrumb>
 `;
 
-export const Breadcrumb: StoryObj = {
+export const Breadcrumb = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const Icon: StoryObj = {
+export const Icon = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -203,18 +216,18 @@ export const Icon: StoryObj = {
     text: undefined,
     'icon-name': 'house-small',
   },
-};
+});
 
-export const IconAndText: StoryObj = {
+export const IconAndText = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     'icon-name': 'house-small',
   },
-};
+});
 
-export const SlottedIconAndText: StoryObj = {
+export const SlottedIconAndText = meta.story({
   render: SlottedIconTemplate,
   argTypes: defaultArgTypes,
   args: {
@@ -222,9 +235,9 @@ export const SlottedIconAndText: StoryObj = {
     'icon-name': 'globe-small',
     text: 'Custom slotted icon',
   },
-};
+});
 
-export const LongContent: StoryObj = {
+export const LongContent = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -233,22 +246,10 @@ export const LongContent: StoryObj = {
     text: 'This label name is so long that it needs ellipsis to fit.',
   },
   decorators: [(story) => html`<div style="max-width: 200px;">${story()}</div>`],
-};
+});
 
-export const NoLink: StoryObj = {
+export const NoLink = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, href: undefined, target: undefined },
-};
-
-const meta: Meta = {
-  decorators: [(story) => html` <div style="max-width: 1000px;">${story()}</div> `],
-  parameters: {
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Breadcrumb',
-};
-
-export default meta;
+});
