@@ -1,15 +1,39 @@
 import { fileURLToPath } from 'node:url';
 
-import type { StorybookConfig } from '@storybook/web-components-vite';
+import { defineMain } from '@storybook/web-components-vite/node';
 import remarkGfm from 'remark-gfm';
 import { mergeConfig, type UserConfig } from 'vite';
 
 import viteConfig from '../../../vite.config.ts';
 
 const projectRoot = fileURLToPath(new URL('../../../', import.meta.url));
-
-const config: StorybookConfig = {
+export default defineMain({
+  core: {
+    builder: {
+      name: '@storybook/builder-vite',
+      options: {
+        viteConfigPath: 'vite.config.ts',
+      },
+    },
+  },
   stories: ['../../**/*.mdx', '../../**/*.stories.ts'],
+  storySorts: [
+    {
+      order: [
+        'introduction',
+        'guides',
+        ['Theming', 'Layout', 'DateTime', 'Form Support'],
+        'elements',
+        'styles',
+        'experimental',
+        'pages',
+        'internals',
+      ],
+    },
+    {
+      method: 'alphabetical',
+    },
+  ],
   addons: [
     '@storybook/addon-a11y',
     {
@@ -41,5 +65,4 @@ const config: StorybookConfig = {
       },
     });
   },
-};
-export default config;
+});
