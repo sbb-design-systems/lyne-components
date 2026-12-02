@@ -23,6 +23,7 @@ import {
   SbbFocusTrapController,
   SbbHostStylesController,
   SbbOpenCloseBaseElement,
+  scrollbarStyles,
   setAriaOverlayTriggerProperties,
 } from '../../core.ts';
 
@@ -52,7 +53,11 @@ export class SbbPopoverCloseEvent extends Event {
 }
 
 export abstract class SbbPopoverBaseElement extends SbbOpenCloseBaseElement {
-  public static override styles: CSSResultGroup = [popoverResetStyles, unsafeCSS(style)];
+  public static override styles: CSSResultGroup = [
+    popoverResetStyles,
+    scrollbarStyles,
+    unsafeCSS(style),
+  ];
 
   /**
    * The element that will trigger the popover overlay.
@@ -453,7 +458,7 @@ export abstract class SbbPopoverBaseElement extends SbbOpenCloseBaseElement {
         >
           <div
             @click=${(event: Event) => this._closeOnSbbPopoverCloseClick(event)}
-            class="sbb-popover__content"
+            class="sbb-popover__content sbb-scrollbar"
           >
             ${this.renderContent()}
           </div>

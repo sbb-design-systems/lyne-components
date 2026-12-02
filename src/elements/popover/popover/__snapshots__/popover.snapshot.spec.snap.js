@@ -13,7 +13,7 @@ snapshots["sbb-popover renders Shadow DOM"] =
     class="sbb-popover"
     role="tooltip"
   >
-    <div class="sbb-popover__content">
+    <div class="sbb-popover__content sbb-scrollbar">
       <span class="sbb-popover__scrollable-content sbb-scrollbar">
         <slot>
         </slot>

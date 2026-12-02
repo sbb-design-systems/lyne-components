@@ -16,4 +16,6 @@
     ),
     var(--sbb-popover-padding)
   );
+  overflow: auto;
+  max-height: var(--_sbb-popover-max-height);
 }
