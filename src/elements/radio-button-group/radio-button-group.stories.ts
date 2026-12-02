@@ -1,10 +1,11 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import { type StyleInfo, styleMap } from 'lit/directives/style-map.js';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import type { SbbErrorElement } from '../form-field.ts';
 import type { SbbRadioButtonElement } from '../radio-button.ts';
@@ -17,6 +18,21 @@ import '../radio-button-panel.ts';
 import '../form-field.ts';
 import '../icon.ts';
 import '../card.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: ['change', 'input'],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Radio Button Group',
+});
 
 const suffixStyle: Readonly<StyleInfo> = {
   display: 'flex',
@@ -187,19 +203,19 @@ const ErrorMessageTemplate = (args: Args): TemplateResult => {
   `;
 };
 
-export const Horizontal: StoryObj = {
+export const Horizontal = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const Vertical: StoryObj = {
+export const Vertical = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, orientation: orientation.options![1] },
-};
+});
 
-export const VerticalToHorizontal: StoryObj = {
+export const VerticalToHorizontal = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: {
@@ -207,45 +223,45 @@ export const VerticalToHorizontal: StoryObj = {
     orientation: orientation.options![1],
     'horizontal-from': horizontalFrom.options![4],
   },
-};
+});
 
-export const HorizontalSizeS: StoryObj = {
+export const HorizontalSizeS = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![1] },
-};
+});
 
-export const VerticalSizeS: StoryObj = {
+export const VerticalSizeS = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, orientation: orientation.options![1], size: size.options![1] },
-};
+});
 
-export const SizeXS: StoryObj = {
+export const SizeXS = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![0] },
-};
+});
 
-export const Disabled: StoryObj = {
+export const Disabled = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, disabled: true },
-};
+});
 
-export const AllowEmptySelection: StoryObj = {
+export const AllowEmptySelection = meta.story({
   render: DefaultTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, value: undefined, 'allow-empty-selection': true },
-};
+});
 
-export const CompareWith: StoryObj = {
+export const CompareWith = meta.story({
   render: CompareWithTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, value: undefined },
-};
+});
 
-export const ErrorMessage: StoryObj = {
+export const ErrorMessage = meta.story({
   render: ErrorMessageTemplate,
   argTypes: defaultArgTypes,
   args: {
@@ -254,9 +270,9 @@ export const ErrorMessage: StoryObj = {
     required: true,
     'allow-empty-selection': true,
   },
-};
+});
 
-export const ErrorMessageVertical: StoryObj = {
+export const ErrorMessageVertical = meta.story({
   render: ErrorMessageTemplate,
   argTypes: defaultArgTypes,
   args: {
@@ -266,21 +282,21 @@ export const ErrorMessageVertical: StoryObj = {
     orientation: orientation.options![1],
     'allow-empty-selection': true,
   },
-};
+});
 
-export const HorizontalPanels: StoryObj = {
+export const HorizontalPanels = meta.story({
   render: PanelTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const VerticalPanels: StoryObj = {
+export const VerticalPanels = meta.story({
   render: PanelTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, orientation: orientation.options![1] },
-};
+});
 
-export const VerticalToHorizontalPanels: StoryObj = {
+export const VerticalToHorizontalPanels = meta.story({
   render: PanelTemplate,
   argTypes: defaultArgTypes,
   args: {
@@ -288,19 +304,4 @@ export const VerticalToHorizontalPanels: StoryObj = {
     orientation: orientation.options![1],
     'horizontal-from': horizontalFrom.options![4],
   },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: ['change', 'input'],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Radio Button Group',
-};
-
-export default meta;
+});

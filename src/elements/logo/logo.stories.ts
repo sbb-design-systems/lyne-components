@@ -1,9 +1,10 @@
-import type { Args, ArgTypes, Meta, StoryContext, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, StoryContext } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import type { InputType } from 'storybook/internal/types';
 import { useEffect, useRef } from 'storybook/preview-api';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 
 import type { SbbLogoElement } from './logo/logo.component.ts';
@@ -14,6 +15,27 @@ import '../header.ts';
 
 import '../logo.ts';
 import '../menu.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [
+    (story, context) =>
+      context.name === 'Anniversary In Header'
+        ? story()
+        : html`<div style="max-width: 300px;">${story()}</div>`,
+  ],
+  parameters: {
+    backgroundColor: (context: StoryContext) =>
+      context.args.negative
+        ? 'var(--sbb-background-color-1-negative)'
+        : 'var(--sbb-background-color-1)',
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Logo',
+});
 
 const TemplateLogo = (args: Args): TemplateResult => html`<sbb-logo ${sbbSpread(args)}></sbb-logo>`;
 const TemplateCargoLogo = (args: Args): TemplateResult =>
@@ -177,25 +199,25 @@ const anniversaryArgs: Args = {
   disableAnimation: false,
 };
 
-export const NoProtectiveRoom: StoryObj = {
+export const NoProtectiveRoom = meta.story({
   render: TemplateLogo,
   argTypes: logoArgTypes,
   args: logoArgs,
-};
+});
 
-export const MinimalProtectiveRoom: StoryObj = {
+export const MinimalProtectiveRoom = meta.story({
   render: TemplateLogo,
   argTypes: logoArgTypes,
   args: { ...logoArgs, 'protective-room': protectiveRoom.options![1] },
-};
+});
 
-export const IdealProtectiveRoom: StoryObj = {
+export const IdealProtectiveRoom = meta.story({
   render: TemplateLogo,
   argTypes: logoArgTypes,
   args: { ...logoArgs, 'protective-room': protectiveRoom.options![2] },
-};
+});
 
-export const Negative: StoryObj = {
+export const Negative = meta.story({
   render: TemplateLogo,
   argTypes: logoArgTypes,
   args: {
@@ -203,39 +225,39 @@ export const Negative: StoryObj = {
     negative: true,
     'protective-room': protectiveRoom.options![2],
   },
-};
+});
 
-export const Cargo: StoryObj = {
+export const Cargo = meta.story({
   render: TemplateCargoLogo,
   argTypes: logoArgTypes,
   args: logoArgs,
-};
+});
 
-export const CargoInternational: StoryObj = {
+export const CargoInternational = meta.story({
   render: TemplateCargoInternationalLogo,
   argTypes: logoArgTypes,
   args: logoArgs,
-};
+});
 
-export const Elvetino: StoryObj = {
+export const Elvetino = meta.story({
   render: TemplateElvetinoLogo,
   argTypes: logoArgTypes,
   args: logoArgs,
-};
+});
 
-export const Anniversary: StoryObj = {
+export const Anniversary = meta.story({
   render: TemplateAnniversary,
   argTypes: anniversaryArgTypes,
   args: anniversaryArgs,
-};
+});
 
-export const AnniversaryNegative: StoryObj = {
+export const AnniversaryNegative = meta.story({
   render: TemplateAnniversary,
   argTypes: anniversaryArgTypes,
   args: { ...anniversaryArgs, negative: true },
-};
+});
 
-export const AnniversaryInHeader: StoryObj = {
+export const AnniversaryInHeader = meta.story({
   render: TemplateAnniversaryInHeader,
   argTypes: anniversaryArgTypes,
   args: anniversaryArgs,
@@ -249,25 +271,4 @@ export const AnniversaryInHeader: StoryObj = {
       },
     },
   },
-};
-
-const meta: Meta = {
-  decorators: [
-    (story, context) =>
-      context.name === 'Anniversary In Header'
-        ? story()
-        : html`<div style="max-width: 300px;">${story()}</div>`,
-  ],
-  parameters: {
-    backgroundColor: (context: StoryContext) =>
-      context.args.negative
-        ? 'var(--sbb-background-color-1-negative)'
-        : 'var(--sbb-background-color-1)',
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Logo',
-};
-
-export default meta;
+});

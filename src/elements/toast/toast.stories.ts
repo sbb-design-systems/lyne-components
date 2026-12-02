@@ -1,9 +1,10 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html, nothing } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import type { SbbButtonElement } from '../button.ts';
 
@@ -13,6 +14,28 @@ import { SbbToastElement } from './toast.component.ts';
 import '../toast.ts';
 import '../button.ts';
 import '../link.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: [
+        SbbToastElement.events.beforeopen,
+        SbbToastElement.events.open,
+        SbbToastElement.events.beforeclose,
+        SbbToastElement.events.close,
+      ],
+    },
+    docs: {
+      // Setting the iFrame height ensures that the story has enough space when used in the docs section.
+      story: { inline: false, iframeHeight: '200px' },
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Toast',
+});
 
 const position: InputType = {
   control: {
@@ -119,54 +142,32 @@ const ActionButtonTemplate = (args: Args): TemplateResult => toastTemplate(args,
 
 const ActionLinkTemplate = (args: Args): TemplateResult => toastTemplate(args, 'link', 's');
 
-export const Basic: StoryObj = {
+export const Basic = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const ReadOnlyWithTimeout: StoryObj = {
+export const ReadOnlyWithTimeout = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, readonly: true, timeout: 5000 },
-};
+});
 
-export const LongContent: StoryObj = {
+export const LongContent = meta.story({
   render: LongContentTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const WithActionButton: StoryObj = {
+export const WithActionButton = meta.story({
   render: ActionButtonTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const WithActionLink: StoryObj = {
+export const WithActionLink = meta.story({
   render: ActionLinkTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: [
-        SbbToastElement.events.beforeopen,
-        SbbToastElement.events.open,
-        SbbToastElement.events.beforeclose,
-        SbbToastElement.events.close,
-      ],
-    },
-    docs: {
-      // Setting the iFrame height ensures that the story has enough space when used in the docs section.
-      story: { inline: false, iframeHeight: '200px' },
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Toast',
-};
-
-export default meta;
+});

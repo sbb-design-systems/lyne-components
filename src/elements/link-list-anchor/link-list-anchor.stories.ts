@@ -1,16 +1,10 @@
-import type {
-  Args,
-  ArgTypes,
-  Decorator,
-  Meta,
-  StoryContext,
-  StoryObj,
-} from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator, StoryContext } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 
 import type { SbbLinkListAnchorElement } from './link-list-anchor.component.ts';
@@ -18,6 +12,22 @@ import readme from './readme.md?raw';
 
 import '../link-list-anchor.ts';
 import '../link.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    backgroundColor: (context: StoryContext) =>
+      context.args.negative
+        ? 'var(--sbb-background-color-2-negative)'
+        : 'var(--sbb-background-color-2)',
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Link List Anchor',
+});
 
 const links = ['Refunds', 'Lost property office', 'Complaints', 'Praise', 'Report property damage'];
 
@@ -93,68 +103,52 @@ const defaultArgs: Args = {
   'title-content': 'Help & Contact',
 };
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const SizeXS: StoryObj = {
+export const SizeXS = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     size: size.options![0],
   },
-};
+});
 
-export const SizeS: StoryObj = {
+export const SizeS = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     size: size.options![1],
   },
-};
+});
 
-export const SizeM: StoryObj = {
+export const SizeM = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     size: size.options![2],
   },
-};
+});
 
-export const SlottedTitle: StoryObj = {
+export const SlottedTitle = meta.story({
   render: TemplateSlottedTitle,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
   },
-};
+});
 
-export const Negative: StoryObj = {
+export const Negative = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     negative: true,
   },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    backgroundColor: (context: StoryContext) =>
-      context.args.negative
-        ? 'var(--sbb-background-color-2-negative)'
-        : 'var(--sbb-background-color-2)',
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Link List Anchor',
-};
-
-export default meta;
+});

@@ -1,10 +1,11 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import { html, nothing, type TemplateResult } from 'lit';
 import type { StyleInfo } from 'lit/directives/style-map.js';
 import { styleMap } from 'lit/directives/style-map.js';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import type { SbbCheckboxGroupElement } from '../checkbox-group/checkbox-group.component.ts';
 import type { SbbCheckboxPanelElement } from '../checkbox-panel/checkbox-panel.component.ts';
@@ -30,6 +31,26 @@ import '../radio-button-group.ts';
 import '../radio-button-panel.ts';
 import '../selection-expansion-panel.ts';
 import '../title.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: [
+        SbbSelectionExpansionPanelElement.events.open,
+        SbbSelectionExpansionPanelElement.events.close,
+        SbbSelectionExpansionPanelElement.events.beforeopen,
+        SbbSelectionExpansionPanelElement.events.beforeclose,
+      ],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Selection Expansion Panel',
+});
 
 const forceOpen: InputType = {
   control: {
@@ -562,91 +583,91 @@ const WithRadiosErrorMessageTemplate = ({
   `;
 };
 
-export const WithCheckbox: StoryObj = {
+export const WithCheckbox = meta.story({
   render: WithCheckboxTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs },
-};
+});
 
-export const WithRadioButton: StoryObj = {
+export const WithRadioButton = meta.story({
   render: WithRadioButtonTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs },
-};
+});
 
-export const WithCheckboxSizeS: StoryObj = {
+export const WithCheckboxSizeS = meta.story({
   render: WithCheckboxTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs, size: size.options![1] },
-};
+});
 
-export const WithRadioButtonSizeS: StoryObj = {
+export const WithRadioButtonSizeS = meta.story({
   render: WithRadioButtonTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs, size: size.options![1] },
-};
+});
 
-export const WithCheckboxChecked: StoryObj = {
+export const WithCheckboxChecked = meta.story({
   render: WithCheckboxTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs, checkedInput: true },
-};
+});
 
-export const WithRadioButtonChecked: StoryObj = {
+export const WithRadioButtonChecked = meta.story({
   render: WithRadioButtonTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs, checkedInput: true },
-};
+});
 
-export const WithCheckboxDisabled: StoryObj = {
+export const WithCheckboxDisabled = meta.story({
   render: WithCheckboxTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs, disabledInput: true },
-};
+});
 
-export const WithRadioButtonDisabled: StoryObj = {
+export const WithRadioButtonDisabled = meta.story({
   render: WithRadioButtonTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs, disabledInput: true },
-};
+});
 
-export const WithCheckboxCheckedDisabled: StoryObj = {
+export const WithCheckboxCheckedDisabled = meta.story({
   render: WithCheckboxTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs, checkedInput: true, disabledInput: true },
-};
+});
 
-export const WithRadioButtonCheckedDisabled: StoryObj = {
+export const WithRadioButtonCheckedDisabled = meta.story({
   render: WithRadioButtonTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs, checkedInput: true, disabledInput: true },
-};
+});
 
-export const WithCheckboxGroup: StoryObj = {
+export const WithCheckboxGroup = meta.story({
   render: WithCheckboxGroupTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs, checkedInput: true, disabledInput: true },
-};
+});
 
-export const WithRadioButtonGroup: StoryObj = {
+export const WithRadioButtonGroup = meta.story({
   render: WithRadioButtonGroupTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs, checkedInput: true, disabledInput: true },
-};
+});
 
-export const WithCheckboxGroupSizeS: StoryObj = {
+export const WithCheckboxGroupSizeS = meta.story({
   render: WithCheckboxGroupTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs, checkedInput: true, disabledInput: true, size: size.options![1] },
-};
+});
 
-export const WithRadioButtonGroupSizeS: StoryObj = {
+export const WithRadioButtonGroupSizeS = meta.story({
   render: WithRadioButtonGroupTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs, checkedInput: true, disabledInput: true, size: size.options![1] },
-};
+});
 
-export const WithCheckboxGroupForceOpen: StoryObj = {
+export const WithCheckboxGroupForceOpen = meta.story({
   render: WithCheckboxGroupTemplate,
   argTypes: basicArgTypes,
   args: {
@@ -655,9 +676,9 @@ export const WithCheckboxGroupForceOpen: StoryObj = {
     checkedInput: true,
     disabledInput: true,
   },
-};
+});
 
-export const WithRadioButtonGroupForceOpen: StoryObj = {
+export const WithRadioButtonGroupForceOpen = meta.story({
   render: WithRadioButtonGroupTemplate,
   argTypes: basicArgTypes,
   args: {
@@ -666,9 +687,9 @@ export const WithRadioButtonGroupForceOpen: StoryObj = {
     checkedInput: true,
     disabledInput: true,
   },
-};
+});
 
-export const WithRadioButtonGroupAllowEmpty: StoryObj = {
+export const WithRadioButtonGroupAllowEmpty = meta.story({
   render: WithRadioButtonGroupTemplate,
   argTypes: basicArgTypes,
   args: {
@@ -677,9 +698,9 @@ export const WithRadioButtonGroupAllowEmpty: StoryObj = {
     checkedInput: true,
     disabledInput: true,
   },
-};
+});
 
-export const WithCheckboxGroupMilk: StoryObj = {
+export const WithCheckboxGroupMilk = meta.story({
   render: WithCheckboxGroupTemplate,
   argTypes: basicArgTypes,
   args: {
@@ -688,9 +709,9 @@ export const WithCheckboxGroupMilk: StoryObj = {
     checkedInput: true,
     disabledInput: true,
   },
-};
+});
 
-export const WithRadioButtonGroupMilk: StoryObj = {
+export const WithRadioButtonGroupMilk = meta.story({
   render: WithRadioButtonGroupTemplate,
   argTypes: basicArgTypes,
   args: {
@@ -699,9 +720,9 @@ export const WithRadioButtonGroupMilk: StoryObj = {
     checkedInput: true,
     disabledInput: true,
   },
-};
+});
 
-export const WithCheckboxBorderless: StoryObj = {
+export const WithCheckboxBorderless = meta.story({
   render: WithCheckboxGroupTemplate,
   argTypes: basicArgTypes,
   args: {
@@ -710,9 +731,9 @@ export const WithCheckboxBorderless: StoryObj = {
     disabledInput: true,
     borderless: true,
   },
-};
+});
 
-export const WithRadioButtonBorderless: StoryObj = {
+export const WithRadioButtonBorderless = meta.story({
   render: WithRadioButtonGroupTemplate,
   argTypes: basicArgTypes,
   args: {
@@ -721,9 +742,9 @@ export const WithRadioButtonBorderless: StoryObj = {
     disabledInput: true,
     borderless: true,
   },
-};
+});
 
-export const WithCheckboxGroupMilkBorderless: StoryObj = {
+export const WithCheckboxGroupMilkBorderless = meta.story({
   render: WithCheckboxGroupTemplate,
   argTypes: basicArgTypes,
   args: {
@@ -733,9 +754,9 @@ export const WithCheckboxGroupMilkBorderless: StoryObj = {
     disabledInput: true,
     borderless: true,
   },
-};
+});
 
-export const WithRadioButtonGroupMilkBorderless: StoryObj = {
+export const WithRadioButtonGroupMilkBorderless = meta.story({
   render: WithRadioButtonGroupTemplate,
   argTypes: basicArgTypes,
   args: {
@@ -745,9 +766,9 @@ export const WithRadioButtonGroupMilkBorderless: StoryObj = {
     disabledInput: true,
     borderless: true,
   },
-};
+});
 
-export const WithCheckboxesErrorMessage: StoryObj = {
+export const WithCheckboxesErrorMessage = meta.story({
   render: WithCheckboxesErrorMessageTemplate,
   argTypes: basicArgTypes,
   args: {
@@ -755,9 +776,9 @@ export const WithCheckboxesErrorMessage: StoryObj = {
     'force-open': true,
     disabledInput: true,
   },
-};
+});
 
-export const WithRadiosErrorMessage: StoryObj = {
+export const WithRadiosErrorMessage = meta.story({
   render: WithRadiosErrorMessageTemplate,
   argTypes: basicArgTypes,
   args: {
@@ -765,54 +786,34 @@ export const WithRadiosErrorMessage: StoryObj = {
     'force-open': true,
     disabledInput: true,
   },
-};
+});
 
-export const TicketsOptionsExample: StoryObj = {
+export const TicketsOptionsExample = meta.story({
   render: TicketsOptionsExampleTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs, checkedInput: true },
-};
+});
 
-export const NestedRadios: StoryObj = {
+export const NestedRadios = meta.story({
   render: NestedRadioTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs, checkedInput: true },
-};
+});
 
-export const NestedCheckboxes: StoryObj = {
+export const NestedCheckboxes = meta.story({
   render: NestedCheckboxTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs, checkedInput: true },
-};
+});
 
-export const NestedRadiosSizeS: StoryObj = {
+export const NestedRadiosSizeS = meta.story({
   render: NestedRadioTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs, checkedInput: true, size: size.options![1] },
-};
+});
 
-export const NestedCheckboxesSizeS: StoryObj = {
+export const NestedCheckboxesSizeS = meta.story({
   render: NestedCheckboxTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs, checkedInput: true, size: size.options![1] },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: [
-        SbbSelectionExpansionPanelElement.events.open,
-        SbbSelectionExpansionPanelElement.events.close,
-        SbbSelectionExpansionPanelElement.events.beforeopen,
-        SbbSelectionExpansionPanelElement.events.beforeclose,
-      ],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Selection Expansion Panel',
-};
-
-export default meta;
+});

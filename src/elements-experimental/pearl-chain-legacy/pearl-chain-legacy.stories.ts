@@ -1,8 +1,9 @@
-import type { Args, ArgTypes, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 
 import {
@@ -17,6 +18,18 @@ import {
 import readme from './readme.md?raw';
 
 import '../pearl-chain-legacy.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [(story) => html`<div style="max-width: 80%;">${story()}</div>`],
+  parameters: {
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'experimental/Pearl Chain Legacy',
+});
 
 const disableAnimation: InputType = {
   control: {
@@ -48,43 +61,43 @@ const Template = ({ legs, now, ...args }: Args): TemplateResult => {
   ></sbb-pearl-chain-legacy>`;
 };
 
-export const NoStops: StoryObj = {
+export const NoStops = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     legs: [futureLeg],
   },
-};
+});
 
-export const ManyStops: StoryObj = {
+export const ManyStops = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     legs: [futureLeg, longFutureLeg, futureLeg, futureLeg],
   },
-};
+});
 
-export const Cancelled: StoryObj = {
+export const Cancelled = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     legs: [cancelledLeg],
   },
-};
+});
 
-export const CancelledManyStops: StoryObj = {
+export const CancelledManyStops = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     legs: [futureLeg, cancelledLeg, futureLeg, cancelledLeg],
   },
-};
+});
 
-export const withPosition: StoryObj = {
+export const withPosition = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -92,9 +105,9 @@ export const withPosition: StoryObj = {
     legs: [progressLeg],
     now: new Date('2022-12-05T12:11:00').valueOf(),
   },
-};
+});
 
-export const Past: StoryObj = {
+export const Past = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -102,9 +115,9 @@ export const Past: StoryObj = {
     legs: [pastLeg, pastLeg],
     now: new Date('2023-11-01T12:11:00').valueOf(),
   },
-};
+});
 
-export const DepartureStopSkipped: StoryObj = {
+export const DepartureStopSkipped = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -112,9 +125,9 @@ export const DepartureStopSkipped: StoryObj = {
     legs: [pastLeg, progressLeg, longFutureLeg, redirectedOnDepartureLeg, futureLeg],
     now: new Date('2022-12-05T12:11:00').valueOf(),
   },
-};
+});
 
-export const ArrivalStopSkipped: StoryObj = {
+export const ArrivalStopSkipped = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -122,9 +135,9 @@ export const ArrivalStopSkipped: StoryObj = {
     legs: [pastLeg, progressLeg, longFutureLeg, redirectedOnArrivalLeg, futureLeg],
     now: new Date('2022-12-05T12:11:00').valueOf(),
   },
-};
+});
 
-export const FirstStopSkipped: StoryObj = {
+export const FirstStopSkipped = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -132,9 +145,9 @@ export const FirstStopSkipped: StoryObj = {
     legs: [redirectedOnDepartureLeg, futureLeg, longFutureLeg],
     now: new Date('2022-12-05T12:11:00').valueOf(),
   },
-};
+});
 
-export const LastStopSkipped: StoryObj = {
+export const LastStopSkipped = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -142,9 +155,9 @@ export const LastStopSkipped: StoryObj = {
     legs: [futureLeg, longFutureLeg, redirectedOnArrivalLeg],
     now: new Date('2022-12-05T12:11:00').valueOf(),
   },
-};
+});
 
-export const Mixed: StoryObj = {
+export const Mixed = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -152,16 +165,4 @@ export const Mixed: StoryObj = {
     legs: [pastLeg, progressLeg, longFutureLeg, cancelledLeg, futureLeg],
     now: new Date('2022-12-05T12:11:00').valueOf(),
   },
-};
-
-const meta: Meta = {
-  decorators: [(story) => html`<div style="max-width: 80%;">${story()}</div>`],
-  parameters: {
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'experimental/Pearl Chain Legacy',
-};
-
-export default meta;
+});

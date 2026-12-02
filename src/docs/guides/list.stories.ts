@@ -1,8 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 
 import '../../elements/title.ts';
+
+import preview from '../config/preview.ts';
+
+const meta = preview.meta<Args>({
+  tags: ['!autodocs'],
+  title: 'guides/Theming - List Stories',
+});
 
 const ListContent = (): TemplateResult => html`
   <li>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor</li>
@@ -136,37 +143,30 @@ const DescriptionListTemplate = (): TemplateResult => html`
   </dl>
 `;
 
-export const UnorderedList: StoryObj = {
+export const UnorderedList = meta.story({
   render: UnorderedListTemplate,
-};
+});
 
-export const OrderedList: StoryObj = {
+export const OrderedList = meta.story({
   render: OrderedListTemplate,
-};
+});
 
-export const StepList: StoryObj = {
+export const StepList = meta.story({
   render: StepListTemplate,
-};
+});
 
-export const IconList: StoryObj = {
+export const IconList = meta.story({
   render: IconListTemplate,
-};
+});
 
-export const IconListCustomIcon: StoryObj = {
+export const IconListCustomIcon = meta.story({
   render: IconListCustomIconTemplate,
-};
+});
 
-export const IconListCustomColor: StoryObj = {
+export const IconListCustomColor = meta.story({
   render: IconListCustomColorTemplate,
-};
+});
 
-export const DescriptionList: StoryObj = {
+export const DescriptionList = meta.story({
   render: DescriptionListTemplate,
-};
-
-const meta: Meta = {
-  tags: ['!autodocs'],
-  title: 'guides/Theming - List Stories',
-};
-
-export default meta;
+});

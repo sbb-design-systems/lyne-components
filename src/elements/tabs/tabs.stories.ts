@@ -1,8 +1,9 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import { html, nothing, type TemplateResult } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import {
   type SbbTabChangeEvent,
@@ -17,6 +18,21 @@ import '../card.ts';
 import '../link.ts';
 import '../title.ts';
 import '../tabs.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: [SbbTabGroupElement.events.tabchange, SbbTabElement.events.active],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Tabs',
+});
 
 const changeEventHandler = (event: SbbTabChangeEvent): void => {
   const evDetail = event;
@@ -244,59 +260,59 @@ const basicArgs: Args = {
   size: undefined,
 };
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: DefaultTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs },
-};
+});
 
-export const NumbersAndIconsSizeXL: StoryObj = {
+export const NumbersAndIconsSizeXL = meta.story({
   render: IconsAndNumbersTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs, amount: 16, 'icon-name': iconName.options![0], size: size.options![2] },
-};
+});
 
-export const SizeM: StoryObj = {
+export const SizeM = meta.story({
   render: DefaultTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs, size: size.options![1] },
-};
+});
 
-export const SizeS: StoryObj = {
+export const SizeS = meta.story({
   render: DefaultTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs, size: size.options![0] },
-};
+});
 
-export const NestedTabGroups: StoryObj = {
+export const NestedTabGroups = meta.story({
   render: NestedTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs, amount: 16, 'icon-name': iconName.options![1] },
-};
+});
 
-export const TintedBackground: StoryObj = {
+export const TintedBackground = meta.story({
   render: IconsAndNumbersTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs, amount: 16, 'icon-name': iconName.options![0] },
   parameters: {
     backgroundColor: () => 'var(--sbb-background-color-3)',
   },
-};
+});
 
-export const ContentOnActiveEvent: StoryObj = {
+export const ContentOnActiveEvent = meta.story({
   render: DynamicTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs },
-};
+});
 
-export const FixedHeight: StoryObj = {
+export const FixedHeight = meta.story({
   render: FixedHeightTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs },
   parameters: {
     backgroundColor: () => 'var(--sbb-background-color-3)',
   },
-};
+});
 
 // sbb-tab-label
 
@@ -370,25 +386,25 @@ const labelArgs: Args = {
   disabled: false,
 };
 
-export const TabLabelDefault: StoryObj = {
+export const TabLabelDefault = meta.story({
   render: Template,
   argTypes: labelArgTypes,
   args: { ...labelArgs },
-};
+});
 
-export const TabLabelActive: StoryObj = {
+export const TabLabelActive = meta.story({
   render: Template,
   argTypes: labelArgTypes,
   args: { ...labelArgs, active: true },
-};
+});
 
-export const TabLabelDisabled: StoryObj = {
+export const TabLabelDisabled = meta.story({
   render: Template,
   argTypes: labelArgTypes,
   args: { ...labelArgs, disabled: true },
-};
+});
 
-export const TabLabelSlottedIcon: StoryObj = {
+export const TabLabelSlottedIcon = meta.story({
   render: Template,
   argTypes: labelArgTypes,
   args: {
@@ -396,13 +412,13 @@ export const TabLabelSlottedIcon: StoryObj = {
     'icon-name': undefined,
     iconSlot: 'train-small',
   },
-};
+});
 
-export const TabLabelSlottedAmount: StoryObj = {
+export const TabLabelSlottedAmount = meta.story({
   render: Template,
   argTypes: labelArgTypes,
   args: { ...labelArgs, amount: undefined, amountSlot: 123 },
-};
+});
 
 // sbb-tab-nav-bar
 
@@ -471,32 +487,17 @@ const withAmountTemplate = (args: Args): TemplateResult => html`
   <div>Content</div>
 `;
 
-export const TabNavBarDefault: StoryObj = {
+export const TabNavBarDefault = meta.story({
   render: TabNavBarTemplate,
   argTypes: defaultArgTypes,
-};
+});
 
-export const TabNavBarWithIcon: StoryObj = {
+export const TabNavBarWithIcon = meta.story({
   render: withIconTemplate,
   argTypes: defaultArgTypes,
-};
+});
 
-export const TabNavBarWithAmount: StoryObj = {
+export const TabNavBarWithAmount = meta.story({
   render: withAmountTemplate,
   argTypes: defaultArgTypes,
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: [SbbTabGroupElement.events.tabchange, SbbTabElement.events.active],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Tabs',
-};
-
-export default meta;
+});

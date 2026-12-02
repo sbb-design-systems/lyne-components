@@ -1,8 +1,9 @@
-import type { Args, ArgTypes, Meta, StoryContext, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, StoryContext } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 
 import type { SbbLinkListElement } from './link-list.component.ts';
@@ -10,6 +11,21 @@ import readme from './readme.md?raw';
 
 import '../link.ts';
 import '../link-list.ts';
+
+const meta = preview.meta<Args>({
+  parameters: {
+    backgroundColor: (context: StoryContext) =>
+      context.args.negative
+        ? 'var(--sbb-background-color-2-negative)'
+        : 'var(--sbb-background-color-2)',
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Link List',
+});
 
 const links = ['Refunds', 'Lost property office', 'Complaints', 'Praise', 'Report property damage'];
 
@@ -104,86 +120,71 @@ const defaultArgs: Args = {
   'title-content': 'Help & Contact',
 };
 
-export const LinkListDefault: StoryObj = {
+export const LinkListDefault = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
   },
-};
+});
 
-export const LinkListXS: StoryObj = {
+export const LinkListXS = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     size: size.options![0],
   },
-};
-export const LinkListS: StoryObj = {
+});
+export const LinkListS = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     size: size.options![1],
   },
-};
+});
 
-export const LinkListM: StoryObj = {
+export const LinkListM = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     size: size.options![2],
   },
-};
+});
 
-export const LinkListNoTitle: StoryObj = {
+export const LinkListNoTitle = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     'title-content': undefined,
   },
-};
+});
 
-export const LinkListNegative: StoryObj = {
+export const LinkListNegative = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     negative: true,
   },
-};
+});
 
-export const LinkListHorizontalFrom: StoryObj = {
+export const LinkListHorizontalFrom = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     'horizontal-from': 'large',
   },
-};
+});
 
-export const LinkListWithSlottedTitle: StoryObj = {
+export const LinkListWithSlottedTitle = meta.story({
   render: TemplateSlottedTitle,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
   },
-};
-
-const meta: Meta = {
-  parameters: {
-    backgroundColor: (context: StoryContext) =>
-      context.args.negative
-        ? 'var(--sbb-background-color-2-negative)'
-        : 'var(--sbb-background-color-2)',
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Link List',
-};
-
-export default meta;
+});

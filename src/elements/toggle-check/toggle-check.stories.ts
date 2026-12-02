@@ -1,9 +1,10 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 
 import readme from './readme.md?raw';
@@ -14,6 +15,21 @@ import '../button.ts';
 import '../card.ts';
 import '../icon.ts';
 import '../title.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: ['change', 'input'],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Toggle Check',
+});
 
 const longLabel = `For this example we need a very long label, like lorem ipsum dolor sit amet, consectetur adipiscing elit.
   Cras nec dolor eget leo porttitor ultrices. Mauris sed erat nec justo posuere elementum.
@@ -166,87 +182,87 @@ const TemplateWithForm = (args: Args): TemplateResult => html`
   </form>
 `;
 
-export const SbbToggleCheckDefault: StoryObj = {
+export const SbbToggleCheckDefault = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
   },
-};
+});
 
-export const SbbToggleCheckDefaultSizeXS: StoryObj = {
+export const SbbToggleCheckDefaultSizeXS = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     size: size.options![0],
   },
-};
+});
 
-export const SbbToggleCheckDefaultSizeS: StoryObj = {
+export const SbbToggleCheckDefaultSizeS = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     size: size.options![1],
   },
-};
+});
 
-export const SbbToggleCheckDefaultSizeM: StoryObj = {
+export const SbbToggleCheckDefaultSizeM = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     size: size.options![2],
   },
-};
+});
 
-export const SbbToggleCheckDefaultChecked: StoryObj = {
+export const SbbToggleCheckDefaultChecked = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     checked: true,
   },
-};
+});
 
-export const SbbToggleCheckDefaultLongLabel: StoryObj = {
+export const SbbToggleCheckDefaultLongLabel = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     label: longLabel,
   },
-};
+});
 
-export const SbbToggleCheckLabelBefore: StoryObj = {
+export const SbbToggleCheckLabelBefore = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     'label-position': 'before',
   },
-};
+});
 
-export const SbbToggleCheckWithoutLabel: StoryObj = {
+export const SbbToggleCheckWithoutLabel = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     label: undefined,
   },
-};
+});
 
-export const SbbToggleCheckDisabled: StoryObj = {
+export const SbbToggleCheckDisabled = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     disabled: true,
   },
-};
+});
 
-export const SbbToggleCheckDisabledChecked: StoryObj = {
+export const SbbToggleCheckDisabledChecked = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -254,9 +270,9 @@ export const SbbToggleCheckDisabledChecked: StoryObj = {
     disabled: true,
     checked: true,
   },
-};
+});
 
-export const SbbToggleCheckCustomIcon: StoryObj = {
+export const SbbToggleCheckCustomIcon = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -264,9 +280,9 @@ export const SbbToggleCheckCustomIcon: StoryObj = {
     checked: true,
     'icon-name': 'face-smiling-small',
   },
-};
+});
 
-export const SbbToggleCheckCustomIconSlotted: StoryObj = {
+export const SbbToggleCheckCustomIconSlotted = meta.story({
   render: CustomIconTemplate,
   argTypes: defaultArgTypes,
   args: {
@@ -274,9 +290,9 @@ export const SbbToggleCheckCustomIconSlotted: StoryObj = {
     checked: true,
     iconName: undefined,
   },
-};
+});
 
-export const SbbToggleCheckBlockVariant: StoryObj = {
+export const SbbToggleCheckBlockVariant = meta.story({
   render: BlockVariantTemplate,
   argTypes: defaultArgTypes,
   args: {
@@ -284,25 +300,10 @@ export const SbbToggleCheckBlockVariant: StoryObj = {
     'label-position': 'before',
     label: undefined,
   },
-};
+});
 
-export const withForm: StoryObj = {
+export const withForm = meta.story({
   render: TemplateWithForm,
   argTypes: defaultArgTypes,
   args: defaultArgs,
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: ['change', 'input'],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Toggle Check',
-};
-
-export default meta;
+});

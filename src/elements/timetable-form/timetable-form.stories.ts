@@ -1,5 +1,7 @@
-import type { Args, ArgTypes, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes } from '@storybook/web-components-vite';
 import { html, nothing, type TemplateResult } from 'lit';
+
+import preview from '../../docs/config/preview.ts';
 
 import readme from './readme.md?raw';
 import '../button.ts';
@@ -13,6 +15,19 @@ import '../time-input.ts';
 import '../toggle.ts';
 
 import '../timetable-form.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [(story) => html`<div style="padding: .25rem">${story()}</div>`],
+  parameters: {
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+    layout: 'fullscreen',
+  },
+  title: 'elements/Timetable Form',
+});
 
 const defaultArgTypes: ArgTypes = {};
 
@@ -112,33 +127,20 @@ const ExpandedDatepickerTemplate = (args: Args): TemplateResult => html`
   </form>
 `;
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const ExpandedDatepicker: StoryObj = {
+export const ExpandedDatepicker = meta.story({
   render: ExpandedDatepickerTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const WithVia: StoryObj = {
+export const WithVia = meta.story({
   render: WithViaTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
-
-const meta: Meta = {
-  decorators: [(story) => html`<div style="padding: .25rem">${story()}</div>`],
-  parameters: {
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-    layout: 'fullscreen',
-  },
-  title: 'elements/Timetable Form',
-};
-
-export default meta;
+});

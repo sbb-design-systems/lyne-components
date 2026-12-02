@@ -1,10 +1,11 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html, nothing } from 'lit';
 import { type StyleInfo, styleMap } from 'lit/directives/style-map.js';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import type { SbbCheckboxElement } from '../checkbox.ts';
 
@@ -17,6 +18,21 @@ import '../checkbox-panel.ts';
 import '../form-field.ts';
 import '../icon.ts';
 import '../card.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: ['change', 'input'],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Checkbox Group',
+});
 
 const longLabelText = `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer enim elit, ultricies in tincidunt
 quis, mattis eu quam. Nulla sit amet lorem fermentum, molestie nunc ut, hendrerit risus. Vestibulum rutrum elit et
@@ -335,125 +351,110 @@ const iconEnd: Args = {
   iconPlacement: iconPlacement.options![1],
 };
 
-export const horizontal: StoryObj = {
+export const horizontal = meta.story({
   render: DefaultTemplate,
   argTypes: checkboxArgTypes,
   args: { ...checkboxArgs },
-};
+});
 
-export const vertical: StoryObj = {
+export const vertical = meta.story({
   render: DefaultTemplate,
   argTypes: checkboxArgTypes,
   args: { ...checkboxArgsVertical },
-};
+});
 
-export const verticalToHorizontal: StoryObj = {
+export const verticalToHorizontal = meta.story({
   render: DefaultTemplate,
   argTypes: checkboxArgTypes,
   args: { ...checkboxArgsVertical, 'horizontal-from': 'large' },
-};
+});
 
-export const horizontalSizeXS: StoryObj = {
+export const horizontalSizeXS = meta.story({
   render: DefaultTemplate,
   argTypes: checkboxArgTypes,
   args: { ...checkboxArgs, size: 'xs' },
-};
+});
 
-export const horizontalSizeM: StoryObj = {
+export const horizontalSizeM = meta.story({
   render: DefaultTemplate,
   argTypes: checkboxArgTypes,
   args: { ...checkboxArgs, size: 'm' },
-};
+});
 
-export const horizontalDisabled: StoryObj = {
+export const horizontalDisabled = meta.story({
   render: DefaultTemplate,
   argTypes: checkboxArgTypes,
   args: { ...checkboxArgs, disabled: true, disabledSingle: true },
-};
+});
 
-export const verticalDisabled: StoryObj = {
+export const verticalDisabled = meta.story({
   render: DefaultTemplate,
   argTypes: checkboxArgTypes,
   args: { ...checkboxArgsVertical, disabled: true, disabledSingle: true },
-};
+});
 
-export const horizontalIconStart: StoryObj = {
+export const horizontalIconStart = meta.story({
   render: DefaultTemplate,
   argTypes: checkboxArgTypes,
   args: { ...checkboxArgs, ...iconStart },
-};
+});
 
-export const verticalIconStart: StoryObj = {
+export const verticalIconStart = meta.story({
   render: DefaultTemplate,
   argTypes: checkboxArgTypes,
   args: { ...checkboxArgsVertical, ...iconStart },
-};
+});
 
-export const horizontalIconEnd: StoryObj = {
+export const horizontalIconEnd = meta.story({
   render: DefaultTemplate,
   argTypes: checkboxArgTypes,
   args: { ...checkboxArgs, ...iconEnd },
-};
+});
 
-export const verticalIconEnd: StoryObj = {
+export const verticalIconEnd = meta.story({
   render: DefaultTemplate,
   argTypes: checkboxArgTypes,
   args: { ...checkboxArgsVertical, ...iconEnd },
-};
+});
 
-export const verticalIconEndLongLabel: StoryObj = {
+export const verticalIconEndLongLabel = meta.story({
   render: DefaultTemplate,
   argTypes: checkboxArgTypes,
   args: { ...checkboxArgsVertical, ...iconEnd, label: longLabelText },
-};
+});
 
-export const horizontalWithError: StoryObj = {
+export const horizontalWithError = meta.story({
   render: ErrorMessageTemplate,
   argTypes: checkboxArgTypes,
   args: { ...checkboxArgs, required: true },
-};
+});
 
-export const verticalWithError: StoryObj = {
+export const verticalWithError = meta.story({
   render: ErrorMessageTemplate,
   argTypes: checkboxArgTypes,
   args: { ...checkboxArgsVertical, required: true },
-};
+});
 
-export const indeterminateGroup: StoryObj = {
+export const indeterminateGroup = meta.story({
   render: IndeterminateGroupTemplate,
   argTypes: { ...checkboxArgTypes },
   args: { ...checkboxArgsVertical, checked: undefined },
-};
+});
 
-export const horizontalPanel: StoryObj = {
+export const horizontalPanel = meta.story({
   render: PanelTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs },
-};
+});
 
-export const verticalPanel: StoryObj = {
+export const verticalPanel = meta.story({
   render: PanelTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs, orientation: orientation.options![1] },
-};
+});
 
-export const verticalToHorizontalPanel: StoryObj = {
+export const verticalToHorizontalPanel = meta.story({
   render: PanelTemplate,
   argTypes: checkboxArgTypes,
   args: { ...basicArgs, orientation: orientation.options![1], 'horizontal-from': 'large' },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: ['change', 'input'],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Checkbox Group',
-};
-
-export default meta;
+});

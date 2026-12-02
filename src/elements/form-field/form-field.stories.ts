@@ -1,8 +1,9 @@
-import type { Args, ArgTypes, Meta, StoryContext, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, StoryContext } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html, nothing } from 'lit';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import type { SbbErrorElement, SbbFormFieldElement } from '../form-field.ts';
 
@@ -16,6 +17,21 @@ import '../form-field.ts';
 import '../link.ts';
 import '../popover.ts';
 import '../title.ts';
+
+const meta = preview.meta<Args>({
+  parameters: {
+    backgroundColor: (context: StoryContext) =>
+      context.args.negative
+        ? 'var(--sbb-background-color-1-negative)'
+        : 'var(--sbb-background-color-1)',
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Form Field',
+});
 
 const formField = (
   {
@@ -452,13 +468,13 @@ const basicArgs: Args = {
   width: width.options![0],
 };
 
-export const Input: StoryObj = {
+export const Input = meta.story({
   render: TemplateInput,
   argTypes: basicArgTypes,
   args: { ...basicArgs, value: 'Input text' },
-};
+});
 
-export const InputSizeS: StoryObj = {
+export const InputSizeS = meta.story({
   render: TemplateInput,
   argTypes: basicArgTypes,
   args: {
@@ -466,9 +482,9 @@ export const InputSizeS: StoryObj = {
     value: 'Input text',
     size: size.options![0],
   },
-};
+});
 
-export const InputSizeL: StoryObj = {
+export const InputSizeL = meta.story({
   render: TemplateInput,
   argTypes: basicArgTypes,
   args: {
@@ -476,69 +492,69 @@ export const InputSizeL: StoryObj = {
     value: 'Input text',
     size: size.options![2],
   },
-};
+});
 
-export const InputNoLabel: StoryObj = {
+export const InputNoLabel = meta.story({
   render: TemplateInput,
   argTypes: basicArgTypes,
   args: { ...basicArgs, label: undefined },
-};
+});
 
-export const InputWithoutBorder: StoryObj = {
+export const InputWithoutBorder = meta.story({
   render: TemplateInput,
   argTypes: basicArgTypes,
   args: { ...basicArgs, borderless: true },
-};
+});
 
-export const InputReadonly: StoryObj = {
+export const InputReadonly = meta.story({
   render: TemplateInput,
   argTypes: basicArgTypes,
   args: { ...basicArgs, readonly: true },
-};
+});
 
-export const InputOptionalAndIcons: StoryObj = {
+export const InputOptionalAndIcons = meta.story({
   render: TemplateInputWithIcons,
   argTypes: basicArgTypes,
   args: { ...basicArgs, optional: true },
-};
+});
 
-export const InputAndIconsNegative: StoryObj = {
+export const InputAndIconsNegative = meta.story({
   render: TemplateInputWithIcons,
   argTypes: basicArgTypes,
   args: { ...basicArgs, negative: true },
-};
+});
 
-export const InputAndIconsDisabled: StoryObj = {
+export const InputAndIconsDisabled = meta.story({
   render: TemplateInputWithIcons,
   argTypes: basicArgTypes,
   args: { ...basicArgs, disabled: true },
-};
+});
 
-export const InputWithClearButton: StoryObj = {
+export const InputWithClearButton = meta.story({
   render: TemplateInputWithClearButton,
   argTypes: basicArgTypes,
   args: { ...basicArgs },
-};
+});
 
-export const InputWithTextCounter: StoryObj = {
+export const InputWithTextCounter = meta.story({
   render: TemplateInputWithTextCounter,
   argTypes: basicArgTypes,
   args: { ...basicArgs, maxlength: 25 },
-};
+});
 
-export const InputWithHint: StoryObj = {
+export const InputWithHint = meta.story({
   render: TemplateInputWithHint,
   argTypes: { ...basicArgTypes, hintText },
   args: { ...basicArgs, hintText: 'This is a hint.' },
-};
+});
 
-export const InputFloatingLabel: StoryObj = {
+export const InputFloatingLabel = meta.story({
   render: TemplateInput,
   argTypes: basicArgTypes,
   args: { ...basicArgs, 'floating-label': true, value: undefined },
-};
+});
 
-export const InputFloatingLongLabel: StoryObj = {
+export const InputFloatingLongLabel = meta.story({
   render: TemplateInput,
   argTypes: basicArgTypes,
   args: {
@@ -547,9 +563,9 @@ export const InputFloatingLongLabel: StoryObj = {
     value: undefined,
     label: 'This is a very long label which receives ellipsis',
   },
-};
+});
 
-export const InputFloatingWithIcons: StoryObj = {
+export const InputFloatingWithIcons = meta.story({
   render: TemplateInputWithIcons,
   argTypes: basicArgTypes,
   args: {
@@ -557,57 +573,57 @@ export const InputFloatingWithIcons: StoryObj = {
     'floating-label': true,
     value: undefined,
   },
-};
+});
 
-export const InputCollapsedWidth: StoryObj = {
+export const InputCollapsedWidth = meta.story({
   render: TemplateInput,
   argTypes: basicArgTypes,
   args: { ...basicArgs, width: width.options![1] },
-};
+});
 
-export const Select: StoryObj = {
+export const Select = meta.story({
   render: TemplateSelect,
   argTypes: basicArgTypes,
   args: { ...basicArgs },
-};
+});
 
-export const SelectNegative: StoryObj = {
+export const SelectNegative = meta.story({
   render: TemplateSelect,
   argTypes: basicArgTypes,
   args: { ...basicArgs, negative: true },
-};
+});
 
-export const SelectFloatingLabel: StoryObj = {
+export const SelectFloatingLabel = meta.story({
   render: TemplateSelectWithErrorSpace,
   argTypes: basicArgTypes,
   args: { ...basicArgs, 'floating-label': true, value: undefined },
-};
+});
 
-export const Textarea: StoryObj = {
+export const Textarea = meta.story({
   render: TemplateTextarea,
   argTypes: basicArgTypes,
   args: { ...basicArgs },
-};
+});
 
-export const TextareaWithoutBorder: StoryObj = {
+export const TextareaWithoutBorder = meta.story({
   render: TemplateTextarea,
   argTypes: basicArgTypes,
   args: { ...basicArgs, borderless: true },
-};
+});
 
-export const TextareaOptionalAndIcon: StoryObj = {
+export const TextareaOptionalAndIcon = meta.story({
   render: TemplateTextareaWithIcon,
   argTypes: basicArgTypes,
   args: { ...basicArgs, optional: true },
-};
+});
 
-export const TextareaFloatingLabel: StoryObj = {
+export const TextareaFloatingLabel = meta.story({
   render: TemplateTextarea,
   argTypes: basicArgTypes,
   args: { ...basicArgs, 'floating-label': true, value: undefined },
-};
+});
 
-export const TextareaFloatingLongLabel: StoryObj = {
+export const TextareaFloatingLongLabel = meta.story({
   render: TemplateTextarea,
   argTypes: basicArgTypes,
   args: {
@@ -616,27 +632,27 @@ export const TextareaFloatingLongLabel: StoryObj = {
     value: undefined,
     label: 'This is a very long label which receives ellipsis',
   },
-};
+});
 
-export const TextareaNegative: StoryObj = {
+export const TextareaNegative = meta.story({
   render: TemplateTextarea,
   argTypes: basicArgTypes,
   args: { ...basicArgs, negative: true },
-};
+});
 
-export const TextareaWithTextCounter: StoryObj = {
+export const TextareaWithTextCounter = meta.story({
   render: TemplateTextareaWithTextCounter,
   argTypes: basicArgTypes,
   args: { ...basicArgs, maxlength: 200 },
-};
+});
 
-export const TextareaWithHint: StoryObj = {
+export const TextareaWithHint = meta.story({
   render: TemplateTextareaWithHint,
   argTypes: { ...basicArgTypes, hintText },
   args: { ...basicArgs, hintText: 'This is a hint.' },
-};
+});
 
-export const ErrorReservedSpace: StoryObj = {
+export const ErrorReservedSpace = meta.story({
   render: TemplateInputWithErrorSpace,
   argTypes: basicArgTypes,
   args: {
@@ -646,19 +662,19 @@ export const ErrorReservedSpace: StoryObj = {
     label: 'This label name is so long that it needs ellipsis to fit.',
     value: 'This input value is so long that it needs ellipsis to fit.',
   },
-};
+});
 
-export const RequiredHighlight: StoryObj = {
+export const RequiredHighlight = meta.story({
   render: TemplateInput,
   argTypes: basicArgTypes,
   args: { ...basicArgs, hostClass: 'sbb-form-field-required-highlight', value: undefined },
-};
+});
 
-export const InputWithoutFormField: StoryObj = {
+export const InputWithoutFormField = meta.story({
   render: TemplateAutocompleteNoForm,
   argTypes: { disabled, readonly },
   args: { disabled: false, readonly: false },
-};
+});
 
 // sbb-error
 
@@ -696,23 +712,8 @@ const defaultArgs: Args = {
   negative: false,
 };
 
-export const Error: StoryObj = {
+export const Error = meta.story({
   render: TemplateError,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
-
-const meta: Meta = {
-  parameters: {
-    backgroundColor: (context: StoryContext) =>
-      context.args.negative
-        ? 'var(--sbb-background-color-1-negative)'
-        : 'var(--sbb-background-color-1)',
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Form Field',
-};
-
-export default meta;
+});

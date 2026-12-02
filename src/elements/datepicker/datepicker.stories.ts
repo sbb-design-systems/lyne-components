@@ -1,15 +1,9 @@
-import type {
-  Args,
-  ArgTypes,
-  Decorator,
-  Meta,
-  StoryContext,
-  StoryObj,
-} from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator, StoryContext } from '@storybook/web-components-vite';
 import { html, nothing, type TemplateResult } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import { defaultDateAdapter } from '../core.ts';
 import type { SbbDateInputElement } from '../date-input.ts';
@@ -20,6 +14,24 @@ import readme from './readme.md?raw';
 import '../datepicker.ts';
 import '../date-input.ts';
 import '../form-field.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    backgroundColor: (context: StoryContext) =>
+      context.args.negative
+        ? 'var(--sbb-background-color-1-negative)'
+        : 'var(--sbb-background-color-1)',
+    docs: {
+      // Setting the iFrame height ensures that the story has enough space when used in the docs section.
+      story: { inline: false, iframeHeight: '600px' },
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Datepicker',
+});
 
 const value: InputType = {
   control: {
@@ -273,49 +285,49 @@ const TemplateFormField = ({
   `;
 };
 
-export const InFormField: StoryObj = {
+export const InFormField = meta.story({
   render: TemplateFormField,
   argTypes: { ...formFieldBasicArgsTypes },
   args: { ...formFieldBasicArgs },
-};
+});
 
-export const InFormFieldDisabled: StoryObj = {
+export const InFormFieldDisabled = meta.story({
   render: TemplateFormField,
   argTypes: { ...formFieldBasicArgsTypes },
   args: { ...formFieldBasicArgs, disabled: true },
-};
+});
 
-export const InFormFieldReadonly: StoryObj = {
+export const InFormFieldReadonly = meta.story({
   render: TemplateFormField,
   argTypes: { ...formFieldBasicArgsTypes },
   args: { ...formFieldBasicArgs, readonly: true },
-};
+});
 
-export const InFormFieldNegative: StoryObj = {
+export const InFormFieldNegative = meta.story({
   render: TemplateFormField,
   argTypes: { ...formFieldBasicArgsTypes },
   args: { ...formFieldBasicArgs, negative: true },
-};
+});
 
-export const InFormFieldDisabledNegative: StoryObj = {
+export const InFormFieldDisabledNegative = meta.story({
   render: TemplateFormField,
   argTypes: { ...formFieldBasicArgsTypes },
   args: { ...formFieldBasicArgs, disabled: true, negative: true },
-};
+});
 
-export const InFormFieldReadonlyNegative: StoryObj = {
+export const InFormFieldReadonlyNegative = meta.story({
   render: TemplateFormField,
   argTypes: { ...formFieldBasicArgsTypes },
   args: { ...formFieldBasicArgs, readonly: true, negative: true },
-};
+});
 
-export const InFormFieldWide: StoryObj = {
+export const InFormFieldWide = meta.story({
   render: TemplateFormField,
   argTypes: { ...formFieldBasicArgsTypes },
   args: { ...formFieldBasicArgs, wide: true },
-};
+});
 
-export const InFormFieldWithMinAndMax: StoryObj = {
+export const InFormFieldWithMinAndMax = meta.story({
   render: TemplateFormField,
   argTypes: { ...formFieldBasicArgsTypes },
   args: {
@@ -323,58 +335,40 @@ export const InFormFieldWithMinAndMax: StoryObj = {
     min: new Date(2023, 1, 8),
     max: new Date(2023, 1, 22),
   },
-};
+});
 
-export const InFormFieldWithDateFilter: StoryObj = {
+export const InFormFieldWithDateFilter = meta.story({
   render: TemplateFormField,
   argTypes: { ...formFieldBasicArgsTypes },
   args: { ...formFieldBasicArgs, dateFilter: dateFilter.options![1] },
-};
+});
 
-export const InFormFieldS: StoryObj = {
+export const InFormFieldS = meta.story({
   render: TemplateFormField,
   argTypes: { ...formFieldBasicArgsTypes },
   args: { ...formFieldBasicArgs, size: size.options![0] },
-};
+});
 
-export const InFormFieldM: StoryObj = {
+export const InFormFieldM = meta.story({
   render: TemplateFormField,
   argTypes: { ...formFieldBasicArgsTypes },
   args: { ...formFieldBasicArgs, size: size.options![1] },
-};
+});
 
-export const InFormFieldL: StoryObj = {
+export const InFormFieldL = meta.story({
   render: TemplateFormField,
   argTypes: { ...formFieldBasicArgsTypes },
   args: { ...formFieldBasicArgs, size: size.options![2] },
-};
+});
 
-export const InFormFieldBorderless: StoryObj = {
+export const InFormFieldBorderless = meta.story({
   render: TemplateFormField,
   argTypes: { ...formFieldBasicArgsTypes },
   args: { ...formFieldBasicArgs, borderless: true },
-};
+});
 
-export const WithoutFormField: StoryObj = {
+export const WithoutFormField = meta.story({
   render: Template,
   argTypes: { ...basicArgTypes },
   args: { ...basicArgs },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    backgroundColor: (context: StoryContext) =>
-      context.args.negative
-        ? 'var(--sbb-background-color-1-negative)'
-        : 'var(--sbb-background-color-1)',
-    docs: {
-      // Setting the iFrame height ensures that the story has enough space when used in the docs section.
-      story: { inline: false, iframeHeight: '600px' },
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Datepicker',
-};
-
-export default meta;
+});

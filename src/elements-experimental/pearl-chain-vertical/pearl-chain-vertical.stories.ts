@@ -1,7 +1,9 @@
-import type { Args, ArgTypes, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import type { InputType } from 'storybook/internal/types';
+
+import preview from '../../docs/config/preview.ts';
 
 import readme from './readme.md?raw';
 
@@ -9,6 +11,17 @@ import '@sbb-esta/lyne-elements/icon.js';
 import '@sbb-esta/lyne-elements/timetable-occupancy.js';
 import '../pearl-chain-vertical.ts';
 import '../pearl-chain-vertical-item.ts';
+
+const meta = preview.meta<Args>({
+  parameters: {
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'experimental/Pearl Chain Vertical',
+});
 
 const lineType: InputType = {
   options: ['dotted', 'standard', 'thin'],
@@ -489,22 +502,22 @@ const TimetableChange = (): TemplateResult => {
   `;
 };
 
-export const defaultPearlChainRightSlot: StoryObj = {
+export const defaultPearlChainRightSlot = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
   },
-};
-export const defaultPearlChainWithoutContent: StoryObj = {
+});
+export const defaultPearlChainWithoutContent = meta.story({
   render: TemplateWithoutContent,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
   },
-};
+});
 
-export const defaultPearlChainLeftSlot: StoryObj = {
+export const defaultPearlChainLeftSlot = meta.story({
   render: TemplateLeftSlot,
   argTypes: defaultArgTypes,
   args: {
@@ -513,8 +526,8 @@ export const defaultPearlChainLeftSlot: StoryObj = {
     bulletType: 'disruption',
     minHeight: 100,
   },
-};
-export const defaultPearlChainTwoDots: StoryObj = {
+});
+export const defaultPearlChainTwoDots = meta.story({
   render: TemplateTwoDots,
   argTypes: defaultArgTypes,
   args: {
@@ -522,23 +535,23 @@ export const defaultPearlChainTwoDots: StoryObj = {
     lineColor: 'disruption',
     bulletType: 'disruption',
   },
-};
-export const defaultPearlChainLeftSecondSlot: StoryObj = {
+});
+export const defaultPearlChainLeftSecondSlot = meta.story({
   render: TemplateLeftSecondSlot,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
   },
-};
-export const charcoalPearlChain: StoryObj = {
+});
+export const charcoalPearlChain = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     bulletType: 'thick',
   },
-};
-export const dottedPearlChain: StoryObj = {
+});
+export const dottedPearlChain = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -548,8 +561,8 @@ export const dottedPearlChain: StoryObj = {
     bulletType: 'disruption',
     bulletSize: 'start-end',
   },
-};
-export const thinPearlChain: StoryObj = {
+});
+export const thinPearlChain = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -559,16 +572,16 @@ export const thinPearlChain: StoryObj = {
     bulletType: 'disruption',
     bulletSize: 'stop',
   },
-};
-export const thickBulletPearlChain: StoryObj = {
+});
+export const thickBulletPearlChain = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     bulletSize: 'stop',
   },
-};
-export const thinBulletPearlChain: StoryObj = {
+});
+export const thinBulletPearlChain = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -576,8 +589,8 @@ export const thinBulletPearlChain: StoryObj = {
     bulletType: 'irrelevant',
     bulletSize: 'stop',
   },
-};
-export const crossedBulletPearlChain: StoryObj = {
+});
+export const crossedBulletPearlChain = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -586,45 +599,34 @@ export const crossedBulletPearlChain: StoryObj = {
     lineType: 'dotted',
     lineColor: 'disruption',
   },
-};
+});
 
-export const positionPearlChain: StoryObj = {
+export const positionPearlChain = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     position: 75,
   },
-};
+});
 
-export const connectionDetail: StoryObj = {
+export const connectionDetail = meta.story({
   render: connectionDetailTemplate,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
   },
-};
+});
 
-export const timetableConnection: StoryObj = {
+export const timetableConnection = meta.story({
   render: thirdLevelTemplate,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     minHeight: 89,
   },
-};
+});
 
-export const timetableChange: StoryObj = {
+export const timetableChange = meta.story({
   render: TimetableChange,
-};
-
-const meta: Meta = {
-  parameters: {
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'experimental/Pearl Chain Vertical',
-};
-
-export default meta;
+});

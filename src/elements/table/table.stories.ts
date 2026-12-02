@@ -1,10 +1,11 @@
-import type { Args, ArgTypes, Meta, StoryContext, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, StoryContext } from '@storybook/web-components-vite';
 import { html, type TemplateResult } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
 import { repeat } from 'lit/directives/repeat.js';
 import { styleMap } from 'lit/directives/style-map.js';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import type { SbbCheckboxElement } from '../checkbox.pure.ts';
 
 import readme from './readme.md?raw';
@@ -16,6 +17,21 @@ import '../checkbox.ts';
 /**
  * Table examples.
  */
+
+const meta = preview.meta<Args>({
+  parameters: {
+    backgroundColor: (context: StoryContext) =>
+      context.args.negative
+        ? 'var(--sbb-background-color-1-negative)'
+        : 'var(--sbb-background-color-1)',
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Table',
+});
 
 const negative: InputType = {
   control: {
@@ -324,77 +340,77 @@ const SelectableTemplate = (args: Args): TemplateResult => html`
   </table>
 `;
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const SizeS: StoryObj = {
+export const SizeS = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![1] },
-};
+});
 
-export const SizeXS: StoryObj = {
+export const SizeXS = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![0] },
-};
+});
 
-export const Striped: StoryObj = {
+export const Striped = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, striped: true },
-};
+});
 
-export const Negative: StoryObj = {
+export const Negative = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, negative: true },
-};
+});
 
-export const IronTheme: StoryObj = {
+export const IronTheme = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, 'color-theme': 'iron' },
-};
+});
 
-export const WithFilters: StoryObj = {
+export const WithFilters = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, 'inline-filters': true, size: size.options![1] },
-};
+});
 
-export const WithoutHeader: StoryObj = {
+export const WithoutHeader = meta.story({
   render: WithoutHeaderTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, 'inline-filters': true, size: size.options![1] },
-};
+});
 
-export const GroupWithNext: StoryObj = {
+export const GroupWithNext = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, groupWithNext: true },
-};
+});
 
-export const HeaderSubtitle: StoryObj = {
+export const HeaderSubtitle = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, withSubtitle: true },
-};
+});
 
-export const Hover: StoryObj = {
+export const Hover = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, striped: true, withRowHover: true },
-};
+});
 
-export const Selectable: StoryObj = {
+export const Selectable = meta.story({
   render: SelectableTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, striped: true, withRowHover: true },
-};
+});
 
 const sortingDirection: InputType = {
   control: { type: 'inline-radio' },
@@ -411,11 +427,11 @@ const sortingArgs: Args = {
   ...defaultArgs,
 };
 
-export const Sortable: StoryObj = {
+export const Sortable = meta.story({
   render: SortTemplate,
   argTypes: sortingArgTypes,
   args: { ...sortingArgs },
-};
+});
 
 /**
  * Table-wrapper examples.
@@ -574,35 +590,20 @@ const WithWrapperTemplate = (args: Args): TemplateResult => html`
   <p class="sbb-table-caption">Train lines 2024</p>
 `;
 
-export const TableWrapper: StoryObj = {
+export const TableWrapper = meta.story({
   render: WithWrapperTemplate,
   argTypes: withWrapperArgTypes,
   args: { ...withWrapperArgs },
-};
+});
 
-export const TableWrapperNegative: StoryObj = {
+export const TableWrapperNegative = meta.story({
   render: WithWrapperTemplate,
   argTypes: withWrapperArgTypes,
   args: { ...withWrapperArgs, negative: true },
-};
+});
 
-export const TableWrapperSticky: StoryObj = {
+export const TableWrapperSticky = meta.story({
   render: WithWrapperTemplate,
   argTypes: withWrapperArgTypes,
   args: { ...withWrapperArgs, sticky: true },
-};
-
-const meta: Meta = {
-  parameters: {
-    backgroundColor: (context: StoryContext) =>
-      context.args.negative
-        ? 'var(--sbb-background-color-1-negative)'
-        : 'var(--sbb-background-color-1)',
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Table',
-};
-
-export default meta;
+});

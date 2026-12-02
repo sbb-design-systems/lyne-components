@@ -1,10 +1,11 @@
-import type { Args, ArgTypes, Meta, StoryContext, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, StoryContext, Decorator } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html, nothing } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import { SbbExpansionPanelElement } from '../expansion-panel.ts';
 
@@ -12,6 +13,28 @@ import type { SbbAccordionElement } from './accordion.component.ts';
 import readme from './readme.md?raw';
 
 import '../accordion.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    backgroundColor: (context: StoryContext) =>
+      context.args.borderless ? 'var(--sbb-background-color-4)' : 'var(--sbb-background-color-1)',
+    actions: {
+      handles: [
+        SbbExpansionPanelElement.events.beforeopen,
+        SbbExpansionPanelElement.events.open,
+        SbbExpansionPanelElement.events.beforeclose,
+        SbbExpansionPanelElement.events.close,
+      ],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Accordion',
+});
 
 const numberOfPanels: InputType = {
   control: {
@@ -175,84 +198,62 @@ const Template = ({
   <p>Content below the accordion.</p>
 `;
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const Milk: StoryObj = {
+export const Milk = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, color: color.options![1] },
-};
+});
 
-export const Borderless: StoryObj = {
+export const Borderless = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, borderless: true },
-};
+});
 
-export const Disabled: StoryObj = {
+export const Disabled = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, disabled: true },
-};
+});
 
-export const MilkBorderless: StoryObj = {
+export const MilkBorderless = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, color: color.options![1], borderless: true },
-};
+});
 
-export const WithIcon: StoryObj = {
+export const WithIcon = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, iconName: 'swisspass-medium' },
-};
+});
 
-export const Expanded: StoryObj = {
+export const Expanded = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, expanded: true },
-};
+});
 
-export const Multi: StoryObj = {
+export const Multi = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, multi: true },
-};
+});
 
-export const SizeS: StoryObj = {
+export const SizeS = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![0] },
-};
+});
 
-export const SizeSWithIcon: StoryObj = {
+export const SizeSWithIcon = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![0], iconName: 'swisspass-medium' },
-};
-
-const meta: Meta = {
-  decorators: [withActions],
-  parameters: {
-    backgroundColor: (context: StoryContext) =>
-      context.args.borderless ? 'var(--sbb-background-color-4)' : 'var(--sbb-background-color-1)',
-    actions: {
-      handles: [
-        SbbExpansionPanelElement.events.beforeopen,
-        SbbExpansionPanelElement.events.open,
-        SbbExpansionPanelElement.events.beforeclose,
-        SbbExpansionPanelElement.events.close,
-      ],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Accordion',
-};
-
-export default meta;
+});

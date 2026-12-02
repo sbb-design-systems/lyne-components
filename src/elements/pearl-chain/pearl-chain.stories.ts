@@ -1,7 +1,8 @@
-import type { Args, ArgTypes, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes } from '@storybook/web-components-vite';
 import { html, nothing, type TemplateResult } from 'lit';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import type { SbbPearlChainNodeElement } from '../pearl-chain.ts';
 
@@ -9,6 +10,17 @@ import readme from './readme.md?raw';
 
 import '../pearl-chain.ts';
 import '../timetable-occupancy.ts';
+
+const meta = preview.meta<Args>({
+  parameters: {
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Pearl Chain',
+});
 
 const at = (h: number, m: number): Date => {
   const date = new Date();
@@ -262,55 +274,44 @@ const HorizontalFullExampleTemplate = ({ now }: Args): TemplateResult => html`
   </sbb-pearl-chain>
 `;
 
-export const Horizontal: StoryObj = {
+export const Horizontal = meta.story({
   render: HorizontalTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const Vertical: StoryObj = {
+export const Vertical = meta.story({
   render: VerticalTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const Progress: StoryObj = {
+export const Progress = meta.story({
   render: HorizontalTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, now: at(11, 0) },
-};
+});
 
-export const Disrupted: StoryObj = {
+export const Disrupted = meta.story({
   render: HorizontalTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, disrupted: 'departure' },
-};
+});
 
-export const Walk: StoryObj = {
+export const Walk = meta.story({
   render: HorizontalTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, walk: 'departure' },
-};
+});
 
-export const VerticalFullExample: StoryObj = {
+export const VerticalFullExample = meta.story({
   render: VerticalFullExampleTemplate,
   argTypes: { now: defaultArgTypes.now },
   args: { now: at(8, 15) },
-};
+});
 
-export const HorizontalFullExample: StoryObj = {
+export const HorizontalFullExample = meta.story({
   render: HorizontalFullExampleTemplate,
   argTypes: { now: defaultArgTypes.now },
   args: { now: at(8, 15) },
-};
-
-const meta: Meta = {
-  parameters: {
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Pearl Chain',
-};
-
-export default meta;
+});

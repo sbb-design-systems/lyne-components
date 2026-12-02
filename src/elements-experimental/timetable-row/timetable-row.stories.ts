@@ -1,9 +1,10 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 
 import readme from './readme.md?raw';
@@ -30,6 +31,22 @@ import {
 } from './timetable-row.sample-data.private.ts';
 
 import '../timetable-row.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: ['click'],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+    backgroundColor: () => 'var(--sbb-background-color-3)',
+  },
+  title: 'experimental/Timetable Row',
+});
 
 const cardActionLabel: InputType = {
   control: {
@@ -147,51 +164,51 @@ const Template = ({ trip, price, boarding, now, ...args }: Args): TemplateResult
     ${sbbSpread(args)}
   ></sbb-timetable-row>`;
 
-export const Basic: StoryObj = {
+export const Basic = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
   },
-};
+});
 
-export const Active: StoryObj = {
+export const Active = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     active: true,
   },
-};
+});
 
-export const Price: StoryObj = {
+export const Price = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     price: { price: '39.90', text: 'ab CHF', isDiscount: false },
   },
-};
+});
 
-export const Discount: StoryObj = {
+export const Discount = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     price: { isDiscount: true },
   },
-};
+});
 
-export const discountPrice: StoryObj = {
+export const discountPrice = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     price: { price: '39.90', text: 'ab CHF', isDiscount: true },
   },
-};
+});
 
-export const LoadingPrice: StoryObj = {
+export const LoadingPrice = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -199,18 +216,18 @@ export const LoadingPrice: StoryObj = {
     'loading-price': true,
     price: { price: '39.90', text: 'ab CHF', isDiscount: true },
   },
-};
+});
 
-export const BadgeLabel: StoryObj = {
+export const BadgeLabel = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     'badge-label': 'Neu',
   },
-};
+});
 
-export const BadgeLabelDark: StoryObj = {
+export const BadgeLabelDark = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -218,9 +235,9 @@ export const BadgeLabelDark: StoryObj = {
     'badge-label': 'Neu',
     'badge-color': 'dark',
   },
-};
+});
 
-export const BadgeLabelOverridingPrice: StoryObj = {
+export const BadgeLabelOverridingPrice = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -228,9 +245,9 @@ export const BadgeLabelOverridingPrice: StoryObj = {
     'badge-label': 'Neu',
     price: { price: '39.90', text: 'ab CHF', isDiscount: true },
   },
-};
+});
 
-export const DiscountLightBadgeColor: StoryObj = {
+export const DiscountLightBadgeColor = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -238,27 +255,27 @@ export const DiscountLightBadgeColor: StoryObj = {
     'badge-color': 'light',
     price: { price: '39.90', text: 'ab CHF', isDiscount: true },
   },
-};
+});
 
-export const AriaExpanded: StoryObj = {
+export const AriaExpanded = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     'accessibility-expanded': true,
   },
-};
+});
 
-export const LoadingTrip: StoryObj = {
+export const LoadingTrip = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     'loading-trip': true,
   },
-};
+});
 
-export const LoadingTripPrice: StoryObj = {
+export const LoadingTripPrice = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -267,9 +284,9 @@ export const LoadingTripPrice: StoryObj = {
     'loading-price': true,
     price: { price: '39.90', text: 'ab CHF', isDiscount: true },
   },
-};
+});
 
-export const Position: StoryObj = {
+export const Position = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -277,9 +294,9 @@ export const Position: StoryObj = {
     trip: progressTrip,
     now: new Date('2022-12-05T12:11:00').valueOf(),
   },
-};
+});
 
-export const PositionDisabledAnimation: StoryObj = {
+export const PositionDisabledAnimation = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -288,36 +305,36 @@ export const PositionDisabledAnimation: StoryObj = {
     trip: progressTrip,
     now: new Date('2022-12-05T12:11:00').valueOf(),
   },
-};
+});
 
-export const Cancelled: StoryObj = {
+export const Cancelled = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     trip: cancelledTrip,
   },
-};
+});
 
-export const CancelledExpected: StoryObj = {
+export const CancelledExpected = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     trip: cancelledExpectedTrip,
   },
-};
+});
 
-export const PartiallyCancelled: StoryObj = {
+export const PartiallyCancelled = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     trip: partiallyCancelled,
   },
-};
+});
 
-export const Past: StoryObj = {
+export const Past = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -325,9 +342,9 @@ export const Past: StoryObj = {
     trip: pastTrip,
     now: new Date('2023-12-01T12:11:00').valueOf(),
   },
-};
+});
 
-export const Disturbance: StoryObj = {
+export const Disturbance = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -335,9 +352,9 @@ export const Disturbance: StoryObj = {
     trip: disturbanceTrip,
     now: new Date('2022-12-05T12:11:00').valueOf(),
   },
-};
+});
 
-export const SkippedDepartureStop: StoryObj = {
+export const SkippedDepartureStop = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -345,9 +362,9 @@ export const SkippedDepartureStop: StoryObj = {
     trip: skippedDepartureStopTrip,
     now: new Date('2022-12-05T12:11:00').valueOf(),
   },
-};
+});
 
-export const SkippedArrivalStop: StoryObj = {
+export const SkippedArrivalStop = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -355,9 +372,9 @@ export const SkippedArrivalStop: StoryObj = {
     trip: skippedArrivalStopTrip,
     now: new Date('2022-12-05T12:11:00').valueOf(),
   },
-};
+});
 
-export const SkippedLastArrivalStop: StoryObj = {
+export const SkippedLastArrivalStop = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -365,9 +382,9 @@ export const SkippedLastArrivalStop: StoryObj = {
     trip: skippedLastArrivalStopTrip,
     now: new Date('2022-12-05T12:11:00').valueOf(),
   },
-};
+});
 
-export const SkippedFirstDepartureStop: StoryObj = {
+export const SkippedFirstDepartureStop = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -375,9 +392,9 @@ export const SkippedFirstDepartureStop: StoryObj = {
     trip: skippedFirstDepartureStopTrip,
     now: new Date('2022-12-05T12:11:00').valueOf(),
   },
-};
+});
 
-export const QuayChanged: StoryObj = {
+export const QuayChanged = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -385,45 +402,45 @@ export const QuayChanged: StoryObj = {
     trip: quayChangeTrip,
     now: new Date('2022-12-05T12:11:00').valueOf(),
   },
-};
+});
 
-export const Train: StoryObj = {
+export const Train = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     trip: trainTrip,
   },
-};
+});
 
-export const Bus: StoryObj = {
+export const Bus = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     trip: busTrip,
   },
-};
+});
 
-export const Ship: StoryObj = {
+export const Ship = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     trip: shipTrip,
   },
-};
+});
 
-export const WalkTime: StoryObj = {
+export const WalkTime = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     trip: walkTimeTrip,
   },
-};
+});
 
-export const A11yFootpath: StoryObj = {
+export const A11yFootpath = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -431,18 +448,18 @@ export const A11yFootpath: StoryObj = {
     trip: a11yFootpathTrip,
     'a11y-footpath': 'true',
   },
-};
+});
 
-export const ExtendedEnterTime: StoryObj = {
+export const ExtendedEnterTime = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     trip: extendedEnterTimeTrip,
   },
-};
+});
 
-export const Notices: StoryObj = {
+export const Notices = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -450,20 +467,4 @@ export const Notices: StoryObj = {
     trip: noticesTrip,
     boarding: { name: 'sa-rs', text: 'boarding' },
   },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: ['click'],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-    backgroundColor: () => 'var(--sbb-background-color-3)',
-  },
-  title: 'experimental/Timetable Row',
-};
-
-export default meta;
+});
