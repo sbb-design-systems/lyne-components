@@ -19,6 +19,8 @@
       transparent;
     border-radius: var(--sbb-border-radius-4x);
     background-clip: padding-box;
+    min-height: 1.5rem;
+    min-width: 1.5rem;
 
     &:hover {
       background-color: var(--sbb-scrollbar-color-hover, currentcolor);
