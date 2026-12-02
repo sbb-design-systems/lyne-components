@@ -8,6 +8,9 @@ import viteConfig from '../../../vite.config.ts';
 
 const projectRoot = fileURLToPath(new URL('../../../', import.meta.url));
 export default defineMain({
+  features: {
+    docgenServer: false,
+  },
   core: {
     builder: {
       name: '@storybook/builder-vite',
