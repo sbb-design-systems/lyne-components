@@ -62,18 +62,17 @@
 }
 
 .sbb-chip__delete {
-  --sbb-mini-button-border-radius: 0 var(--sbb-chip-border-radius) var(--sbb-chip-border-radius) 0;
-  --sbb-mini-button-color-text: var(--sbb-chip-color);
-  --sbb-mini-button-color-active-background: var(--sbb-chip-background-color-active);
-  --sbb-mini-button-color-hover-background: var(--sbb-chip-background-color-hover);
   --sbb-icon-svg-width: calc(var(--sbb-size-icon-ui-small) - var(--sbb-border-width-1x) * 2);
   --sbb-icon-svg-height: calc(var(--sbb-size-icon-ui-small) - var(--sbb-border-width-1x) * 2);
 
-  // Invalidate minimum icon size as in the chip context, the icon has to be smaller than usual.
-  --_sbb-mini-button-image-size: ;
-
   border: var(--sbb-chip-border);
   border-radius: 0 var(--sbb-chip-border-radius) var(--sbb-chip-border-radius) 0;
+  background-color: var(--sbb-chip-background-color);
+  color: var(--sbb-chip-color);
+  padding: 0;
+  transition-property: background-color, color;
+  transition-duration: var(--sbb-chip-transition-duration);
+  transition-timing-function: var(--sbb-animation-easing);
 
   :host(:is([disabled], [readonly])) & {
     display: none;
@@ -82,8 +81,20 @@
   @include sbb.hover-mq($hover: true) {
     :host(:not([disabled])) & {
       &:hover {
-        --sbb-mini-button-color-text: var(--sbb-chip-color-hover);
+        color: var(--sbb-chip-color-hover);
+        background-color: var(--sbb-chip-background-color-hover);
+
+        --sbb-chip-delete-button-translate-y: #{sbb.px-to-rem-build(-1)};
+      }
+
+      &:active {
+        background-color: var(--sbb-chip-background-color-active);
       }
     }
   }
+}
+
+.sbb-chip__delete-icon {
+  transition: translate var(--sbb-chip-transition-duration) var(--sbb-animation-easing);
+  translate: 0 var(--sbb-chip-delete-button-translate-y, 0);
 }

@@ -56,18 +56,6 @@ export class SbbChipElement<T = string> extends SbbNegativeMixin(
     }
   }
 
-  protected override firstUpdated(_changedProperties: PropertyValues): void {
-    super.firstUpdated(_changedProperties);
-
-    // Remove the delete button from the tab order.
-    // SetTimeout is needed to override the button tabindex initialization
-    setTimeout(() => this._deleteButton().removeAttribute('tabindex'));
-  }
-
-  private _deleteButton(): HTMLElement {
-    return this.shadowRoot!.querySelector('sbb-mini-button')!;
-  }
-
   private _handleDeleteButtonClick(): void {
     /** @internal */
     this.dispatchEvent(new Event('requestdelete', { bubbles: true, composed: true }));
@@ -85,13 +73,14 @@ export class SbbChipElement<T = string> extends SbbNegativeMixin(
           <slot>${this.value ?? ''}</slot>
         </span>
       </div>
-      <sbb-mini-button
-        aria-hidden="true"
+      <button
         class="sbb-chip__delete"
-        icon-name="cross-tiny-small"
+        aria-hidden="true"
+        tabindex="-1"
         @click=${this._handleDeleteButtonClick}
       >
-      </sbb-mini-button>
+        <sbb-icon name="cross-tiny-small" class="sbb-chip__delete-icon"></sbb-icon>
+      </button>
       <span class="sbb-screen-reader-only">, ${i18nChipDelete[this._language.current]}</span>
     `;
   }
