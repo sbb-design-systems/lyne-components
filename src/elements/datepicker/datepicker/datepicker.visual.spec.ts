@@ -138,4 +138,32 @@ describe(`sbb-datepicker`, () => {
       );
     }
   });
+
+  describeViewports({ viewports: ['zero'], viewportHeight: 300 }, () => {
+    it(
+      `small viewport`,
+      visualDiffDefault.with(async (setup) => {
+        await setup.withFixture(
+          html`
+            <sbb-form-field>
+              <label>Label</label>
+              <sbb-date-input value="01.05.2022"></sbb-date-input>
+              <sbb-datepicker-toggle></sbb-datepicker-toggle>
+              <sbb-datepicker></sbb-datepicker>
+            </sbb-form-field>
+          `,
+          { minHeight: '300px', padding: '0' },
+        );
+
+        setup.withPostSetupAction(async () => {
+          document.documentElement.style.setProperty('font-size', '24px');
+          setup.snapshotElement.querySelector<SbbDatepickerElement>('sbb-datepicker')!.open();
+        });
+      }),
+    );
+
+    afterEach(() => {
+      document.documentElement.style.removeProperty('font-size');
+    });
+  });
 });
