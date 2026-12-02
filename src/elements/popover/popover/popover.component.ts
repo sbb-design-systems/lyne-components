@@ -16,7 +16,6 @@ import {
   sbbInputModalityDetector,
   SbbMediaQueryPointerCoarse,
   SbbNegativeMixin,
-  scrollbarStyles,
   ɵstateController,
 } from '../../core.ts';
 import { SbbPopoverBaseElement } from '../popover-base/popover-base.ts';
@@ -35,7 +34,7 @@ const pointerCoarse = isServer ? false : matchMedia(SbbMediaQueryPointerCoarse).
  */
 export class SbbPopoverElement extends SbbNegativeMixin(SbbPopoverBaseElement) {
   public static override readonly elementName: string = 'sbb-popover';
-  public static override styles: CSSResultGroup = [scrollbarStyles, unsafeCSS(style)];
+  public static override styles: CSSResultGroup = [unsafeCSS(style)];
 
   /** Whether the popover should be triggered on hover. */
   @forceType()
