@@ -1,4 +1,4 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import { keyed } from 'lit/directives/keyed.js';
@@ -7,6 +7,7 @@ import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 
 import { MOCK_DB_WALLS_TRAIN } from './common/mapper/sample-data/seat-reservation-sample-data-db-walls.private.ts';
@@ -19,6 +20,24 @@ import { SbbSeatReservationElement } from './seat-reservation/seat-reservation.c
 
 import '@sbb-esta/lyne-elements/table.js';
 import '../seat-reservation.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: [
+        SbbSeatReservationElement.events.selectedplaces,
+        SbbSeatReservationElement.events.selectedcoach,
+      ],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'experimental/Seat Reservation',
+});
 
 const applyStyles = (
   element: Element | undefined,
@@ -126,11 +145,11 @@ const Template = ({ seatReservations, ...args }: Args): TemplateResult =>
     ${sbbSpread(args)}
   ></sbb-seat-reservation>`;
 
-export const Train: StoryObj = {
+export const Train = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: defaultArgs,
-};
+});
 
 const trainDeckBottom = mappedSeatReservationTrain;
 const deckTwoCoaches: CoachItem[] = [];
@@ -162,11 +181,11 @@ const trainLayersArgs: Args = {
   'show-title-info': false,
 };
 
-export const TrainDecks: StoryObj = {
+export const TrainDecks = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: trainLayersArgs,
-};
+});
 
 //Reduce coaches from  upper deck to get diff
 const trainDeckUpperDiff = JSON.parse(JSON.stringify(trainDeckBottom)) as SeatReservation;
@@ -190,11 +209,11 @@ const trainDecksDiff: Args = {
   'prevent-place-click': false,
   'show-title-info': false,
 };
-export const TrainDifferentDecks: StoryObj = {
+export const TrainDifferentDecks = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: trainDecksDiff,
-};
+});
 
 const trainGirunoArgs: Args = {
   seatReservations: [MOCK_GIRUNO_TRAIN],
@@ -207,11 +226,11 @@ const trainGirunoArgs: Args = {
   'show-title-info': false,
 };
 
-export const TrainGiruno: StoryObj = {
+export const TrainGiruno = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: trainGirunoArgs,
-};
+});
 
 const trainDbWallsArgs: Args = {
   seatReservations: [MOCK_DB_WALLS_TRAIN],
@@ -223,12 +242,12 @@ const trainDbWallsArgs: Args = {
   'show-title-info': false,
 };
 
-export const TrainDbWalls: StoryObj = {
+export const TrainDbWalls = meta.story({
   name: 'Train DB Walls',
   render: Template,
   argTypes: defaultArgTypes,
   args: trainDbWallsArgs,
-};
+});
 
 const mappedSeatReservationBus = mapRawDataToSeatReservation('BUS');
 const busArgs: Args = {
@@ -240,17 +259,17 @@ const busArgs: Args = {
   'show-title-info': false,
 };
 
-export const Bus: StoryObj = {
+export const Bus = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: busArgs,
-};
+});
 
-export const preSelectedCoachIndexFour: StoryObj = {
+export const preSelectedCoachIndexFour = meta.story({
   render: Template,
   argTypes: { ...defaultArgTypes, 'preselect-coach-index': preselectCoachIndexType },
   args: { ...defaultArgs, 'preselect-coach-index': 4 },
-};
+});
 
 const mappedSeatReservationLowerDeck = JSON.parse(
   JSON.stringify(mapRawDataToSeatReservation(null, 'LOWER_DECK')),
@@ -275,11 +294,11 @@ const toggleArgs: Args = {
   seatReservations: seatReservationToggleSelectType,
 };
 
-export const trainToggleDecks: StoryObj = {
+export const trainToggleDecks = meta.story({
   render: Template,
   argTypes: toggleArgs,
   args: { seatReservations: 'LOWER_DECK' },
-};
+});
 
 const trainWithNewLocomotives: Args = {
   seatReservations: [MOCK_TRAIN_LOCOMOTIVE_LAYOUT],
@@ -292,11 +311,11 @@ const trainWithNewLocomotives: Args = {
   'show-title-info': false,
 };
 
-export const TrainWithNewLocomotives: StoryObj = {
+export const TrainWithNewLocomotives = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: trainWithNewLocomotives,
-};
+});
 
 /****************************************************************************
  *                                                                          *
@@ -360,13 +379,13 @@ const TemplateAreaComponent = (args: Args): TemplateResult => {
   ></sbb-seat-reservation-area>`;
 };
 
-export const Area: StoryObj = {
+export const Area = meta.story({
   render: TemplateAreaComponent,
   argTypes: defaultArgTypesAreaComponent,
   args: {
     ...defaultArgsAreaComponent,
   },
-};
+});
 
 /****************************************************************************
  *                                                                          *
@@ -413,27 +432,27 @@ const TemplateGraphic = (args: Args): TemplateResult => {
   ></sbb-seat-reservation-graphic>`;
 };
 
-export const Graphic: StoryObj = {
+export const Graphic = meta.story({
   render: TemplateGraphic,
   argTypes: defaultArgTypesGraphic,
   args: { ...defaultArgsGraphic },
-};
+});
 
-export const GraphicPamAreaWidth32Height32: StoryObj = {
+export const GraphicPamAreaWidth32Height32 = meta.story({
   render: TemplateGraphic,
   args: { ...defaultArgsGraphic, name: 'PRAM_AREA' },
-};
+});
 
-export const GraphicStairAreaWidth32Height32Rotation315: StoryObj = {
+export const GraphicStairAreaWidth32Height32Rotation315 = meta.story({
   render: TemplateGraphic,
   args: {
     ...defaultArgsGraphic,
     name: 'STAIR_AREA',
     rotation: 315,
   },
-};
+});
 
-export const GraphicCoachBorderMiddleWidth20Height128Stretch: StoryObj = {
+export const GraphicCoachBorderMiddleWidth20Height128Stretch = meta.story({
   render: TemplateGraphic,
   args: {
     ...defaultArgsGraphic,
@@ -442,7 +461,7 @@ export const GraphicCoachBorderMiddleWidth20Height128Stretch: StoryObj = {
     width: 20,
     height: 128,
   },
-};
+});
 
 const svgImage = (src: string): TemplateResult => {
   return html`
@@ -833,7 +852,7 @@ const partitionTable = html`
   </sbb-table-wrapper>
 `;
 
-export const GraphicAvailableAssets: StoryObj = {
+export const GraphicAvailableAssets = meta.story({
   render: () => html`
     <style>
       .story-asset {
@@ -853,7 +872,7 @@ export const GraphicAvailableAssets: StoryObj = {
     <h2>Partitions</h2>
     ${partitionTable}
   `,
-};
+});
 
 /****************************************************************************
  *                                                                          *
@@ -930,7 +949,7 @@ const defaultArgsNavigationCoach: Args = {
   driverAreaSide: 'none',
 };
 
-export const NavigationCoach: StoryObj = {
+export const NavigationCoach = meta.story({
   render: (args) => {
     let details: CoachItemDetails;
 
@@ -962,7 +981,7 @@ export const NavigationCoach: StoryObj = {
     ...defaultArgsNavigationCoach,
     'coach-item-details': JSON.stringify(defaultCoachItemDetailsNavigationCoach),
   },
-};
+});
 
 /****************************************************************************
  *                                                                          *
@@ -1025,28 +1044,10 @@ const TemplatePlaceControl = (args: Args): TemplateResult => {
   )}`;
 };
 
-export const PlaceControl: StoryObj = {
+export const PlaceControl = meta.story({
   render: TemplatePlaceControl,
   argTypes: defaultArgTypesPlaceControl,
   args: {
     ...defaultArgsPlaceControl,
   },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: [
-        SbbSeatReservationElement.events.selectedplaces,
-        SbbSeatReservationElement.events.selectedcoach,
-      ],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'experimental/Seat Reservation',
-};
-
-export default meta;
+});

@@ -1,8 +1,9 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import { html, type TemplateResult } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import type { SbbCheckboxPanelElement } from '../checkbox-panel.ts';
 
@@ -12,6 +13,21 @@ import '../icon.ts';
 import '../checkbox-panel.ts';
 
 import readme from './readme.md?raw';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: ['change', 'input'],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Checkbox Panel',
+});
 
 const checked: InputType = {
   control: {
@@ -150,68 +166,53 @@ const TemplateWithForm = (args: Args): TemplateResult => html`
   </form>
 `;
 
-export const DefaultUnchecked: StoryObj = {
+export const DefaultUnchecked = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const DefaultChecked: StoryObj = {
+export const DefaultChecked = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, checked: true },
-};
-export const DefaultIndeterminate: StoryObj = {
+});
+export const DefaultIndeterminate = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, indeterminate: true },
-};
+});
 
-export const SizeS: StoryObj = {
+export const SizeS = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![1] },
-};
+});
 
-export const Milk: StoryObj = {
+export const Milk = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, color: color.options![1] },
-};
+});
 
-export const disabledChecked: StoryObj = {
+export const disabledChecked = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, disabled: true, checked: true },
-};
-export const disabledUnchecked: StoryObj = {
+});
+export const disabledUnchecked = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, disabled: true },
-};
-export const disabledIndeterminate: StoryObj = {
+});
+export const disabledIndeterminate = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, disabled: true, indeterminate: true },
-};
+});
 
-export const withForm: StoryObj = {
+export const withForm = meta.story({
   render: TemplateWithForm,
   argTypes: defaultArgTypes,
   args: defaultArgs,
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: ['change', 'input'],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Checkbox Panel',
-};
-
-export default meta;
+});

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import { styleMap } from 'lit/directives/style-map.js';
@@ -21,6 +21,18 @@ import '../../../elements/signet.ts';
 import '../../../elements/table.ts';
 
 import './lean.scss';
+
+import preview from '../../config/preview.ts';
+
+const meta = preview.meta<Args>({
+  globals: {
+    theme: 'lean',
+  },
+  parameters: {
+    layout: 'fullscreen',
+  },
+  title: 'pages/lean',
+});
 
 const leanExampleTemplate = (): TemplateResult => html`
   <sbb-header hide-on-scroll expanded>
@@ -159,18 +171,6 @@ const leanExampleTemplate = (): TemplateResult => html`
   </sbb-container>
 `;
 
-export const leanExample: StoryObj = {
+export const leanExample = meta.story({
   render: leanExampleTemplate,
-};
-
-const meta: Meta = {
-  globals: {
-    theme: 'lean',
-  },
-  parameters: {
-    layout: 'fullscreen',
-  },
-  title: 'pages/lean',
-};
-
-export default meta;
+});

@@ -1,15 +1,38 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html, nothing } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import { SbbNavigationElement } from '../navigation.ts';
 
 import readme from './readme.md?raw';
 
 import '../button.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: [
+        SbbNavigationElement.events.beforeopen,
+        SbbNavigationElement.events.open,
+        SbbNavigationElement.events.close,
+        SbbNavigationElement.events.beforeclose,
+      ],
+    },
+    docs: {
+      // Setting the iFrame height ensures that the story has enough space when used in the docs section.
+      story: { inline: false, iframeHeight: '600px' },
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Navigation',
+});
 
 const ariaLabel: InputType = {
   control: {
@@ -146,48 +169,26 @@ const WithNavigationSectionTemplate = (args: Args): TemplateResult => html`
   </sbb-navigation>
 `;
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: DefaultTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs },
-};
+});
 
-export const LongContent: StoryObj = {
+export const LongContent = meta.story({
   render: LongContentTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs },
-};
+});
 
-export const WithNavigationSection: StoryObj = {
+export const WithNavigationSection = meta.story({
   render: WithNavigationSectionTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs },
-};
+});
 
-export const DisabledOptions: StoryObj = {
+export const DisabledOptions = meta.story({
   render: DisabledOptionsTemplate,
   argTypes: basicArgTypes,
   args: { ...basicArgs },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: [
-        SbbNavigationElement.events.beforeopen,
-        SbbNavigationElement.events.open,
-        SbbNavigationElement.events.close,
-        SbbNavigationElement.events.beforeclose,
-      ],
-    },
-    docs: {
-      // Setting the iFrame height ensures that the story has enough space when used in the docs section.
-      story: { inline: false, iframeHeight: '600px' },
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Navigation',
-};
-
-export default meta;
+});

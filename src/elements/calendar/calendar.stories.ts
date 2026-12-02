@@ -1,15 +1,31 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import { SbbCalendarElement, type SbbMonthChangeEvent } from '../calendar.ts';
 import { defaultDateAdapter } from '../core.ts';
 
 import { createPrice, monthChangeHandler } from './calendar-day/calendar-day.helper.private.ts';
 import readme from './readme.md?raw';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: [SbbCalendarElement.events.dateselected, SbbCalendarElement.events.monthchange],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Calendar',
+});
 
 const today = new Date();
 today.setDate(today.getDate() >= 15 ? 8 : 18);
@@ -266,13 +282,13 @@ const defaultArgsEnhanced: Args = {
   withPrice: true,
 };
 
-export const Calendar: StoryObj = {
+export const Calendar = meta.story({
   render: Template,
   argTypes: { ...defaultArgTypes },
   args: { ...defaultArgs },
-};
+});
 
-export const CalendarWithMinAndMax: StoryObj = {
+export const CalendarWithMinAndMax = meta.story({
   render: Template,
   argTypes: { ...defaultArgTypes },
   args: {
@@ -280,66 +296,66 @@ export const CalendarWithMinAndMax: StoryObj = {
     min: new Date(today.getFullYear(), today.getMonth(), 5),
     max: new Date(today.getFullYear(), today.getMonth(), 29),
   },
-};
+});
 
-export const CalendarFilterFunction: StoryObj = {
+export const CalendarFilterFunction = meta.story({
   render: Template,
   argTypes: { ...defaultArgTypes, dateFilter },
   args: {
     ...defaultArgs,
     dateFilter: dateFilter.options![2],
   },
-};
+});
 
-export const CalendarWithInitialYearSelection: StoryObj = {
+export const CalendarWithInitialYearSelection = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, view: view.options![2] },
-};
+});
 
-export const CalendarWeekNumbers: StoryObj = {
+export const CalendarWeekNumbers = meta.story({
   render: Template,
   argTypes: { ...defaultArgTypes },
   args: { ...defaultArgs, 'week-numbers': true },
-};
+});
 
-export const CalendarWeekNumbersMultiple: StoryObj = {
+export const CalendarWeekNumbersMultiple = meta.story({
   render: Template,
   argTypes: { ...defaultArgTypes },
   args: { ...defaultArgs, 'week-numbers': true, multiple: true, value: [today] },
-};
+});
 
-export const CalendarWide: StoryObj = {
+export const CalendarWide = meta.story({
   render: Template,
   argTypes: { ...defaultArgTypes },
   args: { ...defaultArgs, amount: 2 },
-};
+});
 
-export const CalendarWideWeekNumbers: StoryObj = {
+export const CalendarWideWeekNumbers = meta.story({
   render: Template,
   argTypes: { ...defaultArgTypes },
   args: { ...defaultArgs, amount: 2, 'week-numbers': true },
-};
+});
 
-export const CalendarWideWeekNumbersMultiple: StoryObj = {
+export const CalendarWideWeekNumbersMultiple = meta.story({
   render: Template,
   argTypes: { ...defaultArgTypes },
   args: { ...defaultArgs, amount: 2, 'week-numbers': true, multiple: true, value: [today] },
-};
+});
 
-export const CalendarVertical: StoryObj = {
+export const CalendarVertical = meta.story({
   render: Template,
   argTypes: { ...defaultArgTypes },
   args: { ...defaultArgs, orientation: orientation.options![1] },
-};
+});
 
-export const CalendarVerticalWeekNumbers: StoryObj = {
+export const CalendarVerticalWeekNumbers = meta.story({
   render: Template,
   argTypes: { ...defaultArgTypes },
   args: { ...defaultArgs, orientation: orientation.options![1], 'week-numbers': true },
-};
+});
 
-export const CalendarVerticalWeekNumbersMultiple: StoryObj = {
+export const CalendarVerticalWeekNumbersMultiple = meta.story({
   render: Template,
   argTypes: { ...defaultArgTypes },
   args: {
@@ -349,21 +365,21 @@ export const CalendarVerticalWeekNumbersMultiple: StoryObj = {
     multiple: true,
     value: [today],
   },
-};
+});
 
-export const CalendarVerticalWide: StoryObj = {
+export const CalendarVerticalWide = meta.story({
   render: Template,
   argTypes: { ...defaultArgTypes },
   args: { ...defaultArgs, orientation: orientation.options![1], amount: 2 },
-};
+});
 
-export const CalendarVerticalWideWeekNumbers: StoryObj = {
+export const CalendarVerticalWideWeekNumbers = meta.story({
   render: Template,
   argTypes: { ...defaultArgTypes },
   args: { ...defaultArgs, orientation: orientation.options![1], amount: 2, 'week-numbers': true },
-};
+});
 
-export const CalendarVerticalWideWeekNumbersMultiple: StoryObj = {
+export const CalendarVerticalWideWeekNumbersMultiple = meta.story({
   render: Template,
   argTypes: { ...defaultArgTypes },
   args: {
@@ -374,45 +390,45 @@ export const CalendarVerticalWideWeekNumbersMultiple: StoryObj = {
     multiple: true,
     value: [today],
   },
-};
+});
 
-export const CalendarMixed: StoryObj = {
+export const CalendarMixed = meta.story({
   render: MixedTemplate,
   argTypes: { ...defaultArgTypesEnhanced },
   args: { ...defaultArgsEnhanced, withPrice: true },
-};
+});
 
-export const CalendarEnhanced: StoryObj = {
+export const CalendarEnhanced = meta.story({
   render: EnhancedTemplate,
   argTypes: { ...defaultArgTypesEnhanced },
   args: { ...defaultArgsEnhanced },
-};
+});
 
-export const CalendarEnhancedNoExtraContent: StoryObj = {
+export const CalendarEnhancedNoExtraContent = meta.story({
   render: EnhancedTemplate,
   argTypes: { ...defaultArgTypesEnhanced },
   args: { ...defaultArgs },
-};
+});
 
-export const CalendarEnhancedVertical: StoryObj = {
+export const CalendarEnhancedVertical = meta.story({
   render: EnhancedTemplate,
   argTypes: { ...defaultArgTypesEnhanced },
   args: { ...defaultArgsEnhanced, orientation: orientation.options![1] },
-};
+});
 
-export const CalendarEnhancedWide: StoryObj = {
+export const CalendarEnhancedWide = meta.story({
   render: EnhancedTemplate,
   argTypes: { ...defaultArgTypesEnhanced },
   args: { ...defaultArgsEnhanced, amount: 2 },
-};
+});
 
-export const CalendarEnhancedWideWeekNumbers: StoryObj = {
+export const CalendarEnhancedWideWeekNumbers = meta.story({
   render: EnhancedTemplate,
   argTypes: { ...defaultArgTypesEnhanced },
   args: { ...defaultArgsEnhanced, amount: 2, 'week-numbers': true },
-};
+});
 
-export const CalendarEnhancedWideWeekNumbersMultiple: StoryObj = {
+export const CalendarEnhancedWideWeekNumbersMultiple = meta.story({
   render: EnhancedTemplate,
   argTypes: { ...defaultArgTypesEnhanced },
   args: {
@@ -422,9 +438,9 @@ export const CalendarEnhancedWideWeekNumbersMultiple: StoryObj = {
     multiple: true,
     value: [today],
   },
-};
+});
 
-export const CalendarActiveMonth: StoryObj = {
+export const CalendarActiveMonth = meta.story({
   render: () =>
     html`<sbb-calendar
         active-month="2023-08"
@@ -438,9 +454,9 @@ export const CalendarActiveMonth: StoryObj = {
         selected date is in a different month (i.e., September 15, 2023 is the selected value but
         August is initially displayed).
       </p> `,
-};
+});
 
-export const CalendarFixedMonth: StoryObj = {
+export const CalendarFixedMonth = meta.story({
   render: ({ amount }: Args) =>
     html`<sbb-calendar
       amount=${amount}
@@ -450,19 +466,4 @@ export const CalendarFixedMonth: StoryObj = {
     ></sbb-calendar>`,
   argTypes: { amount },
   args: { amount: 3 },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: [SbbCalendarElement.events.dateselected, SbbCalendarElement.events.monthchange],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Calendar',
-};
-
-export default meta;
+});

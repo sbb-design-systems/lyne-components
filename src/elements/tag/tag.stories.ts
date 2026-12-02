@@ -1,10 +1,11 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html, nothing } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import type { SbbTagElement, SbbTagGroupElement } from '../tag.ts';
 
@@ -13,6 +14,21 @@ import '../action-group.ts';
 import '../button.ts';
 import '../card.ts';
 import '../tag.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: ['input', 'change'],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Tag',
+});
 
 const updateAllTag = (event: Event): void => {
   const tagGroup = (event.currentTarget as SbbTagElement).closest<SbbTagGroupElement>(
@@ -229,62 +245,47 @@ const TemplateWithForm = ({ numberOfTagsInGroup, ...args }: Args): TemplateResul
   </form>
 `;
 
-export const Tag: StoryObj = {
+export const Tag = meta.story({
   render: TagTemplate,
   argTypes: tagDefaultArgTypes,
   args: { ...tagDefaultArgs },
-};
+});
 
-export const TagGroup: StoryObj = {
+export const TagGroup = meta.story({
   render: TagGroupTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const TagGroupSizeS: StoryObj = {
+export const TagGroupSizeS = meta.story({
   render: TagGroupTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![0] },
-};
+});
 
-export const TagGroupSizeM: StoryObj = {
+export const TagGroupSizeM = meta.story({
   render: TagGroupTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![1] },
-};
+});
 
-export const Exclusive: StoryObj = {
+export const Exclusive = meta.story({
   render: ExclusiveTagGroupTemplate,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     multiple: false,
   },
-};
+});
 
-export const AllChoice: StoryObj = {
+export const AllChoice = meta.story({
   render: AllChoiceTagGroupTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const WithForm: StoryObj = {
+export const WithForm = meta.story({
   render: TemplateWithForm,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: ['input', 'change'],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Tag',
-};
-
-export default meta;
+});

@@ -1,9 +1,10 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import { html, nothing, type TemplateResult } from 'lit';
 import { styleMap } from 'lit/directives/style-map.js';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import type { SbbErrorElement } from '../form-field.ts';
 import type { SbbStepValidateEvent } from '../stepper.ts';
@@ -15,6 +16,21 @@ import '../button.ts';
 import '../card.ts';
 import '../form-field.ts';
 import '../link.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: [SbbStepElement.events.validate, SbbStepperElement.events.stepchange],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Stepper',
+});
 
 const loremIpsum = `
   Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy
@@ -369,61 +385,61 @@ const DynamicHeightTemplate = (args: Args): TemplateResult => html`
   ${textBlock()}
 `;
 
-export const WithSingleForm: StoryObj = {
+export const WithSingleForm = meta.story({
   render: WithSingleFormTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const WithMultipleForms: StoryObj = {
+export const WithMultipleForms = meta.story({
   render: WithMultipleFormsTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const DynamicHeight: StoryObj = {
+export const DynamicHeight = meta.story({
   render: DynamicHeightTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const Linear: StoryObj = {
+export const Linear = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, linear: true },
-};
+});
 
-export const WithDisabledStep: StoryObj = {
+export const WithDisabledStep = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, disabled: true },
-};
+});
 
-export const Vertical: StoryObj = {
+export const Vertical = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, orientation: orientation.options![1] },
-};
+});
 
-export const SizeS: StoryObj = {
+export const SizeS = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![0] },
-};
+});
 
-export const SizeM: StoryObj = {
+export const SizeM = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![1] },
-};
+});
 
-export const HorizontalFromSmall: StoryObj = {
+export const HorizontalFromSmall = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -431,31 +447,16 @@ export const HorizontalFromSmall: StoryObj = {
     orientation: orientation.options![1],
     'horizontal-from': horizontalFrom.options![3],
   },
-};
+});
 
-export const LongLabels: StoryObj = {
+export const LongLabels = meta.story({
   render: LongLabelsTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const LongLabelsVertical: StoryObj = {
+export const LongLabelsVertical = meta.story({
   render: LongLabelsTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, orientation: orientation.options![1] },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: [SbbStepElement.events.validate, SbbStepperElement.events.stepchange],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Stepper',
-};
-
-export default meta;
+});

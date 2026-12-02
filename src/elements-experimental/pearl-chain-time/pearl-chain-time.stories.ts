@@ -1,8 +1,9 @@
-import type { Args, ArgTypes, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import {
   extendedLeg,
@@ -12,6 +13,18 @@ import {
 import readme from './readme.md?raw';
 
 import '../pearl-chain-time.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [(story) => html` <div style="max-width: 20rem;">${story()}</div> `],
+  parameters: {
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'experimental/Pearl Chain Time',
+});
 
 const departureWalk: InputType = {
   control: {
@@ -73,33 +86,33 @@ const Template = ({ legs, now, ...args }: Args): TemplateResult =>
     ${sbbSpread(args)}
   ></sbb-pearl-chain-time>`;
 
-export const minimal: StoryObj = {
+export const minimal = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
   },
-};
+});
 
-export const withDepartureWalk: StoryObj = {
+export const withDepartureWalk = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     'departure-walk': '10',
   },
-};
+});
 
-export const withArrivalWalk: StoryObj = {
+export const withArrivalWalk = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     'arrival-walk': '5',
   },
-};
+});
 
-export const mixed: StoryObj = {
+export const mixed = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -109,9 +122,9 @@ export const mixed: StoryObj = {
     now: new Date('2022-12-05T12:11:00').valueOf(),
     legs: [progressLeg],
   },
-};
+});
 
-export const extendedEnter: StoryObj = {
+export const extendedEnter = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -121,16 +134,4 @@ export const extendedEnter: StoryObj = {
     now: new Date('2022-12-05T12:11:00').valueOf(),
     legs: [extendedLeg],
   },
-};
-
-const meta: Meta = {
-  decorators: [(story) => html` <div style="max-width: 20rem;">${story()}</div> `],
-  parameters: {
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'experimental/Pearl Chain Time',
-};
-
-export default meta;
+});

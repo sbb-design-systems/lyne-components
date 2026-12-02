@@ -1,17 +1,11 @@
-import type {
-  Args,
-  ArgTypes,
-  Decorator,
-  Meta,
-  StoryContext,
-  StoryObj,
-} from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator, StoryContext } from '@storybook/web-components-vite';
 import { html, nothing, type TemplateResult } from 'lit';
 import type { StyleInfo } from 'lit/directives/style-map.js';
 import { styleMap } from 'lit/directives/style-map.js';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import type { SbbErrorElement } from '../form-field.ts';
 import { SbbOptionElement } from '../option.ts';
@@ -22,6 +16,34 @@ import { SbbSelectElement } from './select.component.ts';
 import '../card.ts';
 import '../form-field.ts';
 import '../select.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    backgroundColor: (context: StoryContext) =>
+      context.args.negative
+        ? 'var(--sbb-background-color-2-negative)'
+        : 'var(--sbb-background-color-2)',
+    actions: {
+      handles: [
+        SbbSelectElement.events.change,
+        SbbSelectElement.events.close,
+        SbbSelectElement.events.open,
+        SbbSelectElement.events.beforeclose,
+        SbbSelectElement.events.beforeopen,
+        SbbOptionElement.events.optionselected,
+      ],
+    },
+    docs: {
+      // Setting the iFrame height ensures that the story has enough space when used in the docs section.
+      story: { inline: false, iframeHeight: '500px' },
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Select',
+});
 
 const complexValueArray = [
   { id: 0, name: 'Option 1' },
@@ -477,153 +499,151 @@ const KeyboardInteractionTemplate = ({
   <div id="container-value" style="margin-block-start: 2rem; color: var(--sbb-color-smoke);"></div>
 `;
 
-export const SingleSelect: StoryObj = {
+export const SingleSelect = meta.story({
   render: FormFieldTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const SingleSelectNegative: StoryObj = {
+export const SingleSelectNegative = meta.story({
   render: FormFieldTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, negative: true },
-};
+});
 
-export const MultipleSelect: StoryObj = {
+export const MultipleSelect = meta.story({
   render: FormFieldTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, multiple: true },
-};
+});
 
-export const MultipleSelectNegative: StoryObj = {
+export const MultipleSelectNegative = meta.story({
   render: FormFieldTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, multiple: true, negative: true },
-};
+});
 
-export const SingleSelectSizeS: StoryObj = {
+export const SingleSelectSizeS = meta.story({
   render: FormFieldTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![1] },
-};
+});
 
-export const MultipleSelectSizeS: StoryObj = {
+export const MultipleSelectSizeS = meta.story({
   render: FormFieldTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, multiple: true, size: size.options![1] },
-};
+});
 
-export const SingleSelectWithGrouping: StoryObj = {
+export const SingleSelectWithGrouping = meta.story({
   render: FormFieldTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, withOptionGroup: true },
-};
+});
 
-export const MultipleSelectWithGrouping: StoryObj = {
+export const MultipleSelectWithGrouping = meta.story({
   render: FormFieldTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, multiple: true, withOptionGroup: true },
+});
+
+const ellipsisArgTypes: ArgTypes = {
+  ...defaultArgTypes,
+  value: { ...value, options: [...value.options!, valueEllipsis] },
 };
 
-export const SingleSelectEllipsis: StoryObj = {
+const compareWithArgTypes: ArgTypes = {
+  ...defaultArgTypes,
+  value: { ...value, options: [...value.options!] },
+};
+
+export const SingleSelectEllipsis = meta.story({
   render: SelectEllipsisTemplate,
-  argTypes: {
-    ...defaultArgTypes,
-    value: { ...value, options: [...value.options!, valueEllipsis] },
-  },
+  argTypes: ellipsisArgTypes,
   args: { ...defaultArgs, value: valueEllipsis },
-};
+});
 
-export const MultipleSelectEllipsis: StoryObj = {
+export const MultipleSelectEllipsis = meta.story({
   render: SelectEllipsisTemplate,
-  argTypes: {
-    ...defaultArgTypes,
-    value: { ...value, options: [...value.options!, valueEllipsis] },
-  },
+  argTypes: ellipsisArgTypes,
   args: { ...defaultArgs, multiple: true, value: valueEllipsis },
-};
+});
 
-export const SingleSelectCompareWith: StoryObj = {
+export const SingleSelectCompareWith = meta.story({
   render: CompareWithTemplate,
-  argTypes: {
-    ...defaultArgTypes,
-    value: { ...value, options: [...value.options!] },
-  },
+  argTypes: compareWithArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const MultipleSelectCompareWith: StoryObj = {
+export const MultipleSelectCompareWith = meta.story({
   render: CompareWithTemplate,
-  argTypes: {
-    ...defaultArgTypes,
-    value: { ...value, options: [...value.options!] },
-  },
+  argTypes: compareWithArgTypes,
   args: { ...defaultArgs, multiple: true },
-};
+});
 
-export const Required: StoryObj = {
+export const Required = meta.story({
   render: FormFieldTemplateWithError,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, required: true },
-};
+});
 
-export const Disabled: StoryObj = {
+export const Disabled = meta.story({
   render: FormFieldTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, disabled: true },
-};
+});
 
-export const Readonly: StoryObj = {
+export const Readonly = meta.story({
   render: FormFieldTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, readonly: true },
-};
+});
 
-export const Borderless: StoryObj = {
+export const Borderless = meta.story({
   render: FormFieldTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, borderless: true },
-};
+});
 
-export const BorderlessNegative: StoryObj = {
+export const BorderlessNegative = meta.story({
   render: FormFieldTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, borderless: true, negative: true },
-};
+});
 
-export const BorderlessOpenAbove: StoryObj = {
+export const BorderlessOpenAbove = meta.story({
   render: FormFieldTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, borderless: true },
   decorators: [aboveDecorator],
-};
+});
 
-export const InScrollableContainer: StoryObj = {
+export const InScrollableContainer = meta.story({
   render: FormFieldTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
   decorators: [scrollDecorator],
-};
+});
 
-export const DisableOption: StoryObj = {
+export const DisableOption = meta.story({
   render: FormFieldTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, disableOption: true },
-};
+});
 
-export const DisableOptionGroup: StoryObj = {
+export const DisableOptionGroup = meta.story({
   render: FormFieldTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, withOptionGroup: true, disableGroup: true },
-};
+});
 
-export const DisableOptionGroupNegative: StoryObj = {
+export const DisableOptionGroupNegative = meta.story({
   render: FormFieldTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, withOptionGroup: true, disableGroup: true, negative: true },
-};
+});
 
-export const DisableMultipleOption: StoryObj = {
+export const DisableMultipleOption = meta.story({
   render: FormFieldTemplate,
   argTypes: defaultArgTypes,
   args: {
@@ -632,9 +652,9 @@ export const DisableMultipleOption: StoryObj = {
     withOptionGroup: true,
     disableOption: true,
   },
-};
+});
 
-export const DisableMultipleOptionNegative: StoryObj = {
+export const DisableMultipleOptionNegative = meta.story({
   render: FormFieldTemplate,
   argTypes: defaultArgTypes,
   args: {
@@ -644,38 +664,10 @@ export const DisableMultipleOptionNegative: StoryObj = {
     disableOption: true,
     negative: true,
   },
-};
+});
 
-export const KeyboardInteraction: StoryObj = {
+export const KeyboardInteraction = meta.story({
   render: KeyboardInteractionTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    backgroundColor: (context: StoryContext) =>
-      context.args.negative
-        ? 'var(--sbb-background-color-2-negative)'
-        : 'var(--sbb-background-color-2)',
-    actions: {
-      handles: [
-        SbbSelectElement.events.change,
-        SbbSelectElement.events.close,
-        SbbSelectElement.events.open,
-        SbbSelectElement.events.beforeclose,
-        SbbSelectElement.events.beforeopen,
-        SbbOptionElement.events.optionselected,
-      ],
-    },
-    docs: {
-      // Setting the iFrame height ensures that the story has enough space when used in the docs section.
-      story: { inline: false, iframeHeight: '500px' },
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Select',
-};
-
-export default meta;
+});

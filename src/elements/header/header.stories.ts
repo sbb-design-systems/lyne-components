@@ -1,8 +1,9 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import { html, type TemplateResult } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import { sampleImages } from '../core/images.private.ts';
 import { type SbbHeaderButtonElement, type SbbHeaderElement } from '../header.ts';
@@ -16,6 +17,27 @@ import '../image.ts';
 import '../logo.ts';
 import '../menu.ts';
 import '../signet.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: ['click'],
+    },
+    docs: {
+      story: {
+        inline: false,
+        // Setting the iFrame height ensures that the story has enough space when used in the docs section.
+        iframeHeight: '250px',
+      },
+      description: {
+        component: readme,
+      },
+    },
+    layout: 'fullscreen',
+  },
+  title: 'elements/Header',
+});
 
 const LoremIpsumTemplate = (): TemplateResult => html`
   <div>
@@ -154,32 +176,32 @@ const basicArgs: Args = {
   size: undefined,
 };
 
-export const Basic: StoryObj = {
+export const Basic = meta.story({
   render: Template,
   argTypes,
   args: basicArgs,
-};
+});
 
-export const Expanded: StoryObj = {
+export const Expanded = meta.story({
   render: Template,
   argTypes,
   args: {
     ...basicArgs,
     expanded: true,
   },
-};
+});
 
-export const SizeS: StoryObj = {
+export const SizeS = meta.story({
   render: Template,
   argTypes,
   args: { ...basicArgs, size: size.options![0] },
-};
+});
 
-export const SizeM: StoryObj = {
+export const SizeM = meta.story({
   render: Template,
   argTypes,
   args: { ...basicArgs, size: size.options![1] },
-};
+});
 
 const AppNameTemplate = ({ attributes, ...args }: Args): TemplateResult =>
   html`<sbb-header ${sbbSpread(args)}>
@@ -199,25 +221,25 @@ const AppNameTemplate = ({ attributes, ...args }: Args): TemplateResult =>
       ${new Array(12).fill(null).map(LoremIpsumTemplate)}
     </sbb-container>`;
 
-export const WithAppName: StoryObj = {
+export const WithAppName = meta.story({
   render: AppNameTemplate,
   argTypes,
   args: basicArgs,
-};
+});
 
-export const WithUserMenu: StoryObj = {
+export const WithUserMenu = meta.story({
   render: TemplateWithUserMenu,
   argTypes,
   args: basicArgs,
-};
+});
 
-export const ScrollHide: StoryObj = {
+export const ScrollHide = meta.story({
   render: Template,
   argTypes,
   args: { ...basicArgs, 'hide-on-scroll': true },
-};
+});
 
-export const ContainerScrollOriginScrollHide: StoryObj = {
+export const ContainerScrollOriginScrollHide = meta.story({
   render: Template,
   argTypes,
   args: {
@@ -229,7 +251,7 @@ export const ContainerScrollOriginScrollHide: StoryObj = {
       style: 'height: 200px; overflow: auto;',
     },
   },
-};
+});
 
 // sbb-header-button
 
@@ -343,31 +365,31 @@ const buttonArgs: Args = {
   'aria-label': undefined,
 };
 
-export const Button: StoryObj = {
+export const Button = meta.story({
   render: ButtonTemplateSingle,
   argTypes: buttonArgTypes,
   args: { ...buttonArgs },
-};
+});
 
-export const ButtonIconOnly: StoryObj = {
+export const ButtonIconOnly = meta.story({
   render: ButtonTemplateSingle,
   argTypes: buttonArgTypes,
   args: { ...buttonArgs, text: '', 'aria-label': 'hamburger-menu-small' },
-};
+});
 
-export const ButtonTextOnly: StoryObj = {
+export const ButtonTextOnly = meta.story({
   render: ButtonTemplateSingle,
   argTypes: buttonArgTypes,
   args: { ...buttonArgs, 'icon-name': '' },
-};
+});
 
-export const ButtonActive: StoryObj = {
+export const ButtonActive = meta.story({
   render: ButtonTemplateSingle,
   argTypes: buttonArgTypes,
   args: { ...buttonArgs, active: true, 'icon-name': 'magnifying-glass-small', text: 'Label' },
-};
+});
 
-export const ButtonHideLabelBelowLarge: StoryObj = {
+export const ButtonHideLabelBelowLarge = meta.story({
   render: ButtonTemplateSingle,
   argTypes: buttonArgTypes,
   args: {
@@ -376,13 +398,13 @@ export const ButtonHideLabelBelowLarge: StoryObj = {
     text: 'Label',
     'hide-label-below': 'large',
   },
-};
+});
 
-export const ButtonAvatarImgBadge: StoryObj = {
+export const ButtonAvatarImgBadge = meta.story({
   render: ButtonAvatarImgBadgeTemplate,
   argTypes: buttonArgTypes,
   args: { ...buttonArgs },
-};
+});
 
 // sbb-header-link
 
@@ -439,7 +461,7 @@ const accessibilityLabel: InputType = {
   control: { type: 'text' },
 };
 
-export const Link: StoryObj = {
+export const Link = meta.story({
   render: LinkTemplate,
   argTypes: {
     text,
@@ -463,7 +485,7 @@ export const Link: StoryObj = {
     download: false,
     'accessibility-label': undefined,
   },
-};
+});
 
 // sbb-header-environment
 
@@ -515,29 +537,8 @@ const environment: InputType = {
   options: ['dev', 'edu', 'int', 'loc', 'test', 'any'],
 };
 
-export const HeaderEnvironment: StoryObj = {
+export const HeaderEnvironment = meta.story({
   render: TemplateHeaderEnvironment,
   argTypes: { environment },
   args: { environment: environment.options![0] },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: ['click'],
-    },
-    docs: {
-      story: {
-        inline: false,
-        // Setting the iFrame height ensures that the story has enough space when used in the docs section.
-        iframeHeight: '250px',
-      },
-      extractComponentDescription: () => readme,
-    },
-    layout: 'fullscreen',
-  },
-  title: 'elements/Header',
-};
-
-export default meta;
+});

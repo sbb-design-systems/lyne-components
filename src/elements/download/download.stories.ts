@@ -1,21 +1,31 @@
-import type {
-  Args,
-  ArgTypes,
-  Decorator,
-  Meta,
-  StoryContext,
-  StoryObj,
-} from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator, StoryContext } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html, nothing } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import type { SbbDownloadElement } from '../download.ts';
 
 import readme from './readme.md?raw';
 import '../download.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    backgroundColor: (context: StoryContext) =>
+      context.args.color === 'milk'
+        ? 'var(--sbb-background-color-1)'
+        : 'var(--sbb-background-color-3)',
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Download',
+});
 
 const downloadCategory = { table: { category: 'Download' } };
 const downloadInfoCategory = { table: { category: 'Download Info' } };
@@ -174,31 +184,31 @@ const CustomContentAndInfoTemplate = (args: Args): TemplateResult => {
 const NoContentTemplate = (args: Args): TemplateResult =>
   downloadWrapper(splitArgs(args).downloadArgs, html``);
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const Download: StoryObj = {
+export const Download = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     download: true,
   },
-};
+});
 
-export const CustomLabel: StoryObj = {
+export const CustomLabel = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     label: 'Annual report',
   },
-};
+});
 
-export const LongDocumentTitle: StoryObj = {
+export const LongDocumentTitle = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -206,36 +216,36 @@ export const LongDocumentTitle: StoryObj = {
     label:
       "Annual report with a pretty long title to showcase truncation of the download component's label text",
   },
-};
+});
 
-export const CustomType: StoryObj = {
+export const CustomType = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     type: 'PSD',
   },
-};
+});
 
-export const WithoutSize: StoryObj = {
+export const WithoutSize = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     size: undefined,
   },
-};
+});
 
-export const WithoutChanged: StoryObj = {
+export const WithoutChanged = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     changed: undefined,
   },
-};
+});
 
-export const NonAccessible: StoryObj = {
+export const NonAccessible = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -244,9 +254,9 @@ export const NonAccessible: StoryObj = {
     type: 'PDF',
     size: '123 KB',
   },
-};
+});
 
-export const CustomIcon: StoryObj = {
+export const CustomIcon = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -254,65 +264,49 @@ export const CustomIcon: StoryObj = {
     label: 'Annual report',
     'icon-name': 'circle-information-small',
   },
-};
+});
 
-export const CustomIconSlot: StoryObj = {
+export const CustomIconSlot = meta.story({
   render: SlottedIconTemplate,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     label: 'Annual report',
   },
-};
+});
 
-export const CustomContentOnly: StoryObj = {
+export const CustomContentOnly = meta.story({
   render: CustomContentTemplate,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     label: 'Annual report',
   },
-};
+});
 
-export const CustomContentAndInfo: StoryObj = {
+export const CustomContentAndInfo = meta.story({
   render: CustomContentAndInfoTemplate,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     label: 'Annual report',
   },
-};
+});
 
-export const WithoutSlottedContent: StoryObj = {
+export const WithoutSlottedContent = meta.story({
   render: NoContentTemplate,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     label: 'Annual report',
   },
-};
+});
 
-export const Milk: StoryObj = {
+export const Milk = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     color: 'milk',
   },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    backgroundColor: (context: StoryContext) =>
-      context.args.color === 'milk'
-        ? 'var(--sbb-background-color-1)'
-        : 'var(--sbb-background-color-3)',
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Download',
-};
-
-export default meta;
+});

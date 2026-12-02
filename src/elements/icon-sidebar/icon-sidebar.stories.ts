@@ -1,7 +1,8 @@
-import type { Args, ArgTypes, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes } from '@storybook/web-components-vite';
 import { html, nothing, type TemplateResult } from 'lit';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import type { SbbSidebarElement } from '../sidebar.ts';
 
@@ -16,6 +17,19 @@ import '../logo.ts';
 import '../sidebar.ts';
 import '../title.ts';
 import '../tooltip.ts';
+
+const meta = preview.meta<Args>({
+  parameters: {
+    docs: {
+      description: {
+        component: readme,
+      },
+      // Setting the iFrame height ensures that the story has enough space when used in the docs section.
+      story: { inline: false, iframeHeight: '500px' },
+    },
+  },
+  title: 'elements/Icon Sidebar',
+});
 
 const position: InputType = {
   control: {
@@ -240,45 +254,32 @@ const NestedTemplate = ({ position, ...args }: Args): TemplateResult =>
       ${position === 'end' ? iconSidebar(args) : nothing}
     </sbb-icon-sidebar-container>`;
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const Milk: StoryObj = {
+export const Milk = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, color: 'milk' },
-};
+});
 
-export const MilkEnd: StoryObj = {
+export const MilkEnd = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, color: 'milk', position: 'end' },
-};
+});
 
-export const Nested: StoryObj = {
+export const Nested = meta.story({
   render: NestedTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const NestedEnd: StoryObj = {
+export const NestedEnd = meta.story({
   render: NestedTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, position: 'end' },
-};
-
-const meta: Meta = {
-  parameters: {
-    docs: {
-      extractComponentDescription: () => readme,
-      // Setting the iFrame height ensures that the story has enough space when used in the docs section.
-      story: { inline: false, iframeHeight: '500px' },
-    },
-  },
-  title: 'elements/Icon Sidebar',
-};
-
-export default meta;
+});

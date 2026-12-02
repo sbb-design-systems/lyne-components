@@ -1,8 +1,9 @@
-import type { Args, ArgTypes, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 
 import readme from './readme.md?raw';
@@ -10,6 +11,23 @@ import readme from './readme.md?raw';
 import '../skiplink-list.ts';
 import '../link.ts';
 import '../title.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [
+    (story) => html`
+      ${story()}
+      <sbb-title level="4">Use TAB to see the skiplink box</sbb-title>
+    `,
+  ],
+  parameters: {
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Skiplink List',
+});
 
 const titleContent: InputType = {
   control: {
@@ -108,13 +126,13 @@ const Template = ({
   </sbb-skiplink-list>
 `;
 
-export const SkiplinkList: StoryObj = {
+export const SkiplinkList = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const SkiplinkListWithTitle: StoryObj = {
+export const SkiplinkListWithTitle = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
@@ -122,21 +140,4 @@ export const SkiplinkListWithTitle: StoryObj = {
     'title-level': titleLevel.options![0],
     'title-content': 'Skip',
   },
-};
-
-const meta: Meta = {
-  decorators: [
-    (story) => html`
-      ${story()}
-      <sbb-title level="4">Use TAB to see the skiplink box</sbb-title>
-    `,
-  ],
-  parameters: {
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Skiplink List',
-};
-
-export default meta;
+});

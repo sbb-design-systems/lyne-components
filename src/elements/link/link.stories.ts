@@ -1,13 +1,13 @@
 import type {
   Decorator,
-  Meta,
   StoryContext,
-  StoryObj,
   WebComponentsRenderer,
 } from '@storybook/web-components-vite';
 import { html, nothing, type TemplateResult } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { Args, ArgTypes, InputType } from 'storybook/internal/types';
+
+import preview from '../../docs/config/preview.ts';
 
 import type { SbbBlockLinkElement } from './block-link/block-link.component.ts';
 import readme from './readme.md?raw';
@@ -15,6 +15,50 @@ import readme from './readme.md?raw';
 import '../link.ts';
 import '../notification.ts';
 import '../table.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [
+    (story: () => WebComponentsRenderer['storyResult'], context: StoryContext) => html`
+      <style>
+        .wrapper {
+          display: flex;
+          flex-direction: column;
+          gap: var(--sbb-spacing-fixed-4x);
+          ${
+          context.args.negative
+            ? 'color: var(--sbb-color-4-negative);'
+            : 'color: var(--sbb-color-4);'
+        };
+
+           sbb-notification {
+             max-width: 800px;
+           }
+
+          table {
+            width: fit-content;
+          }
+        }
+      </style>
+      <div class="wrapper">${story()}</div>
+    `,
+    withActions as Decorator,
+  ],
+  parameters: {
+    backgroundColor: (context: StoryContext) =>
+      context.args.negative
+        ? 'var(--sbb-background-color-1-negative)'
+        : 'var(--sbb-background-color-1)',
+    actions: {
+      handles: ['click'],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Link',
+});
 
 const negative: InputType = {
   control: {
@@ -80,7 +124,7 @@ const controlsHint = html`<sbb-notification
   Use the Storybook controls to see the different sizes and negative mode.
 </sbb-notification>`;
 
-export const Overview: StoryObj = {
+export const Overview = meta.story({
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
   render: ({ size, negative, iconPlacement }: Args) => html`
@@ -125,9 +169,9 @@ export const Overview: StoryObj = {
     </p>
     ${controlsHint}
   `,
-};
+});
 
-export const ButtonLink: StoryObj = {
+export const ButtonLink = meta.story({
   render: ({ size, negative, iconPlacement }: Args) =>
     html`<sbb-notification
       type="info"
@@ -176,9 +220,9 @@ export const ButtonLink: StoryObj = {
     >`,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const StaticLink: StoryObj = {
+export const StaticLink = meta.story({
   render: ({ size, negative, iconPlacement }: Args) =>
     html`<sbb-notification type="info" readonly animation="none">
         The static variant can be used in contexts where interactive element is wrapping the link.
@@ -218,9 +262,9 @@ export const StaticLink: StoryObj = {
       ${controlsHint}`,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const SlottedIcon: StoryObj = {
+export const SlottedIcon = meta.story({
   render: ({ size, negative, iconPlacement }: Args) =>
     html`<sbb-block-link
       size=${size || nothing}
@@ -233,48 +277,4 @@ export const SlottedIcon: StoryObj = {
     </sbb-block-link>`,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, iconPlacement: iconPlacement.options![1] },
-};
-
-const meta: Meta = {
-  decorators: [
-    (story: () => WebComponentsRenderer['storyResult'], context: StoryContext) => html`
-      <style>
-        .wrapper {
-          display: flex;
-          flex-direction: column;
-          gap: var(--sbb-spacing-fixed-4x);
-          ${
-          context.args.negative
-            ? 'color: var(--sbb-color-4-negative);'
-            : 'color: var(--sbb-color-4);'
-        };
-
-           sbb-notification {
-             max-width: 800px;
-           }
-
-          table {
-            width: fit-content;
-          }
-        }
-      </style>
-      <div class="wrapper">${story()}</div>
-    `,
-    withActions as Decorator,
-  ],
-  parameters: {
-    backgroundColor: (context: StoryContext) =>
-      context.args.negative
-        ? 'var(--sbb-background-color-1-negative)'
-        : 'var(--sbb-background-color-1)',
-    actions: {
-      handles: ['click'],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Link',
-};
-
-export default meta;
+});

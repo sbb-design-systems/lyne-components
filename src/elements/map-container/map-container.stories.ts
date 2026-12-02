@@ -1,8 +1,9 @@
-import type { Args, ArgTypes, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 
 import readme from './readme.md?raw';
@@ -13,6 +14,30 @@ import '../header.ts';
 import '../icon.ts';
 import '../logo.ts';
 import '../title.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [
+    (story) => html`
+      <sbb-header expanded>
+        <sbb-header-button icon-name="hamburger-menu-small" hide-label-below="small">
+          Menu
+        </sbb-header-button>
+        <div class="sbb-header-spacer"></div>
+        <sbb-logo protective-room="none" class="sbb-header-logo"></sbb-logo>
+      </sbb-header>
+      ${story()}
+    `,
+  ],
+  parameters: {
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+    layout: 'fullscreen',
+  },
+  title: 'elements/Map Container',
+});
 
 const hideScrollUpButton: InputType = {
   control: {
@@ -56,34 +81,10 @@ const Template = (args: Args): TemplateResult => html`
   </sbb-map-container>
 `;
 
-export const MapContainer: StoryObj = {
+export const MapContainer = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
   },
-};
-
-const meta: Meta = {
-  decorators: [
-    (story) => html`
-      <sbb-header expanded>
-        <sbb-header-button icon-name="hamburger-menu-small" hide-label-below="small">
-          Menu
-        </sbb-header-button>
-        <div class="sbb-header-spacer"></div>
-        <sbb-logo protective-room="none" class="sbb-header-logo"></sbb-logo>
-      </sbb-header>
-      ${story()}
-    `,
-  ],
-  parameters: {
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-    layout: 'fullscreen',
-  },
-  title: 'elements/Map Container',
-};
-
-export default meta;
+});

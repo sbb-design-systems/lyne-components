@@ -1,9 +1,10 @@
-import type { Args, ArgTypes, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import { type StyleInfo, styleMap } from 'lit/directives/style-map.js';
 import type { InputType, StoryContext } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 
 import type { SbbLoadingIndicatorElement } from './loading-indicator.component.ts';
@@ -12,6 +13,21 @@ import readme from './readme.md?raw';
 import '../loading-indicator.ts';
 import '../button.ts';
 import '../card.ts';
+
+const meta = preview.meta<Args>({
+  parameters: {
+    backgroundColor: (context: StoryContext) =>
+      context.args.color === 'white'
+        ? 'var(--sbb-background-color-1-negative)'
+        : 'var(--sbb-background-color-1)',
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Loading Indicator',
+});
 
 const getLoader = (event: Event): SbbLoadingIndicatorElement =>
   (event.currentTarget as HTMLElement).parentElement!.querySelector('sbb-loading-indicator')!;
@@ -211,47 +227,32 @@ const defaultArgs: Args = {
   color: color.options![0],
 };
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const ExpectedShortLoadingTime: StoryObj = {
+export const ExpectedShortLoadingTime = meta.story({
   render: DisplayAfterOneSecondTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![1] },
-};
+});
 
-export const ExpectedLongLoadingTime: StoryObj = {
+export const ExpectedLongLoadingTime = meta.story({
   render: ExpectedLongLoadingTimeTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![1] },
-};
+});
 
-export const MinimumDisplayTime: StoryObj = {
+export const MinimumDisplayTime = meta.story({
   render: MinimumDisplayTimeTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![1] },
-};
+});
 
-export const Accessibility: StoryObj = {
+export const Accessibility = meta.story({
   render: TemplateAccessibility,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![1] },
-};
-
-const meta: Meta = {
-  parameters: {
-    backgroundColor: (context: StoryContext) =>
-      context.args.color === 'white'
-        ? 'var(--sbb-background-color-1-negative)'
-        : 'var(--sbb-background-color-1)',
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Loading Indicator',
-};
-
-export default meta;
+});

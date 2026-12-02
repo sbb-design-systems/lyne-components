@@ -1,22 +1,41 @@
-import type {
-  Args,
-  ArgTypes,
-  Decorator,
-  Meta,
-  StoryContext,
-  StoryObj,
-} from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator, StoryContext } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html, nothing } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import { SbbExpansionPanelElement, SbbExpansionPanelHeaderElement } from '../expansion-panel.ts';
 
 import readme from './readme.md?raw';
 
 import '../icon.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    backgroundColor: (context: StoryContext) =>
+      context.args.color === 'white' && context.args.borderless
+        ? 'var(--sbb-background-color-4)'
+        : 'var(--sbb-background-color-1)',
+    actions: {
+      handles: [
+        SbbExpansionPanelElement.events.beforeopen,
+        SbbExpansionPanelElement.events.open,
+        SbbExpansionPanelElement.events.beforeclose,
+        SbbExpansionPanelElement.events.close,
+        SbbExpansionPanelHeaderElement.events.toggleexpanded,
+      ],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Expansion Panel',
+});
 
 const longText = `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer enim elit, ultricies in tincidunt
 quis, mattis eu quam. Nulla sit amet lorem fermentum, molestie nunc ut, hendrerit risus. Vestibulum rutrum elit et
@@ -179,105 +198,80 @@ const NestedTemplate = ({
   <p>Content below the accordion.</p>
 `;
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const Milk: StoryObj = {
+export const Milk = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, color: color.options![1] },
-};
+});
 
-export const Borderless: StoryObj = {
+export const Borderless = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, borderless: true },
-};
+});
 
-export const Disabled: StoryObj = {
+export const Disabled = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, disabled: true },
-};
+});
 
-export const WithIcon: StoryObj = {
+export const WithIcon = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, iconName: 'swisspass-medium' },
-};
+});
 
-export const WithSlottedIcon: StoryObj = {
+export const WithSlottedIcon = meta.story({
   render: TemplateSlottedIcon,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, iconName: 'swisspass-medium' },
-};
+});
 
-export const NoHeadingTag: StoryObj = {
+export const NoHeadingTag = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, 'title-level': titleLevel.options![6] },
-};
+});
 
-export const Expanded: StoryObj = {
+export const Expanded = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, expanded: true },
-};
+});
 
-export const ExpandedIcon: StoryObj = {
+export const ExpandedIcon = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, expanded: true, iconName: 'swisspass-medium' },
-};
+});
 
-export const LongText: StoryObj = {
+export const LongText = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, headerText: longText, contentText: longText },
-};
+});
 
-export const SizeS: StoryObj = {
+export const SizeS = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![0] },
-};
+});
 
-export const SizeSWithIcon: StoryObj = {
+export const SizeSWithIcon = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, size: size.options![0], iconName: 'swisspass-medium' },
-};
+});
 
-export const Nested: StoryObj = {
+export const Nested = meta.story({
   render: NestedTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    backgroundColor: (context: StoryContext) =>
-      context.args.color === 'white' && context.args.borderless
-        ? 'var(--sbb-background-color-4)'
-        : 'var(--sbb-background-color-1)',
-    actions: {
-      handles: [
-        SbbExpansionPanelElement.events.beforeopen,
-        SbbExpansionPanelElement.events.open,
-        SbbExpansionPanelElement.events.beforeclose,
-        SbbExpansionPanelElement.events.close,
-        SbbExpansionPanelHeaderElement.events.toggleexpanded,
-      ],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Expansion Panel',
-};
-
-export default meta;
+});

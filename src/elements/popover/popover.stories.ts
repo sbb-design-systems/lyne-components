@@ -1,10 +1,11 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import { styleMap } from 'lit/directives/style-map.js';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 
 import { SbbPopoverElement } from './popover/popover.component.ts';
@@ -14,6 +15,28 @@ import '../link.ts';
 import '../title.ts';
 import '../button.ts';
 import '../popover.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: [
+        SbbPopoverElement.events.beforeopen,
+        SbbPopoverElement.events.open,
+        SbbPopoverElement.events.close,
+        SbbPopoverElement.events.beforeclose,
+      ],
+    },
+    docs: {
+      // Setting the iFrame height ensures that the story has enough space when used in the docs section.
+      story: { inline: false, iframeHeight: '250px' },
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Popover',
+});
 
 const hoverTrigger: InputType = {
   control: {
@@ -162,55 +185,55 @@ const WithStaticContentTemplate = (args: Args): TemplateResult => html`
   ${popoverTrigger({ 'inset-inline-start': '2rem' })} ${simplePopover(args)}
 `;
 
-export const StartBelow: StoryObj = {
+export const StartBelow = meta.story({
   render: StartBelowTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const CenterBelow: StoryObj = {
+export const CenterBelow = meta.story({
   render: CenterBelowTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const EndBelow: StoryObj = {
+export const EndBelow = meta.story({
   render: EndBelowTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const StartAbove: StoryObj = {
+export const StartAbove = meta.story({
   render: StartAboveTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const CenterAbove: StoryObj = {
+export const CenterAbove = meta.story({
   render: CenterAboveTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const EndAbove: StoryObj = {
+export const EndAbove = meta.story({
   render: EndAboveTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const Negative: StoryObj = {
+export const Negative = meta.story({
   render: LongContentTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs, negative: true },
-};
+});
 
-export const LongContent: StoryObj = {
+export const LongContent = meta.story({
   render: LongContentTemplate,
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-};
+});
 
-export const HoverTrigger: StoryObj = {
+export const HoverTrigger = meta.story({
   render: HoverTriggerTemplate,
   argTypes: defaultArgTypes,
   args: {
@@ -219,18 +242,18 @@ export const HoverTrigger: StoryObj = {
     'open-delay': 0,
     'close-delay': 0,
   },
-};
+});
 
-export const WithStaticContent: StoryObj = {
+export const WithStaticContent = meta.story({
   render: WithStaticContentTemplate,
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     hideCloseButton: true,
   },
-};
+});
 
-export const WithStaticContentHover: StoryObj = {
+export const WithStaticContentHover = meta.story({
   render: WithStaticContentTemplate,
   argTypes: defaultArgTypes,
   args: {
@@ -239,26 +262,4 @@ export const WithStaticContentHover: StoryObj = {
     'open-delay': 0,
     'close-delay': 0,
   },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: [
-        SbbPopoverElement.events.beforeopen,
-        SbbPopoverElement.events.open,
-        SbbPopoverElement.events.close,
-        SbbPopoverElement.events.beforeclose,
-      ],
-    },
-    docs: {
-      // Setting the iFrame height ensures that the story has enough space when used in the docs section.
-      story: { inline: false, iframeHeight: '250px' },
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Popover',
-};
-
-export default meta;
+});
