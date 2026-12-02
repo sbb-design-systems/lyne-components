@@ -110,7 +110,7 @@
     "eslint-plugin-react": "7.37.5",
     "eslint-plugin-storybook": "10.6.10",
     "eslint-plugin-yml": "3.10.1",
-    "globals": "17.14.0",
+    "globals": "17.15.0",
     "husky": "9.1.7",
     "jiti": "2.7.0",
     "lint-staged": "17.6.3",
