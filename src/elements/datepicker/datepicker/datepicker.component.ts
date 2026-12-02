@@ -19,7 +19,7 @@ import {
   idReference,
   readConfig,
   type SbbElementType,
-  SbbLanguageController,
+  SbbLanguageMixin,
   SbbMediaMatcherController,
   SbbMediaQueryBreakpointLargeAndAbove,
   SbbUpdateSchedulerMixin,
@@ -39,7 +39,7 @@ import style from './datepicker.scss?inline';
  * @event {InputEvent} input - The input event fires  on the datepicker's input when the value has been changed as a direct result of a user action.
  */
 export class SbbDatepickerElement<T = Date>
-  extends SbbUpdateSchedulerMixin(SbbPopoverBaseElement)
+  extends SbbLanguageMixin(SbbUpdateSchedulerMixin(SbbPopoverBaseElement))
   implements SbbDateInputAssociated<T>
 {
   public static override readonly elementName: string = 'sbb-datepicker';
@@ -66,7 +66,6 @@ export class SbbDatepickerElement<T = Date>
 
   private _inputAbortController?: AbortController;
   private _dateAdapter: DateAdapter<T> = readConfig().datetime?.dateAdapter ?? defaultDateAdapter;
-  private _language = new SbbLanguageController(this);
   private _ready = false;
   private _mediaMatcher = new SbbMediaMatcherController(this, {
     [SbbMediaQueryBreakpointLargeAndAbove]: (m) => (this._isBreakpointLargeOrAbove = m),
@@ -140,10 +139,11 @@ export class SbbDatepickerElement<T = Date>
     }
 
     const text = this._dateAdapter.isValid(this.input?.valueAsDate)
-      ? `${i18nDateChangedTo[this._language.current]} ${this._dateAdapter.format(
+      ? `${i18nDateChangedTo[this.currentLanguage]} ${this._dateAdapter.format(
           this.input!.valueAsDate,
           {
             weekdayStyle: 'long',
+            language: this.currentLanguage,
           },
         )}`
       : '';

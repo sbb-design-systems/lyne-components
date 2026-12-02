@@ -19,7 +19,7 @@ import {
   popoverResetStyles,
   SbbDarkModeController,
   type SbbElementType,
-  SbbLanguageController,
+  SbbLanguageMixin,
   SbbOpenCloseBaseElement,
   SbbReadonlyMixin,
 } from '../core.ts';
@@ -46,7 +46,9 @@ const toastRefs = new Set<SbbToastElement>();
  * the `z-index` can be overridden by defining this CSS variable. The default `z-index` of the
  * component is set to `var(--sbb-overlay-default-z-index)` with a value of `1000`.
  */
-export class SbbToastElement extends SbbIconNameMixin(SbbReadonlyMixin(SbbOpenCloseBaseElement)) {
+export class SbbToastElement extends SbbLanguageMixin(
+  SbbIconNameMixin(SbbReadonlyMixin(SbbOpenCloseBaseElement)),
+) {
   public static override readonly elementName: string = 'sbb-toast';
   public static override elementDependencies: SbbElementType[] = [
     SbbTransparentButtonElement,
@@ -73,7 +75,6 @@ export class SbbToastElement extends SbbIconNameMixin(SbbReadonlyMixin(SbbOpenCl
   @property() public accessor politeness: 'polite' | 'assertive' | 'off' = 'polite';
 
   private _closeTimeout?: ReturnType<typeof setTimeout>;
-  private _language = new SbbLanguageController(this);
   private _darkModeController = new SbbDarkModeController(this, () => {
     this._syncSlottedElements();
     this.requestUpdate();
@@ -273,7 +274,7 @@ export class SbbToastElement extends SbbIconNameMixin(SbbReadonlyMixin(SbbOpenCl
                     class="sbb-toast__close-button"
                     icon-name="cross-small"
                     ?negative=${this._isLightMode()}
-                    aria-label=${i18nCloseAlert[this._language.current]}
+                    aria-label=${i18nCloseAlert[this.currentLanguage]}
                     sbb-toast-close
                   ></sbb-transparent-button>`
                 : nothing

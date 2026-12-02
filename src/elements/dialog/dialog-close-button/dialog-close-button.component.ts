@@ -1,7 +1,7 @@
 import { type CSSResultGroup, type PropertyValues, type TemplateResult, unsafeCSS } from 'lit';
 
 import { SbbSecondaryButtonElement } from '../../button.pure.ts';
-import { i18nCloseDialog, SbbLanguageController } from '../../core.ts';
+import { i18nCloseDialog, SbbLanguageMixin } from '../../core.ts';
 
 import style from './dialog-close-button.scss?inline';
 
@@ -11,11 +11,9 @@ import style from './dialog-close-button.scss?inline';
  * @slot - Use the unnamed slot to add content to the dialog-close-button. Not intended to be used in this context.
  * @slot icon - Slot used to display the icon, if one is set. Not intended to be used in this context.
  */
-export class SbbDialogCloseButtonElement extends SbbSecondaryButtonElement {
+export class SbbDialogCloseButtonElement extends SbbLanguageMixin(SbbSecondaryButtonElement) {
   public static override readonly elementName: string = 'sbb-dialog-close-button';
   public static override styles: CSSResultGroup = [unsafeCSS(style)];
-
-  private _languageController = new SbbLanguageController(this);
 
   public constructor() {
     super();
@@ -24,7 +22,7 @@ export class SbbDialogCloseButtonElement extends SbbSecondaryButtonElement {
 
   protected override willUpdate(changedProperties: PropertyValues<this>): void {
     super.willUpdate(changedProperties);
-    this.internals.ariaLabel = i18nCloseDialog[this._languageController.current];
+    this.internals.ariaLabel = i18nCloseDialog[this.currentLanguage];
   }
 
   protected override renderTemplate(): TemplateResult {

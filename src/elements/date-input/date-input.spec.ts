@@ -90,6 +90,15 @@ describe('sbb-date-input', () => {
     expect(element.textContent).to.equal('24.12.2024');
   });
 
+  it('updates the weekday when the element language changes', async () => {
+    element = await fixture(html`<sbb-date-input lang="en" value="2024-12-24"></sbb-date-input>`);
+    expect(element.value).to.equal('Tu, 24.12.2024');
+
+    element.lang = 'de';
+    await waitForLitRender(element);
+    expect(element.value).to.equal('Di, 24.12.2024');
+  });
+
   it('should sync value with textContent', async () => {
     const div = await fixture(html`<div></div>`);
     element = document.createElement('sbb-date-input');

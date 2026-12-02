@@ -142,7 +142,7 @@ export class SbbPaginatorElement extends SbbPaginatorCommonElementMixin(SbbEleme
               >${
                 this.accessibilityItemsPerPageLabel
                   ? this.accessibilityItemsPerPageLabel
-                  : i18nItemsPerPage[this.language.current]
+                  : i18nItemsPerPage[this.currentLanguage]
               }</label
             >
             <sbb-form-field
@@ -191,7 +191,7 @@ export class SbbPaginatorElement extends SbbPaginatorCommonElementMixin(SbbEleme
                     aria-label="${
                       this.accessibilityPageLabel
                         ? this.accessibilityPageLabel
-                        : i18nPage[this.language.current]
+                        : i18nPage[this.currentLanguage]
                     } ${item + 1}"
                     aria-current=${this.pageIndex === item ? 'true' : nothing}
                     @click=${() => this._onPageNumberClick(item)}

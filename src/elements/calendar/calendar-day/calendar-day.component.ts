@@ -1,6 +1,7 @@
 import { type CSSResultGroup, html, type TemplateResult, unsafeCSS } from 'lit';
 import { property, state } from 'lit/decorators.js';
 
+import { SbbPropertyWatcherController } from '../../core.ts';
 import type { SbbCalendarElement } from '../calendar/calendar.component.ts';
 import { SbbCalendarCellBaseElement } from '../common/calendar-cell-base-element.ts';
 
@@ -33,8 +34,8 @@ export class SbbCalendarDayElement<T = Date> extends SbbCalendarCellBaseElement<
       const isToday = this.dateAdapter.sameDate(date, this.dateAdapter.today());
       this.toggleState('current', isToday);
       this.internals.ariaCurrent = isToday ? 'date' : null;
-      this.internals.ariaLabel = this.dateAdapter.getAccessibilityFormatDate(date);
       const parent = this.getParent();
+      this.internals.ariaLabel = this.dateAdapter.getAccessibilityFormatDate(date, parent?.lang);
       if (parent) {
         this.setDisabledFilteredState(parent);
         this.setSelectedState(parent);
@@ -45,6 +46,22 @@ export class SbbCalendarDayElement<T = Date> extends SbbCalendarCellBaseElement<
     return this._value;
   }
   private _value: T | null = null;
+
+  public constructor() {
+    super();
+    this.addController(
+      new SbbPropertyWatcherController(this, () => this.getParent(), {
+        lang: (parent) => {
+          if (this.value) {
+            this.internals.ariaLabel = this.dateAdapter.getAccessibilityFormatDate(
+              this.value,
+              parent.lang,
+            );
+          }
+        },
+      }),
+    );
+  }
 
   public override connectedCallback(): void {
     super.connectedCallback();

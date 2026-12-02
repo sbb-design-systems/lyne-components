@@ -15,7 +15,7 @@ import {
   omitEmptyConverter,
   readConfig,
   SbbElement,
-  SbbLanguageController,
+  SbbLanguageMixin,
   SbbPropertyWatcherController,
 } from '../../core.ts';
 
@@ -26,7 +26,7 @@ const fileSizeSuffixes = ['B', 'KB', 'MB', 'GB', 'TB'];
 /**
  * It displays metadata of a document; used within a `sbb-download`.
  */
-export class SbbDownloadInfoElement extends SbbElement {
+export class SbbDownloadInfoElement extends SbbLanguageMixin(SbbElement) {
   public static override readonly elementName: string = 'sbb-download-info';
   public static override styles: CSSResultGroup = [unsafeCSS(style)];
 
@@ -57,7 +57,6 @@ export class SbbDownloadInfoElement extends SbbElement {
   @property({ attribute: 'non-accessible', type: Boolean })
   public accessor nonAccessible: boolean = false;
 
-  private _language = new SbbLanguageController(this);
   private _dateAdapter: DateAdapter = readConfig().datetime?.dateAdapter ?? defaultDateAdapter;
 
   private _resolvedType: string = '';
@@ -175,7 +174,7 @@ export class SbbDownloadInfoElement extends SbbElement {
     const items = [
       this._resolvedType,
       this._resolvedSize,
-      this.nonAccessible ? i18nNonAccessible[this._language.current] : '',
+      this.nonAccessible ? i18nNonAccessible[this.currentLanguage] : '',
       this._resolvedChanged,
     ].filter(Boolean);
 

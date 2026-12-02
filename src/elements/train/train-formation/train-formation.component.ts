@@ -15,7 +15,7 @@ import {
   i18nSectorShort,
   i18nTrains,
   SbbElement,
-  SbbLanguageController,
+  SbbLanguageMixin,
   SbbNamedSlotListMixin,
   type WithListChildren,
 } from '../../core.ts';
@@ -37,10 +37,9 @@ interface AggregatedSector {
  * @slot - Use the unnamed slot to add 'sbb-train' elements to the `sbb-train-formation`.
  * @cssprop [--sbb-train-formation-scroll-padding=var(--sbb-spacing-fixed-1x)] - Defines the inline or block padding inside the horizontal or vertical scrolling area.
  */
-export class SbbTrainFormationElement extends SbbNamedSlotListMixin<
-  SbbTrainElement,
-  typeof SbbElement
->(SbbElement) {
+export class SbbTrainFormationElement extends SbbLanguageMixin(
+  SbbNamedSlotListMixin<SbbTrainElement, typeof SbbElement>(SbbElement),
+) {
   public static override readonly elementName: string = 'sbb-train-formation';
   public static override styles: CSSResultGroup = [hostScrollbarStyles, unsafeCSS(style)];
   protected override readonly listChildLocalNames = ['sbb-train'];
@@ -53,8 +52,6 @@ export class SbbTrainFormationElement extends SbbNamedSlotListMixin<
     'horizontal';
 
   @state() private accessor _sectors: AggregatedSector[] = [];
-
-  private _language = new SbbLanguageController(this);
 
   public constructor() {
     super();
@@ -170,8 +167,8 @@ export class SbbTrainFormationElement extends SbbNamedSlotListMixin<
                     <span class="sbb-train-formation__sector-sticky-wrapper">
                       ${`${
                         aggregatedSector.wagonCount === 1 && aggregatedSector.label
-                          ? i18nSectorShort[this._language.current]
-                          : i18nSector[this._language.current]
+                          ? i18nSectorShort[this.currentLanguage]
+                          : i18nSector[this.currentLanguage]
                       } ${aggregatedSector.label ? aggregatedSector.label : ''}`}
                     </span>
                   </span>`,
@@ -183,7 +180,7 @@ export class SbbTrainFormationElement extends SbbNamedSlotListMixin<
       <div class="sbb-train-formation__trains">
         ${this.renderList({
           class: 'sbb-train-formation__train-list',
-          ariaLabel: i18nTrains[this._language.current],
+          ariaLabel: i18nTrains[this.currentLanguage],
         })}
       </div>
     `;

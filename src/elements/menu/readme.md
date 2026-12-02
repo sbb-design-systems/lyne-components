@@ -235,11 +235,13 @@ guard against such cases in your component.
 
 #### Properties
 
-| Name            | Attribute         | Privacy | Type                  | Default | Description                                                                                   |
-| --------------- | ----------------- | ------- | --------------------- | ------- | --------------------------------------------------------------------------------------------- |
-| `hideIconSpace` | `hide-icon-space` | public  | `boolean`             | `false` | Whether the space reserved for the icon should be hidden.                                     |
-| `isOpen`        | -                 | public  | `boolean`             |         | Whether the element is open.                                                                  |
-| `trigger`       | `trigger`         | public  | `HTMLElement \| null` | `null`  | The element that will trigger the menu overlay. For attribute usage, provide an id reference. |
+| Name              | Attribute         | Privacy | Type                           | Default | Description                                                                                   |
+| ----------------- | ----------------- | ------- | ------------------------------ | ------- | --------------------------------------------------------------------------------------------- |
+| `currentLanguage` | -                 | public  | `'en' \| 'de' \| 'fr' \| 'it'` |         |                                                                                               |
+| `hideIconSpace`   | `hide-icon-space` | public  | `boolean`                      | `false` | Whether the space reserved for the icon should be hidden.                                     |
+| `isOpen`          | -                 | public  | `boolean`                      |         | Whether the element is open.                                                                  |
+| `lang`            | `lang`            | public  | `'en' \| 'de' \| 'fr' \| 'it'` |         | Component language, checked against supported languages.                                      |
+| `trigger`         | `trigger`         | public  | `HTMLElement \| null`          | `null`  | The element that will trigger the menu overlay. For attribute usage, provide an id reference. |
 
 #### Methods
 
@@ -279,11 +281,13 @@ guard against such cases in your component.
 | ---------------------- | ----------------------- | ------- | ------------------------------------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | `accessibilityCurrent` | `accessibility-current` | public  | `string`                                               | `''`    | This will be forwarded as aria-current to the inner anchor element.                                                              |
 | `accessibilityLabel`   | `accessibility-label`   | public  | `string`                                               | `''`    | This will be forwarded as aria-label to the inner anchor element.                                                                |
+| `currentLanguage`      | -                       | public  | `'en' \| 'de' \| 'fr' \| 'it'`                         |         |                                                                                                                                  |
 | `disabled`             | `disabled`              | public  | `boolean`                                              | `false` | Whether the component is disabled.                                                                                               |
 | `disabledInteractive`  | `disabled-interactive`  | public  | `boolean`                                              | `false` | Whether the button should be aria-disabled but stay interactive.                                                                 |
 | `download`             | `download`              | public  | `boolean`                                              | `false` | Whether the browser will show the download dialog on click.                                                                      |
 | `href`                 | `href`                  | public  | `string`                                               | `''`    | The href value you want to link to.                                                                                              |
 | `iconName`             | `icon-name`             | public  | `string`                                               | `''`    | The icon name we want to use, choose from the small icon variants from the ui-icons category from here https://icons.app.sbb.ch. |
+| `lang`                 | `lang`                  | public  | `'en' \| 'de' \| 'fr' \| 'it'`                         |         | Component language, checked against supported languages.                                                                         |
 | `rel`                  | `rel`                   | public  | `string`                                               | `''`    | The relationship of the linked URL as space-separated link types.                                                                |
 | `target`               | `target`                | public  | `'_blank' \| '_self' \| '_parent' \| '_top' \| string` | `''`    | Where to display the linked URL.                                                                                                 |
 

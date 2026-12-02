@@ -13,7 +13,7 @@ import {
   SbbDisabledMixin,
   SbbElement,
   type SbbElementType,
-  SbbLanguageController,
+  SbbLanguageMixin,
   SbbNegativeMixin,
   SbbReadonlyMixin,
   screenReaderOnlyStyles,
@@ -27,8 +27,8 @@ import style from './chip.scss?inline';
  * @slot - Use the unnamed slot to add the display value. If not provided, the 'value' will be used.
  * @overrideType value - (T = string) | null
  */
-export class SbbChipElement<T = string> extends SbbNegativeMixin(
-  SbbDisabledMixin(SbbReadonlyMixin(SbbElement)),
+export class SbbChipElement<T = string> extends SbbLanguageMixin(
+  SbbNegativeMixin(SbbDisabledMixin(SbbReadonlyMixin(SbbElement))),
 ) {
   public static override readonly elementName: string = 'sbb-chip';
   public static override elementDependencies: SbbElementType[] = [SbbMiniButtonElement];
@@ -41,8 +41,6 @@ export class SbbChipElement<T = string> extends SbbNegativeMixin(
 
   /** The value of chip. Will be used as label if nothing is slotted. */
   @property() public accessor value: T | null = null;
-
-  private _language = new SbbLanguageController(this);
 
   protected override willUpdate(changedProperties: PropertyValues<this>): void {
     super.willUpdate(changedProperties);
@@ -92,7 +90,7 @@ export class SbbChipElement<T = string> extends SbbNegativeMixin(
         @click=${this._handleDeleteButtonClick}
       >
       </sbb-mini-button>
-      <span class="sbb-screen-reader-only">, ${i18nChipDelete[this._language.current]}</span>
+      <span class="sbb-screen-reader-only">, ${i18nChipDelete[this.currentLanguage]}</span>
     `;
   }
 }

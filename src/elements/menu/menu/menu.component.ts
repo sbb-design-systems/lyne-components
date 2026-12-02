@@ -30,7 +30,7 @@ import {
   SbbFocusTrapController,
   SbbHostStylesController,
   SbbInertController,
-  SbbLanguageController,
+  SbbLanguageMixin,
   SbbMediaMatcherController,
   SbbMediaQueryBreakpointSmallAndBelow,
   type SbbNegativeMixinType,
@@ -69,7 +69,7 @@ const INTERACTIVE_ELEMENTS = [
  * the `z-index` can be overridden by defining this CSS variable. The default `z-index` of the
  * component is set to `var(--sbb-overlay-default-z-index)` with a value of `1000`.
  */
-export class SbbMenuElement extends SbbOpenCloseBaseElement {
+export class SbbMenuElement extends SbbLanguageMixin(SbbOpenCloseBaseElement) {
   public static override readonly elementName: string = 'sbb-menu';
   public static override elementDependencies: SbbElementType[] = [
     SbbDividerElement,
@@ -120,7 +120,6 @@ export class SbbMenuElement extends SbbOpenCloseBaseElement {
     },
   });
   private _darkModeController = new SbbDarkModeController(this, () => this._syncNegative());
-  private _language = new SbbLanguageController(this);
   private _nestedMenu: SbbMenuElement | null = null;
 
   public constructor() {
@@ -596,7 +595,7 @@ export class SbbMenuElement extends SbbOpenCloseBaseElement {
               @click=${() => this.close()}
               icon-name="chevron-small-left-small"
             >
-              ${i18nGoBack[this._language.current]}
+              ${i18nGoBack[this.currentLanguage]}
             </sbb-menu-button>
           </div>
         </div>

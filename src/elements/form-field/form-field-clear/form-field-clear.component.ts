@@ -5,7 +5,7 @@ import {
   i18nClearInput,
   SbbButtonBaseElement,
   type SbbElementType,
-  SbbLanguageController,
+  SbbLanguageMixin,
   SbbNegativeMixin,
 } from '../../core.ts';
 import { SbbIconElement } from '../../icon.pure.ts';
@@ -17,14 +17,14 @@ import type { SbbFormFieldElement } from '../form-field/form-field.component.ts'
  * @event {Event} change - The change event is fired on the component's associated input when the user modifies the element's value. Unlike the input event, the change event is not necessarily fired for each alteration to an element's value.
  * @event {InputEvent} input - The input event fires on the component's associated input when the value has been changed as a direct result of a user action.
  */
-export class SbbFormFieldClearElement extends SbbNegativeMixin(SbbButtonBaseElement) {
+export class SbbFormFieldClearElement extends SbbLanguageMixin(
+  SbbNegativeMixin(SbbButtonBaseElement),
+) {
   public static override readonly elementName: string = 'sbb-form-field-clear';
   public static override elementDependencies: SbbElementType[] = [SbbIconElement];
   public static override styles: CSSResultGroup = [miniButtonStyle];
 
   private _formField?: SbbFormFieldElement | null;
-  private _language = new SbbLanguageController(this);
-
   public constructor() {
     super();
     this.addEventListener?.('click', () => this._handleClick());
@@ -53,7 +53,7 @@ export class SbbFormFieldClearElement extends SbbNegativeMixin(SbbButtonBaseElem
 
   protected override willUpdate(changedProperties: PropertyValues<this>): void {
     super.willUpdate(changedProperties);
-    this.internals.ariaLabel = i18nClearInput[this._language.current];
+    this.internals.ariaLabel = i18nClearInput[this.currentLanguage];
   }
 
   protected override renderTemplate(): TemplateResult {

@@ -14,7 +14,7 @@ import {
   isZeroAnimationDuration,
   SbbDarkModeController,
   type SbbElementType,
-  SbbLanguageController,
+  SbbLanguageMixin,
   SbbOpenCloseBaseElement,
   SbbReadonlyMixin,
 } from '../../core.ts';
@@ -32,7 +32,9 @@ import style from './alert.scss?inline';
  * @slot icon - Should be a `sbb-icon` which is displayed next to the title. Styling is optimized for icons of type HIM-CUS.
  * @slot title - Slot for the title. For the standard `sbb-title` element, the slot is automatically assigned when slotted in the unnamed slot.
  */
-export class SbbAlertElement extends SbbIconNameMixin(SbbReadonlyMixin(SbbOpenCloseBaseElement)) {
+export class SbbAlertElement extends SbbLanguageMixin(
+  SbbIconNameMixin(SbbReadonlyMixin(SbbOpenCloseBaseElement)),
+) {
   public static override readonly elementName: string = 'sbb-alert';
   public static override elementDependencies: SbbElementType[] = [
     SbbTransparentButtonElement,
@@ -54,7 +56,6 @@ export class SbbAlertElement extends SbbIconNameMixin(SbbReadonlyMixin(SbbOpenCl
   /** The enabled animations. */
   @property({ reflect: true }) public accessor animation: 'open' | 'close' | 'all' | 'none' = 'all';
 
-  private _language = new SbbLanguageController(this);
   private _darkModeController = new SbbDarkModeController(this, () => {
     this._syncLinks();
     this._configureTitle();
@@ -189,7 +190,7 @@ export class SbbAlertElement extends SbbIconNameMixin(SbbReadonlyMixin(SbbOpenCl
                     size=${this.size === 'l' ? 'm' : this.size || nothing}
                     icon-name="cross-small"
                     @click=${() => this.close()}
-                    aria-label=${i18nCloseAlert[this._language.current]}
+                    aria-label=${i18nCloseAlert[this.currentLanguage]}
                     class="sbb-alert__close-button"
                   ></sbb-transparent-button>
                 </span>`

@@ -1,11 +1,7 @@
 import { type TemplateResult } from 'lit';
 
 import { SbbSecondaryButtonElement } from '../../button.pure.ts';
-import {
-  i18nClosePopover,
-  SbbLanguageController,
-  SbbPropertyWatcherController,
-} from '../../core.ts';
+import { i18nClosePopover, SbbLanguageMixin, SbbPropertyWatcherController } from '../../core.ts';
 import type { SbbPopoverElement } from '../popover/popover.component.ts';
 
 /**
@@ -14,12 +10,8 @@ import type { SbbPopoverElement } from '../popover/popover.component.ts';
  * @slot - Use the unnamed slot to add content to the popover-close-button. Not intended to be used in this context.
  * @slot icon - Slot used to display the icon, if one is set. Not intended to be used in this context.
  */
-export class SbbPopoverCloseButtonElement extends SbbSecondaryButtonElement {
+export class SbbPopoverCloseButtonElement extends SbbLanguageMixin(SbbSecondaryButtonElement) {
   public static override readonly elementName: string = 'sbb-popover-close-button';
-
-  private _languageController = new SbbLanguageController(this).withHandler(
-    () => (this.internals.ariaLabel = i18nClosePopover[this._languageController.current]),
-  );
 
   public constructor() {
     super();
@@ -29,6 +21,10 @@ export class SbbPopoverCloseButtonElement extends SbbSecondaryButtonElement {
         negative: (p) => (this.negative = p.negative),
       }),
     );
+  }
+
+  public override languageChanged(): void {
+    this.internals.ariaLabel = i18nClosePopover[this.currentLanguage];
   }
 
   protected override renderTemplate(): TemplateResult {

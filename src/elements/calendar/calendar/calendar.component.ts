@@ -42,7 +42,7 @@ import {
   SbbElement,
   type SbbElementType,
   SbbFormAssociatedMixin,
-  SbbLanguageController,
+  SbbLanguageMixin,
   screenReaderOnlyStyles,
 } from '../../core.ts';
 import { SbbIconElement } from '../../icon.pure.ts';
@@ -138,7 +138,9 @@ export interface Weekday {
  *
  * @slot - Use the unnamed slot to add customized `sbb-calendar-day` elements.
  */
-export class SbbCalendarElement<T = Date> extends SbbFormAssociatedMixin(SbbElement) {
+export class SbbCalendarElement<T = Date> extends SbbLanguageMixin(
+  SbbFormAssociatedMixin(SbbElement),
+) {
   public static override readonly elementName: string = 'sbb-calendar';
   public static override elementDependencies: SbbElementType[] = [
     SbbCalendarDayElement,
@@ -294,7 +296,7 @@ export class SbbCalendarElement<T = Date> extends SbbFormAssociatedMixin(SbbElem
   private _years!: number[][];
 
   /** An array containing all the month names in the current language. */
-  private _monthNames: string[] = this._dateAdapter.getMonthNames('long');
+  private _monthNames: string[] = this._dateAdapter.getMonthNames('long', this.currentLanguage);
 
   /** An array containing the weeks' numbers for the current month. */
   private _weekNumbers!: number[][];
@@ -318,12 +320,6 @@ export class SbbCalendarElement<T = Date> extends SbbFormAssociatedMixin(SbbElem
   @state()
   private accessor _initialized = false;
 
-  private _language = new SbbLanguageController(this).withHandler(() => {
-    this._monthNames = this._dateAdapter.getMonthNames('long');
-    this._setWeekdays();
-    this._createMonthRows();
-  });
-
   public constructor() {
     super();
     this._createMonthRows();
@@ -342,6 +338,12 @@ export class SbbCalendarElement<T = Date> extends SbbFormAssociatedMixin(SbbElem
     });
     this.addEventListener('keydown', (event) => this._handleCellKeydown(event));
     this.addEventListener('blur', () => (this._lastSelection = null));
+  }
+
+  public override languageChanged(): void {
+    this._monthNames = this._dateAdapter.getMonthNames('long', this.currentLanguage);
+    this._setWeekdays();
+    this._createMonthRows();
   }
 
   /** A list of calendar's cells corresponding to days, months or years depending on the view. */
@@ -739,8 +741,14 @@ export class SbbCalendarElement<T = Date> extends SbbFormAssociatedMixin(SbbElem
 
   /** Creates the array of weekdays. */
   private _setWeekdays(): void {
-    const narrowWeekdays: string[] = this._dateAdapter.getDayOfWeekNames('narrow');
-    const longWeekdays: string[] = this._dateAdapter.getDayOfWeekNames('long');
+    const narrowWeekdays: string[] = this._dateAdapter.getDayOfWeekNames(
+      'narrow',
+      this.currentLanguage,
+    );
+    const longWeekdays: string[] = this._dateAdapter.getDayOfWeekNames(
+      'long',
+      this.currentLanguage,
+    );
     const weekdays: Weekday[] = longWeekdays.map((long: string, i: number) => ({
       long,
       narrow: narrowWeekdays[i],
@@ -1569,13 +1577,13 @@ export class SbbCalendarElement<T = Date> extends SbbFormAssociatedMixin(SbbElem
           this._getArrow(
             'left',
             () => this._goToDifferentMonth(-1),
-            i18nPreviousMonth[this._language.current],
+            i18nPreviousMonth[this.currentLanguage],
             this._previousMonthDisabled(),
           ),
           this._getArrow(
             'right',
             () => this._goToDifferentMonth(1),
-            i18nNextMonth[this._language.current],
+            i18nNextMonth[this.currentLanguage],
             this._nextMonthDisabled(),
           ),
           this._getArrow(
@@ -1584,7 +1592,7 @@ export class SbbCalendarElement<T = Date> extends SbbFormAssociatedMixin(SbbElem
               this._resetFocus = true;
               this._calendarView = 'year';
             },
-            `${i18nYearMonthSelection[this._language.current]} ${monthLabel}`,
+            `${i18nYearMonthSelection[this.currentLanguage]} ${monthLabel}`,
           ),
         ];
   }
@@ -1626,9 +1634,7 @@ export class SbbCalendarElement<T = Date> extends SbbFormAssociatedMixin(SbbElem
         <sbb-calendar-weekday
           .value=${weekday}
           aria-describedby=${WEEKDAY_HINT_ID}
-          ${ref((el?: Element): void =>
-            this._applyElementInternalsAriaLabel(el, label[this._language.current]),
-          )}
+          ${ref((el?: Element): void => this._applyElementInternalsAriaLabel(el, label[this.currentLanguage]))}
           @click=${() => this._selectMultipleDates(days)}
         ></sbb-calendar-weekday>
       `;
@@ -1652,16 +1658,14 @@ export class SbbCalendarElement<T = Date> extends SbbFormAssociatedMixin(SbbElem
         <sbb-calendar-weeknumber
           .value=${weekNumber}
           aria-describedby=${WEEK_NUMBER_HINT_ID}
-          ${ref((el?: Element): void =>
-            this._applyElementInternalsAriaLabel(el, label[this._language.current]),
-          )}
+          ${ref((el?: Element): void => this._applyElementInternalsAriaLabel(el, label[this.currentLanguage]))}
           @click=${() => this._selectMultipleDates(days)}
         ></sbb-calendar-weeknumber>
       `;
     } else {
       return html`
         <span class="sbb-screen-reader-only">
-          ${`${i18nCalendarWeekNumber[this._language.current]} ${weekNumber}`}
+          ${`${i18nCalendarWeekNumber[this.currentLanguage]} ${weekNumber}`}
         </span>
         <span aria-hidden="true">${weekNumber}</span>
       `;
@@ -1680,9 +1684,7 @@ export class SbbCalendarElement<T = Date> extends SbbFormAssociatedMixin(SbbElem
       return html`
         <sbb-calendar-select-all
           icon-name="four-squares-small"
-          ${ref((el?: Element): void =>
-            this._applyElementInternalsAriaLabel(el, label[this._language.current]),
-          )}
+          ${ref((el?: Element): void => this._applyElementInternalsAriaLabel(el, label[this.currentLanguage]))}
           aria-describedby=${hints}
           @click=${() => this._selectMultipleDates(daysOfMonth)}
         ></sbb-calendar-select-all>
@@ -1705,19 +1707,19 @@ export class SbbCalendarElement<T = Date> extends SbbFormAssociatedMixin(SbbElem
                   this._getArrow(
                     'left',
                     () => this._goToDifferentYear(-1),
-                    i18nPreviousYear[this._language.current],
+                    i18nPreviousYear[this.currentLanguage],
                     this._previousYearDisabled(),
                   ),
                   this._getArrow(
                     'right',
                     () => this._goToDifferentYear(1),
-                    i18nNextYear[this._language.current],
+                    i18nNextYear[this.currentLanguage],
                     this._nextYearDisabled(),
                   ),
                   this._getArrow(
                     'down',
                     () => this._resetCalendarViewAndEmitMonthChange(),
-                    i18nCalendarDateSelection[this._language.current],
+                    i18nCalendarDateSelection[this.currentLanguage],
                   ),
                 ]
           }
@@ -1775,19 +1777,19 @@ export class SbbCalendarElement<T = Date> extends SbbFormAssociatedMixin(SbbElem
                   this._getArrow(
                     'left',
                     () => this._goToDifferentYearRange(-YEARS_PER_PAGE),
-                    i18nPreviousYearRange(YEARS_PER_PAGE)[this._language.current],
+                    i18nPreviousYearRange(YEARS_PER_PAGE)[this.currentLanguage],
                     this._previousYearRangeDisabled(),
                   ),
                   this._getArrow(
                     'right',
                     () => this._goToDifferentYearRange(YEARS_PER_PAGE),
-                    i18nNextYearRange(YEARS_PER_PAGE)[this._language.current],
+                    i18nNextYearRange(YEARS_PER_PAGE)[this.currentLanguage],
                     this._nextYearRangeDisabled(),
                   ),
                   this._getArrow(
                     'down',
                     () => this._resetCalendarViewAndEmitMonthChange(),
-                    i18nCalendarDateSelection[this._language.current],
+                    i18nCalendarDateSelection[this.currentLanguage],
                   ),
                 ]
           }
@@ -1869,7 +1871,7 @@ export class SbbCalendarElement<T = Date> extends SbbFormAssociatedMixin(SbbElem
   private _navigationHints(): TemplateResult {
     const hint = (id: string, cells: 'weekdays' | 'weekNumbers'): TemplateResult =>
       html`<span id=${id} class="sbb-screen-reader-only" aria-hidden="true">
-        ${i18nCalendarHeaderNavigationHint(cells, this.orientation)[this._language.current]}
+        ${i18nCalendarHeaderNavigationHint(cells, this.orientation)[this.currentLanguage]}
       </span>`;
     return html`${hint(WEEKDAY_HINT_ID, 'weekdays')}
     ${this.weekNumbers ? hint(WEEK_NUMBER_HINT_ID, 'weekNumbers') : nothing}`;

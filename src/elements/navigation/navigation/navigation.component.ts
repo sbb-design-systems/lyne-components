@@ -24,7 +24,7 @@ import {
   SbbEscapableOverlayController,
   SbbFocusTrapController,
   SbbInertController,
-  SbbLanguageController,
+  SbbLanguageMixin,
   SbbOpenCloseBaseElement,
   SbbScrollController,
   SbbUpdateSchedulerMixin,
@@ -47,7 +47,9 @@ const DEBOUNCE_TIME = 150;
  * the `z-index` can be overridden by defining this CSS variable. The default `z-index` of the
  * component is set to `var(--sbb-overlay-default-z-index)` with a value of `1000`.
  */
-export class SbbNavigationElement extends SbbUpdateSchedulerMixin(SbbOpenCloseBaseElement) {
+export class SbbNavigationElement extends SbbLanguageMixin(
+  SbbUpdateSchedulerMixin(SbbOpenCloseBaseElement),
+) {
   public static override readonly elementName: string = 'sbb-navigation';
   public static override elementDependencies: SbbElementType[] = [SbbTransparentButtonElement];
   public static override readonly role = 'navigation';
@@ -92,7 +94,6 @@ export class SbbNavigationElement extends SbbUpdateSchedulerMixin(SbbOpenCloseBa
   private _navigation!: HTMLDivElement;
   private _triggerElement: HTMLElement | null = null;
   private _triggerAbortController!: AbortController;
-  private _language = new SbbLanguageController(this);
   private _inertController = new SbbInertController(this);
   private _escapableOverlayController = new SbbEscapableOverlayController(this);
   private _focusTrapController = new SbbFocusTrapController(this);
@@ -350,7 +351,7 @@ export class SbbNavigationElement extends SbbUpdateSchedulerMixin(SbbOpenCloseBa
       <sbb-transparent-button
         id="sbb-navigation-close-button"
         class="sbb-navigation__close"
-        aria-label=${this.accessibilityCloseLabel || i18nCloseNavigation[this._language.current]}
+        aria-label=${this.accessibilityCloseLabel || i18nCloseNavigation[this.currentLanguage]}
         aria-controls="sbb-navigation-overlay"
         negative
         size="m"

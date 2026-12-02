@@ -1,15 +1,15 @@
 import { html, isServer, nothing, type TemplateResult } from 'lit';
 import { property } from 'lit/decorators.js';
 
-import { SbbLanguageController } from '../controllers/language-controller.ts';
 import { forceType } from '../decorators/force-type.ts';
 import { omitEmptyConverter } from '../decorators/omit-empty-converter.ts';
 import { i18nTargetOpensInNewWindow } from '../i18n/i18n.ts';
+import { SbbLanguageMixin } from '../mixins/language.ts';
 
 import { SbbActionBaseElement } from './action-base-element.ts';
 
 /** Link base class. */
-export abstract class SbbLinkBaseElement extends SbbActionBaseElement {
+export abstract class SbbLinkBaseElement extends SbbLanguageMixin(SbbActionBaseElement) {
   /** The href value you want to link to. */
   @forceType()
   @property({ reflect: true, converter: omitEmptyConverter })
@@ -40,7 +40,6 @@ export abstract class SbbLinkBaseElement extends SbbActionBaseElement {
   @property({ attribute: 'accessibility-current' })
   public accessor accessibilityCurrent: string = '';
 
-  protected language = new SbbLanguageController(this);
   protected readonly anchorRole: string | null = null;
 
   public constructor() {
@@ -105,7 +104,7 @@ export abstract class SbbLinkBaseElement extends SbbActionBaseElement {
       ${
         opensInNewWindow
           ? html`<span id="sbb-link-new-window" hidden
-              >${i18nTargetOpensInNewWindow[this.language.current]}</span
+              >${i18nTargetOpensInNewWindow[this.currentLanguage]}</span
             >`
           : nothing
       }

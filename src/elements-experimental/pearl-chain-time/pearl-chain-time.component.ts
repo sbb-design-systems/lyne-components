@@ -6,7 +6,7 @@ import {
   i18nTransferProcedures,
   SbbElement,
   type SbbElementType,
-  SbbLanguageController,
+  SbbLanguageMixin,
   screenReaderOnlyStyles,
 } from '@sbb-esta/lyne-elements/core.js';
 import { SbbIconElement } from '@sbb-esta/lyne-elements/icon.pure.js';
@@ -28,7 +28,7 @@ import style from './pearl-chain-time.scss?inline';
  * Combined with `sbb-pearl-chain-legacy`, it displays walk time information.
  * @deprecated Use `sbb-pearl-chain` instead.
  */
-export class SbbPearlChainTimeElement extends SbbElement {
+export class SbbPearlChainTimeElement extends SbbLanguageMixin(SbbElement) {
   public static override readonly elementName: string = 'sbb-pearl-chain-time';
   public static override elementDependencies: SbbElementType[] = [
     SbbIconElement,
@@ -92,8 +92,6 @@ export class SbbPearlChainTimeElement extends SbbElement {
   }
   private _now: Date | null = null;
 
-  private _language = new SbbLanguageController(this);
-
   protected override render(): TemplateResult {
     const departure: Date | undefined = this.departureTime
       ? removeTimezoneFromISOTimeString(this.departureTime)
@@ -107,7 +105,7 @@ export class SbbPearlChainTimeElement extends SbbElement {
         this.legs,
         this.departureWalk || 0,
         this.arrivalWalk || 0,
-        this._language.current,
+        this.currentLanguage,
         this.a11yFootpath,
       );
 
@@ -119,7 +117,7 @@ export class SbbPearlChainTimeElement extends SbbElement {
           departure
             ? html`<time class="sbb-pearl-chain__time-time" datetime=${this.departureTime!}>
                 <span class="sbb-screen-reader-only"
-                  >${i18nDeparture[this._language.current]}:&nbsp;</span
+                  >${i18nDeparture[this.currentLanguage]}:&nbsp;</span
                 >
                 ${format(departure, 'HH:mm')}
               </time>`
@@ -128,7 +126,7 @@ export class SbbPearlChainTimeElement extends SbbElement {
         ${
           rideLegs?.length > 1
             ? html`<span class="sbb-screen-reader-only" role="paragraph">
-                ${rideLegs?.length - 1} ${i18nTransferProcedures[this._language.current]}
+                ${rideLegs?.length - 1} ${i18nTransferProcedures[this.currentLanguage]}
               </span>`
             : nothing
         }
@@ -142,7 +140,7 @@ export class SbbPearlChainTimeElement extends SbbElement {
           arrival
             ? html`<time class="sbb-pearl-chain__time-time" datetime=${this.arrivalTime!}>
                 <span class="sbb-screen-reader-only"
-                  >${i18nArrival[this._language.current]}:&nbsp;</span
+                  >${i18nArrival[this.currentLanguage]}:&nbsp;</span
                 >
                 ${format(arrival, 'HH:mm')}
               </time>`

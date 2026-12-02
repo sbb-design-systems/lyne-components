@@ -18,7 +18,7 @@ import {
   SbbElement,
   type SbbElementType,
   sbbInputModalityDetector,
-  SbbLanguageController,
+  SbbLanguageMixin,
   SbbNamedSlotListMixin,
   type WithListChildren,
 } from '../../core.ts';
@@ -34,10 +34,9 @@ const MIN_BREADCRUMBS_TO_COLLAPSE = 3;
  *
  * @slot - Use the unnamed slot to add `sbb-breadcrumb` elements.
  */
-export class SbbBreadcrumbGroupElement extends SbbNamedSlotListMixin<
-  SbbBreadcrumbElement,
-  typeof SbbElement
->(SbbElement) {
+export class SbbBreadcrumbGroupElement extends SbbLanguageMixin(
+  SbbNamedSlotListMixin<SbbBreadcrumbElement, typeof SbbElement>(SbbElement),
+) {
   public static override readonly elementName: string = 'sbb-breadcrumb-group';
   public static override elementDependencies: SbbElementType[] = [SbbIconElement];
   public static override readonly role = 'navigation';
@@ -69,7 +68,6 @@ export class SbbBreadcrumbGroupElement extends SbbNamedSlotListMixin<
     skipInitial: true,
     callback: () => this._evaluateCollapsedState(),
   });
-  private _language = new SbbLanguageController(this);
   private _markForFocus = false;
 
   public constructor() {
@@ -195,7 +193,7 @@ export class SbbBreadcrumbGroupElement extends SbbNamedSlotListMixin<
         <button
           type="button"
           id="sbb-breadcrumb-ellipsis"
-          aria-label=${i18nBreadcrumbEllipsisButtonLabel[this._language.current]}
+          aria-label=${i18nBreadcrumbEllipsisButtonLabel[this.currentLanguage]}
           aria-expanded="false"
           @click=${() => this._expandBreadcrumbs()}
         >

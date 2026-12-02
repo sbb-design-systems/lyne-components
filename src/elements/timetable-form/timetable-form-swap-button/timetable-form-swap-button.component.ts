@@ -1,7 +1,7 @@
 import { type CSSResultGroup, type PropertyValues, unsafeCSS } from 'lit';
 
 import { SbbSecondaryButtonElement } from '../../button.pure.ts';
-import { i18nTimetableFormSwapButtonLabel, SbbLanguageController } from '../../core.ts';
+import { i18nTimetableFormSwapButtonLabel, SbbLanguageMixin } from '../../core.ts';
 
 import style from './timetable-form-swap-button.scss?inline';
 
@@ -12,11 +12,9 @@ import style from './timetable-form-swap-button.scss?inline';
  * @event {Event} change - The change event is fired on the associated inputs when the user modifies the element's value. Unlike the input event, the change event is not necessarily fired for each alteration to an element's value.
  * @event {InputEvent} input - The input event fires on the associated inputs when the value has been changed as a direct result of a user action.
  */
-export class SbbTimetableFormSwapButtonElement extends SbbSecondaryButtonElement {
+export class SbbTimetableFormSwapButtonElement extends SbbLanguageMixin(SbbSecondaryButtonElement) {
   public static override readonly elementName: string = 'sbb-timetable-form-swap-button';
   public static override styles: CSSResultGroup = [unsafeCSS(style)];
-
-  private _languageController = new SbbLanguageController(this);
 
   public constructor() {
     super();
@@ -31,7 +29,7 @@ export class SbbTimetableFormSwapButtonElement extends SbbSecondaryButtonElement
 
   protected override willUpdate(changedProperties: PropertyValues<this>): void {
     super.willUpdate(changedProperties);
-    this.internals.ariaLabel = i18nTimetableFormSwapButtonLabel[this._languageController.current];
+    this.internals.ariaLabel = i18nTimetableFormSwapButtonLabel[this.currentLanguage];
   }
 
   /**

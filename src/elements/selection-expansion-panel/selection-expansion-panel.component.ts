@@ -14,7 +14,7 @@ import {
   isZeroAnimationDuration,
   SbbElement,
   type SbbElementType,
-  SbbLanguageController,
+  SbbLanguageMixin,
   type SbbOpenedClosedState,
   SbbSelectionPanelMixin,
 } from '../core.ts';
@@ -28,7 +28,9 @@ import style from './selection-expansion-panel.scss?inline';
  * @slot - Use the unnamed slot to add `sbb-checkbox-panel` or `sbb-radio-button-panel` elements to the `sbb-selection-expansion-panel`.
  * @slot content - Use this slot to provide custom content for the panel (optional).
  */
-export class SbbSelectionExpansionPanelElement extends SbbSelectionPanelMixin(SbbElement) {
+export class SbbSelectionExpansionPanelElement extends SbbLanguageMixin(
+  SbbSelectionPanelMixin(SbbElement),
+) {
   public static override readonly elementName: string = 'sbb-selection-expansion-panel';
   public static override elementDependencies: SbbElementType[] = [SbbDividerElement];
   // TODO: fix inheriting from SbbOpenCloseBaseElement requires: https://github.com/open-wc/custom-elements-manifest/issues/253
@@ -60,8 +62,6 @@ export class SbbSelectionExpansionPanelElement extends SbbSelectionPanelMixin(Sb
     return this._stateInternal;
   }
   private _stateInternal!: SbbOpenedClosedState;
-
-  private _language = new SbbLanguageController(this);
 
   /** Whether it has an expandable content */
   private get _hasContent(): boolean {
@@ -170,8 +170,8 @@ export class SbbSelectionExpansionPanelElement extends SbbSelectionPanelMixin(Sb
     }
 
     panelElement.expansionState = open
-      ? ', ' + i18nExpanded[this._language.current]
-      : ', ' + i18nCollapsed[this._language.current];
+      ? ', ' + i18nExpanded[this.currentLanguage]
+      : ', ' + i18nCollapsed[this.currentLanguage];
   }
 
   protected override render(): TemplateResult {

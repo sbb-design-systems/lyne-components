@@ -2,7 +2,7 @@ import {
   forceType,
   SbbButtonBaseElement,
   type SbbElementType,
-  SbbLanguageController,
+  SbbLanguageMixin,
 } from '@sbb-esta/lyne-elements/core.js';
 import {
   type CSSResultGroup,
@@ -42,7 +42,7 @@ export class SbbPlaceSelectionEvent extends Event {
 /**
  * Output the graphic of a seat or a bicycle place as a control element.
  */
-export class SbbSeatReservationPlaceControlElement extends SbbButtonBaseElement {
+export class SbbSeatReservationPlaceControlElement extends SbbLanguageMixin(SbbButtonBaseElement) {
   public static override readonly elementName: string = 'sbb-seat-reservation-place-control';
   public static override elementDependencies: SbbElementType[] = [SbbSeatReservationGraphicElement];
   public static override styles: CSSResultGroup = [unsafeCSS(style)];
@@ -97,8 +97,6 @@ export class SbbSeatReservationPlaceControlElement extends SbbButtonBaseElement 
   @forceType()
   @property({ type: Boolean, useDefault: true })
   public accessor showTitleInfo: boolean = false;
-
-  private _language = new SbbLanguageController(this);
 
   public constructor() {
     super();
@@ -189,17 +187,17 @@ export class SbbSeatReservationPlaceControlElement extends SbbButtonBaseElement 
 
   private _getTitleDescriptionPlace(rotation: string | undefined): string {
     const translationKey = 'PLACE_CONTROL_' + this.type + '_' + this.state;
-    let description = getI18nSeatReservation(translationKey, this._language.current, [this.text]);
+    let description = getI18nSeatReservation(translationKey, this.currentLanguage, [this.text]);
 
     const relativeTravelDirection = this._getRelativeTravelDirection(rotation);
 
     if (this.propertyIds.length || relativeTravelDirection) {
       description +=
-        '. ' + getI18nSeatReservation('PLACE_PROPERTY', this._language.current).concat(': ');
+        '. ' + getI18nSeatReservation('PLACE_PROPERTY', this.currentLanguage).concat(': ');
 
       description += [relativeTravelDirection, ...this.propertyIds]
         .map((propertyId) =>
-          getI18nSeatReservation('PLACE_PROPERTIES.' + propertyId, this._language.current),
+          getI18nSeatReservation('PLACE_PROPERTIES.' + propertyId, this.currentLanguage),
         )
         .filter((value) => value)
         .join(', ');

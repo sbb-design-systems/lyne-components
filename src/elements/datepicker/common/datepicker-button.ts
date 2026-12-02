@@ -16,7 +16,7 @@ import {
   readConfig,
   SbbButtonBaseElement,
   type SbbElementType,
-  SbbLanguageController,
+  SbbLanguageMixin,
   SbbNegativeMixin,
 } from '../../core.ts';
 import { type SbbDateInputAssociated, SbbDateInputElement } from '../../date-input.pure.ts';
@@ -31,7 +31,7 @@ import style from './datepicker-button.scss?inline';
  * @event {InputEvent} input - The input event fires on the datepicker's input when the value has been changed as a direct result of a user action.
  */
 export abstract class SbbDatepickerButtonBase<T = Date>
-  extends SbbNegativeMixin(SbbButtonBaseElement)
+  extends SbbLanguageMixin(SbbNegativeMixin(SbbButtonBaseElement))
   implements SbbDateInputAssociated<T>
 {
   public static override elementDependencies: SbbElementType[] = [SbbIconElement];
@@ -58,7 +58,6 @@ export abstract class SbbDatepickerButtonBase<T = Date>
   private _inputAbortController?: AbortController;
 
   protected dateAdapter: DateAdapter<T> = readConfig().datetime?.dateAdapter ?? defaultDateAdapter;
-  protected language = new SbbLanguageController(this);
   protected abstract iconName: string;
 
   public override connectedCallback(): void {
@@ -164,7 +163,7 @@ export abstract class SbbDatepickerButton<T = Date> extends SbbDatepickerButtonB
     super.syncDateInputState();
     if (!this.dateAdapter.isValid(this.input!.valueAsDate)) {
       this._disabled = true;
-      this.internals.ariaLabel = this.i18nOffBoundaryDay[this.language.current];
+      this.internals.ariaLabel = this.i18nOffBoundaryDay[this.currentLanguage];
       return;
     }
 
@@ -174,9 +173,12 @@ export abstract class SbbDatepickerButton<T = Date> extends SbbDatepickerButtonB
       this.dateAdapter.compareDate(date, this.input!.valueAsDate) === 0;
     const currentDateString =
       this.dateAdapter.compareDate(this.dateAdapter.today(), this.input!.valueAsDate) === 0
-        ? i18nToday[this.language.current].toLowerCase()
-        : this.dateAdapter.getAccessibilityFormatDate(this.input!.valueAsDate);
+        ? i18nToday[this.currentLanguage].toLowerCase()
+        : this.dateAdapter.getAccessibilityFormatDate(
+            this.input!.valueAsDate,
+            this.currentLanguage,
+          );
     this.internals.ariaLabel =
-      this.i18nSelectOffBoundaryDay(currentDateString)[this.language.current];
+      this.i18nSelectOffBoundaryDay(currentDateString)[this.currentLanguage];
   }
 }

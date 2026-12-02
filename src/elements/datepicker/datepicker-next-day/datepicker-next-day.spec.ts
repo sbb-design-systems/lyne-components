@@ -1,9 +1,9 @@
 import { assert, expect } from '@open-wc/testing';
 import { html } from 'lit/static-html.js';
 
-import { fixture } from '../../core/testing/private.ts';
+import { elementInternalsSpy, fixture } from '../../core/testing/private.ts';
 import { EventSpy, waitForLitRender } from '../../core/testing.ts';
-import { defaultDateAdapter } from '../../core.ts';
+import { defaultDateAdapter, i18nSelectNextDay } from '../../core.ts';
 import type { SbbDateInputElement } from '../../date-input.ts';
 import type { SbbFormFieldElement } from '../../form-field.ts';
 
@@ -14,6 +14,8 @@ import '../../date-input.ts';
 import '../../form-field.ts';
 
 describe(`sbb-datepicker-next-day`, () => {
+  const elementInternals = elementInternalsSpy();
+
   describe('standalone', () => {
     it('renders', async () => {
       const element: SbbDatepickerNextDayElement = await fixture(
@@ -46,6 +48,25 @@ describe(`sbb-datepicker-next-day`, () => {
     expect(changeSpy.count).to.be.equal(1);
     expect(blurSpy.count).to.be.equal(1);
     expect(input.value).to.be.equal('Su, 01.01.2023');
+  });
+
+  it('updates the date label when the element language changes', async () => {
+    const root = await fixture(html`
+      <div>
+        <sbb-date-input id="datepicker-input" value="2022-12-31"></sbb-date-input>
+        <sbb-datepicker-next-day lang="en" input="datepicker-input"></sbb-datepicker-next-day>
+      </div>
+    `);
+    const element = root.querySelector<SbbDatepickerNextDayElement>('sbb-datepicker-next-day')!;
+    expect(elementInternals.get(element)!.ariaLabel).to.equal(
+      i18nSelectNextDay('December 31, 2022').en,
+    );
+
+    element.lang = 'fr';
+    await waitForLitRender(element);
+    expect(elementInternals.get(element)!.ariaLabel).to.equal(
+      i18nSelectNextDay('31 décembre 2022').fr,
+    );
   });
 
   it('date input is created after the component', async () => {

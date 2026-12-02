@@ -231,7 +231,9 @@ If the attribute is not used, the first focusable element receives focus (recomm
 | `accessibilityCloseLabel` | `accessibility-close-label` | public  | `string`                              | `''`    | This will be forwarded as aria-label to the close button element.                           |
 | `activeNavigationSection` | -                           | public  | `SbbNavigationSectionElement \| null` | `null`  | Returns the active navigation section element.                                              |
 | `closeButton`             | -                           | public  | `HTMLElement \| null`                 |         | Returns the close button element.                                                           |
+| `currentLanguage`         | -                           | public  | `'en' \| 'de' \| 'fr' \| 'it'`        |         |                                                                                             |
 | `isOpen`                  | -                           | public  | `boolean`                             |         | Whether the element is open.                                                                |
+| `lang`                    | `lang`                      | public  | `'en' \| 'de' \| 'fr' \| 'it'`        |         | Component language, checked against supported languages.                                    |
 | `navigationContent`       | -                           | public  | `HTMLElement \| null`                 |         | Returns the navigation content element.                                                     |
 | `trigger`                 | `trigger`                   | public  | `HTMLElement \| null`                 | `null`  | The element that will trigger the navigation. For attribute usage, provide an id reference. |
 
@@ -273,9 +275,11 @@ If the attribute is not used, the first focusable element receives focus (recomm
 | `accessibilityCurrent` | `accessibility-current` | public  | `string`                                               | `''`    | This will be forwarded as aria-current to the inner anchor element. |
 | `accessibilityLabel`   | `accessibility-label`   | public  | `string`                                               | `''`    | This will be forwarded as aria-label to the inner anchor element.   |
 | `connectedSection`     | -                       | public  | `SbbNavigationSectionElement \| undefined`             |         | The section that is being controlled by the action, if any.         |
+| `currentLanguage`      | -                       | public  | `'en' \| 'de' \| 'fr' \| 'it'`                         |         |                                                                     |
 | `disabled`             | `disabled`              | public  | `boolean`                                              | `false` | Whether the component is disabled.                                  |
 | `download`             | `download`              | public  | `boolean`                                              | `false` | Whether the browser will show the download dialog on click.         |
 | `href`                 | `href`                  | public  | `string`                                               | `''`    | The href value you want to link to.                                 |
+| `lang`                 | `lang`                  | public  | `'en' \| 'de' \| 'fr' \| 'it'`                         |         | Component language, checked against supported languages.            |
 | `marker`               | -                       | public  | `SbbNavigationMarkerElement \| null`                   |         | The navigation marker in which the action is nested.                |
 | `rel`                  | `rel`                   | public  | `string`                                               | `''`    | The relationship of the linked URL as space-separated link types.   |
 | `section`              | -                       | public  | `SbbNavigationSectionElement \| null`                  |         | The section in which the action is nested.                          |
@@ -327,13 +331,15 @@ If the attribute is not used, the first focusable element receives focus (recomm
 
 #### Properties
 
-| Name                     | Attribute                  | Privacy | Type                  | Default | Description                                                                                               |
-| ------------------------ | -------------------------- | ------- | --------------------- | ------- | --------------------------------------------------------------------------------------------------------- |
-| `accessibilityBackLabel` | `accessibility-back-label` | public  | `string`              | `''`    | This will be forwarded as aria-label to the back button element.                                          |
-| `accessibilityLabel`     | `accessibility-label`      | public  | `string`              | `''`    | This will be forwarded as aria-label to the nav element and is read as a title of the navigation-section. |
-| `isOpen`                 | -                          | public  | `boolean`             |         | Whether the element is open.                                                                              |
-| `titleContent`           | `title-content`            | public  | `string`              | `''`    | The label to be shown before the action list.                                                             |
-| `trigger`                | `trigger`                  | public  | `HTMLElement \| null` | `null`  | The element that will trigger the navigation section. For attribute usage, provide an id reference.       |
+| Name                     | Attribute                  | Privacy | Type                           | Default | Description                                                                                               |
+| ------------------------ | -------------------------- | ------- | ------------------------------ | ------- | --------------------------------------------------------------------------------------------------------- |
+| `accessibilityBackLabel` | `accessibility-back-label` | public  | `string`                       | `''`    | This will be forwarded as aria-label to the back button element.                                          |
+| `accessibilityLabel`     | `accessibility-label`      | public  | `string`                       | `''`    | This will be forwarded as aria-label to the nav element and is read as a title of the navigation-section. |
+| `currentLanguage`        | -                          | public  | `'en' \| 'de' \| 'fr' \| 'it'` |         |                                                                                                           |
+| `isOpen`                 | -                          | public  | `boolean`                      |         | Whether the element is open.                                                                              |
+| `lang`                   | `lang`                     | public  | `'en' \| 'de' \| 'fr' \| 'it'` |         | Component language, checked against supported languages.                                                  |
+| `titleContent`           | `title-content`            | public  | `string`                       | `''`    | The label to be shown before the action list.                                                             |
+| `trigger`                | `trigger`                  | public  | `HTMLElement \| null`          | `null`  | The element that will trigger the navigation section. For attribute usage, provide an id reference.       |
 
 #### Methods
 

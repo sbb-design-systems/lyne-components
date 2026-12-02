@@ -1,7 +1,7 @@
 /// <reference lib="esnext.intl" />
 /// <reference lib="esnext.temporal" />
 
-import { SbbLanguageController } from '../controllers/language-controller.ts';
+import { getSbbLanguage } from '../mixins/language.ts';
 
 import { DateAdapter } from './date-adapter.ts';
 
@@ -52,30 +52,34 @@ export class TemporalDateAdapter extends DateAdapter<Temporal.PlainDate> {
   }
 
   /** Gets the date in the local format. */
-  public getAccessibilityFormatDate(date: Temporal.PlainDate | string): string {
+  public getAccessibilityFormatDate(date: Temporal.PlainDate | string, language?: string): string {
     const options: Intl.DateTimeFormatOptions = {
       year: 'numeric',
       month: 'long',
       day: 'numeric',
     };
-    return this.deserialize(date)!.toLocaleString(SbbLanguageController.current, options);
+    return this.deserialize(date)!.toLocaleString(getSbbLanguage(language), options);
   }
 
   /**
    * Creates an array of strings with length = 12, filled with the name of the months starting from January, in the document language.
    * @param style See `month` in `DateTimeFormatOptions`: `long` for full name, `short` for short name, `narrow` for single letter,
    * E.g., with January in en-gb: `long` returns "January", `short` returns "Jan", `narrow` returns "J".
+   * @param language the language to use to create month names
    */
-  public getMonthNames(style: 'long' | 'short' | 'narrow'): string[] {
-    const formatter = new Intl.DateTimeFormat(SbbLanguageController.current, { month: style });
+  public getMonthNames(style: 'long' | 'short' | 'narrow', language?: string): string[] {
+    const formatter = new Intl.DateTimeFormat(getSbbLanguage(language), { month: style });
     return this._range(12, (i) =>
       formatter.format(Temporal.PlainDate.from({ year: 2017, month: i + 1, day: 1 })),
     );
   }
 
-  /** Creates a string array with length = 31, filled with the days in a month, starting from 1. */
-  public getDateNames(): string[] {
-    const formatter = new Intl.DateTimeFormat(SbbLanguageController.current, { day: 'numeric' });
+  /**
+   * Creates a string array with length = 31, filled with the days in a month, starting from 1.
+   * @param language the language to use
+   */
+  public getDateNames(language?: string): string[] {
+    const formatter = new Intl.DateTimeFormat(getSbbLanguage(language), { day: 'numeric' });
     return this._range(31, (i) =>
       formatter.format(Temporal.PlainDate.from({ year: 2017, month: 1, day: i + 1 })),
     );
@@ -85,9 +89,10 @@ export class TemporalDateAdapter extends DateAdapter<Temporal.PlainDate> {
    * Creates a string array with length = 7, filled with the name of the days in a week starting from Sunday, in the document language.
    * @param style See `weekday` in `DateTimeFormatOptions` - 'long' for full name, 'short' for short name, 'narrow' for single letter;
    * E.g., with Monday in en-gb: `long` returns "Monday", `short` returns "Mon", `narrow` returns "M".
+   * @param language the language to use to create week names
    */
-  public getDayOfWeekNames(style: 'long' | 'short' | 'narrow'): string[] {
-    const formatter = new Intl.DateTimeFormat(SbbLanguageController.current, { weekday: style });
+  public getDayOfWeekNames(style: 'long' | 'short' | 'narrow', language?: string): string[] {
+    const formatter = new Intl.DateTimeFormat(getSbbLanguage(language), { weekday: style });
     return this._range(7, (i) =>
       formatter.format(Temporal.PlainDate.from({ year: 2017, month: 1, day: i + 1 })),
     );

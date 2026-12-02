@@ -180,7 +180,7 @@ export class SbbDateInputElement<T = Date> extends SbbFormAssociatedInputMixin(S
     super.connectedCallback();
     if (!this.placeholder) {
       this._placeholderMutable = true;
-      this.placeholder = i18nDatePickerPlaceholder[this.language.current];
+      this.placeholder = i18nDatePickerPlaceholder[this.currentLanguage];
     }
     for (const child of Array.from(this.closest('sbb-form-field')?.children ?? [])) {
       // Elements must be upgraded in order for the constructor to be accessible.
@@ -204,7 +204,7 @@ export class SbbDateInputElement<T = Date> extends SbbFormAssociatedInputMixin(S
     if (this.hasUpdated && !name) {
       this._updateValueDateFormat();
       if (this._placeholderMutable) {
-        this.placeholder = i18nDatePickerPlaceholder[this.language.current];
+        this.placeholder = i18nDatePickerPlaceholder[this.currentLanguage];
       }
     } else if (name === 'weekdayStyle') {
       this._updateValueDateFormat();
@@ -240,7 +240,10 @@ export class SbbDateInputElement<T = Date> extends SbbFormAssociatedInputMixin(S
   }
 
   private _formatDate(): string {
-    return this._dateAdapter.format(this.valueAsDate, { weekdayStyle: this.weekdayStyle });
+    return this._dateAdapter.format(this.valueAsDate, {
+      weekdayStyle: this.weekdayStyle,
+      language: this.currentLanguage,
+    });
   }
 
   protected override shouldValidate(name: PropertyKey | undefined): boolean {
@@ -257,7 +260,7 @@ export class SbbDateInputElement<T = Date> extends SbbFormAssociatedInputMixin(S
       this._removeValidityErrors();
     } else if (!this._dateAdapter.isValid(this.valueAsDate)) {
       this._removeValidityErrors('badInput');
-      this.setValidityFlag('badInput', i18nDateInvalid[this.language.current]);
+      this.setValidityFlag('badInput', i18nDateInvalid[this.currentLanguage]);
     } else if (
       this._dateAdapter.isValid(this.min) &&
       this._dateAdapter.compareDate(this.min, this.valueAsDate) > 0
@@ -266,7 +269,7 @@ export class SbbDateInputElement<T = Date> extends SbbFormAssociatedInputMixin(S
       this.setValidityFlag(
         'rangeUnderflow',
         i18nDateMin(this._dateAdapter.format(this.min, { weekdayStyle: 'none' }))[
-          this.language.current
+          this.currentLanguage
         ],
       );
     } else if (
@@ -277,12 +280,12 @@ export class SbbDateInputElement<T = Date> extends SbbFormAssociatedInputMixin(S
       this.setValidityFlag(
         'rangeOverflow',
         i18nDateMax(this._dateAdapter.format(this.max, { weekdayStyle: 'none' }))[
-          this.language.current
+          this.currentLanguage
         ],
       );
     } else if (this.dateFilter && !this.dateFilter(this.valueAsDate)) {
       this._removeValidityErrors('sbbDateFilter');
-      this.setValidityFlag('sbbDateFilter', i18nDateInvalid[this.language.current]);
+      this.setValidityFlag('sbbDateFilter', i18nDateInvalid[this.currentLanguage]);
     } else {
       this._removeValidityErrors();
     }
