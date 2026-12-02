@@ -160,8 +160,7 @@
   );
 }
 
-::slotted(sbb-toggle-slide-unchecked-label),
-::slotted(sbb-toggle-slide-checked-label) {
+::slotted(:is(sbb-toggle-slide-unchecked-label, sbb-toggle-slide-checked-label)) {
   :host(:state(label-fade)) & {
     animation: label-fade-in var(--sbb-toggle-slide-label-animation-duration)
       var(--sbb-animation-easing);

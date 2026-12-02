@@ -1,8 +1,9 @@
-import type { Args, ArgTypes, Decorator, Meta, StoryObj } from '@storybook/web-components-vite';
+import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
 import { html, type TemplateResult } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
+import preview from '../../docs/config/preview.ts';
 import { sbbSpread } from '../../docs/helpers/spread.ts';
 import { SbbToggleSlideElement, type SbbToggleSlideValidateEvent } from '../toggle-slide.ts';
 
@@ -14,6 +15,25 @@ import '../dialog.ts';
 import '../form-field.ts';
 import '../title.ts';
 import '../toggle-slide.ts';
+
+const meta = preview.meta<Args>({
+  decorators: [withActions as Decorator],
+  parameters: {
+    actions: {
+      handles: [
+        SbbToggleSlideElement.events.change,
+        SbbToggleSlideElement.events.input,
+        SbbToggleSlideElement.events.validate,
+      ],
+    },
+    docs: {
+      description: {
+        component: readme,
+      },
+    },
+  },
+  title: 'elements/Toggle Slide',
+});
 
 const size: InputType = {
   control: {
@@ -291,49 +311,49 @@ const TemplateReadOnly = ({ checked, ...args }: Args): TemplateResult => html`
   </sbb-toggle-slide>
 `;
 
-export const Default: StoryObj = {
+export const Default = meta.story({
   render: (args) => Template(args),
   argTypes: defaultArgTypes,
   args: defaultArgs,
-};
+});
 
-export const SizeS: StoryObj = {
+export const SizeS = meta.story({
   render: (args) => Template(args),
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     size: size.options![0],
   },
-};
+});
 
-export const SizeM: StoryObj = {
+export const SizeM = meta.story({
   render: (args) => Template(args),
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     size: size.options![1],
   },
-};
+});
 
-export const SizeL: StoryObj = {
+export const SizeL = meta.story({
   render: (args) => Template(args),
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     size: size.options![2],
   },
-};
+});
 
-export const Checked: StoryObj = {
+export const Checked = meta.story({
   render: (args) => Template(args),
   argTypes: defaultArgTypes,
   args: {
     ...defaultArgs,
     checked: true,
   },
-};
+});
 
-export const ReadonlyChecked: StoryObj = {
+export const ReadonlyChecked = meta.story({
   render: TemplateReadOnly,
   argTypes: defaultArgTypes,
   args: {
@@ -342,53 +362,34 @@ export const ReadonlyChecked: StoryObj = {
     readonly: true,
     checked: true,
   },
-};
+});
 
-export const WithAsynchronousValidation: StoryObj = {
+export const WithAsynchronousValidation = meta.story({
   render: TemplateWithAsynchronousValidation,
   argTypes: defaultArgTypes,
   args: defaultArgs,
-};
+});
 
-export const WithHint: StoryObj = {
+export const WithHint = meta.story({
   render: TemplateWithHint,
   argTypes: defaultArgTypes,
   args: defaultArgs,
-};
+});
 
-export const WithError: StoryObj = {
+export const WithError = meta.story({
   render: TemplateWithError,
   argTypes: defaultArgTypes,
   args: defaultArgs,
-};
+});
 
-export const WithForm: StoryObj = {
+export const WithForm = meta.story({
   render: TemplateWithForm,
   argTypes: defaultArgTypes,
   args: defaultArgs,
-};
+});
 
-export const WithConfirmationDialog: StoryObj = {
+export const WithConfirmationDialog = meta.story({
   render: TemplateWithConfirmationDialog,
   argTypes: defaultArgTypesWithoutStates,
   args: { ...defaultArgsWithoutStates, 'aria-label': 'Signal state' },
-};
-
-const meta: Meta = {
-  decorators: [withActions as Decorator],
-  parameters: {
-    actions: {
-      handles: [
-        SbbToggleSlideElement.events.change,
-        SbbToggleSlideElement.events.input,
-        SbbToggleSlideElement.events.validate,
-      ],
-    },
-    docs: {
-      extractComponentDescription: () => readme,
-    },
-  },
-  title: 'elements/Toggle Slide',
-};
-
-export default meta;
+});

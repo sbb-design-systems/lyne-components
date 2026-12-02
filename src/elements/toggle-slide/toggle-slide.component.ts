@@ -18,10 +18,10 @@ import {
   idReference,
   isIOS,
   preventScrollOnSpacebarPress,
-  SbbDynamicStylesheetMixin,
   SbbElement,
   type SbbElementType,
   SbbFormAssociatedCheckboxMixin,
+  SbbHostStylesController,
   sbbInputModalityDetector,
   SbbLanguageController,
   sbbLiveAnnouncer,
@@ -143,8 +143,8 @@ export class SbbToggleSlideValidateEvent extends Event {
  *
  * @overrideType value - (T = string) | null
  */
-export class SbbToggleSlideElement<T = string> extends SbbDynamicStylesheetMixin(
-  SbbFormAssociatedCheckboxMixin(SbbReadonlyMixin(SbbElement)),
+export class SbbToggleSlideElement<T = string> extends SbbFormAssociatedCheckboxMixin(
+  SbbReadonlyMixin(SbbElement),
 ) {
   public static override readonly elementName: string = 'sbb-toggle-slide';
   public static override styles: CSSResultGroup = [screenReaderOnlyStyles, unsafeCSS(style)];
@@ -188,6 +188,7 @@ export class SbbToggleSlideElement<T = string> extends SbbDynamicStylesheetMixin
   private _animationFrame: number = -1;
   private _buttonPointerOffsetLeft?: number;
   private _language = new SbbLanguageController(this);
+  private _hostStyles = new SbbHostStylesController(this);
   private _confirmationDialogElement: SbbDialogElement | null = null;
   private _confirmationDialogAbortController: AbortController = new AbortController();
   private _focusedElementOnDialogClose: Element | null = null;
@@ -571,10 +572,7 @@ export class SbbToggleSlideElement<T = string> extends SbbDynamicStylesheetMixin
 
   private _updateFraction(fraction: number): void {
     this._slideFraction = fraction;
-
-    this.dynamicStyleSheet?.replaceSync(
-      `:host { --sbb-toggle-slide-fraction: ${this._slideFraction}; }`,
-    );
+    this._hostStyles.set('--sbb-toggle-slide-fraction', `${this._slideFraction}`);
   }
 
   /**
