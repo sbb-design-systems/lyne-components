@@ -87,8 +87,10 @@
         --sbb-chip-delete-button-translate-y: #{sbb.px-to-rem-build(-1)};
       }
 
-      &:active:not(:hover) {
+      &:active {
         background-color: var(--sbb-chip-background-color-active);
+
+        --sbb-chip-delete-button-translate-y: 0;
       }
     }
   }
