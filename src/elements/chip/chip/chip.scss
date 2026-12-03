@@ -83,6 +83,7 @@
       &:hover {
         color: var(--sbb-chip-color-hover);
         background-color: var(--sbb-chip-background-color-hover);
+        cursor: var(--sbb-cursor-pointer);
 
         --sbb-chip-delete-button-translate-y: #{sbb.px-to-rem-build(-1)};
       }
