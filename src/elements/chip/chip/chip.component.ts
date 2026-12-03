@@ -7,7 +7,6 @@ import {
 } from 'lit';
 import { property } from 'lit/decorators.js';
 
-import { SbbMiniButtonElement } from '../../button.pure.ts';
 import {
   i18nChipDelete,
   SbbDisabledMixin,
@@ -18,6 +17,7 @@ import {
   SbbReadonlyMixin,
   screenReaderOnlyStyles,
 } from '../../core.ts';
+import { SbbIconElement } from '../../icon.pure.ts';
 
 import style from './chip.scss?inline';
 
@@ -31,7 +31,7 @@ export class SbbChipElement<T = string> extends SbbNegativeMixin(
   SbbDisabledMixin(SbbReadonlyMixin(SbbElement)),
 ) {
   public static override readonly elementName: string = 'sbb-chip';
-  public static override elementDependencies: SbbElementType[] = [SbbMiniButtonElement];
+  public static override elementDependencies: SbbElementType[] = [SbbIconElement];
   public static override readonly role = 'option';
   public static override styles: CSSResultGroup = [screenReaderOnlyStyles, unsafeCSS(style)];
   public static readonly events = {
