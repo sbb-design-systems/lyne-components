@@ -18,13 +18,17 @@ snapshots["sbb-chip renders Shadow DOM"] =
     </slot>
   </span>
 </div>
-<sbb-mini-button
+<button
   aria-hidden="true"
   class="sbb-chip__delete"
-  icon-name="cross-tiny-small"
-  tabindex="0"
+  tabindex="-1"
 >
-</sbb-mini-button>
+  <sbb-icon
+    class="sbb-chip__delete-icon"
+    name="cross-tiny-small"
+  >
+  </sbb-icon>
+</button>
 <span class="sbb-screen-reader-only">
   , Press the Delete button to remove the chip
 </span>
@@ -49,13 +53,17 @@ snapshots["sbb-chip renders with label Shadow DOM"] =
     </slot>
   </span>
 </div>
-<sbb-mini-button
+<button
   aria-hidden="true"
   class="sbb-chip__delete"
-  icon-name="cross-tiny-small"
-  tabindex="0"
+  tabindex="-1"
 >
-</sbb-mini-button>
+  <sbb-icon
+    class="sbb-chip__delete-icon"
+    name="cross-tiny-small"
+  >
+  </sbb-icon>
+</button>
 <span class="sbb-screen-reader-only">
   , Press the Delete button to remove the chip
 </span>
@@ -79,13 +87,17 @@ snapshots["sbb-chip renders disabled Shadow DOM"] =
     </slot>
   </span>
 </div>
-<sbb-mini-button
+<button
   aria-hidden="true"
   class="sbb-chip__delete"
-  icon-name="cross-tiny-small"
-  tabindex="0"
+  tabindex="-1"
 >
-</sbb-mini-button>
+  <sbb-icon
+    class="sbb-chip__delete-icon"
+    name="cross-tiny-small"
+  >
+  </sbb-icon>
+</button>
 <span class="sbb-screen-reader-only">
   , Press the Delete button to remove the chip
 </span>
@@ -154,13 +166,7 @@ snapshots["sbb-chip renders disabled A11y tree Chrome"] =
       "children": [
         {
           "ignored": true,
-          "role": "none",
-          "children": [
-            {
-              "ignored": true,
-              "role": "none"
-            }
-          ]
+          "role": "none"
         }
       ]
     },
