@@ -22,7 +22,7 @@ export class SbbDialogCloseButtonElement extends SbbLanguageMixin(SbbSecondaryBu
 
   protected override willUpdate(changedProperties: PropertyValues<this>): void {
     super.willUpdate(changedProperties);
-    this.internals.ariaLabel = i18nCloseDialog[this.currentLanguage];
+    this.internals.ariaLabel = i18nCloseDialog[this.lang];
   }
 
   protected override renderTemplate(): TemplateResult {

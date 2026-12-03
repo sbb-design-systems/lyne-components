@@ -168,7 +168,7 @@ export const SbbFormAssociatedCheckboxMixin = <
     protected override validate(): void {
       super.validate();
       if (this.required && !this.checked) {
-        this.setValidityFlag('valueMissing', i18nCheckboxRequired[this.currentLanguage]);
+        this.setValidityFlag('valueMissing', i18nCheckboxRequired[this.lang]);
       } else {
         this.removeValidityFlag('valueMissing');
       }

@@ -33,7 +33,7 @@ export class SbbLogoAnniversaryElement extends SbbLanguageMixin(SbbNegativeMixin
     this.#accessibilityLabel = value;
   }
   public get accessibilityLabel(): string {
-    return this.#accessibilityLabel || `Logo, ${i18nLogo125Anniversary[this.currentLanguage]}`;
+    return this.#accessibilityLabel || `Logo, ${i18nLogo125Anniversary[this.lang]}`;
   }
   #accessibilityLabel: string = '';
 
@@ -43,7 +43,7 @@ export class SbbLogoAnniversaryElement extends SbbLanguageMixin(SbbNegativeMixin
         focusable="false"
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 454 92.6"
-        class="lang-${this.currentLanguage}"
+        class="lang-${this.lang}"
         role="img"
         aria-label=${this.accessibilityLabel}
       >
@@ -54,9 +54,7 @@ export class SbbLogoAnniversaryElement extends SbbLanguageMixin(SbbNegativeMixin
         </defs>
         <g id="sbb-logo-anniversary__125-years">
           <text y="40.5" aria-hidden="true">125</text>
-          <text y="40.5" aria-hidden="true">
-            ${i18nLogo125AnniversaryYears[this.currentLanguage]}
-          </text>
+          <text y="40.5" aria-hidden="true">${i18nLogo125AnniversaryYears[this.lang]}</text>
           <rect x="446.46" width="7.59" height="7.43" y="32.67"></rect>
         </g>
         <g id="sbb-logo-anniversary__word-mark">
@@ -76,7 +74,7 @@ export class SbbLogoAnniversaryElement extends SbbLanguageMixin(SbbNegativeMixin
           d="M87 40h9.3L83.8 27.7h15.5V40h7.4V27.7h15.6L109.7 40h9.3l16-16-15.9-16h-9.3l12.5 12.3h-15.6V8h-7.4v12.3H83.8L96.3 8H87L71 24l16 16z"
         ></path>
         <text id="sbb-logo-anniversary__claim" aria-hidden="true">
-          ${i18nLogo125Anniversary[this.currentLanguage]}
+          ${i18nLogo125Anniversary[this.lang]}
         </text>
       </svg>
     `;

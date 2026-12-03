@@ -106,7 +106,7 @@ export class SbbJourneySummaryElement extends SbbLanguageMixin(SbbElement) {
     duration: number | undefined,
   ): TemplateResult | undefined {
     const dateAdapter = defaultDateAdapter;
-    const durationObj = duration ? durationToTime(duration, this.currentLanguage) : null;
+    const durationObj = duration ? durationToTime(duration, this.lang) : null;
 
     if (isValid(departureTime)) {
       return html`
@@ -116,7 +116,7 @@ export class SbbJourneySummaryElement extends SbbLanguageMixin(SbbElement) {
           duration && duration > 0
             ? html`,<time>
                   <span class="sbb-screen-reader-only">
-                    ${i18nTripDuration[this.currentLanguage]} ${durationObj!.long}
+                    ${i18nTripDuration[this.lang]} ${durationObj!.long}
                   </span>
                   <span aria-hidden="true">${durationObj!.short}</span>
                 </time>`

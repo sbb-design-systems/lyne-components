@@ -96,7 +96,7 @@ export class SbbTimeInputElement extends SbbFormAssociatedInputMixin(SbbElement)
     super();
     this.addEventListener?.('change', () => this._updateValueDateFormat(), { capture: true });
     this.addEventListener?.('change', () =>
-      sbbLiveAnnouncer.announce(i18nTimeInputChange(this.value)[this.currentLanguage]),
+      sbbLiveAnnouncer.announce(i18nTimeInputChange(this.value)[this.lang]),
     );
     this.addEventListener?.('keydown', (event) => this._preventCharInsert(event));
   }
@@ -192,10 +192,10 @@ export class SbbTimeInputElement extends SbbFormAssociatedInputMixin(SbbElement)
       this._removeValidityErrors();
     } else if (!this._valueAsTime) {
       this._removeValidityErrors('badInput');
-      this.setValidityFlag('badInput', i18nTimeInvalid[this.currentLanguage]);
+      this.setValidityFlag('badInput', i18nTimeInvalid[this.lang]);
     } else if (!this._isTimeValid(this._valueAsTime)) {
       this._removeValidityErrors('rangeOverflow');
-      this.setValidityFlag('rangeOverflow', i18nTimeMax[this.currentLanguage]);
+      this.setValidityFlag('rangeOverflow', i18nTimeMax[this.lang]);
     } else {
       this._removeValidityErrors();
     }
@@ -241,7 +241,7 @@ export class SbbTimeInputElement extends SbbFormAssociatedInputMixin(SbbElement)
 
     event.preventDefault();
     if (this.value.length >= 5) {
-      sbbLiveAnnouncer.announce(i18nTimeMaxLength[this.currentLanguage]);
+      sbbLiveAnnouncer.announce(i18nTimeMaxLength[this.lang]);
     }
   }
 

@@ -49,8 +49,8 @@ export class SbbFileSelectorDropzoneElement extends SbbFileSelectorCommonElement
           <span class="sbb-file-selector__dropzone-area--subtitle">
             ${
               this.multiple
-                ? i18nFileSelectorSubtitleLabelMultiple[this.currentLanguage]
-                : i18nFileSelectorSubtitleLabel[this.currentLanguage]
+                ? i18nFileSelectorSubtitleLabelMultiple[this.lang]
+                : i18nFileSelectorSubtitleLabel[this.lang]
             }
           </span>
           <span class="sbb-file-selector__dropzone-area--button">

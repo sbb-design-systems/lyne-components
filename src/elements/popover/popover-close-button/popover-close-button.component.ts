@@ -24,7 +24,7 @@ export class SbbPopoverCloseButtonElement extends SbbLanguageMixin(SbbSecondaryB
   }
 
   public override languageChanged(): void {
-    this.internals.ariaLabel = i18nClosePopover[this.currentLanguage];
+    this.internals.ariaLabel = i18nClosePopover[this.lang];
   }
 
   protected override renderTemplate(): TemplateResult {

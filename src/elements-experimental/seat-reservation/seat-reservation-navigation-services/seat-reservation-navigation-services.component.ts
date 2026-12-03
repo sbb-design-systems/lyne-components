@@ -51,7 +51,7 @@ export class SbbSeatReservationNavigationServicesElement extends SbbLanguageMixi
           <sbb-seat-reservation-graphic
             class="auto-width"
             name=${signIcon ?? nothing}
-            title=${this.showTitleInfo ? getI18nSeatReservation(signIcon, this.currentLanguage) : nothing}
+            title=${this.showTitleInfo ? getI18nSeatReservation(signIcon, this.lang) : nothing}
             aria-hidden="true"
           ></sbb-seat-reservation-graphic>
         `;
@@ -63,12 +63,12 @@ export class SbbSeatReservationNavigationServicesElement extends SbbLanguageMixi
   private _getServiceLabelDescription(): string | null {
     let label = null;
     const translatedServiceLabels = this.propertyIds
-      .map((prop) => getI18nSeatReservation(prop, this.currentLanguage))
+      .map((prop) => getI18nSeatReservation(prop, this.lang))
       .filter((propTranslation) => !!propTranslation)
       .join(', ');
 
     if (translatedServiceLabels) {
-      label = getI18nSeatReservation('COACH_AVAILABLE_SERVICES', this.currentLanguage)
+      label = getI18nSeatReservation('COACH_AVAILABLE_SERVICES', this.lang)
         .concat(':')
         .concat(translatedServiceLabels);
     }

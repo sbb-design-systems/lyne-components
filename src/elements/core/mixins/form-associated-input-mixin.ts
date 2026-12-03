@@ -407,7 +407,7 @@ export const SbbFormAssociatedInputMixin = <
     protected override validate(): void {
       super.validate();
       if (this.required && !this.value) {
-        this.setValidityFlag('valueMissing', i18nInputRequired[this.currentLanguage]);
+        this.setValidityFlag('valueMissing', i18nInputRequired[this.lang]);
       } else {
         this.removeValidityFlag('valueMissing');
       }

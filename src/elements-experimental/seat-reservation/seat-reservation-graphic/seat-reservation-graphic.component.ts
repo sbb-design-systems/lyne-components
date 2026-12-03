@@ -50,7 +50,7 @@ export class SbbSeatReservationGraphicElement extends SbbLanguageMixin(SbbElemen
           ? html` <sbb-icon
               name="${svgObj.svgName || ''}"
               aria-hidden="false"
-              aria-label="${getI18nSeatReservation(svgObj.svgName, this.currentLanguage)}"
+              aria-label="${getI18nSeatReservation(svgObj.svgName, this.lang)}"
             ></sbb-icon>`
           : html`${this._getSvgElement(svgObj.svg!)}`
       }

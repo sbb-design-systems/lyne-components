@@ -228,7 +228,7 @@ export class SbbChipGroupElement<T = string> extends SbbLanguageMixin(
   protected override validate(): void {
     super.validate();
     if (this.required && this.value.length === 0) {
-      this.setValidityFlag('valueMissing', i18nSelectionRequired[this.currentLanguage]);
+      this.setValidityFlag('valueMissing', i18nSelectionRequired[this.lang]);
     } else {
       this.removeValidityFlag('valueMissing');
     }
@@ -468,7 +468,7 @@ export class SbbChipGroupElement<T = string> extends SbbLanguageMixin(
     }
     this._inputElement.setAttribute(
       'aria-description',
-      `${i18nChipGroupInputDescription[this.currentLanguage]} ${this.value.length}`,
+      `${i18nChipGroupInputDescription[this.lang]} ${this.value.length}`,
     );
   }
 

@@ -274,7 +274,7 @@ export class SbbToastElement extends SbbLanguageMixin(
                     class="sbb-toast__close-button"
                     icon-name="cross-small"
                     ?negative=${this._isLightMode()}
-                    aria-label=${i18nCloseAlert[this.currentLanguage]}
+                    aria-label=${i18nCloseAlert[this.lang]}
                     sbb-toast-close
                   ></sbb-transparent-button>`
                 : nothing

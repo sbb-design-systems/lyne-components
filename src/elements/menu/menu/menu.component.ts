@@ -595,7 +595,7 @@ export class SbbMenuElement extends SbbLanguageMixin(SbbOpenCloseBaseElement) {
               @click=${() => this.close()}
               icon-name="chevron-small-left-small"
             >
-              ${i18nGoBack[this.currentLanguage]}
+              ${i18nGoBack[this.lang]}
             </sbb-menu-button>
           </div>
         </div>

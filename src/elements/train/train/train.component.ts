@@ -84,7 +84,7 @@ export class SbbTrainElement extends SbbLanguageMixin(
    * Create the aria-label text out of the direction label, station and the accessibility label.
    */
   private _getDirectionAriaLabel(): string {
-    const textParts: string[] = [i18nTrain[this.currentLanguage]];
+    const textParts: string[] = [i18nTrain[this.lang]];
 
     if (this.directionLabel && this.station) {
       textParts.push(`${this.directionLabel} ${this.station}`);
@@ -128,7 +128,7 @@ export class SbbTrainElement extends SbbLanguageMixin(
         }
         ${this.renderList({
           class: 'sbb-train__wagons',
-          ariaLabel: i18nWagonsLabel[this.currentLanguage],
+          ariaLabel: i18nWagonsLabel[this.lang],
         })}
     `;
   }

@@ -187,18 +187,15 @@ export class SbbSeatReservationPlaceControlElement extends SbbLanguageMixin(SbbB
 
   private _getTitleDescriptionPlace(rotation: string | undefined): string {
     const translationKey = 'PLACE_CONTROL_' + this.type + '_' + this.state;
-    let description = getI18nSeatReservation(translationKey, this.currentLanguage, [this.text]);
+    let description = getI18nSeatReservation(translationKey, this.lang, [this.text]);
 
     const relativeTravelDirection = this._getRelativeTravelDirection(rotation);
 
     if (this.propertyIds.length || relativeTravelDirection) {
-      description +=
-        '. ' + getI18nSeatReservation('PLACE_PROPERTY', this.currentLanguage).concat(': ');
+      description += '. ' + getI18nSeatReservation('PLACE_PROPERTY', this.lang).concat(': ');
 
       description += [relativeTravelDirection, ...this.propertyIds]
-        .map((propertyId) =>
-          getI18nSeatReservation('PLACE_PROPERTIES.' + propertyId, this.currentLanguage),
-        )
+        .map((propertyId) => getI18nSeatReservation('PLACE_PROPERTIES.' + propertyId, this.lang))
         .filter((value) => value)
         .join(', ');
     }

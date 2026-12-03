@@ -105,7 +105,7 @@ export class SbbPearlChainTimeElement extends SbbLanguageMixin(SbbElement) {
         this.legs,
         this.departureWalk || 0,
         this.arrivalWalk || 0,
-        this.currentLanguage,
+        this.lang,
         this.a11yFootpath,
       );
 
@@ -116,9 +116,7 @@ export class SbbPearlChainTimeElement extends SbbLanguageMixin(SbbElement) {
         ${
           departure
             ? html`<time class="sbb-pearl-chain__time-time" datetime=${this.departureTime!}>
-                <span class="sbb-screen-reader-only"
-                  >${i18nDeparture[this.currentLanguage]}:&nbsp;</span
-                >
+                <span class="sbb-screen-reader-only">${i18nDeparture[this.lang]}:&nbsp;</span>
                 ${format(departure, 'HH:mm')}
               </time>`
             : nothing
@@ -126,7 +124,7 @@ export class SbbPearlChainTimeElement extends SbbLanguageMixin(SbbElement) {
         ${
           rideLegs?.length > 1
             ? html`<span class="sbb-screen-reader-only" role="paragraph">
-                ${rideLegs?.length - 1} ${i18nTransferProcedures[this.currentLanguage]}
+                ${rideLegs?.length - 1} ${i18nTransferProcedures[this.lang]}
               </span>`
             : nothing
         }
@@ -139,9 +137,7 @@ export class SbbPearlChainTimeElement extends SbbLanguageMixin(SbbElement) {
         ${
           arrival
             ? html`<time class="sbb-pearl-chain__time-time" datetime=${this.arrivalTime!}>
-                <span class="sbb-screen-reader-only"
-                  >${i18nArrival[this.currentLanguage]}:&nbsp;</span
-                >
+                <span class="sbb-screen-reader-only">${i18nArrival[this.lang]}:&nbsp;</span>
                 ${format(arrival, 'HH:mm')}
               </time>`
             : nothing

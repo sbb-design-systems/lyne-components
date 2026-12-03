@@ -54,7 +54,7 @@ export class SbbTimetableOccupancyElement extends SbbLanguageMixin(SbbNegativeMi
                   <span class="sbb-screen-reader-only">
                     ${`${
                       i18nClass[this.firstClassOccupancy && index === 0 ? 'first' : 'second'][
-                        this.currentLanguage
+                        this.lang
                       ]
                     }.`}
                   </span>

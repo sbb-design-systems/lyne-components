@@ -167,8 +167,8 @@ export class SbbTrainFormationElement extends SbbLanguageMixin(
                     <span class="sbb-train-formation__sector-sticky-wrapper">
                       ${`${
                         aggregatedSector.wagonCount === 1 && aggregatedSector.label
-                          ? i18nSectorShort[this.currentLanguage]
-                          : i18nSector[this.currentLanguage]
+                          ? i18nSectorShort[this.lang]
+                          : i18nSector[this.lang]
                       } ${aggregatedSector.label ? aggregatedSector.label : ''}`}
                     </span>
                   </span>`,
@@ -180,7 +180,7 @@ export class SbbTrainFormationElement extends SbbLanguageMixin(
       <div class="sbb-train-formation__trains">
         ${this.renderList({
           class: 'sbb-train-formation__train-list',
-          ariaLabel: i18nTrains[this.currentLanguage],
+          ariaLabel: i18nTrains[this.lang],
         })}
       </div>
     `;

@@ -146,7 +146,7 @@ import { SbbLanguageMixin } from '../core.ts';
 
 export class Component extends SbbLanguageMixin(SbbElement) {
   protected override render(): TemplateResult {
-    return html` ... ${i18nExample[this.currentLanguage]} ... `;
+    return html` ... ${i18nExample[this.lang]} ... `;
   }
 }
 ```

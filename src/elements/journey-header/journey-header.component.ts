@@ -68,7 +68,7 @@ export class SbbJourneyHeaderElement extends SbbLanguageMixin(SbbNegativeMixin(S
   }
 
   private _setAriaLabel(): void {
-    this.internals.ariaLabel = `${i18nConnectionFrom[this.currentLanguage]} ${this.origin} ${i18nConnectionTo[this.currentLanguage]} ${this.destination} ${this.roundTrip ? i18nConnectionRoundtrip(this.origin)[this.currentLanguage] : ''}`;
+    this.internals.ariaLabel = `${i18nConnectionFrom[this.lang]} ${this.origin} ${i18nConnectionTo[this.lang]} ${this.destination} ${this.roundTrip ? i18nConnectionRoundtrip(this.origin)[this.lang] : ''}`;
   }
 
   protected override render(): TemplateResult {

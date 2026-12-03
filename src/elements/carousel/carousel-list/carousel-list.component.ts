@@ -92,9 +92,7 @@ export class SbbCarouselListElement extends SbbLanguageMixin(SbbElement) {
 
     // Set the aria-label if not provided
     carouselItems.forEach((item, index) => {
-      item.ariaLabel ||= i18nCarouselItemAriaLabel(index + 1, carouselItems.length)[
-        this.currentLanguage
-      ];
+      item.ariaLabel ||= i18nCarouselItemAriaLabel(index + 1, carouselItems.length)[this.lang];
       item.ariaHidden = index === this._currentIndex ? null : 'true';
     });
 

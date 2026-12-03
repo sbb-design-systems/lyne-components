@@ -170,8 +170,8 @@ export class SbbSelectionExpansionPanelElement extends SbbLanguageMixin(
     }
 
     panelElement.expansionState = open
-      ? ', ' + i18nExpanded[this.currentLanguage]
-      : ', ' + i18nCollapsed[this.currentLanguage];
+      ? ', ' + i18nExpanded[this.lang]
+      : ', ' + i18nCollapsed[this.lang];
   }
 
   protected override render(): TemplateResult {

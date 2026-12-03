@@ -28,7 +28,7 @@ export class SbbCompactPaginatorElement extends SbbPaginatorCommonElementMixin(S
         >${this.numberOfPages()}</span
       >
       <span class="sbb-screen-reader-only">
-        ${`${this.accessibilityPageLabel ? this.accessibilityPageLabel : i18nPage[this.currentLanguage]} ${this.pageIndex + 1} ${i18nPaginatorOf[this.currentLanguage]} ${this.numberOfPages()}`}
+        ${`${this.accessibilityPageLabel ? this.accessibilityPageLabel : i18nPage[this.lang]} ${this.pageIndex + 1} ${i18nPaginatorOf[this.lang]} ${this.numberOfPages()}`}
       </span>
     `;
   }

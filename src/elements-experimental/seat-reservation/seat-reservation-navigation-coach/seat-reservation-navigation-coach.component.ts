@@ -215,41 +215,35 @@ export class SbbSeatReservationNavigationCoachElement extends SbbLanguageMixin(S
 
   private _getTitleDescriptionNavCoachButton(serviceClassNumber: number | null): string {
     if (this.coachItemDetails.isDriverArea && !this.coachItemDetails.isLocomotive) {
-      return getI18nSeatReservation('NAVIGATE_COACH_BLOCKED', this.currentLanguage, [
+      return getI18nSeatReservation('NAVIGATE_COACH_BLOCKED', this.lang, [
         this.coachItemDetails.id,
       ]);
     }
 
     if (this.coachItemDetails.isLocomotive) {
-      return getI18nSeatReservation('COACH_LOCOMOTIVE', this.currentLanguage);
+      return getI18nSeatReservation('COACH_LOCOMOTIVE', this.lang);
     }
 
-    let label = getI18nSeatReservation('NAVIGATE_TO_COACH', this.currentLanguage, [
-      this.coachItemDetails.id,
-    ]);
+    let label = getI18nSeatReservation('NAVIGATE_TO_COACH', this.lang, [this.coachItemDetails.id]);
 
     //If service class exist, then expand label with service class translation
     if (serviceClassNumber) {
       const serviceClassTranslationKey =
         serviceClassNumber === 1 ? 'SERVICE_CLASS_FIRST' : 'SERVICE_CLASS_SECOND';
-      const serviceClassTranslation = getI18nSeatReservation(
-        serviceClassTranslationKey,
-        this.currentLanguage,
-      );
+      const serviceClassTranslation = getI18nSeatReservation(serviceClassTranslationKey, this.lang);
       const serviceClassLabel = getI18nSeatReservation(
         'NAVIGATE_TO_COACH_SERVICE_CLASS_SUB',
-        this.currentLanguage,
+        this.lang,
         [serviceClassTranslation],
       );
       label = label.concat(serviceClassLabel);
     }
 
     // Expands the number of available seats and bicycle spaces as info
-    const freePlacesTxt = getI18nSeatReservation(
-      'COACH_AVAILABLE_NUMBER_OF_PLACES',
-      this.currentLanguage,
-      [this.coachItemDetails.freePlaces?.seats, this.coachItemDetails.freePlaces?.bicycles],
-    );
+    const freePlacesTxt = getI18nSeatReservation('COACH_AVAILABLE_NUMBER_OF_PLACES', this.lang, [
+      this.coachItemDetails.freePlaces?.seats,
+      this.coachItemDetails.freePlaces?.bicycles,
+    ]);
     label = label.concat('. ').concat(freePlacesTxt);
     return label;
   }
@@ -257,11 +251,10 @@ export class SbbSeatReservationNavigationCoachElement extends SbbLanguageMixin(S
   private _getAriaDescriptionCoachServices(): string | null {
     let ariaDescription = null;
     if (this.coachItemDetails.propertyIds?.length) {
-      ariaDescription =
-        getI18nSeatReservation('COACH_AVAILABLE_SERVICES', this.currentLanguage) + ': ';
+      ariaDescription = getI18nSeatReservation('COACH_AVAILABLE_SERVICES', this.lang) + ': ';
       ariaDescription +=
         this.coachItemDetails.propertyIds
-          .map((propertyId) => getI18nSeatReservation(propertyId, this.currentLanguage))
+          .map((propertyId) => getI18nSeatReservation(propertyId, this.lang))
           .join() + '.';
     }
     return ariaDescription;

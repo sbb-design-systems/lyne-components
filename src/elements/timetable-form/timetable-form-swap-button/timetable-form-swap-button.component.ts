@@ -29,7 +29,7 @@ export class SbbTimetableFormSwapButtonElement extends SbbLanguageMixin(SbbSecon
 
   protected override willUpdate(changedProperties: PropertyValues<this>): void {
     super.willUpdate(changedProperties);
-    this.internals.ariaLabel = i18nTimetableFormSwapButtonLabel[this.currentLanguage];
+    this.internals.ariaLabel = i18nTimetableFormSwapButtonLabel[this.lang];
   }
 
   /**

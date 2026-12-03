@@ -19,12 +19,12 @@ export class SbbLanguageMixinTestElement extends SbbLanguageMixin(LitElement) {
   public renderCount = 0;
 
   public override languageChanged(previousLanguage: SbbLanguage | undefined): void {
-    this.changes.push([previousLanguage, this.currentLanguage]);
+    this.changes.push([previousLanguage, this.lang]);
   }
 
   protected override render(): unknown {
     this.renderCount++;
-    return html`${this.currentLanguage}`;
+    return html`${this.lang}`;
   }
 }
 
@@ -72,14 +72,14 @@ describe('SbbLanguageMixin', () => {
     readConfig().language = 'fr';
     const element = await createElement();
 
-    expect(element.currentLanguage).to.equal('fr');
+    expect(element.lang).to.equal('fr');
   });
 
   it('uses document language when no other language is set', async () => {
     document.documentElement.setAttribute('lang', 'de');
     const element = await createElement();
 
-    expect(element.currentLanguage).to.equal('de');
+    expect(element.lang).to.equal('de');
   });
 
   it('uses the lang property before config and document language', async () => {
@@ -89,14 +89,14 @@ describe('SbbLanguageMixin', () => {
     element.lang = 'it';
 
     expect(element.lang).to.equal('it');
-    expect(element.currentLanguage).to.equal('it');
+    expect(element.lang).to.equal('it');
   });
 
   it('uses English when no language is set', async () => {
     document.documentElement.removeAttribute('lang');
     const element = await createElement();
 
-    expect(element.currentLanguage).to.equal('en');
+    expect(element.lang).to.equal('en');
     expect(getSbbLanguage()).to.equal('en');
   });
 
@@ -104,27 +104,27 @@ describe('SbbLanguageMixin', () => {
     readConfig().language = 'unsupported';
     const element = await createElement();
 
-    expect(element.currentLanguage).to.equal('en');
+    expect(element.lang).to.equal('en');
   });
 
   it('uses the base language of a regional tag', async () => {
     const element = await createElement('it-CH');
 
-    expect(element.currentLanguage).to.equal('it');
+    expect(element.lang).to.equal('it');
   });
 
   it('uses the base language of a regional config language', async () => {
     readConfig().language = 'fr-CH';
     const element = await createElement();
 
-    expect(element.currentLanguage).to.equal('fr');
+    expect(element.lang).to.equal('fr');
   });
 
   it('uses the base language of a regional document language', async () => {
     document.documentElement.setAttribute('lang', 'de-CH');
     const element = await createElement();
 
-    expect(element.currentLanguage).to.equal('de');
+    expect(element.lang).to.equal('de');
   });
 
   it('updates when the lang property changes', async () => {

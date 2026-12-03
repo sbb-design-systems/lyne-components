@@ -78,7 +78,6 @@ to display the end state immediately.
 | Name                 | Attribute             | Privacy | Type                           | Default                                         | Description                                                  |
 | -------------------- | --------------------- | ------- | ------------------------------ | ----------------------------------------------- | ------------------------------------------------------------ |
 | `accessibilityLabel` | `accessibility-label` | public  | `string`                       | `'Logo, Connecting Switzerland for 125 years.'` | Accessibility label which will be forwarded to the SVG logo. |
-| `currentLanguage`    | -                     | public  | `'en' \| 'de' \| 'fr' \| 'it'` |                                                 |                                                              |
 | `lang`               | `lang`                | public  | `'en' \| 'de' \| 'fr' \| 'it'` |                                                 | Component language, checked against supported languages.     |
 | `negative`           | `negative`            | public  | `boolean`                      | `false`                                         | Negative coloring variant flag.                              |
 

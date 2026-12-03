@@ -163,7 +163,7 @@ export abstract class SbbDatepickerButton<T = Date> extends SbbDatepickerButtonB
     super.syncDateInputState();
     if (!this.dateAdapter.isValid(this.input!.valueAsDate)) {
       this._disabled = true;
-      this.internals.ariaLabel = this.i18nOffBoundaryDay[this.currentLanguage];
+      this.internals.ariaLabel = this.i18nOffBoundaryDay[this.lang];
       return;
     }
 
@@ -173,12 +173,8 @@ export abstract class SbbDatepickerButton<T = Date> extends SbbDatepickerButtonB
       this.dateAdapter.compareDate(date, this.input!.valueAsDate) === 0;
     const currentDateString =
       this.dateAdapter.compareDate(this.dateAdapter.today(), this.input!.valueAsDate) === 0
-        ? i18nToday[this.currentLanguage].toLowerCase()
-        : this.dateAdapter.getAccessibilityFormatDate(
-            this.input!.valueAsDate,
-            this.currentLanguage,
-          );
-    this.internals.ariaLabel =
-      this.i18nSelectOffBoundaryDay(currentDateString)[this.currentLanguage];
+        ? i18nToday[this.lang].toLowerCase()
+        : this.dateAdapter.getAccessibilityFormatDate(this.input!.valueAsDate, this.lang);
+    this.internals.ariaLabel = this.i18nSelectOffBoundaryDay(currentDateString)[this.lang];
   }
 }

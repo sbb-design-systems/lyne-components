@@ -212,15 +212,14 @@ buttons can't be reached via <kbd>Tab</kbd>, but only with the <kbd>Left</kbd>/<
 
 #### Properties
 
-| Name              | Attribute   | Privacy | Type                           | Default | Description                                                                                                                      |
-| ----------------- | ----------- | ------- | ------------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `currentLanguage` | -           | public  | `'en' \| 'de' \| 'fr' \| 'it'` |         |                                                                                                                                  |
-| `disabled`        | `disabled`  | public  | `boolean`                      | `false` | Whether the component is disabled.                                                                                               |
-| `iconName`        | `icon-name` | public  | `string`                       | `''`    | The icon name we want to use, choose from the small icon variants from the ui-icons category from here https://icons.app.sbb.ch. |
-| `lang`            | `lang`      | public  | `'en' \| 'de' \| 'fr' \| 'it'` |         | Component language, checked against supported languages.                                                                         |
-| `negative`        | `negative`  | public  | `boolean`                      | `false` | Negative coloring variant flag.                                                                                                  |
-| `optgroup`        | -           | public  | `SbbOptGroupElement \| null`   |         | Gets the parent SbbOptGroupElement, if present.                                                                                  |
-| `option`          | -           | public  | `SbbOptionElement \| null`     |         | Gets the SbbOptionElement on the same row of the button.                                                                         |
+| Name       | Attribute   | Privacy | Type                           | Default | Description                                                                                                                      |
+| ---------- | ----------- | ------- | ------------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `disabled` | `disabled`  | public  | `boolean`                      | `false` | Whether the component is disabled.                                                                                               |
+| `iconName` | `icon-name` | public  | `string`                       | `''`    | The icon name we want to use, choose from the small icon variants from the ui-icons category from here https://icons.app.sbb.ch. |
+| `lang`     | `lang`      | public  | `'en' \| 'de' \| 'fr' \| 'it'` |         | Component language, checked against supported languages.                                                                         |
+| `negative` | `negative`  | public  | `boolean`                      | `false` | Negative coloring variant flag.                                                                                                  |
+| `optgroup` | -           | public  | `SbbOptGroupElement \| null`   |         | Gets the parent SbbOptGroupElement, if present.                                                                                  |
+| `option`   | -           | public  | `SbbOptionElement \| null`     |         | Gets the SbbOptionElement on the same row of the button.                                                                         |
 
 #### Slots
 
@@ -286,10 +285,9 @@ buttons can't be reached via <kbd>Tab</kbd>, but only with the <kbd>Left</kbd>/<
 
 #### Properties
 
-| Name              | Attribute | Privacy | Type                           | Default | Description                                              |
-| ----------------- | --------- | ------- | ------------------------------ | ------- | -------------------------------------------------------- |
-| `currentLanguage` | -         | public  | `'en' \| 'de' \| 'fr' \| 'it'` |         |                                                          |
-| `lang`            | `lang`    | public  | `'en' \| 'de' \| 'fr' \| 'it'` |         | Component language, checked against supported languages. |
+| Name   | Attribute | Privacy | Type                           | Default | Description                                              |
+| ------ | --------- | ------- | ------------------------------ | ------- | -------------------------------------------------------- |
+| `lang` | `lang`    | public  | `'en' \| 'de' \| 'fr' \| 'it'` |         | Component language, checked against supported languages. |
 
 #### Slots
 

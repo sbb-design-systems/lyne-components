@@ -224,7 +224,7 @@ export const SbbPaginatorCommonElementMixin = <
     }
 
     private _currentPageLabel(): string {
-      return `${this.accessibilityPageLabel ? this.accessibilityPageLabel : i18nPage[this.currentLanguage]} ${this.pageIndex + 1} ${i18nPaginatorSelected[this.currentLanguage]}.`;
+      return `${this.accessibilityPageLabel ? this.accessibilityPageLabel : i18nPage[this.lang]} ${this.pageIndex + 1} ${i18nPaginatorSelected[this.lang]}.`;
     }
 
     /** Advances to the next page if it exists. */
@@ -298,7 +298,7 @@ export const SbbPaginatorCommonElementMixin = <
             aria-label=${
               this.accessibilityPreviousPageLabel
                 ? this.accessibilityPreviousPageLabel
-                : i18nPreviousPage[this.currentLanguage]
+                : i18nPreviousPage[this.lang]
             }
             icon-name="chevron-small-left-small"
             ?disabled=${this.disabled || !this.hasPreviousPage()}
@@ -318,7 +318,7 @@ export const SbbPaginatorCommonElementMixin = <
             aria-label=${
               this.accessibilityNextPageLabel
                 ? this.accessibilityNextPageLabel
-                : i18nNextPage[this.currentLanguage]
+                : i18nNextPage[this.lang]
             }
             icon-name="chevron-small-right-small"
             ?disabled=${this.disabled || !this.hasNextPage()}

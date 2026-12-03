@@ -31,21 +31,21 @@ export class SbbTimetableDurationElement extends SbbLanguageMixin(SbbElement) {
   protected override render(): TemplateResult {
     const config = JSON.parse(this.config);
 
-    const hoursLabelShort = i18nDurationHour.multiple.short[this.currentLanguage];
-    const minutesLabelShort = i18nDurationMinute.multiple.short[this.currentLanguage];
+    const hoursLabelShort = i18nDurationHour.multiple.short[this.lang];
+    const minutesLabelShort = i18nDurationMinute.multiple.short[this.lang];
 
     let visualText = '';
     let a11yLabel = '';
 
-    let hoursLabelLong = i18nDurationHour.multiple.long[this.currentLanguage];
-    let minutesLabelLong = i18nDurationMinute.multiple.long[this.currentLanguage];
+    let hoursLabelLong = i18nDurationHour.multiple.long[this.lang];
+    let minutesLabelLong = i18nDurationMinute.multiple.long[this.lang];
 
     if (config.hours === 1) {
-      hoursLabelLong = i18nDurationHour.single.long[this.currentLanguage];
+      hoursLabelLong = i18nDurationHour.single.long[this.lang];
     }
 
     if (config.minutes === 1) {
-      minutesLabelLong = i18nDurationMinute.single.long[this.currentLanguage];
+      minutesLabelLong = i18nDurationMinute.single.long[this.lang];
     }
 
     if (config.hours !== 0) {

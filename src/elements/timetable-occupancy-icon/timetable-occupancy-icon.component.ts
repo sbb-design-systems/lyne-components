@@ -62,7 +62,7 @@ export class SbbTimetableOccupancyIconElement extends SbbLanguageMixin(
 
   private _setAriaLabel(): void {
     this.internals.ariaLabel = (i18nOccupancy[this.occupancy] as Record<string, string>)?.[
-      this.currentLanguage
+      this.lang
     ];
   }
 

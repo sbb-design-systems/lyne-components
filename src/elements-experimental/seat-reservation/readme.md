@@ -303,7 +303,6 @@ The component `<sbb-seat-reservation-area>` represents a grey or white backgroun
 | ------------------------ | -------------------------- | ------- | ------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `alignVertical`          | `align-vertical`           | public  | `boolean`                      | `false`  | The seat reservation area is aligned vertically                                                                                      |
 | `baseGridSize`           | `base-grid-size`           | public  | `number`                       | `16`     | The seat reservation area's base grid size                                                                                           |
-| `currentLanguage`        | -                          | public  | `'en' \| 'de' \| 'fr' \| 'it'` |          |                                                                                                                                      |
 | `hasNavigation`          | `has-navigation`           | public  | `boolean`                      | `true`   | The seat reservation navigation can be toggled by this property                                                                      |
 | `height`                 | `height`                   | public  | `number`                       | `null!`  | The seat reservation area's width                                                                                                    |
 | `lang`                   | `lang`                     | public  | `'en' \| 'de' \| 'fr' \| 'it'` |          | Component language, checked against supported languages.                                                                             |
@@ -326,12 +325,11 @@ The component `<sbb-seat-reservation-area>` represents a grey or white backgroun
 
 #### Properties
 
-| Name              | Attribute | Privacy | Type                           | Default | Description                                                                        |
-| ----------------- | --------- | ------- | ------------------------------ | ------- | ---------------------------------------------------------------------------------- |
-| `currentLanguage` | -         | public  | `'en' \| 'de' \| 'fr' \| 'it'` |         |                                                                                    |
-| `lang`            | `lang`    | public  | `'en' \| 'de' \| 'fr' \| 'it'` |         | Component language, checked against supported languages.                           |
-| `name`            | `name`    | public  | `string`                       | `''`    | Name of the SVG graphic to be displayed.                                           |
-| `stretch`         | `stretch` | public  | `boolean`                      | `false` | if true, scale the graphic content of the given element non-uniformly if necessary |
+| Name      | Attribute | Privacy | Type                           | Default | Description                                                                        |
+| --------- | --------- | ------- | ------------------------------ | ------- | ---------------------------------------------------------------------------------- |
+| `lang`    | `lang`    | public  | `'en' \| 'de' \| 'fr' \| 'it'` |         | Component language, checked against supported languages.                           |
+| `name`    | `name`    | public  | `string`                       | `''`    | Name of the SVG graphic to be displayed.                                           |
+| `stretch` | `stretch` | public  | `boolean`                      | `false` | if true, scale the graphic content of the given element non-uniformly if necessary |
 
 ### class: `SbbSeatReservationNavigationCoachElement`, `sbb-seat-reservation-navigation-coach`
 
@@ -340,7 +338,6 @@ The component `<sbb-seat-reservation-area>` represents a grey or white backgroun
 | Name                | Attribute            | Privacy | Type                           | Default                | Description                                                                             |
 | ------------------- | -------------------- | ------- | ------------------------------ | ---------------------- | --------------------------------------------------------------------------------------- |
 | `coachItemDetails`  | `coach-item-details` | public  | `CoachItemDetails`             | `<CoachItemDetails>{}` |                                                                                         |
-| `currentLanguage`   | -                    | public  | `'en' \| 'de' \| 'fr' \| 'it'` |                        |                                                                                         |
 | `disable`           | `disable`            | public  | `boolean`                      | `false`                | Disable the coach navigation                                                            |
 | `focused`           | `focused`            | public  | `boolean`                      | `false`                | Focus coach property                                                                    |
 | `hovered`           | `hovered`            | public  | `boolean`                      | `false`                | Hover coach property                                                                    |
@@ -362,13 +359,12 @@ The component `<sbb-seat-reservation-area>` represents a grey or white backgroun
 
 #### Properties
 
-| Name              | Attribute       | Privacy | Type                           | Default | Description                                                                          |
-| ----------------- | --------------- | ------- | ------------------------------ | ------- | ------------------------------------------------------------------------------------ |
-| `currentLanguage` | -               | public  | `'en' \| 'de' \| 'fr' \| 'it'` |         |                                                                                      |
-| `lang`            | `lang`          | public  | `'en' \| 'de' \| 'fr' \| 'it'` |         | Component language, checked against supported languages.                             |
-| `propertyIds`     | `property-ids`  | public  | `string[]`                     | `[]`    | Coach service property ids, which are used to display the services in the navigation |
-| `showTitleInfo`   | `showTitleInfo` | public  | `boolean`                      | `false` | Disable the mouse over title information                                             |
-| `vertical`        | `vertical`      | public  | `boolean`                      | `false` | If true, the service icons are displayed vertically                                  |
+| Name            | Attribute       | Privacy | Type                           | Default | Description                                                                          |
+| --------------- | --------------- | ------- | ------------------------------ | ------- | ------------------------------------------------------------------------------------ |
+| `lang`          | `lang`          | public  | `'en' \| 'de' \| 'fr' \| 'it'` |         | Component language, checked against supported languages.                             |
+| `propertyIds`   | `property-ids`  | public  | `string[]`                     | `[]`    | Coach service property ids, which are used to display the services in the navigation |
+| `showTitleInfo` | `showTitleInfo` | public  | `boolean`                      | `false` | Disable the mouse over title information                                             |
+| `vertical`      | `vertical`      | public  | `boolean`                      | `false` | If true, the service icons are displayed vertically                                  |
 
 ### class: `SbbSeatReservationPlaceControlElement`, `sbb-seat-reservation-place-control`
 
@@ -377,7 +373,6 @@ The component `<sbb-seat-reservation-area>` represents a grey or white backgroun
 | Name                | Attribute          | Privacy | Type                                                  | Default     | Description                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | ------------------- | ------------------ | ------- | ----------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `coachIndex`        | `coach-index`      | public  | `number`                                              | `null!`     | Coach Index Prop to identifier the right place to coach                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `currentLanguage`   | -                  | public  | `'en' \| 'de' \| 'fr' \| 'it'`                        |             |                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `deckIndex`         | `deck-index`       | public  | `number`                                              | `null!`     | Deck Index Prop to identifier the right place to deck                                                                                                                                                                                                                                                                                                                                                                                                   |
 | `form`              | `form`             | public  | `HTMLFormElement \| null`                             |             | The `<form>` element to associate the button with.                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `keyfocus`          | `keyfocus`         | public  | `string`                                              | `'unfocus'` | Set the place focus outline style                                                                                                                                                                                                                                                                                                                                                                                                                       |

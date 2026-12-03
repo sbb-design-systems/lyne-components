@@ -376,7 +376,7 @@ export class SbbTimetableRowElement extends SbbLanguageMixin(SbbElement) {
       : rideLegs[0].serviceJourney.quayTypeName || '';
 
     return {
-      long: i18nFromPlatform[this.currentLanguage] + ' ' + short,
+      long: i18nFromPlatform[this.lang] + ' ' + short,
       short,
     };
   }
@@ -400,7 +400,7 @@ export class SbbTimetableRowElement extends SbbLanguageMixin(SbbElement) {
   private _handleHimCus(trip: ITripItem): { cus: HimCus | null; him: HimCus | null } {
     const { situations } = trip || {};
     const sortedSituations = situations && sortSituation(situations);
-    const cus = getCus(trip, this.currentLanguage);
+    const cus = getCus(trip, this.lang);
 
     return {
       cus: Object.keys(cus)?.length ? cus : null,
@@ -425,7 +425,7 @@ export class SbbTimetableRowElement extends SbbLanguageMixin(SbbElement) {
       legs,
       departureWalk || 0,
       arrivalWalk || 0,
-      this.currentLanguage,
+      this.lang,
       this.a11yFootpath,
     );
 
@@ -448,7 +448,7 @@ export class SbbTimetableRowElement extends SbbLanguageMixin(SbbElement) {
       : '';
 
     const departureTimeText = departureTime
-      ? `${i18nDeparture[this.currentLanguage]}: ${format(departureTime, 'HH:mm')}, `
+      ? `${i18nDeparture[this.lang]}: ${format(departureTime, 'HH:mm')}, `
       : '';
 
     const getDepartureQuayText = (): string => {
@@ -457,7 +457,7 @@ export class SbbTimetableRowElement extends SbbLanguageMixin(SbbElement) {
       }
 
       // add prefix "new" if quay was changed
-      const changedQuayPrefix = departure?.quayChanged ? `${i18nNew[this.currentLanguage]} ` : '';
+      const changedQuayPrefix = departure?.quayChanged ? `${i18nNew[this.lang]} ` : '';
       return `${changedQuayPrefix}${
         this._getQuayTypeStrings()?.long
       } ${departure?.quayFormatted}, `;
@@ -466,28 +466,28 @@ export class SbbTimetableRowElement extends SbbLanguageMixin(SbbElement) {
     const meansOfTransportText =
       product && product.vehicleMode
         ? i18nMeansOfTransport[product.vehicleMode.toLowerCase()] &&
-          `${i18nMeansOfTransport[product.vehicleMode.toLowerCase()][this.currentLanguage]}, `
+          `${i18nMeansOfTransport[product.vehicleMode.toLowerCase()][this.lang]}, `
         : '';
 
     const vehicleSubModeText = product?.vehicleSubModeShortName
       ? `${product.vehicleSubModeShortName} ${product.line || ''}, `
       : '';
 
-    const directionText = `${i18nDirection[this.currentLanguage]} ${direction}, `;
+    const directionText = `${i18nDirection[this.lang]} ${direction}, `;
 
     const himCus = this._handleHimCus(trip);
     const cusText = himCus?.cus?.text
-      ? `${i18nRealTimeInfo[this.currentLanguage]}: ${himCus?.cus?.text}, `
+      ? `${i18nRealTimeInfo[this.lang]}: ${himCus?.cus?.text}, `
       : '';
     const himText = himCus?.him?.text
-      ? `${i18nRealTimeInfo[this.currentLanguage]}: ${himCus?.him?.text}, `
+      ? `${i18nRealTimeInfo[this.lang]}: ${himCus?.him?.text}, `
       : '';
 
     const boardingText = this.boarding ? `${this.boarding.text}, ` : '';
 
     const badgeContent = this.badgeLabel
       ? `${this.badgeLabel}, `
-      : `${this.price?.isDiscount ? i18nSupersaver[this.currentLanguage] : ''} ${
+      : `${this.price?.isDiscount ? i18nSupersaver[this.lang] : ''} ${
           this.price?.text && this.price?.price
             ? (this.price?.text || '') + ' ' + (this.price?.price || '') + ', '
             : ''
@@ -495,35 +495,35 @@ export class SbbTimetableRowElement extends SbbLanguageMixin(SbbElement) {
 
     const transferProcedures =
       rideLegs.length > 2
-        ? `${rideLegs.length - 1} ${i18nTransferProcedures[this.currentLanguage]}, `
+        ? `${rideLegs.length - 1} ${i18nTransferProcedures[this.lang]}, `
         : rideLegs.length > 1
-          ? `${rideLegs.length - 1} ${i18nTransferProcedure[this.currentLanguage]}, `
+          ? `${rideLegs.length - 1} ${i18nTransferProcedure[this.lang]}, `
           : '';
 
     const arrivalTimeText = arrivalTime
-      ? `${i18nArrival[this.currentLanguage]}: ${format(arrivalTime, 'HH:mm')}, `
+      ? `${i18nArrival[this.lang]}: ${format(arrivalTime, 'HH:mm')}, `
       : '';
 
     let occupancyText: string = '';
     if (occupancy) {
       if (occupancy.firstClass && occupancy.firstClass !== 'UNKNOWN') {
-        occupancyText += `${i18nClass.first[this.currentLanguage]} ${
+        occupancyText += `${i18nClass.first[this.lang]} ${
           (
             i18nOccupancy[occupancy.firstClass.toLowerCase() as SbbOccupancy] as Record<
               string,
               string
             >
-          )?.[this.currentLanguage]
+          )?.[this.lang]
         }.`;
       }
       if (occupancy.secondClass && occupancy.secondClass !== 'UNKNOWN') {
-        occupancyText += ` ${i18nClass.second[this.currentLanguage]} ${
+        occupancyText += ` ${i18nClass.second[this.lang]} ${
           (
             i18nOccupancy[occupancy.secondClass.toLowerCase() as SbbOccupancy] as Record<
               string,
               string
             >
-          )?.[this.currentLanguage]
+          )?.[this.lang]
         }.`;
       }
     }
@@ -535,13 +535,11 @@ export class SbbTimetableRowElement extends SbbLanguageMixin(SbbElement) {
         ?.map((notice, index) => index < 4 && notice.text?.template)
         .join(', ') + ', ';
 
-    const attributesText = attributes
-      ? `${i18nTravelhints[this.currentLanguage]}: ${attributes}`
-      : '';
+    const attributesText = attributes ? `${i18nTravelhints[this.lang]}: ${attributes}` : '';
 
     const durationText =
       !!duration && duration > 0
-        ? `${i18nTripDuration[this.currentLanguage]} ${durationToTime(duration, this.currentLanguage).long}, `
+        ? `${i18nTripDuration[this.lang]} ${durationToTime(duration, this.lang).long}, `
         : '';
 
     return [
@@ -590,7 +588,7 @@ export class SbbTimetableRowElement extends SbbLanguageMixin(SbbElement) {
 
     const noticeAttributes = notices && handleNotices(notices);
 
-    const durationObj = duration ? durationToTime(duration, this.currentLanguage) : null;
+    const durationObj = duration ? durationToTime(duration, this.lang) : null;
 
     return html`
       <sbb-card class="sbb-card-spacing-4x-xxs sbb-timetable__row-card" id=${id}>
@@ -609,9 +607,7 @@ export class SbbTimetableRowElement extends SbbLanguageMixin(SbbElement) {
                 ${
                   this.price?.isDiscount && !this.badgeLabel
                     ? html`<span aria-hidden="true">
-                        %<span class="sbb-screen-reader-only"
-                          >${i18nSupersaver[this.currentLanguage]}</span
-                        >
+                        %<span class="sbb-screen-reader-only">${i18nSupersaver[this.lang]}</span>
                       </span>`
                     : nothing
                 }
@@ -635,7 +631,7 @@ export class SbbTimetableRowElement extends SbbLanguageMixin(SbbElement) {
                       product &&
                       product.vehicleMode &&
                       i18nMeansOfTransport[product.vehicleMode.toLowerCase()] &&
-                      i18nMeansOfTransport[product.vehicleMode.toLowerCase()][this.currentLanguage]
+                      i18nMeansOfTransport[product.vehicleMode.toLowerCase()][this.lang]
                     }
                     &nbsp;
                   </span>
@@ -649,7 +645,7 @@ export class SbbTimetableRowElement extends SbbLanguageMixin(SbbElement) {
                     renderStringProduct(product.vehicleSubModeShortName, product?.line))
               }
             </div>
-            ${direction ? html`<p>${`${i18nDirection[this.currentLanguage]} ${direction}`}</p>` : nothing}
+            ${direction ? html`<p>${`${i18nDirection[this.lang]} ${direction}`}</p>` : nothing}
           </div>
           <sbb-pearl-chain-time
             role="gridcell"
@@ -669,8 +665,8 @@ export class SbbTimetableRowElement extends SbbLanguageMixin(SbbElement) {
                     class=${departure?.quayChanged ? `sbb-timetable__row-quay--changed` : nothing}
                   >
                     <span class="sbb-screen-reader-only">
-                      ${`${i18nDeparture[this.currentLanguage]} ${
-                        departure?.quayChanged ? i18nNew[this.currentLanguage] : ''
+                      ${`${i18nDeparture[this.lang]} ${
+                        departure?.quayChanged ? i18nNew[this.lang] : ''
                       }`}
                       &nbsp;
                     </span>
@@ -720,7 +716,7 @@ export class SbbTimetableRowElement extends SbbLanguageMixin(SbbElement) {
               duration && duration > 0
                 ? html`<time>
                     <span class="sbb-screen-reader-only">
-                      ${`${i18nTripDuration[this.currentLanguage]} ${durationObj!.long}`}
+                      ${`${i18nTripDuration[this.lang]} ${durationObj!.long}`}
                     </span>
                     <span aria-hidden="true">${durationObj!.short}</span>
                   </time>`

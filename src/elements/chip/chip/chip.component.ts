@@ -90,7 +90,7 @@ export class SbbChipElement<T = string> extends SbbLanguageMixin(
         @click=${this._handleDeleteButtonClick}
       >
       </sbb-mini-button>
-      <span class="sbb-screen-reader-only">, ${i18nChipDelete[this.currentLanguage]}</span>
+      <span class="sbb-screen-reader-only">, ${i18nChipDelete[this.lang]}</span>
     `;
   }
 }

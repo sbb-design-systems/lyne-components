@@ -53,7 +53,7 @@ export class SbbFormFieldClearElement extends SbbLanguageMixin(
 
   protected override willUpdate(changedProperties: PropertyValues<this>): void {
     super.willUpdate(changedProperties);
-    this.internals.ariaLabel = i18nClearInput[this.currentLanguage];
+    this.internals.ariaLabel = i18nClearInput[this.lang];
   }
 
   protected override renderTemplate(): TemplateResult {

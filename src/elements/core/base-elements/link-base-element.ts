@@ -104,7 +104,7 @@ export abstract class SbbLinkBaseElement extends SbbLanguageMixin(SbbActionBaseE
       ${
         opensInNewWindow
           ? html`<span id="sbb-link-new-window" hidden
-              >${i18nTargetOpensInNewWindow[this.currentLanguage]}</span
+              >${i18nTargetOpensInNewWindow[this.lang]}</span
             >`
           : nothing
       }

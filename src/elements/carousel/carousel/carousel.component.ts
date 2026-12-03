@@ -100,9 +100,9 @@ export class SbbCarouselElement extends SbbLanguageMixin(SbbElement) {
       paginator.length = items.length;
       paginator.pageSize = 1;
     }
-    paginator.accessibilityNextPageLabel ||= i18nNextSlide[this.currentLanguage];
-    paginator.accessibilityPreviousPageLabel ||= i18nPreviousSlide[this.currentLanguage];
-    paginator.accessibilityPageLabel ||= i18nSlide[this.currentLanguage];
+    paginator.accessibilityNextPageLabel ||= i18nNextSlide[this.lang];
+    paginator.accessibilityPreviousPageLabel ||= i18nPreviousSlide[this.lang];
+    paginator.accessibilityPageLabel ||= i18nSlide[this.lang];
 
     if (paginator !== this._paginator) {
       this._paginator = paginator;
@@ -154,7 +154,7 @@ export class SbbCarouselElement extends SbbLanguageMixin(SbbElement) {
     return html`
       <div class="sbb-carousel">
         <span class="sbb-screen-reader-only" id="sbb-carousel-arrows-navigation-hint"
-          >${i18nCarouselArrowsNavigationHint[this.currentLanguage]}</span
+          >${i18nCarouselArrowsNavigationHint[this.lang]}</span
         >
         <slot @slotchange=${this._handleSlotchange}></slot>
       </div>

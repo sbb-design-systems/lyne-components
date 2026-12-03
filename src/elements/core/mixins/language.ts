@@ -62,7 +62,6 @@ export function subscribeToDocumentLanguage(listener: () => void): () => void {
 
 export declare class SbbLanguageMixinType {
   public accessor lang: SbbLanguage;
-  public readonly currentLanguage: SbbLanguage;
   protected languageChanged(previousLanguage: SbbLanguage | undefined): void;
 }
 
@@ -106,10 +105,6 @@ export const SbbLanguageMixin = <T extends AbstractConstructor<LitElement>>(
       }
     }
 
-    public get currentLanguage(): SbbLanguage {
-      return this.lang;
-    }
-
     public override connectedCallback(): void {
       super.connectedCallback();
       if (isServer) {
@@ -138,7 +133,7 @@ export const SbbLanguageMixin = <T extends AbstractConstructor<LitElement>>(
     }
 
     private _updateLanguage(requestUpdate: boolean): void {
-      const currentLanguage = this.currentLanguage;
+      const currentLanguage = this.lang;
       if (this._previousLanguage === currentLanguage) {
         return;
       }

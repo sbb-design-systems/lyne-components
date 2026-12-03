@@ -351,7 +351,7 @@ export class SbbNavigationElement extends SbbLanguageMixin(
       <sbb-transparent-button
         id="sbb-navigation-close-button"
         class="sbb-navigation__close"
-        aria-label=${this.accessibilityCloseLabel || i18nCloseNavigation[this.currentLanguage]}
+        aria-label=${this.accessibilityCloseLabel || i18nCloseNavigation[this.lang]}
         aria-controls="sbb-navigation-overlay"
         negative
         size="m"

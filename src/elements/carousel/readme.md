@@ -98,11 +98,10 @@ To not break the accessibility when links are used together with images, please 
 
 #### Properties
 
-| Name              | Attribute | Privacy | Type                           | Default | Description                                              |
-| ----------------- | --------- | ------- | ------------------------------ | ------- | -------------------------------------------------------- |
-| `currentLanguage` | -         | public  | `'en' \| 'de' \| 'fr' \| 'it'` |         |                                                          |
-| `lang`            | `lang`    | public  | `'en' \| 'de' \| 'fr' \| 'it'` |         | Component language, checked against supported languages. |
-| `shadow`          | `shadow`  | public  | `boolean`                      | `false` | Used to display a box-shadow around the component.       |
+| Name     | Attribute | Privacy | Type                           | Default | Description                                              |
+| -------- | --------- | ------- | ------------------------------ | ------- | -------------------------------------------------------- |
+| `lang`   | `lang`    | public  | `'en' \| 'de' \| 'fr' \| 'it'` |         | Component language, checked against supported languages. |
+| `shadow` | `shadow`  | public  | `boolean`                      | `false` | Used to display a box-shadow around the component.       |
 
 #### Slots
 
@@ -129,10 +128,9 @@ To not break the accessibility when links are used together with images, please 
 
 #### Properties
 
-| Name              | Attribute | Privacy | Type                           | Default | Description                                              |
-| ----------------- | --------- | ------- | ------------------------------ | ------- | -------------------------------------------------------- |
-| `currentLanguage` | -         | public  | `'en' \| 'de' \| 'fr' \| 'it'` |         |                                                          |
-| `lang`            | `lang`    | public  | `'en' \| 'de' \| 'fr' \| 'it'` |         | Component language, checked against supported languages. |
+| Name   | Attribute | Privacy | Type                           | Default | Description                                              |
+| ------ | --------- | ------- | ------------------------------ | ------- | -------------------------------------------------------- |
+| `lang` | `lang`    | public  | `'en' \| 'de' \| 'fr' \| 'it'` |         | Component language, checked against supported languages. |
 
 #### Slots
 

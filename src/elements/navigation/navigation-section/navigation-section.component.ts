@@ -369,7 +369,7 @@ export class SbbNavigationSectionElement extends SbbLanguageMixin(
                 <sbb-transparent-button
                   id="sbb-navigation-section-back-button"
                   class="sbb-navigation-section__back"
-                  aria-label=${this.accessibilityBackLabel || i18nGoBack[this.currentLanguage]}
+                  aria-label=${this.accessibilityBackLabel || i18nGoBack[this.lang]}
                   negative
                   size="m"
                   icon-name="chevron-small-left-small"

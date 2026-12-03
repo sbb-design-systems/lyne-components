@@ -240,8 +240,8 @@ export const SbbFileSelectorCommonElementMixin = <
 
     protected getButtonLabel(): string {
       return this.multiple
-        ? i18nFileSelectorButtonLabelMultiple[this.currentLanguage]
-        : i18nFileSelectorButtonLabel[this.currentLanguage];
+        ? i18nFileSelectorButtonLabelMultiple[this.lang]
+        : i18nFileSelectorButtonLabel[this.lang];
     }
 
     private _removeFile(file: Readonly<File>): void {
@@ -290,7 +290,7 @@ export const SbbFileSelectorCommonElementMixin = <
 
     private _updateA11yLiveRegion(): void {
       this._liveRegion.innerText = i18nFileSelectorCurrentlySelected(this.files.map((e) => e.name))[
-        this.currentLanguage
+        this.lang
       ];
     }
 
@@ -314,7 +314,7 @@ export const SbbFileSelectorCommonElementMixin = <
                 size=${this.size || nothing}
                 icon-name="trash-small"
                 @click=${() => this._removeFile(file)}
-                aria-label=${`${i18nFileSelectorDeleteFile[this.currentLanguage]} - ${file.name}`}
+                aria-label=${`${i18nFileSelectorDeleteFile[this.lang]} - ${file.name}`}
               ></sbb-secondary-button>
             </${unsafeStatic(TAG_NAME.ELEMENT)}>`,
         )}

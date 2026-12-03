@@ -141,10 +141,7 @@ export class SbbSeatReservationElement extends SbbLanguageMixin(SeatReservationB
     }
 
     return this.seatReservations.map((seatReservation) => {
-      const deckDescription = getI18nSeatReservation(
-        seatReservation.deckCoachLevel,
-        this.currentLanguage,
-      );
+      const deckDescription = getI18nSeatReservation(seatReservation.deckCoachLevel, this.lang);
       return html`<b aria-hidden="true">${deckDescription}</b>`;
     });
   }
@@ -161,8 +158,8 @@ export class SbbSeatReservationElement extends SbbLanguageMixin(SeatReservationB
       btnDirection == 'DIRECTION_RIGHT' ? 'chevron-small-right-small' : 'chevron-small-left-small';
     const btnAriaDescription =
       btnDirection == 'DIRECTION_RIGHT'
-        ? getI18nSeatReservation('SEAT_RESERVATION_END', this.currentLanguage)
-        : getI18nSeatReservation('SEAT_RESERVATION_BEGIN', this.currentLanguage);
+        ? getI18nSeatReservation('SEAT_RESERVATION_END', this.lang)
+        : getI18nSeatReservation('SEAT_RESERVATION_BEGIN', this.lang);
     let btnDisabled = true;
 
     if (btnDirection == 'DIRECTION_LEFT' && this.selectedCoachIndex > 0) {
@@ -196,10 +193,7 @@ export class SbbSeatReservationElement extends SbbLanguageMixin(SeatReservationB
       return null;
     }
 
-    const labelText = getI18nSeatReservation(
-      'SEAT_RESERVATION_TRAVEL_DIRECTION',
-      this.currentLanguage,
-    );
+    const labelText = getI18nSeatReservation('SEAT_RESERVATION_TRAVEL_DIRECTION', this.lang);
 
     const arrowDirection = this.alignVertical
       ? this.travelDirection === 'RIGHT'
@@ -229,7 +223,7 @@ export class SbbSeatReservationElement extends SbbLanguageMixin(SeatReservationB
         <ul
           id="sbb-sr__navigation-list-coaches"
           class="sbb-sr-navigation__list-coaches sbb-scrollbar"
-          aria-label="${getI18nSeatReservation('SEAT_RESERVATION_NAVIGATION', this.currentLanguage)}"
+          aria-label="${getI18nSeatReservation('SEAT_RESERVATION_NAVIGATION', this.lang)}"
         >
           ${this.coachItemDetailsElements.map(
             (coachItemDetails: CoachItemDetails, index: number) => {
@@ -499,7 +493,7 @@ export class SbbSeatReservationElement extends SbbLanguageMixin(SeatReservationB
       const isNotTableGraphic = graphicElement.icon?.indexOf('TABLE') === -1;
       const areaProperty = graphicElement.icon && isNotTableGraphic ? graphicElement.icon : null;
       const ariaLabelForArea = graphicElement.icon
-        ? getI18nSeatReservation(graphicElement.icon, this.currentLanguage)
+        ? getI18nSeatReservation(graphicElement.icon, this.lang)
         : nothing;
 
       return html`
@@ -561,7 +555,7 @@ export class SbbSeatReservationElement extends SbbLanguageMixin(SeatReservationB
       //generate unique index number for the trigger element
       const triggerId = `popover-trigger-${coachDeckIndex}-${coachIndex}-${serviceElement.position.x}-${serviceElement.position.y}`;
       const titleDescription = serviceElement.icon
-        ? getI18nSeatReservation(serviceElement.icon, this.currentLanguage)
+        ? getI18nSeatReservation(serviceElement.icon, this.lang)
         : null;
 
       return html`
@@ -688,37 +682,34 @@ export class SbbSeatReservationElement extends SbbLanguageMixin(SeatReservationB
   private _getDescriptionTableCoach(coachItem: CoachItem): string {
     //show different table caption for screenreader if it is a locomotive
     if (coachItem.type === 'LOCOMOTIVE_COACH') {
-      return getI18nSeatReservation('COACH_LOCOMOTIVE', this.currentLanguage);
+      return getI18nSeatReservation('COACH_LOCOMOTIVE', this.lang);
     }
 
     if (!coachItem.places?.length) {
-      return getI18nSeatReservation('COACH_BLOCKED_TABLE_CAPTION', this.currentLanguage, [
-        coachItem.id,
-      ]);
+      return getI18nSeatReservation('COACH_BLOCKED_TABLE_CAPTION', this.lang, [coachItem.id]);
     }
 
     let tableCoachDescription: string;
     const areaDescriptions = this._getTitleDescriptionListString(coachItem.graphicElements!);
     const serviceDescriptions = this._getTitleDescriptionListString(coachItem.serviceElements!);
 
-    tableCoachDescription = getI18nSeatReservation('COACH_TABLE_CAPTION', this.currentLanguage, [
+    tableCoachDescription = getI18nSeatReservation('COACH_TABLE_CAPTION', this.lang, [
       coachItem.id,
     ]);
 
     if (!this.hasNavigation) {
       // Expands the number of available seats and bicycle spaces as info
       const freePlaces = this.getAvailableFreePlacesNumFromCoach(coachItem.places);
-      const freePlacesTxt = getI18nSeatReservation(
-        'COACH_AVAILABLE_NUMBER_OF_PLACES',
-        this.currentLanguage,
-        [freePlaces.seats, freePlaces.bicycles],
-      );
+      const freePlacesTxt = getI18nSeatReservation('COACH_AVAILABLE_NUMBER_OF_PLACES', this.lang, [
+        freePlaces.seats,
+        freePlaces.bicycles,
+      ]);
       tableCoachDescription = tableCoachDescription.concat('. ').concat(freePlacesTxt).concat('. ');
     }
 
     if (!!areaDescriptions || !!serviceDescriptions) {
       tableCoachDescription +=
-        '. ' + getI18nSeatReservation('COACH_AVAILABLE_SERVICES', this.currentLanguage) + ': ';
+        '. ' + getI18nSeatReservation('COACH_AVAILABLE_SERVICES', this.lang) + ': ';
       tableCoachDescription += serviceDescriptions + ', ' + areaDescriptions + '.';
     }
     return tableCoachDescription;
@@ -735,7 +726,7 @@ export class SbbSeatReservationElement extends SbbLanguageMixin(SeatReservationB
         }
 
         const descriptionAlreadyExist = uniqueDescriptions.indexOf(icon) > -1;
-        const translation = getI18nSeatReservation(descriptionElement.icon!, this.currentLanguage);
+        const translation = getI18nSeatReservation(descriptionElement.icon!, this.lang);
         const isValidDescription =
           this.notFixedRotatableAreaIcons.indexOf(icon) === -1 &&
           this.notAreaElements.indexOf(icon) === -1;

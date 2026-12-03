@@ -45,7 +45,7 @@ export class SbbAutocompleteButtonElement extends SbbLanguageMixin(
     this.internals.states.add('button');
     if (!isSafari) {
       this.internals.ariaRoleDescription = '';
-      this.internals.ariaDescription = i18nButton[this.currentLanguage];
+      this.internals.ariaDescription = i18nButton[this.lang];
     }
 
     if (!isServer) {
@@ -65,7 +65,7 @@ export class SbbAutocompleteButtonElement extends SbbLanguageMixin(
 
   public override languageChanged(): void {
     if (!isSafari) {
-      this.internals.ariaDescription = i18nButton[this.currentLanguage];
+      this.internals.ariaDescription = i18nButton[this.lang];
     }
   }
 
@@ -92,7 +92,7 @@ export class SbbAutocompleteButtonElement extends SbbLanguageMixin(
         output.push(this._textContent(this.ariaDescribedByElements));
       }
 
-      output.push(i18nButton[this.currentLanguage]);
+      output.push(i18nButton[this.lang]);
 
       sbbLiveAnnouncer.announce(output.join(', '), 'assertive');
     }

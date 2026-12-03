@@ -60,13 +60,12 @@ The component inherits its style from the slotted panel component (`<sbb-checkbo
 
 #### Properties
 
-| Name              | Attribute    | Privacy | Type                                                            | Default | Description                                              |
-| ----------------- | ------------ | ------- | --------------------------------------------------------------- | ------- | -------------------------------------------------------- |
-| `currentLanguage` | -            | public  | `'en' \| 'de' \| 'fr' \| 'it'`                                  |         |                                                          |
-| `forceOpen`       | `force-open` | public  | `boolean`                                                       | `false` | Whether the content section is always visible.           |
-| `group`           | -            | public  | `SbbRadioButtonGroupElement \| SbbCheckboxGroupElement \| null` |         | Group element if present                                 |
-| `lang`            | `lang`       | public  | `'en' \| 'de' \| 'fr' \| 'it'`                                  |         | Component language, checked against supported languages. |
-| `panel`           | -            | public  | `SbbCheckboxPanelElement \| SbbRadioButtonPanelElement \| null` |         | Input panel element                                      |
+| Name        | Attribute    | Privacy | Type                                                            | Default | Description                                              |
+| ----------- | ------------ | ------- | --------------------------------------------------------------- | ------- | -------------------------------------------------------- |
+| `forceOpen` | `force-open` | public  | `boolean`                                                       | `false` | Whether the content section is always visible.           |
+| `group`     | -            | public  | `SbbRadioButtonGroupElement \| SbbCheckboxGroupElement \| null` |         | Group element if present                                 |
+| `lang`      | `lang`       | public  | `'en' \| 'de' \| 'fr' \| 'it'`                                  |         | Component language, checked against supported languages. |
+| `panel`     | -            | public  | `SbbCheckboxPanelElement \| SbbRadioButtonPanelElement \| null` |         | Input panel element                                      |
 
 #### Events
 

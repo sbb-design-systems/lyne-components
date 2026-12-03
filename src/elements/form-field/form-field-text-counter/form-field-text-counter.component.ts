@@ -87,13 +87,11 @@ export class SbbFormFieldTextCounterElement extends SbbLanguageMixin(SbbHintElem
   }
 
   private _infoText(): string {
-    return `${this._remainingCharacters} ${i18nRemainingCharacters[this.currentLanguage]}`;
+    return `${this._remainingCharacters} ${i18nRemainingCharacters[this.lang]}`;
   }
 
   protected override render(): TemplateResult {
-    return html`${this._remainingCharacters}<slot>
-        ${i18nRemainingCharacters[this.currentLanguage]}</slot
-      >`;
+    return html`${this._remainingCharacters}<slot> ${i18nRemainingCharacters[this.lang]}</slot>`;
   }
 }
 

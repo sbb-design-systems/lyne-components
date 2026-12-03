@@ -237,7 +237,7 @@ export class SbbNotificationElement extends SbbLanguageMixin(
                     size=${this.size || nothing}
                     icon-name="cross-small"
                     @click=${() => this.close()}
-                    aria-label=${i18nCloseNotification[this.currentLanguage]}
+                    aria-label=${i18nCloseNotification[this.lang]}
                     class="sbb-notification__close"
                   ></sbb-secondary-button>
                 `

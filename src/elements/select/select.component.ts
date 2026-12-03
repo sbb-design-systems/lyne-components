@@ -587,7 +587,7 @@ export class SbbSelectElement<T = string> extends SbbLanguageMixin(
       (this.options.every((o) => value.every((v) => !this.compareWith(v, o.value))) ||
         (!this._isValueManuallyAssigned && this.value == null))
     ) {
-      this.setValidityFlag('valueMissing', i18nSelectionRequired[this.currentLanguage]);
+      this.setValidityFlag('valueMissing', i18nSelectionRequired[this.lang]);
     } else {
       this.removeValidityFlag('valueMissing');
     }
@@ -1088,7 +1088,7 @@ export class SbbSelectElement<T = string> extends SbbLanguageMixin(
         <span></span>${
           this.multiple && !this.disabled && !this.readOnly
             ? // Use a paragraph to let screen reader make a pause after reading the options.
-              html`<p>${i18nMultipleSelectionPossible[this.currentLanguage]}</p>`
+              html`<p>${i18nMultipleSelectionPossible[this.lang]}</p>`
             : nothing
         }
       </sbb-select-trigger>

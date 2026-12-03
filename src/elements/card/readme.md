@@ -188,7 +188,6 @@ To improve coloring, it's needed to manually define styles for Window high contr
 | `accessibilityCurrent` | `accessibility-current` | public  | `string`                                               | `''`    | This will be forwarded as aria-current to the inner anchor element. |
 | `accessibilityLabel`   | `accessibility-label`   | public  | `string`                                               | `''`    | This will be forwarded as aria-label to the inner anchor element.   |
 | `active`               | `active`                | public  | `boolean`                                              | `false` | Whether the card is active.                                         |
-| `currentLanguage`      | -                       | public  | `'en' \| 'de' \| 'fr' \| 'it'`                         |         |                                                                     |
 | `download`             | `download`              | public  | `boolean`                                              | `false` | Whether the browser will show the download dialog on click.         |
 | `href`                 | `href`                  | public  | `string`                                               | `''`    | The href value you want to link to.                                 |
 | `lang`                 | `lang`                  | public  | `'en' \| 'de' \| 'fr' \| 'it'`                         |         | Component language, checked against supported languages.            |

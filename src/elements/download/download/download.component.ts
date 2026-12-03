@@ -153,7 +153,7 @@ export class SbbDownloadElement extends SbbIconNameMixin(SbbLinkBaseElement) {
       <span class="sbb-download__content">
         <span class="sbb-download__label">${this.label || this.fileName}</span>
         <span class="sbb-screen-reader-only">
-          ${!this._downloadInfoElements().length ? html`&nbsp;${this.fileExtension}` : nothing}&nbsp;${i18nDownload[this.currentLanguage]}
+          ${!this._downloadInfoElements().length ? html`&nbsp;${this.fileExtension}` : nothing}&nbsp;${i18nDownload[this.lang]}
         </span>
         <span class="sbb-download__custom-content" aria-hidden="true">
           <slot></slot>

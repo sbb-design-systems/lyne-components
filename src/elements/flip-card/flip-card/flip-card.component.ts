@@ -132,8 +132,8 @@ export class SbbFlipCardElement extends SbbLanguageMixin(SbbElement) {
     await this.hydrationComplete;
 
     return !this._flipped
-      ? `${(this.accessibilityLabel ? this.accessibilityLabel : this.summary?.textContent?.trim()) ?? ''}, ${i18nFlipCard[this.currentLanguage]}`
-      : i18nReverseCard[this.currentLanguage];
+      ? `${(this.accessibilityLabel ? this.accessibilityLabel : this.summary?.textContent?.trim()) ?? ''}, ${i18nFlipCard[this.lang]}`
+      : i18nReverseCard[this.lang];
   }
 
   /** @internal */

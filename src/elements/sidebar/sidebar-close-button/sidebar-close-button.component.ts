@@ -27,7 +27,7 @@ export class SbbSidebarCloseButtonElement extends SbbLanguageMixin(SbbSecondaryB
 
   protected override willUpdate(changedProperties: PropertyValues<this>): void {
     super.willUpdate(changedProperties);
-    this.internals.ariaLabel = i18nCloseSidebar[this.currentLanguage];
+    this.internals.ariaLabel = i18nCloseSidebar[this.lang];
   }
 
   protected override renderTemplate(): TemplateResult {

@@ -59,7 +59,7 @@ export class SbbAutocompleteRowElement extends SbbLanguageMixin(SbbElement) {
     }
 
     if (hasButton) {
-      option['internals'].ariaDescription = i18nAutocompleteActionsHint[this.currentLanguage];
+      option['internals'].ariaDescription = i18nAutocompleteActionsHint[this.lang];
     } else if (!hasButton && option['internals'].ariaDescription) {
       option['internals'].ariaDescription = null;
     }
@@ -72,9 +72,9 @@ export class SbbAutocompleteRowElement extends SbbLanguageMixin(SbbElement) {
         (!option.ariaDescription ||
           (this._assignedDescription &&
             option.ariaDescription === this._assignedDescription &&
-            option.ariaDescription !== i18nAutocompleteActionsHint[this.currentLanguage]))
+            option.ariaDescription !== i18nAutocompleteActionsHint[this.lang]))
       ) {
-        option.ariaDescription = i18nAutocompleteActionsHint[this.currentLanguage];
+        option.ariaDescription = i18nAutocompleteActionsHint[this.lang];
         this._assignedDescription = option.ariaDescription;
       } else if (
         !hasButton &&

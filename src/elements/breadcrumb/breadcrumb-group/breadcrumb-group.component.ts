@@ -193,7 +193,7 @@ export class SbbBreadcrumbGroupElement extends SbbLanguageMixin(
         <button
           type="button"
           id="sbb-breadcrumb-ellipsis"
-          aria-label=${i18nBreadcrumbEllipsisButtonLabel[this.currentLanguage]}
+          aria-label=${i18nBreadcrumbEllipsisButtonLabel[this.lang]}
           aria-expanded="false"
           @click=${() => this._expandBreadcrumbs()}
         >

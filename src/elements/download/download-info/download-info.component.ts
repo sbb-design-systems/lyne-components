@@ -174,7 +174,7 @@ export class SbbDownloadInfoElement extends SbbLanguageMixin(SbbElement) {
     const items = [
       this._resolvedType,
       this._resolvedSize,
-      this.nonAccessible ? i18nNonAccessible[this.currentLanguage] : '',
+      this.nonAccessible ? i18nNonAccessible[this.lang] : '',
       this._resolvedChanged,
     ].filter(Boolean);
 

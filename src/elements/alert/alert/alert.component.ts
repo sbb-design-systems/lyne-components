@@ -190,7 +190,7 @@ export class SbbAlertElement extends SbbLanguageMixin(
                     size=${this.size === 'l' ? 'm' : this.size || nothing}
                     icon-name="cross-small"
                     @click=${() => this.close()}
-                    aria-label=${i18nCloseAlert[this.currentLanguage]}
+                    aria-label=${i18nCloseAlert[this.lang]}
                     class="sbb-alert__close-button"
                   ></sbb-transparent-button>
                 </span>`

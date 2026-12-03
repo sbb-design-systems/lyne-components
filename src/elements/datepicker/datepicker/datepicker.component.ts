@@ -139,13 +139,10 @@ export class SbbDatepickerElement<T = Date>
     }
 
     const text = this._dateAdapter.isValid(this.input?.valueAsDate)
-      ? `${i18nDateChangedTo[this.currentLanguage]} ${this._dateAdapter.format(
-          this.input!.valueAsDate,
-          {
-            weekdayStyle: 'long',
-            language: this.currentLanguage,
-          },
-        )}`
+      ? `${i18nDateChangedTo[this.lang]} ${this._dateAdapter.format(this.input!.valueAsDate, {
+          weekdayStyle: 'long',
+          language: this.lang,
+        })}`
       : '';
     if (status.textContent !== text) {
       status.textContent = text;

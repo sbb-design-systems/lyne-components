@@ -355,7 +355,6 @@ as the error takes precedence.
 
 | Name                | Attribute  | Privacy | Type                              | Default    | Description                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | ------------------- | ---------- | ------- | --------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `currentLanguage`   | -          | public  | `'en' \| 'de' \| 'fr' \| 'it'`    |            |                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `form`              | `form`     | public  | `HTMLFormElement \| null`         |            | The `<form>` element to associate the button with.                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `lang`              | `lang`     | public  | `'en' \| 'de' \| 'fr' \| 'it'`    |            | Component language, checked against supported languages.                                                                                                                                                                                                                                                                                                                                                                                                |
 | `name`              | `name`     | public  | `string`                          |            | Name of the form element. Will be read from name attribute.                                                                                                                                                                                                                                                                                                                                                                                             |
@@ -427,11 +426,10 @@ as the error takes precedence.
 
 #### Properties
 
-| Name              | Attribute  | Privacy | Type                           | Default | Description                                              |
-| ----------------- | ---------- | ------- | ------------------------------ | ------- | -------------------------------------------------------- |
-| `currentLanguage` | -          | public  | `'en' \| 'de' \| 'fr' \| 'it'` |         |                                                          |
-| `lang`            | `lang`     | public  | `'en' \| 'de' \| 'fr' \| 'it'` |         | Component language, checked against supported languages. |
-| `negative`        | `negative` | public  | `boolean`                      | `false` | Negative coloring variant flag.                          |
+| Name       | Attribute  | Privacy | Type                           | Default | Description                                              |
+| ---------- | ---------- | ------- | ------------------------------ | ------- | -------------------------------------------------------- |
+| `lang`     | `lang`     | public  | `'en' \| 'de' \| 'fr' \| 'it'` |         | Component language, checked against supported languages. |
+| `negative` | `negative` | public  | `boolean`                      | `false` | Negative coloring variant flag.                          |
 
 #### Slots
 

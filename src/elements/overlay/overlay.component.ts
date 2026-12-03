@@ -138,7 +138,7 @@ export class SbbOverlayElement extends SbbOverlayBaseElement {
             <div class="sbb-overlay__header">
               <sbb-secondary-button
                 class="sbb-overlay__close"
-                aria-label="${this.accessibilityCloseLabel || i18nCloseDialog[this.currentLanguage]}"
+                aria-label="${this.accessibilityCloseLabel || i18nCloseDialog[this.lang]}"
                 ?negative=${this.negative}
                 size="m"
                 icon-name="cross-small"

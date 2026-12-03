@@ -119,7 +119,7 @@ export class SbbMapContainerElement extends SbbLanguageMixin(SbbElement) {
                 @click=${() => this._onScrollButtonClick()}
                 ?inert=${!this._scrollUpButtonVisible}
               >
-                ${i18nMapContainerButtonLabel[this.currentLanguage]}
+                ${i18nMapContainerButtonLabel[this.lang]}
               </sbb-accent-button>`
             : nothing
         }
