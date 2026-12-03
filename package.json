@@ -119,7 +119,7 @@
     "njs-types": "1.0.0",
     "npm-run-all2": "9.1.0",
     "nyc": "18.0.0",
-    "octokit": "5.0.5",
+    "octokit": "5.0.7",
     "playwright": "1.65.2",
     "postcss": "8.5.34",
     "postcss-value-parser": "4.2.0",
