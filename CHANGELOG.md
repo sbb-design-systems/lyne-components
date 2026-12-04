@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [5.15.1](https://github.com/sbb-design-systems/lyne-components/compare/v5.15.0...v5.15.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **datepicker:** allow scrolling of calendar on small viewports ([#5449](https://github.com/sbb-design-systems/lyne-components/issues/5449)) ([c1abfb4](https://github.com/sbb-design-systems/lyne-components/commit/c1abfb469cec512cf0c1648f87c56fed000f0e5a)), closes [#5446](https://github.com/sbb-design-systems/lyne-components/issues/5446)
+* define min size of scrollbar thumb ([#5450](https://github.com/sbb-design-systems/lyne-components/issues/5450)) ([9721867](https://github.com/sbb-design-systems/lyne-components/commit/9721867976220f46b0d9ad5b7904814fe9bb4112)), closes [#5448](https://github.com/sbb-design-systems/lyne-components/issues/5448)
+
+
+### Code Refactoring
+
+* use constructed stylesheet instead of direct style manipulation ([#5431](https://github.com/sbb-design-systems/lyne-components/issues/5431)) ([9d5bc5e](https://github.com/sbb-design-systems/lyne-components/commit/9d5bc5eb4846027f2bf3de7dc8faa1bf6f682ba3))
+
 ## [5.15.0](https://github.com/sbb-design-systems/lyne-components/compare/v5.14.0...v5.15.0) (2026-11-30)
 
 
