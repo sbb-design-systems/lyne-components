@@ -7,7 +7,6 @@ import {
 } from 'lit';
 import { property } from 'lit/decorators.js';
 
-import { SbbMiniButtonElement } from '../../button.pure.ts';
 import {
   i18nChipDelete,
   SbbDisabledMixin,
@@ -18,6 +17,7 @@ import {
   SbbReadonlyMixin,
   screenReaderOnlyStyles,
 } from '../../core.ts';
+import { SbbIconElement } from '../../icon.pure.ts';
 
 import style from './chip.scss?inline';
 
@@ -31,7 +31,7 @@ export class SbbChipElement<T = string> extends SbbLanguageMixin(
   SbbNegativeMixin(SbbDisabledMixin(SbbReadonlyMixin(SbbElement))),
 ) {
   public static override readonly elementName: string = 'sbb-chip';
-  public static override elementDependencies: SbbElementType[] = [SbbMiniButtonElement];
+  public static override elementDependencies: SbbElementType[] = [SbbIconElement];
   public static override readonly role = 'option';
   public static override styles: CSSResultGroup = [screenReaderOnlyStyles, unsafeCSS(style)];
   public static readonly events = {
@@ -54,18 +54,6 @@ export class SbbChipElement<T = string> extends SbbLanguageMixin(
     }
   }
 
-  protected override firstUpdated(_changedProperties: PropertyValues): void {
-    super.firstUpdated(_changedProperties);
-
-    // Remove the delete button from the tab order.
-    // SetTimeout is needed to override the button tabindex initialization
-    setTimeout(() => this._deleteButton().removeAttribute('tabindex'));
-  }
-
-  private _deleteButton(): HTMLElement {
-    return this.shadowRoot!.querySelector('sbb-mini-button')!;
-  }
-
   private _handleDeleteButtonClick(): void {
     /** @internal */
     this.dispatchEvent(new Event('requestdelete', { bubbles: true, composed: true }));
@@ -83,13 +71,14 @@ export class SbbChipElement<T = string> extends SbbLanguageMixin(
           <slot>${this.value ?? ''}</slot>
         </span>
       </div>
-      <sbb-mini-button
-        aria-hidden="true"
+      <button
         class="sbb-chip__delete"
-        icon-name="cross-tiny-small"
+        aria-hidden="true"
+        tabindex="-1"
         @click=${this._handleDeleteButtonClick}
       >
-      </sbb-mini-button>
+        <sbb-icon name="cross-tiny-small" class="sbb-chip__delete-icon"></sbb-icon>
+      </button>
       <span class="sbb-screen-reader-only">, ${i18nChipDelete[this.lang]}</span>
     `;
   }
