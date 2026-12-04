@@ -2,7 +2,7 @@ import type { TemplateResult } from 'lit';
 import { html } from 'lit';
 import { state } from 'lit/decorators.js';
 
-import { i18nRemainingCharacters, SbbLanguageController, sbbLiveAnnouncer } from '../../core.ts';
+import { i18nRemainingCharacters, SbbLanguageMixin, sbbLiveAnnouncer } from '../../core.ts';
 import { SbbHintElement } from '../hint/hint.component.ts';
 
 const percentagesToRead = [100, 50, 25, 10, 0];
@@ -14,12 +14,11 @@ const percentagesToRead = [100, 50, 25, 10, 0];
  * If the input is disabled, readonly or an `sbb-error` is present, the output is suppressed.
  * @slot - Use the unnamed slot to display a custom description text after the counter.
  */
-export class SbbFormFieldTextCounterElement extends SbbHintElement {
+export class SbbFormFieldTextCounterElement extends SbbLanguageMixin(SbbHintElement) {
   public static override readonly elementName: string = 'sbb-form-field-text-counter';
 
   @state() private accessor _remainingCharacters: number = 0;
 
-  private _language = new SbbLanguageController(this);
   private _abortController: AbortController | null = null;
 
   public override connectedCallback(): void {
@@ -88,13 +87,11 @@ export class SbbFormFieldTextCounterElement extends SbbHintElement {
   }
 
   private _infoText(): string {
-    return `${this._remainingCharacters} ${i18nRemainingCharacters[this._language.current]}`;
+    return `${this._remainingCharacters} ${i18nRemainingCharacters[this.lang]}`;
   }
 
   protected override render(): TemplateResult {
-    return html`${this._remainingCharacters}<slot>
-        ${i18nRemainingCharacters[this._language.current]}</slot
-      >`;
+    return html`${this._remainingCharacters}<slot> ${i18nRemainingCharacters[this.lang]}</slot>`;
   }
 }
 

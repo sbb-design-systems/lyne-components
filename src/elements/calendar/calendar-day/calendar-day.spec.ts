@@ -37,6 +37,15 @@ describe('sbb-calendar-day', () => {
     expect(elementInternals.get(todayElement)!.ariaCurrent).to.be.equal('date');
   });
 
+  it('updates the date label when the calendar language changes', async () => {
+    root.lang = 'fr';
+    await waitForLitRender(root);
+
+    expect(elementInternals.get(todayElement)!.ariaLabel).to.equal(
+      defaultDateAdapter.getAccessibilityFormatDate(today, 'fr'),
+    );
+  });
+
   it('should react to calendar property changes', async () => {
     root.value = new Date(`${year}-${month}-15`);
     root.min = new Date(`${year}-${month}-10`);

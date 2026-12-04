@@ -130,17 +130,23 @@ Compare with existing components (e.g. `<sbb-button>`, `<sbb-breadcrumb>`, etc.)
 #### I18N
 
 If using texts in components they have to be provided in English, French, German and Italian.
-As the language can be changed dynamically, you have to use the `SbbLanguageController`.
-The `SbbLanguageController` does automatically update the view if needed.
+Use `SbbLanguageMixin` to resolve the language and update the view when it changes.
+The component's non-empty `lang` property takes precedence over `sbbConfig.language` and the
+document's `<html lang>` attribute, in that order. Unsupported languages fall back to English;
+regional tags such as `de-CH` resolve to their base language.
+The `lang` property returns the resolved language; remove its attribute to restore fallback behavior.
+
+The mixin observes document language changes while the component is connected.
+Changes to `sbbConfig.language` are not observed automatically.
+Override `languageChanged` when additional state must be updated before rendering.
+`SbbLanguageController` remains available for compatibility.
 
 ```ts
-import { SbbLanguageController } from '../core.ts';
+import { SbbLanguageMixin } from '../core.ts';
 
-export class Component extends SbbElement {
-  private _language = new SbbLanguageController(this);
-
+export class Component extends SbbLanguageMixin(SbbElement) {
   protected override render(): TemplateResult {
-    return html` ... ${i18nExample[this._language.current]} ... `;
+    return html` ... ${i18nExample[this.lang]} ... `;
   }
 }
 ```

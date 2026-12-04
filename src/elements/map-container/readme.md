@@ -22,9 +22,10 @@ On desktop, the sidebar and the map are shown in a two column layout side by sid
 
 #### Properties
 
-| Name                 | Attribute               | Privacy | Type      | Default | Description                                                          |
-| -------------------- | ----------------------- | ------- | --------- | ------- | -------------------------------------------------------------------- |
-| `hideScrollUpButton` | `hide-scroll-up-button` | public  | `boolean` | `false` | Flag to show/hide the scroll up button inside the sidebar on mobile. |
+| Name                 | Attribute               | Privacy | Type                           | Default | Description                                                          |
+| -------------------- | ----------------------- | ------- | ------------------------------ | ------- | -------------------------------------------------------------------- |
+| `hideScrollUpButton` | `hide-scroll-up-button` | public  | `boolean`                      | `false` | Flag to show/hide the scroll up button inside the sidebar on mobile. |
+| `lang`               | `lang`                  | public  | `'en' \| 'de' \| 'fr' \| 'it'` |         | Component language, checked against supported languages.             |
 
 #### CSS Properties
 

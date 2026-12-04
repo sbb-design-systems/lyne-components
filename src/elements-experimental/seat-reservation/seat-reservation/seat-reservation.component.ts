@@ -2,7 +2,7 @@ import { SbbSecondaryButtonElement } from '@sbb-esta/lyne-elements/button.pure.j
 import {
   listResetStyles,
   type SbbElementType,
-  SbbLanguageController,
+  SbbLanguageMixin,
   screenReaderOnlyStyles,
   scrollbarStyles,
 } from '@sbb-esta/lyne-elements/core.js';
@@ -40,7 +40,7 @@ import style from './seat-reservation.scss?inline';
  * Main component for the seat reservation.
  *
  */
-export class SbbSeatReservationElement extends SeatReservationBaseElement {
+export class SbbSeatReservationElement extends SbbLanguageMixin(SeatReservationBaseElement) {
   public static override readonly elementName: string = 'sbb-seat-reservation';
   public static override elementDependencies: SbbElementType[] = [
     SbbSecondaryButtonElement,
@@ -58,7 +58,6 @@ export class SbbSeatReservationElement extends SeatReservationBaseElement {
     unsafeCSS(style),
   ];
 
-  private _language = new SbbLanguageController(this);
   private _coachesHtmlTemplate?: TemplateResult;
 
   protected override willUpdate(changedProperties: PropertyValues<this>): void {
@@ -142,10 +141,7 @@ export class SbbSeatReservationElement extends SeatReservationBaseElement {
     }
 
     return this.seatReservations.map((seatReservation) => {
-      const deckDescription = getI18nSeatReservation(
-        seatReservation.deckCoachLevel,
-        this._language.current,
-      );
+      const deckDescription = getI18nSeatReservation(seatReservation.deckCoachLevel, this.lang);
       return html`<b aria-hidden="true">${deckDescription}</b>`;
     });
   }
@@ -162,8 +158,8 @@ export class SbbSeatReservationElement extends SeatReservationBaseElement {
       btnDirection == 'DIRECTION_RIGHT' ? 'chevron-small-right-small' : 'chevron-small-left-small';
     const btnAriaDescription =
       btnDirection == 'DIRECTION_RIGHT'
-        ? getI18nSeatReservation('SEAT_RESERVATION_END', this._language.current)
-        : getI18nSeatReservation('SEAT_RESERVATION_BEGIN', this._language.current);
+        ? getI18nSeatReservation('SEAT_RESERVATION_END', this.lang)
+        : getI18nSeatReservation('SEAT_RESERVATION_BEGIN', this.lang);
     let btnDisabled = true;
 
     if (btnDirection == 'DIRECTION_LEFT' && this.selectedCoachIndex > 0) {
@@ -197,10 +193,7 @@ export class SbbSeatReservationElement extends SeatReservationBaseElement {
       return null;
     }
 
-    const labelText = getI18nSeatReservation(
-      'SEAT_RESERVATION_TRAVEL_DIRECTION',
-      this._language.current,
-    );
+    const labelText = getI18nSeatReservation('SEAT_RESERVATION_TRAVEL_DIRECTION', this.lang);
 
     const arrowDirection = this.alignVertical
       ? this.travelDirection === 'RIGHT'
@@ -230,10 +223,7 @@ export class SbbSeatReservationElement extends SeatReservationBaseElement {
         <ul
           id="sbb-sr__navigation-list-coaches"
           class="sbb-sr-navigation__list-coaches sbb-scrollbar"
-          aria-label="${getI18nSeatReservation(
-            'SEAT_RESERVATION_NAVIGATION',
-            this._language.current,
-          )}"
+          aria-label="${getI18nSeatReservation('SEAT_RESERVATION_NAVIGATION', this.lang)}"
         >
           ${this.coachItemDetailsElements.map(
             (coachItemDetails: CoachItemDetails, index: number) => {
@@ -503,7 +493,7 @@ export class SbbSeatReservationElement extends SeatReservationBaseElement {
       const isNotTableGraphic = graphicElement.icon?.indexOf('TABLE') === -1;
       const areaProperty = graphicElement.icon && isNotTableGraphic ? graphicElement.icon : null;
       const ariaLabelForArea = graphicElement.icon
-        ? getI18nSeatReservation(graphicElement.icon, this._language.current)
+        ? getI18nSeatReservation(graphicElement.icon, this.lang)
         : nothing;
 
       return html`
@@ -565,7 +555,7 @@ export class SbbSeatReservationElement extends SeatReservationBaseElement {
       //generate unique index number for the trigger element
       const triggerId = `popover-trigger-${coachDeckIndex}-${coachIndex}-${serviceElement.position.x}-${serviceElement.position.y}`;
       const titleDescription = serviceElement.icon
-        ? getI18nSeatReservation(serviceElement.icon, this._language.current)
+        ? getI18nSeatReservation(serviceElement.icon, this.lang)
         : null;
 
       return html`
@@ -692,37 +682,34 @@ export class SbbSeatReservationElement extends SeatReservationBaseElement {
   private _getDescriptionTableCoach(coachItem: CoachItem): string {
     //show different table caption for screenreader if it is a locomotive
     if (coachItem.type === 'LOCOMOTIVE_COACH') {
-      return getI18nSeatReservation('COACH_LOCOMOTIVE', this._language.current);
+      return getI18nSeatReservation('COACH_LOCOMOTIVE', this.lang);
     }
 
     if (!coachItem.places?.length) {
-      return getI18nSeatReservation('COACH_BLOCKED_TABLE_CAPTION', this._language.current, [
-        coachItem.id,
-      ]);
+      return getI18nSeatReservation('COACH_BLOCKED_TABLE_CAPTION', this.lang, [coachItem.id]);
     }
 
     let tableCoachDescription: string;
     const areaDescriptions = this._getTitleDescriptionListString(coachItem.graphicElements!);
     const serviceDescriptions = this._getTitleDescriptionListString(coachItem.serviceElements!);
 
-    tableCoachDescription = getI18nSeatReservation('COACH_TABLE_CAPTION', this._language.current, [
+    tableCoachDescription = getI18nSeatReservation('COACH_TABLE_CAPTION', this.lang, [
       coachItem.id,
     ]);
 
     if (!this.hasNavigation) {
       // Expands the number of available seats and bicycle spaces as info
       const freePlaces = this.getAvailableFreePlacesNumFromCoach(coachItem.places);
-      const freePlacesTxt = getI18nSeatReservation(
-        'COACH_AVAILABLE_NUMBER_OF_PLACES',
-        this._language.current,
-        [freePlaces.seats, freePlaces.bicycles],
-      );
+      const freePlacesTxt = getI18nSeatReservation('COACH_AVAILABLE_NUMBER_OF_PLACES', this.lang, [
+        freePlaces.seats,
+        freePlaces.bicycles,
+      ]);
       tableCoachDescription = tableCoachDescription.concat('. ').concat(freePlacesTxt).concat('. ');
     }
 
     if (!!areaDescriptions || !!serviceDescriptions) {
       tableCoachDescription +=
-        '. ' + getI18nSeatReservation('COACH_AVAILABLE_SERVICES', this._language.current) + ': ';
+        '. ' + getI18nSeatReservation('COACH_AVAILABLE_SERVICES', this.lang) + ': ';
       tableCoachDescription += serviceDescriptions + ', ' + areaDescriptions + '.';
     }
     return tableCoachDescription;
@@ -739,10 +726,7 @@ export class SbbSeatReservationElement extends SeatReservationBaseElement {
         }
 
         const descriptionAlreadyExist = uniqueDescriptions.indexOf(icon) > -1;
-        const translation = getI18nSeatReservation(
-          descriptionElement.icon!,
-          this._language.current,
-        );
+        const translation = getI18nSeatReservation(descriptionElement.icon!, this.lang);
         const isValidDescription =
           this.notFixedRotatableAreaIcons.indexOf(icon) === -1 &&
           this.notAreaElements.indexOf(icon) === -1;

@@ -53,6 +53,7 @@ export * from './core/mixins/form-associated-checkbox-mixin.ts';
 export * from './core/mixins/form-associated-input-mixin.ts';
 export * from './core/mixins/form-associated-mixin.ts';
 export * from './core/mixins/form-associated-radio-button-mixin.ts';
+export * from './core/mixins/language.ts';
 export * from './core/mixins/named-slot-list-mixin.ts';
 export * from './core/mixins/negative-mixin.ts';
 export * from './core/mixins/panel-mixin.ts';

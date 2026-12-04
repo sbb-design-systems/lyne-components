@@ -5,7 +5,7 @@ import {
   SbbElement,
   type SbbElementType,
   type SbbHeadingLevel,
-  SbbLanguageController,
+  SbbLanguageMixin,
   screenReaderOnlyStyles,
 } from '@sbb-esta/lyne-elements/core.js';
 import { SbbDividerElement } from '@sbb-esta/lyne-elements/divider.pure.js';
@@ -36,7 +36,7 @@ export interface InterfaceSbbJourneySummaryAttributes {
  *
  * @slot content - Use this slot to add `sbb-button`s or other interactive elements.
  */
-export class SbbJourneySummaryElement extends SbbElement {
+export class SbbJourneySummaryElement extends SbbLanguageMixin(SbbElement) {
   public static override readonly elementName: string = 'sbb-journey-summary';
   public static override elementDependencies: SbbElementType[] = [
     SbbDividerElement,
@@ -94,7 +94,6 @@ export class SbbJourneySummaryElement extends SbbElement {
   private _now: Date | null = null;
 
   private _hasContentSlot: boolean = false;
-  private _language = new SbbLanguageController(this);
 
   public override connectedCallback(): void {
     super.connectedCallback();
@@ -107,7 +106,7 @@ export class SbbJourneySummaryElement extends SbbElement {
     duration: number | undefined,
   ): TemplateResult | undefined {
     const dateAdapter = defaultDateAdapter;
-    const durationObj = duration ? durationToTime(duration, this._language.current) : null;
+    const durationObj = duration ? durationToTime(duration, this.lang) : null;
 
     if (isValid(departureTime)) {
       return html`
@@ -117,7 +116,7 @@ export class SbbJourneySummaryElement extends SbbElement {
           duration && duration > 0
             ? html`,<time>
                   <span class="sbb-screen-reader-only">
-                    ${i18nTripDuration[this._language.current]} ${durationObj!.long}
+                    ${i18nTripDuration[this.lang]} ${durationObj!.long}
                   </span>
                   <span aria-hidden="true">${durationObj!.short}</span>
                 </time>`

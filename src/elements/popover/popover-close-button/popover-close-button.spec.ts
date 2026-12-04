@@ -31,4 +31,11 @@ describe('sbb-popover-close-button', () => {
 
     expect(elementInternals.get(element)!.ariaLabel).to.equal(i18nClosePopover['de']);
   });
+
+  it('uses the element language for the aria-label', async () => {
+    element.lang = 'fr';
+    await waitForLitRender(element);
+
+    expect(elementInternals.get(element)!.ariaLabel).to.equal(i18nClosePopover['fr']);
+  });
 });

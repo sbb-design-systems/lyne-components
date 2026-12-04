@@ -61,6 +61,7 @@ Avoid slotting block elements (e.g. `div`) as this violates semantic rules and c
 | `accessibilityLabel`   | `accessibility-label`   | public  | `string`                                               | `''`    | This will be forwarded as aria-label to the inner anchor element.   |
 | `download`             | `download`              | public  | `boolean`                                              | `false` | Whether the browser will show the download dialog on click.         |
 | `href`                 | `href`                  | public  | `string`                                               | `''`    | The href value you want to link to.                                 |
+| `lang`                 | `lang`                  | public  | `'en' \| 'de' \| 'fr' \| 'it'`                         |         | Component language, checked against supported languages.            |
 | `linkContent`          | `link-content`          | public  | `string`                                               | `''`    | Panel link text.                                                    |
 | `rel`                  | `rel`                   | public  | `string`                                               | `''`    | The relationship of the linked URL as space-separated link types.   |
 | `target`               | `target`                | public  | `'_blank' \| '_self' \| '_parent' \| '_top' \| string` | `''`    | Where to display the linked URL.                                    |

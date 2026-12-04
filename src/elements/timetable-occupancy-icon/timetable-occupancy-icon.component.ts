@@ -5,7 +5,7 @@ import type { SbbOccupancy } from '../core.ts';
 import {
   i18nOccupancy,
   SbbDarkModeController,
-  SbbLanguageController,
+  SbbLanguageMixin,
   SbbMediaMatcherController,
   SbbMediaQueryForcedColors,
   SbbNegativeMixin,
@@ -17,14 +17,15 @@ import style from './timetable-occupancy-icon.scss?inline';
 /**
  * It displays a wagon's occupancy icon.
  */
-export class SbbTimetableOccupancyIconElement extends SbbNegativeMixin(SbbIconBase) {
+export class SbbTimetableOccupancyIconElement extends SbbLanguageMixin(
+  SbbNegativeMixin(SbbIconBase),
+) {
   public static override readonly elementName: string = 'sbb-timetable-occupancy-icon';
   public static override styles: CSSResultGroup = [unsafeCSS(style)];
 
   /** Wagon occupancy. */
   @property() public accessor occupancy: SbbOccupancy = 'none';
 
-  private _language = new SbbLanguageController(this).withHandler(() => this._setAriaLabel());
   private _mediaMatcher = new SbbMediaMatcherController(this, {
     [SbbMediaQueryForcedColors]: (matches) => {
       this._forcedColors = matches;
@@ -50,6 +51,10 @@ export class SbbTimetableOccupancyIconElement extends SbbNegativeMixin(SbbIconBa
     await this.loadSvgIcon(icon);
   }
 
+  public override languageChanged(): void {
+    this._setAriaLabel();
+  }
+
   protected override async fetchSvgIcon(namespace: string, name: string): Promise<string> {
     this._setAriaLabel();
     return super.fetchSvgIcon(namespace, name);
@@ -57,7 +62,7 @@ export class SbbTimetableOccupancyIconElement extends SbbNegativeMixin(SbbIconBa
 
   private _setAriaLabel(): void {
     this.internals.ariaLabel = (i18nOccupancy[this.occupancy] as Record<string, string>)?.[
-      this._language.current
+      this.lang
     ];
   }
 

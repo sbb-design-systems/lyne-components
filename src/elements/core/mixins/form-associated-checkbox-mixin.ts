@@ -2,7 +2,6 @@ import { defaultConverter } from 'lit';
 import { property } from 'lit/decorators.js';
 
 import type { SbbElement, SbbElementConstructor } from '../base-elements/element.ts';
-import { SbbLanguageController } from '../controllers/language-controller.ts';
 import { preventScrollOnSpacebarPress } from '../eventing/form-element-handlers.ts';
 import { i18nCheckboxRequired } from '../i18n/i18n.ts';
 
@@ -13,6 +12,7 @@ import {
   type FormRestoreState,
   SbbFormAssociatedMixin,
 } from './form-associated-mixin.ts';
+import { SbbLanguageMixin } from './language.ts';
 import { SbbRequiredMixin } from './required-mixin.ts';
 
 interface CheckedSetterValue {
@@ -20,8 +20,8 @@ interface CheckedSetterValue {
   attribute: boolean;
 }
 
-export declare abstract class SbbFormAssociatedCheckboxMixinType extends SbbDisabledMixin(
-  SbbRequiredMixin(SbbFormAssociatedMixin(SbbElement)),
+export declare abstract class SbbFormAssociatedCheckboxMixinType extends SbbLanguageMixin(
+  SbbDisabledMixin(SbbRequiredMixin(SbbFormAssociatedMixin(SbbElement))),
 ) {
   public accessor checked: boolean;
 
@@ -45,13 +45,12 @@ export const SbbFormAssociatedCheckboxMixin = <
   superClass: T,
 ): AbstractConstructor<SbbFormAssociatedCheckboxMixinType> & T => {
   abstract class SbbFormAssociatedCheckboxElement
-    extends SbbDisabledMixin(SbbRequiredMixin(SbbFormAssociatedMixin(superClass)))
+    extends SbbLanguageMixin(SbbDisabledMixin(SbbRequiredMixin(SbbFormAssociatedMixin(superClass))))
     implements Partial<SbbFormAssociatedCheckboxMixinType>
   {
     public static override readonly role = 'checkbox';
 
     private _attributeMutationBlocked = false;
-    private _languageController = new SbbLanguageController(this);
 
     /** Whether the checkbox is checked. */
     @property({
@@ -169,10 +168,7 @@ export const SbbFormAssociatedCheckboxMixin = <
     protected override validate(): void {
       super.validate();
       if (this.required && !this.checked) {
-        this.setValidityFlag(
-          'valueMissing',
-          i18nCheckboxRequired[this._languageController.current],
-        );
+        this.setValidityFlag('valueMissing', i18nCheckboxRequired[this.lang]);
       } else {
         this.removeValidityFlag('valueMissing');
       }

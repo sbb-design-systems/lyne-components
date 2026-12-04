@@ -29,7 +29,7 @@ import {
   type SbbElementType,
   SbbEscapableOverlayController,
   SbbFormAssociatedMixin,
-  SbbLanguageController,
+  SbbLanguageMixin,
   SbbNegativeMixin,
   SbbOpenCloseBaseElement,
   SbbPropertyWatcherController,
@@ -63,12 +63,14 @@ import style from './select.scss?inline';
  * If the calculated remaining space is smaller, the value gets ignored.
  * @overrideType value - (T = string | string[]) | null
  */
-export class SbbSelectElement<T = string> extends SbbUpdateSchedulerMixin(
-  SbbDisabledMixin(
-    SbbNegativeMixin(
-      SbbRequiredMixin(
-        SbbReadonlyMixin(
-          SbbFormAssociatedMixin<typeof SbbOpenCloseBaseElement>(SbbOpenCloseBaseElement),
+export class SbbSelectElement<T = string> extends SbbLanguageMixin(
+  SbbUpdateSchedulerMixin(
+    SbbDisabledMixin(
+      SbbNegativeMixin(
+        SbbRequiredMixin(
+          SbbReadonlyMixin(
+            SbbFormAssociatedMixin<typeof SbbOpenCloseBaseElement>(SbbOpenCloseBaseElement),
+          ),
         ),
       ),
     ),
@@ -180,7 +182,6 @@ export class SbbSelectElement<T = string> extends SbbUpdateSchedulerMixin(
   private _searchString = '';
   private _didLoad = false;
   private _isPointerDownEventOnMenu: boolean = false;
-  private _languageController = new SbbLanguageController(this);
   private _isValueManuallyAssigned = false;
   private _restoreFocusOnClose = false;
 
@@ -586,7 +587,7 @@ export class SbbSelectElement<T = string> extends SbbUpdateSchedulerMixin(
       (this.options.every((o) => value.every((v) => !this.compareWith(v, o.value))) ||
         (!this._isValueManuallyAssigned && this.value == null))
     ) {
-      this.setValidityFlag('valueMissing', i18nSelectionRequired[this._languageController.current]);
+      this.setValidityFlag('valueMissing', i18nSelectionRequired[this.lang]);
     } else {
       this.removeValidityFlag('valueMissing');
     }
@@ -1087,7 +1088,7 @@ export class SbbSelectElement<T = string> extends SbbUpdateSchedulerMixin(
         <span></span>${
           this.multiple && !this.disabled && !this.readOnly
             ? // Use a paragraph to let screen reader make a pause after reading the options.
-              html`<p>${i18nMultipleSelectionPossible[this._languageController.current]}</p>`
+              html`<p>${i18nMultipleSelectionPossible[this.lang]}</p>`
             : nothing
         }
       </sbb-select-trigger>

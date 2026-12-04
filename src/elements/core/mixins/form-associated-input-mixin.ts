@@ -3,7 +3,6 @@ import { eventOptions, property } from 'lit/decorators.js';
 
 import { sbbInputModalityDetector } from '../a11y/input-modality-detector.ts';
 import type { SbbElement, SbbElementConstructor } from '../base-elements/element.ts';
-import { SbbLanguageController } from '../controllers/language-controller.ts';
 import { SbbMediaQueryPointerCoarse } from '../controllers/media-matchers-controller.ts';
 import { isBlink, isWebkit } from '../dom/platform.ts';
 import { i18nInputRequired } from '../i18n/i18n.ts';
@@ -15,11 +14,12 @@ import {
   type FormRestoreState,
   SbbFormAssociatedMixin,
 } from './form-associated-mixin.ts';
+import { SbbLanguageMixin } from './language.ts';
 import { SbbReadonlyMixin } from './readonly-mixin.ts';
 import { SbbRequiredMixin } from './required-mixin.ts';
 
-export declare abstract class SbbFormAssociatedInputMixinType extends SbbRequiredMixin(
-  SbbFormAssociatedMixin(SbbElement),
+export declare abstract class SbbFormAssociatedInputMixinType extends SbbLanguageMixin(
+  SbbRequiredMixin(SbbFormAssociatedMixin(SbbElement)),
 ) {
   public static readonly formFieldAssociated = true;
 
@@ -47,7 +47,6 @@ export declare abstract class SbbFormAssociatedInputMixinType extends SbbRequire
 
   protected isSelected(): boolean;
   protected preparePastedText(text: string): string;
-  protected language: SbbLanguageController;
 }
 
 const checkPlaintextOnlySupport = (): boolean => {
@@ -74,7 +73,9 @@ export const SbbFormAssociatedInputMixin = <
   superClass: T,
 ): AbstractConstructor<SbbFormAssociatedInputMixinType> & T => {
   abstract class SbbFormAssociatedInputElement
-    extends SbbReadonlyMixin(SbbDisabledMixin(SbbRequiredMixin(SbbFormAssociatedMixin(superClass))))
+    extends SbbLanguageMixin(
+      SbbReadonlyMixin(SbbDisabledMixin(SbbRequiredMixin(SbbFormAssociatedMixin(superClass)))),
+    )
     implements Partial<SbbFormAssociatedInputMixinType>
   {
     public static override readonly role = 'textbox';
@@ -93,8 +94,6 @@ export const SbbFormAssociatedInputMixin = <
      * event.
      */
     private _shouldTriggerSubmit = false;
-
-    protected language = new SbbLanguageController(this);
 
     /**
      * Form type of element.
@@ -408,7 +407,7 @@ export const SbbFormAssociatedInputMixin = <
     protected override validate(): void {
       super.validate();
       if (this.required && !this.value) {
-        this.setValidityFlag('valueMissing', i18nInputRequired[this.language.current]);
+        this.setValidityFlag('valueMissing', i18nInputRequired[this.lang]);
       } else {
         this.removeValidityFlag('valueMissing');
       }

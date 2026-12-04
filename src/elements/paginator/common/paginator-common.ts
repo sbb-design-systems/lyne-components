@@ -21,7 +21,7 @@ import {
   type SbbElementConstructor,
   type SbbElementType,
   sbbInputModalityDetector,
-  SbbLanguageController,
+  SbbLanguageMixin,
   SbbNegativeMixin,
   screenReaderOnlyStyles,
 } from '../../core.ts';
@@ -65,8 +65,8 @@ export class SbbPaginatorPageEvent extends Event {
   }
 }
 
-export declare abstract class SbbPaginatorCommonElementMixinType extends SbbNegativeMixin(
-  SbbDisabledMixin(SbbElement),
+export declare abstract class SbbPaginatorCommonElementMixinType extends SbbLanguageMixin(
+  SbbNegativeMixin(SbbDisabledMixin(SbbElement)),
 ) {
   public accessor length: number;
   public accessor pageSize: number;
@@ -84,7 +84,6 @@ export declare abstract class SbbPaginatorCommonElementMixinType extends SbbNega
   public hasPreviousPage(): boolean;
   public hasNextPage(): boolean;
   public numberOfPages(): number;
-  protected language: SbbLanguageController;
   protected emitPageEvent(previousPageIndex: number, pageIndex?: number): void;
   protected renderPrevNextButtons(): TemplateResult;
   protected abstract renderPaginator(): TemplateResult;
@@ -97,7 +96,7 @@ export const SbbPaginatorCommonElementMixin = <
   superClass: T,
 ): AbstractConstructor<SbbPaginatorCommonElementMixinType> & T => {
   abstract class SbbPaginatorCommonElement
-    extends SbbNegativeMixin(SbbDisabledMixin(superClass))
+    extends SbbLanguageMixin(SbbNegativeMixin(SbbDisabledMixin(superClass)))
     implements Partial<SbbPaginatorCommonElementMixinType>
   {
     public static styles: CSSResultGroup = [screenReaderOnlyStyles, unsafeCSS(style)];
@@ -158,7 +157,6 @@ export const SbbPaginatorCommonElementMixin = <
     @property({ attribute: 'accessibility-next-page-label' })
     public accessor accessibilityNextPageLabel: string = '';
 
-    protected language = new SbbLanguageController(this);
     protected abstract renderPaginator(): TemplateResult;
 
     protected override willUpdate(changedProperties: PropertyValues<this>): void {
@@ -226,7 +224,7 @@ export const SbbPaginatorCommonElementMixin = <
     }
 
     private _currentPageLabel(): string {
-      return `${this.accessibilityPageLabel ? this.accessibilityPageLabel : i18nPage[this.language.current]} ${this.pageIndex + 1} ${i18nPaginatorSelected[this.language.current]}.`;
+      return `${this.accessibilityPageLabel ? this.accessibilityPageLabel : i18nPage[this.lang]} ${this.pageIndex + 1} ${i18nPaginatorSelected[this.lang]}.`;
     }
 
     /** Advances to the next page if it exists. */
@@ -300,7 +298,7 @@ export const SbbPaginatorCommonElementMixin = <
             aria-label=${
               this.accessibilityPreviousPageLabel
                 ? this.accessibilityPreviousPageLabel
-                : i18nPreviousPage[this.language.current]
+                : i18nPreviousPage[this.lang]
             }
             icon-name="chevron-small-left-small"
             ?disabled=${this.disabled || !this.hasPreviousPage()}
@@ -320,7 +318,7 @@ export const SbbPaginatorCommonElementMixin = <
             aria-label=${
               this.accessibilityNextPageLabel
                 ? this.accessibilityNextPageLabel
-                : i18nNextPage[this.language.current]
+                : i18nNextPage[this.lang]
             }
             icon-name="chevron-small-right-small"
             ?disabled=${this.disabled || !this.hasNextPage()}

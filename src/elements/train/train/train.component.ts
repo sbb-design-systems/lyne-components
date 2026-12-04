@@ -17,7 +17,7 @@ import {
   SbbElement,
   type SbbElementType,
   type SbbHeadingLevel,
-  SbbLanguageController,
+  SbbLanguageMixin,
   SbbNamedSlotListMixin,
   type WithListChildren,
 } from '../../core.ts';
@@ -33,9 +33,12 @@ import style from './train.scss?inline';
  *
  * @slot - Use the unnamed slot to add 'sbb-train-wagon' elements to the `sbb-train`.
  */
-export class SbbTrainElement extends SbbTrainFormationOrientationMixin(
-  SbbNamedSlotListMixin<SbbTrainWagonMixinType | SbbTrainBlockedPassageElement, typeof SbbElement>(
-    SbbElement,
+export class SbbTrainElement extends SbbLanguageMixin(
+  SbbTrainFormationOrientationMixin(
+    SbbNamedSlotListMixin<
+      SbbTrainWagonMixinType | SbbTrainBlockedPassageElement,
+      typeof SbbElement
+    >(SbbElement),
   ),
 ) {
   public static override readonly elementName: string = 'sbb-train';
@@ -77,13 +80,11 @@ export class SbbTrainElement extends SbbTrainFormationOrientationMixin(
   /** Controls the direction indicator to show the arrow left or right. Default is left.  */
   @property({ reflect: true }) public accessor direction: 'left' | 'right' = 'left';
 
-  private _language = new SbbLanguageController(this);
-
   /**
    * Create the aria-label text out of the direction label, station and the accessibility label.
    */
   private _getDirectionAriaLabel(): string {
-    const textParts: string[] = [i18nTrain[this._language.current]];
+    const textParts: string[] = [i18nTrain[this.lang]];
 
     if (this.directionLabel && this.station) {
       textParts.push(`${this.directionLabel} ${this.station}`);
@@ -127,7 +128,7 @@ export class SbbTrainElement extends SbbTrainFormationOrientationMixin(
         }
         ${this.renderList({
           class: 'sbb-train__wagons',
-          ariaLabel: i18nWagonsLabel[this._language.current],
+          ariaLabel: i18nWagonsLabel[this.lang],
         })}
     `;
   }
