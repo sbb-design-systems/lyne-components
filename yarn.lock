@@ -4507,43 +4507,43 @@ eslint-config-prettier@10.1.9:
   resolved "https://registry.yarnpkg.com/eslint-config-prettier/-/eslint-config-prettier-10.1.9.tgz#748a96b6537d6dae9580b29e26014c4fbe791faa"
   integrity sha512-JnOR0K4u67CWOiSS3vaduGlLUWS32lGiyglMIV6AyvK9DBRpS+QhR2ESKaUe2eWGRsdVmrxy77yaOk2hzDa4Bg==
 
-eslint-import-context@^0.1.8, eslint-import-context@^0.1.9:
-  version "0.1.9"
-  resolved "https://registry.yarnpkg.com/eslint-import-context/-/eslint-import-context-0.1.9.tgz#967b0b2f0a90ef4b689125e088f790f0b7756dbe"
-  integrity sha512-K9Hb+yRaGAGUbwjhFNHvSmmkZs9+zbuoe3kFQ4V1wYjrepUFYM2dZAfNtjbbj3qsPfUfsA68Bx/ICWQMi+C8Eg==
+"eslint-import-context@^0.1.9 || ^0.2.2":
+  version "0.2.2"
+  resolved "https://registry.yarnpkg.com/eslint-import-context/-/eslint-import-context-0.2.2.tgz#f992d14b9f2dbb63af5557ac7f66e50eaa57261e"
+  integrity sha512-YHdR+e47b1f3Ys+MZlgZ4oF+C9R9wJ39gAM0XfIaUyA7/08TfgbxT2vdr7i3CBfsXZDL5EUuvykIKs25sgAAng==
   dependencies:
-    get-tsconfig "^4.10.1"
+    get-tsconfig "^4.14.3"
     stable-hash-x "^0.2.0"
 
-eslint-import-resolver-typescript@4.4.5:
-  version "4.4.5"
-  resolved "https://registry.yarnpkg.com/eslint-import-resolver-typescript/-/eslint-import-resolver-typescript-4.4.5.tgz#3058afec12595b3c036c34f8a1066fb9e18fff0c"
-  integrity sha512-nbE5XLph6TLtGYcu/U6e6ZVXyKBhbDWK5cLGk76eJ7NdZpwf1P9EFkpt1Z01mNZNrrilsAYWKH6zUkL4reoXbw==
+eslint-import-resolver-typescript@4.4.6:
+  version "4.4.6"
+  resolved "https://registry.yarnpkg.com/eslint-import-resolver-typescript/-/eslint-import-resolver-typescript-4.4.6.tgz#a02836bd9e2d7862f0e5182b159c960067ff0b6d"
+  integrity sha512-RQYEDzopHS1KBruU5uJyHp2gNCOCL9qCCGCL7w4B1WVOvjm6nVRSsy0UC5+tcBSEHlBvW7S89zOchr1bXXQWUA==
   dependencies:
-    debug "^4.4.1"
-    eslint-import-context "^0.1.8"
-    get-tsconfig "^4.10.1"
+    debug "^4.4.3"
+    eslint-import-context "^0.1.9 || ^0.2.2"
+    get-tsconfig "^4.14.3"
     is-bun-module "^2.0.0"
     stable-hash-x "^0.2.0"
-    tinyglobby "^0.2.14"
-    unrs-resolver "^1.7.11"
+    tinyglobby "^0.2.17"
+    unrs-resolver "^1.13.0"
 
-eslint-plugin-import-x@4.18.1:
-  version "4.18.1"
-  resolved "https://registry.yarnpkg.com/eslint-plugin-import-x/-/eslint-plugin-import-x-4.18.1.tgz#f380dbf2d33244f39cb29ad947cdc5afdc96b88c"
-  integrity sha512-D1h++38NS2Z40zf8jbd2OHqDrnIFRKpdp8sL0jP4xSDGZj6MNwEQua8F+r3tOWjcHrsWuhHOJ7wASWioJ31tfg==
+eslint-plugin-import-x@4.19.0:
+  version "4.19.0"
+  resolved "https://registry.yarnpkg.com/eslint-plugin-import-x/-/eslint-plugin-import-x-4.19.0.tgz#78ffdb5a91195bb1a8f3c1766fcff35e5ff5a0f0"
+  integrity sha512-s02TswBLKaJML77vJAUNJuB1BUKbXJUzvdWXN5tiWrSfJ7m43vpPkEh2TsgUP5UR8gTL+Ywuydcw4ndkun5vAQ==
   dependencies:
     "@typescript-eslint/types" "^8.56.0"
     cjs-module-lexer "^2.2.1"
     comment-parser "^1.4.1"
     debug "^4.4.1"
     es-module-lexer "^3.0.3"
-    eslint-import-context "^0.1.9"
+    eslint-import-context "^0.1.9 || ^0.2.2"
     is-glob "^4.0.3"
-    minimatch "^9.0.3 || ^10.1.2 || ^11.0.1"
+    minimatch "^9.0.3 || ^10.1.2 || ^11.0.8"
     semver "^7.7.2"
     stable-hash-x "^0.2.0"
-    unrs-resolver "^1.9.2"
+    unrs-resolver "^1.13.0"
 
 eslint-plugin-lit@2.3.1:
   version "2.3.1"
@@ -5053,10 +5053,10 @@ get-tsconfig@5.0.0-beta.6:
   dependencies:
     resolve-pkg-maps "^1.0.0"
 
-get-tsconfig@^4.10.1:
-  version "4.14.3"
-  resolved "https://registry.yarnpkg.com/get-tsconfig/-/get-tsconfig-4.14.3.tgz#7bcc9f3ab5fb6d30ad0a301898c859d34164dcd9"
-  integrity sha512-++QEw4DIY7WGoukz+/+A/8dGYPT9l9yIadnmSgZ8Rjr3YVSVDipQSO9CdnJo9ePqFqUUqh+wk9uIaoiAwsiPkA==
+get-tsconfig@^4.14.3:
+  version "4.14.4"
+  resolved "https://registry.yarnpkg.com/get-tsconfig/-/get-tsconfig-4.14.4.tgz#8db1ed008d51846d7b00df7db31dde5cacebde06"
+  integrity sha512-4Iu8LtDLsJIvPG4IjvRK55uGLRk1AxQnGkdGI7IOUDIPqgrJ9ng6lNg3vd6536/i/SqNFIyzPxWge/VRshtSxg==
   dependencies:
     resolve-pkg-maps "^1.0.0"
 
@@ -7253,7 +7253,7 @@ minimatch@^10.2.2:
   dependencies:
     brace-expansion "^5.0.8"
 
-minimatch@^11.0.1, minimatch@^11.0.5, "minimatch@^9.0.3 || ^10.1.2 || ^11.0.1":
+minimatch@^11.0.1, minimatch@^11.0.5:
   version "11.0.9"
   resolved "https://registry.yarnpkg.com/minimatch/-/minimatch-11.0.9.tgz#00d0088671fa0d872ba1e2578f5abf3be0fe878e"
   integrity sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==
@@ -7267,6 +7267,14 @@ minimatch@^3.1.2, minimatch@^3.1.5:
   integrity sha512-VgjWUsnnT6n+NUk6eZq77zeFdpW2LWDzP6zFGrCbHXiYNul5Dzqk2HHQ5uFH2DNW5Xbp8+jVzaeNt94ssEEl4w==
   dependencies:
     brace-expansion "^1.1.7"
+
+"minimatch@^9.0.3 || ^10.1.2 || ^11.0.8":
+  version "11.0.10"
+  resolved "https://registry.yarnpkg.com/minimatch/-/minimatch-11.0.10.tgz#082ab490cc2f93849ecd04eed8175060fdd7c5c8"
+  integrity sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==
+  dependencies:
+    "@isaacs/nonrecursive-glob-match" "^1.1.0"
+    brace-expansion "^5.0.12"
 
 minimist@^1.2.0, minimist@^1.2.5, minimist@^1.2.6:
   version "1.2.8"
@@ -9244,7 +9252,7 @@ tinyexec@^1.0.0, tinyexec@^1.4.0:
   resolved "https://registry.yarnpkg.com/tinyexec/-/tinyexec-1.4.0.tgz#00ebfefb08f1d608ccbf433743830dffe56c7dee"
   integrity sha512-PV6lIcJQh57aFeJDwx16JNHmgFRh5xguzallrDW1qe8nAghYgr5MKz2K5k7wEyV/ygZhdnIAP8+HZSarHPBCsg==
 
-tinyglobby@^0.2.14, tinyglobby@^0.2.15, tinyglobby@^0.2.17:
+tinyglobby@^0.2.15, tinyglobby@^0.2.17:
   version "0.2.17"
   resolved "https://registry.yarnpkg.com/tinyglobby/-/tinyglobby-0.2.17.tgz#562a9a6c9eb2b3b123d39719f9af5bb44fcd7631"
   integrity sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==
@@ -9677,7 +9685,7 @@ unplugin@^2.3.2, unplugin@^2.3.5:
     picomatch "^4.0.3"
     webpack-virtual-modules "^0.6.2"
 
-unrs-resolver@^1.7.11, unrs-resolver@^1.9.2:
+unrs-resolver@^1.13.0:
   version "1.13.0"
   resolved "https://registry.yarnpkg.com/unrs-resolver/-/unrs-resolver-1.13.0.tgz#0e20192e945ce2125314558a0e18ab1fb9e68333"
   integrity sha512-mcPQo9Vm6kXd84d/WqMiYBi2CcA57QHBX/ev5PoUEb8b2oQzUvJ6xYsfseQblnCncgnVmCZGWiFwK7KkS5JZJA==
