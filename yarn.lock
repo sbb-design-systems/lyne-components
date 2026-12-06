@@ -4545,13 +4545,13 @@ eslint-plugin-import-x@4.19.0:
     stable-hash-x "^0.2.0"
     unrs-resolver "^1.13.0"
 
-eslint-plugin-lit@2.3.1:
-  version "2.3.1"
-  resolved "https://registry.yarnpkg.com/eslint-plugin-lit/-/eslint-plugin-lit-2.3.1.tgz#2a02918e74318f9e50b6a93c76060f7f8e5bf000"
-  integrity sha512-wAqDOOWQzUoY5uK124ZR+h7Snx0+KdZd3Knv6133gRHEcu03jbqnouK4GBwVl6PkGOkNy40zSchOp9VbBh4yHg==
+eslint-plugin-lit@2.4.0:
+  version "2.4.0"
+  resolved "https://registry.yarnpkg.com/eslint-plugin-lit/-/eslint-plugin-lit-2.4.0.tgz#f5a9c28549cc1f80abb71205c48876e59dca772a"
+  integrity sha512-al1Yq6UxqMsioD6FCfM+3tZT+6NYqya+cPKO3yENmtejCWBvTGgU55BPcmHLBCcXjOYCUM5BIC0OjnZuSLRqUA==
   dependencies:
-    parse5 "^8.0.1"
-    parse5-htmlparser2-tree-adapter "^8.0.1"
+    parse5 "^8.1.1"
+    parse5-htmlparser2-tree-adapter "^8.0.2"
 
 eslint-plugin-react@7.37.5:
   version "7.37.5"
@@ -7823,7 +7823,7 @@ parse-ms@^2.1.0:
   resolved "https://registry.yarnpkg.com/parse-ms/-/parse-ms-2.1.0.tgz#348565a753d4391fa524029956b172cb7753097d"
   integrity sha512-kHt7kzLoS9VBZfUsiKjv43mr91ea+U05EyKkEtqp7vNbHxmaVuEqN7XxeEVnGrMtYOAxGrDElSi96K7EgO1zCA==
 
-parse5-htmlparser2-tree-adapter@^8.0.1:
+parse5-htmlparser2-tree-adapter@^8.0.2:
   version "8.0.2"
   resolved "https://registry.yarnpkg.com/parse5-htmlparser2-tree-adapter/-/parse5-htmlparser2-tree-adapter-8.0.2.tgz#919861d81c580aa9314800e56958acd6bb7ac393"
   integrity sha512-yI71yUFLajGC0ffjGUKuiAQR0lqG4rGhI1hUwdUOAj1SdDUR40e00tlJVD9khLMynuhR68LPGIU2aQs7sTIU5A==
@@ -7848,7 +7848,7 @@ parse5@^7.0.0, parse5@^7.1.1:
   dependencies:
     entities "^6.0.0"
 
-parse5@^8.0.1, parse5@^8.1.1:
+parse5@^8.1.1:
   version "8.1.1"
   resolved "https://registry.yarnpkg.com/parse5/-/parse5-8.1.1.tgz#d73eb52282024c921e9c5a19b870f53492e631b2"
   integrity sha512-EcR/6WDcU7b2N3vQSxKALCk9lXGtUMQxXio008OEMBE0kavu/7JLfBEeFPzi43nMqVDSbEn3QCK+BMCc9zO//w==
