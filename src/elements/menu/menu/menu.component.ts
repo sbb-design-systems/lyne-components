@@ -569,6 +569,12 @@ export class SbbMenuElement extends SbbOpenCloseBaseElement {
       customElements.upgrade(el);
       (el as Element & SbbNegativeMixinType).negative = !this._darkModeController.matches();
     });
+
+    this.querySelectorAll(
+      '.sbb-button, .sbb-button-s, .sbb-button-m, .sbb-button-l, .sbb-secondary-button, .sbb-secondary-button-s, .sbb-secondary-button-m, .sbb-secondary-button-l, .sbb-accent-button, .sbb-accent-button-s, .sbb-accent-button-m, .sbb-accent-button-l, .sbb-transparent-button, .sbb-transparent-button-s, .sbb-transparent-button-m, .sbb-transparent-button-l',
+    )?.forEach((el: Element) => {
+      el.classList.toggle('sbb-button-negative', !this._darkModeController.matches());
+    });
   }
 
   private _isMobile(): boolean {
