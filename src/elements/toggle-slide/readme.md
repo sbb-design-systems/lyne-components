@@ -46,6 +46,8 @@ This is useful if a state change cannot be undone.
 
 A `readonly` state could be set programmatically once a state change has been confirmed:
 
+<!-- #region readonly -->
+
 ```ts
 toggleSlide.addEventListener('change', () => {
   if (toggleSlide.checked) {
@@ -53,6 +55,8 @@ toggleSlide.addEventListener('change', () => {
   }
 });
 ```
+
+<!-- #endregion -->
 
 Like a native checkbox, the component can be marked as `required`; while `required` and unchecked,
 the component is `invalid` (see [Hint and error messages](#hint-and-error-messages) below).
@@ -113,6 +117,9 @@ For more details, see the [sbb-form-field documentation](/docs/elements-form-fie
 
 ### Invalid state and custom validity
 
+<!-- #region custom-validity -->
+<!-- #endregion -->
+
 It is possible to set a custom validity for this component, similar to native form elements.
 Use the `setCustomValidity(message: string)` method to set a custom error message as the state
 and pass an empty string to reset the error state.
@@ -160,6 +167,8 @@ The dialog must contain a confirmation button that closes the dialog with a posi
 and the `validate` event is dispatched as usual. Any other result (or dismissing the dialog) aborts the state change
 and moves the focus back to the component.
 
+<!-- #region confirmation-dialog -->
+
 ```html
 <sbb-toggle-slide
   aria-label="Signal state"
@@ -183,6 +192,8 @@ and moves the focus back to the component.
 </sbb-dialog>
 ```
 
+<!-- #endregion -->
+
 ## Events
 
 Consumers can listen to the native `change` event on the `<sbb-toggle-slide>` component to intercept the input's change;
@@ -201,11 +212,15 @@ A programmatic change of `checked` (e.g. by a form reset) always takes precedenc
 any ongoing slide, keyboard activation, open confirmation dialog or pending validation is aborted
 and its result is ignored.
 
+<!-- #region validate -->
+
 ```ts
 toggleSlide.addEventListener('validate', (event: SbbToggleSlideValidateEvent) => {
   event.preventDefaultConditionally(fetch('/api/confirm-check-in').then((response) => response.ok));
 });
 ```
+
+<!-- #endregion -->
 
 ## Accessibility
 
