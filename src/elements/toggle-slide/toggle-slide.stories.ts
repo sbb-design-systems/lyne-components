@@ -183,18 +183,17 @@ const TemplateWithError = ({ checked, ...args }: Args): TemplateResult => html`
             setTimeout(() => {
               resolve(false);
               const toggleSlideElement = e.target as SbbToggleSlideElement;
+              const message = `The journey could not be ${toggleSlideElement.checked ? 'stopped' : 'started'}. Retry later.`;
 
               // Set the component into an invalid state.
-              toggleSlideElement.setCustomValidity(
-                'The journey could not be started. Retry later.',
-              );
+              toggleSlideElement.setCustomValidity(message);
               const formInformationElement = toggleSlideElement.parentElement!;
 
               // Add an error message to the form information element.
               formInformationElement.querySelector('sbb-error')?.remove();
               const error = document.createElement('sbb-error');
               error.id = 'journey-error';
-              error.innerHTML = 'The journey could not be started. Retry later.';
+              error.innerHTML = message;
               formInformationElement.append(error);
             }, 1500);
           }),
