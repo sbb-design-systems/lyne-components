@@ -117,6 +117,9 @@ For more details, see the [sbb-form-field documentation](/docs/elements-form-fie
 
 ### Invalid state and custom validity
 
+<!-- #region custom-validity -->
+<!-- #endregion -->
+
 It is possible to set a custom validity for this component, similar to native form elements.
 Use the `setCustomValidity(message: string)` method to set a custom error message as the state
 and pass an empty string to reset the error state.
@@ -132,9 +135,6 @@ toggleSlide.setCustomValidity('');
 ```
 
 See e.g. https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/setCustomValidity
-
-<!-- #region custom-validity -->
-<!-- #endregion -->
 
 ## Interactions
 
