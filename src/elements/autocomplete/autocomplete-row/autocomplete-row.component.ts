@@ -26,7 +26,9 @@ export class SbbAutocompleteRowElement extends SbbLanguageMixin(SbbElement) {
 
   public constructor() {
     super();
-
+    this.addEventListener('languagechange', () => {
+      this._updateAriaDescription();
+    });
     this.addController(
       new SbbPropertyWatcherController(this, () => this.closest('sbb-autocomplete'), {
         negative: (e) => this.toggleState('negative', e.negative),
@@ -38,10 +40,6 @@ export class SbbAutocompleteRowElement extends SbbLanguageMixin(SbbElement) {
         disabled: (e) => this.toggleState('disabled', e.disabled),
       }),
     );
-  }
-
-  public override languageChanged(): void {
-    this._updateAriaDescription();
   }
 
   private _updateAriaDescription(): void {

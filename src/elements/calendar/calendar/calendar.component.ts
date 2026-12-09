@@ -338,12 +338,11 @@ export class SbbCalendarElement<T = Date> extends SbbLanguageMixin(
     });
     this.addEventListener('keydown', (event) => this._handleCellKeydown(event));
     this.addEventListener('blur', () => (this._lastSelection = null));
-  }
-
-  public override languageChanged(): void {
-    this._monthNames = this._dateAdapter.getMonthNames('long', this.lang);
-    this._setWeekdays();
-    this._createMonthRows();
+    this.addEventListener('languagechange', () => {
+      this._monthNames = this._dateAdapter.getMonthNames('long', this.lang);
+      this._setWeekdays();
+      this._createMonthRows();
+    });
   }
 
   /** A list of calendar's cells corresponding to days, months or years depending on the view. */

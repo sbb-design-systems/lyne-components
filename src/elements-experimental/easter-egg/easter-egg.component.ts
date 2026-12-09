@@ -118,10 +118,9 @@ export class SbbEasterEggElement extends SbbDialogElement {
     this.backdropAction = 'none';
     // Seed a11y label and keep it in sync with the UI language.
     this.accessibilityLabel = i18nSnakeTitle[this.lang];
-  }
-
-  public override languageChanged(): void {
-    this.accessibilityLabel = i18nSnakeTitle[this.lang];
+    this.addEventListener('languagechange', () => {
+      this.accessibilityLabel = i18nSnakeTitle[this.lang];
+    });
   }
 
   public override disconnectedCallback(): void {

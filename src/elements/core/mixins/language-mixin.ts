@@ -10,6 +10,19 @@ export const SBB_DEFAULT_LANGUAGE = 'en';
 
 export type SbbLanguage = (typeof SBB_SUPPORTED_LANGUAGES)[number];
 
+export class SbbLanguageChangeEvent extends Event {
+  private readonly _previousLanguage: SbbLanguage | undefined;
+
+  public get previousLanguage(): SbbLanguage | undefined {
+    return this._previousLanguage;
+  }
+
+  public constructor(previousLanguage: SbbLanguage | undefined) {
+    super('languagechange', { composed: true });
+    this._previousLanguage = previousLanguage;
+  }
+}
+
 const languageMixinMarker = Symbol('SbbLanguageMixin');
 const hasLanguageMixin = <T extends AbstractConstructor<LitElement>>(
   superClass: T,
@@ -62,7 +75,6 @@ export function subscribeToDocumentLanguage(listener: () => void): () => void {
 
 export declare class SbbLanguageMixinType {
   public accessor lang: SbbLanguage;
-  protected languageChanged(previousLanguage: SbbLanguage | undefined): void;
 }
 
 /**
@@ -122,11 +134,6 @@ export const SbbLanguageMixin = <T extends AbstractConstructor<LitElement>>(
       this._unsubscribeLanguage = undefined;
     }
 
-    /**
-     * Called before rendering when the resolved language changes, including on first connection.
-     */
-    protected languageChanged(_previousLanguage: SbbLanguage | undefined): void {}
-
     protected override willUpdate(changedProperties: PropertyValues<this>): void {
       super.willUpdate(changedProperties);
       if (this.isConnected && !isServer) {
@@ -139,9 +146,16 @@ export const SbbLanguageMixin = <T extends AbstractConstructor<LitElement>>(
       if (this._previousLanguage === currentLanguage) {
         return;
       }
-      const previousLanguage = this._previousLanguage;
+      // FIXME: the name of this variable appears as event name in the readme
+      //  due to a bug in the custom-elements-manifest library.
+      //  https://github.com/open-wc/custom-elements-manifest/issues/149
+      const languagechange = this._previousLanguage;
       this._previousLanguage = currentLanguage;
-      this.languageChanged(previousLanguage);
+      /**
+       * Emits whenever the component or document `lang` is changed.
+       * @internal
+       */
+      this.dispatchEvent(new SbbLanguageChangeEvent(languagechange));
       if (requestUpdate) {
         this.requestUpdate();
       }
@@ -150,3 +164,9 @@ export const SbbLanguageMixin = <T extends AbstractConstructor<LitElement>>(
 
   return SbbLanguageElement as unknown as AbstractConstructor<SbbLanguageMixinType> & T;
 };
+
+declare global {
+  interface HTMLElementEventMap {
+    languagechange: SbbLanguageChangeEvent;
+  }
+}

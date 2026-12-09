@@ -46,6 +46,9 @@ export class SbbAutocompleteButtonElement extends SbbLanguageMixin(
     if (!isSafari) {
       this.internals.ariaRoleDescription = '';
       this.internals.ariaDescription = i18nButton[this.lang];
+      this.addEventListener('languagechange', () => {
+        this.internals.ariaDescription = i18nButton[this.lang];
+      });
     }
 
     if (!isServer) {
@@ -60,12 +63,6 @@ export class SbbAutocompleteButtonElement extends SbbLanguageMixin(
           negative: (e) => (this.negative = e.negative),
         }),
       );
-    }
-  }
-
-  public override languageChanged(): void {
-    if (!isSafari) {
-      this.internals.ariaDescription = i18nButton[this.lang];
     }
   }
 

@@ -49,10 +49,9 @@ export class SbbJourneyHeaderElement extends SbbLanguageMixin(SbbNegativeMixin(S
 
     this.level = '3' as this['level'];
     this.visualLevel = '5' as this['visualLevel'];
-  }
-
-  public override languageChanged(): void {
-    this._setAriaLabel();
+    this.addEventListener('languagechange', () => {
+      this._setAriaLabel();
+    });
   }
 
   public override requestUpdate(

@@ -1,7 +1,6 @@
 import { type CSSResultGroup, type PropertyValues, unsafeCSS } from 'lit';
 import { property } from 'lit/decorators.js';
 
-import type { SbbOccupancy } from '../core.ts';
 import {
   i18nOccupancy,
   SbbDarkModeController,
@@ -9,6 +8,7 @@ import {
   SbbMediaMatcherController,
   SbbMediaQueryForcedColors,
   SbbNegativeMixin,
+  type SbbOccupancy,
 } from '../core.ts';
 import { SbbIconBase } from '../icon.pure.ts';
 
@@ -36,6 +36,13 @@ export class SbbTimetableOccupancyIconElement extends SbbLanguageMixin(
 
   private _forcedColors: boolean = this._mediaMatcher.matches(SbbMediaQueryForcedColors) ?? false;
 
+  public constructor() {
+    super();
+    this.addEventListener('languagechange', () => {
+      this._setAriaLabel();
+    });
+  }
+
   private async _setNameAndAriaLabel(): Promise<void> {
     if (!this.occupancy) {
       return;
@@ -49,10 +56,6 @@ export class SbbTimetableOccupancyIconElement extends SbbLanguageMixin(
     }
 
     await this.loadSvgIcon(icon);
-  }
-
-  public override languageChanged(): void {
-    this._setAriaLabel();
   }
 
   protected override async fetchSvgIcon(namespace: string, name: string): Promise<string> {

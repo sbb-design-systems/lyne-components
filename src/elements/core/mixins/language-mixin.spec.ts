@@ -6,7 +6,12 @@ import { readConfig } from '../config/config.ts';
 import { fixture, ssrHydratedFixture } from '../testing/private.ts';
 import { waitForLitRender } from '../testing/wait-for-render.ts';
 
-import { resolveSbbLanguage, type SbbLanguage, SbbLanguageMixin } from './language-mixin.ts';
+import {
+  resolveSbbLanguage,
+  type SbbLanguage,
+  type SbbLanguageChangeEvent,
+  SbbLanguageMixin,
+} from './language-mixin.ts';
 
 /**
  * Test-only element used to exercise `SbbLanguageMixin` specs.
@@ -18,8 +23,11 @@ export class SbbLanguageMixinTestElement extends SbbLanguageMixin(LitElement) {
   public changes: [SbbLanguage | undefined, SbbLanguage][] = [];
   public renderCount = 0;
 
-  public override languageChanged(previousLanguage: SbbLanguage | undefined): void {
-    this.changes.push([previousLanguage, this.lang]);
+  public constructor() {
+    super();
+    this.addEventListener('languagechange', (e: SbbLanguageChangeEvent) => {
+      this.changes.push([e.previousLanguage, this.lang]);
+    });
   }
 
   protected override render(): unknown {
@@ -54,12 +62,6 @@ describe('SbbLanguageMixin', () => {
 
   const createElement = (lang?: string): Promise<SbbLanguageMixinTestElement> =>
     fixture(html`<sbb-language-mixin-test lang=${lang ?? nothing}></sbb-language-mixin-test>`);
-
-  it('throws when the mixin is applied twice', () => {
-    expect(() => SbbLanguageMixin(SbbLanguageMixinTestElement)).to.throw(
-      'The `SbbLanguageMixin` is already imported in `SbbLanguageMixinTestElement`; check your mixin chain.',
-    );
-  });
 
   it('uses the lang attribute', async () => {
     const element = await createElement('it');

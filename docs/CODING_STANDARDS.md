@@ -137,8 +137,8 @@ regional tags such as `de-CH` resolve to their base language.
 The `lang` property returns the resolved language; remove its attribute to restore fallback behavior.
 
 The mixin observes document language changes while the component is connected.
-Changes to `sbbConfig.language` are not observed automatically.
-Override `languageChanged` when additional state must be updated before rendering.
+Changes to `sbbConfig.language` are not observed automatically;
+listening to `languagechange` event when additional state must be updated before rendering.
 
 ```ts
 import { SbbLanguageMixin } from '../core.ts';
