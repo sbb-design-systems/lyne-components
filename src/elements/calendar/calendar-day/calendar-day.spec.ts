@@ -4,7 +4,7 @@ import { html } from 'lit/static-html.js';
 import { SbbCalendarElement } from '../../calendar.ts';
 import { elementInternalsSpy, fixture } from '../../core/testing/private.ts';
 import { waitForLitRender } from '../../core/testing.ts';
-import { defaultDateAdapter } from '../../core.ts';
+import { defaultDateAdapter, type SbbLanguage } from '../../core.ts';
 
 import { SbbCalendarDayElement } from './calendar-day.component.ts';
 import { createSlottedDays } from './calendar-day.helper.private.ts';
@@ -27,6 +27,22 @@ describe('sbb-calendar-day', () => {
   it('renders', async () => {
     assert.instanceOf(root, SbbCalendarElement);
     assert.instanceOf(todayElement, SbbCalendarDayElement);
+  });
+
+  it('resolves its language and emits language changes', async () => {
+    todayElement.lang = 'fr';
+    await waitForLitRender(todayElement);
+    const previousLanguages: (string | undefined)[] = [];
+    todayElement.addEventListener('languagechange', (event) =>
+      previousLanguages.push(event.previousLanguage),
+    );
+
+    todayElement.lang = 'it';
+    await waitForLitRender(todayElement);
+
+    const language: SbbLanguage = todayElement.lang;
+    expect(language).to.equal('it');
+    expect(previousLanguages).to.deep.equal(['fr']);
   });
 
   it('should have the correct properties on todayElement', async () => {

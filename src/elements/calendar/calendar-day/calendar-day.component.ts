@@ -1,7 +1,7 @@
 import { type CSSResultGroup, html, type TemplateResult, unsafeCSS } from 'lit';
 import { property, state } from 'lit/decorators.js';
 
-import { SbbPropertyWatcherController } from '../../core.ts';
+import { SbbLanguageMixin, SbbPropertyWatcherController } from '../../core.ts';
 import type { SbbCalendarElement } from '../calendar/calendar.component.ts';
 import { SbbCalendarCellBaseElement } from '../common/calendar-cell-base-element.ts';
 
@@ -12,7 +12,9 @@ import style from './calendar-day.scss?inline';
  *
  * @slot - Use the unnamed slot to add some custom content to the day.
  */
-export class SbbCalendarDayElement<T = Date> extends SbbCalendarCellBaseElement<T> {
+export class SbbCalendarDayElement<T = Date> extends SbbLanguageMixin(
+  SbbCalendarCellBaseElement,
+)<T> {
   public static override readonly elementName: string = 'sbb-calendar-day';
   public static override styles: CSSResultGroup = [unsafeCSS(style)];
 
@@ -35,7 +37,10 @@ export class SbbCalendarDayElement<T = Date> extends SbbCalendarCellBaseElement<
       this.toggleState('current', isToday);
       this.internals.ariaCurrent = isToday ? 'date' : null;
       const parent = this.getParent();
-      this.internals.ariaLabel = this.dateAdapter.getAccessibilityFormatDate(date, parent?.lang);
+      this.internals.ariaLabel = this.dateAdapter.getAccessibilityFormatDate(
+        date,
+        parent?.lang ?? this.lang,
+      );
       if (parent) {
         this.setDisabledFilteredState(parent);
         this.setSelectedState(parent);
