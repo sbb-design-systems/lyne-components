@@ -24,6 +24,7 @@ import {
   type SbbElementType,
   SbbHostStylesController,
   SbbLanguageMixin,
+  type SbbLanguageMixinType,
   SbbNamedSlotListMixin,
   type SbbOccupancy,
   SbbPropertyWatcherController,
@@ -85,13 +86,13 @@ export declare class SbbTrainWagonMixinType extends SbbLanguageMixin(SbbElement)
 }
 
 // eslint-disable-next-line @typescript-eslint/naming-convention
-export const SbbTrainWagonMixin = <T extends AbstractConstructor<SbbElement>>(
+export const SbbTrainWagonMixin = <
+  T extends AbstractConstructor<SbbElement & SbbLanguageMixinType>,
+>(
   superClass: T,
 ): AbstractConstructor<SbbTrainWagonMixinType> & T => {
   abstract class SbbTrainWagonMixinElement
-    extends SbbLanguageMixin(
-      SbbTrainFormationOrientationMixin(SbbNamedSlotListMixin<SbbIconElement, T>(superClass)),
-    )
+    extends SbbTrainFormationOrientationMixin(SbbNamedSlotListMixin<SbbIconElement, T>(superClass))
     implements Partial<SbbTrainWagonMixinType>
   {
     public static elementDependencies: SbbElementType[] = [
