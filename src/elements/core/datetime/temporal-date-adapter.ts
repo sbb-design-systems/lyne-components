@@ -1,7 +1,7 @@
 /// <reference lib="esnext.intl" />
 /// <reference lib="esnext.temporal" />
 
-import { getSbbLanguage } from '../mixins/language.ts';
+import { resolveSbbLanguage } from '../mixins/language-mixin.ts';
 
 import { DateAdapter } from './date-adapter.ts';
 
@@ -58,7 +58,7 @@ export class TemporalDateAdapter extends DateAdapter<Temporal.PlainDate> {
       month: 'long',
       day: 'numeric',
     };
-    return this.deserialize(date)!.toLocaleString(getSbbLanguage(language), options);
+    return this.deserialize(date)!.toLocaleString(resolveSbbLanguage(language), options);
   }
 
   /**
@@ -68,7 +68,7 @@ export class TemporalDateAdapter extends DateAdapter<Temporal.PlainDate> {
    * @param language the language to use to create month names
    */
   public getMonthNames(style: 'long' | 'short' | 'narrow', language?: string): string[] {
-    const formatter = new Intl.DateTimeFormat(getSbbLanguage(language), { month: style });
+    const formatter = new Intl.DateTimeFormat(resolveSbbLanguage(language), { month: style });
     return this._range(12, (i) =>
       formatter.format(Temporal.PlainDate.from({ year: 2017, month: i + 1, day: 1 })),
     );
@@ -79,7 +79,7 @@ export class TemporalDateAdapter extends DateAdapter<Temporal.PlainDate> {
    * @param language the language to use
    */
   public getDateNames(language?: string): string[] {
-    const formatter = new Intl.DateTimeFormat(getSbbLanguage(language), { day: 'numeric' });
+    const formatter = new Intl.DateTimeFormat(resolveSbbLanguage(language), { day: 'numeric' });
     return this._range(31, (i) =>
       formatter.format(Temporal.PlainDate.from({ year: 2017, month: 1, day: i + 1 })),
     );
@@ -92,7 +92,7 @@ export class TemporalDateAdapter extends DateAdapter<Temporal.PlainDate> {
    * @param language the language to use to create week names
    */
   public getDayOfWeekNames(style: 'long' | 'short' | 'narrow', language?: string): string[] {
-    const formatter = new Intl.DateTimeFormat(getSbbLanguage(language), { weekday: style });
+    const formatter = new Intl.DateTimeFormat(resolveSbbLanguage(language), { weekday: style });
     return this._range(7, (i) =>
       formatter.format(Temporal.PlainDate.from({ year: 2017, month: 1, day: i + 1 })),
     );

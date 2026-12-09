@@ -28,7 +28,7 @@ const languageObserver = !isServer
  * Resolve a language using the element value, global configuration and document language.
  * Unsupported languages fall back to English.
  */
-export function getSbbLanguage(language?: string): SbbLanguage {
+export function resolveSbbLanguage(language?: string): SbbLanguage {
   const value =
     language ||
     (readConfig().language ?? (isServer ? null : document.documentElement.getAttribute('lang'))) ||
@@ -74,8 +74,10 @@ export declare class SbbLanguageMixinType {
 export const SbbLanguageMixin = <T extends AbstractConstructor<LitElement>>(
   superClass: T,
 ): AbstractConstructor<SbbLanguageMixinType> & T => {
-  if (hasLanguageMixin(superClass)) {
-    return superClass;
+  if (hasLanguageMixin(superClass) && import.meta.env.DEV) {
+    throw new Error(
+      `The \`SbbLanguageMixin\` is already imported in \`${superClass.name}\`; check your mixin chain.`,
+    );
   }
 
   abstract class SbbLanguageElement extends superClass implements Partial<SbbLanguageMixinType> {
@@ -83,10 +85,6 @@ export const SbbLanguageMixin = <T extends AbstractConstructor<LitElement>>(
     private _languageOverride?: SbbLanguage;
     private _previousLanguage?: SbbLanguage;
     private _unsubscribeLanguage?: () => void;
-
-    public override get lang(): SbbLanguage {
-      return this._languageOverride ?? getSbbLanguage();
-    }
 
     /**
      * Component language, checked against supported languages.
@@ -103,6 +101,10 @@ export const SbbLanguageMixin = <T extends AbstractConstructor<LitElement>>(
         this.removeAttribute('lang');
         this._languageOverride = undefined;
       }
+    }
+
+    public override get lang(): SbbLanguage {
+      return this._languageOverride ?? resolveSbbLanguage();
     }
 
     public override connectedCallback(): void {

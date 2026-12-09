@@ -1,4 +1,4 @@
-import { getSbbLanguage } from '../mixins/language.ts';
+import { resolveSbbLanguage } from '../mixins/language-mixin.ts';
 
 import { DateAdapter } from './date-adapter.ts';
 
@@ -38,7 +38,7 @@ export class NativeDateAdapter extends DateAdapter<Date> {
       month: 'long',
       day: 'numeric',
     };
-    return new Intl.DateTimeFormat(getSbbLanguage(language), options).format(new Date(date));
+    return new Intl.DateTimeFormat(resolveSbbLanguage(language), options).format(new Date(date));
   }
 
   /**
@@ -48,7 +48,7 @@ export class NativeDateAdapter extends DateAdapter<Date> {
    * @param language the language to use to create month names
    */
   public getMonthNames(style: 'long' | 'short' | 'narrow', language?: string): string[] {
-    const formatter = new Intl.DateTimeFormat(getSbbLanguage(language), { month: style });
+    const formatter = new Intl.DateTimeFormat(resolveSbbLanguage(language), { month: style });
     return this._range(12, (i) => formatter.format(new Date(2017, i, 1)));
   }
 
@@ -57,7 +57,7 @@ export class NativeDateAdapter extends DateAdapter<Date> {
    * @param language the language to use
    */
   public getDateNames(language?: string): string[] {
-    const formatter = new Intl.DateTimeFormat(getSbbLanguage(language), { day: 'numeric' });
+    const formatter = new Intl.DateTimeFormat(resolveSbbLanguage(language), { day: 'numeric' });
     return this._range(31, (i) => formatter.format(new Date(2017, 0, i + 1)));
   }
 
@@ -68,7 +68,7 @@ export class NativeDateAdapter extends DateAdapter<Date> {
    * @param language the language to use to create week names
    */
   public getDayOfWeekNames(style: 'long' | 'short' | 'narrow', language?: string): string[] {
-    const formatter = new Intl.DateTimeFormat(getSbbLanguage(language), { weekday: style });
+    const formatter = new Intl.DateTimeFormat(resolveSbbLanguage(language), { weekday: style });
     return this._range(7, (i) => formatter.format(new Date(2017, 0, i + 1)));
   }
 

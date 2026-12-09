@@ -23,7 +23,6 @@ import {
   SbbFormAssociatedCheckboxMixin,
   SbbHostStylesController,
   sbbInputModalityDetector,
-  SbbLanguageController,
   sbbLiveAnnouncer,
   SbbReadonlyMixin,
   screenReaderOnlyStyles,
@@ -187,7 +186,6 @@ export class SbbToggleSlideElement<T = string> extends SbbFormAssociatedCheckbox
   private _slideFraction = 0;
   private _animationFrame: number = -1;
   private _buttonPointerOffsetLeft?: number;
-  private _language = new SbbLanguageController(this);
   private _hostStyles = new SbbHostStylesController(this);
   private _confirmationDialogElement: SbbDialogElement | null = null;
   private _confirmationDialogAbortController: AbortController = new AbortController();
@@ -528,13 +526,13 @@ export class SbbToggleSlideElement<T = string> extends SbbFormAssociatedCheckbox
       this._announce(
         isIOS
           ? this.checked
-            ? i18nToggleSlideActivated[this._language.current]
-            : i18nToggleSlideDeactivated[this._language.current]
+            ? i18nToggleSlideActivated[this.lang]
+            : i18nToggleSlideDeactivated[this.lang]
           : '',
       );
     } else {
       this._animateToCheckedState();
-      this._announce(i18nToggleSlideValidationFailed[this._language.current]);
+      this._announce(i18nToggleSlideValidationFailed[this.lang]);
     }
 
     if (
@@ -562,7 +560,7 @@ export class SbbToggleSlideElement<T = string> extends SbbFormAssociatedCheckbox
       return validateResult;
     }
 
-    this._announce(i18nToggleSlideValidating[this._language.current]);
+    this._announce(i18nToggleSlideValidating[this.lang]);
     return (await validateEvent.condition.catch(() => false)) && validateResult;
   }
 

@@ -4,7 +4,7 @@ import { property } from 'lit/decorators.js';
 import { forceType } from '../decorators/force-type.ts';
 import { omitEmptyConverter } from '../decorators/omit-empty-converter.ts';
 import { i18nTargetOpensInNewWindow } from '../i18n/i18n.ts';
-import { SbbLanguageMixin } from '../mixins/language.ts';
+import { SbbLanguageMixin } from '../mixins/language-mixin.ts';
 
 import { SbbActionBaseElement } from './action-base-element.ts';
 

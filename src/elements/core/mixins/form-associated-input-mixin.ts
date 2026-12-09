@@ -14,7 +14,7 @@ import {
   type FormRestoreState,
   SbbFormAssociatedMixin,
 } from './form-associated-mixin.ts';
-import { SbbLanguageMixin } from './language.ts';
+import { SbbLanguageMixin } from './language-mixin.ts';
 import { SbbReadonlyMixin } from './readonly-mixin.ts';
 import { SbbRequiredMixin } from './required-mixin.ts';
 

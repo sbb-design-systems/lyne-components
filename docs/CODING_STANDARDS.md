@@ -130,7 +130,7 @@ Compare with existing components (e.g. `<sbb-button>`, `<sbb-breadcrumb>`, etc.)
 #### I18N
 
 If using texts in components they have to be provided in English, French, German and Italian.
-Use `SbbLanguageMixin` to resolve the language and update the view when it changes.
+Use the `SbbLanguageMixin` to resolve the language and update the view when it changes.
 The component's non-empty `lang` property takes precedence over `sbbConfig.language` and the
 document's `<html lang>` attribute, in that order. Unsupported languages fall back to English;
 regional tags such as `de-CH` resolve to their base language.
@@ -139,7 +139,6 @@ The `lang` property returns the resolved language; remove its attribute to resto
 The mixin observes document language changes while the component is connected.
 Changes to `sbbConfig.language` are not observed automatically.
 Override `languageChanged` when additional state must be updated before rendering.
-`SbbLanguageController` remains available for compatibility.
 
 ```ts
 import { SbbLanguageMixin } from '../core.ts';

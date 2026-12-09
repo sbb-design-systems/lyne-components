@@ -6,7 +6,7 @@ import { readConfig } from '../config/config.ts';
 import { fixture, ssrHydratedFixture } from '../testing/private.ts';
 import { waitForLitRender } from '../testing/wait-for-render.ts';
 
-import { getSbbLanguage, type SbbLanguage, SbbLanguageMixin } from './language.ts';
+import { resolveSbbLanguage, type SbbLanguage, SbbLanguageMixin } from './language-mixin.ts';
 
 /**
  * Test-only element used to exercise `SbbLanguageMixin` specs.
@@ -55,8 +55,10 @@ describe('SbbLanguageMixin', () => {
   const createElement = (lang?: string): Promise<SbbLanguageMixinTestElement> =>
     fixture(html`<sbb-language-mixin-test lang=${lang ?? nothing}></sbb-language-mixin-test>`);
 
-  it('does not apply the mixin twice', () => {
-    expect(SbbLanguageMixin(SbbLanguageMixinTestElement)).to.equal(SbbLanguageMixinTestElement);
+  it('throws when the mixin is applied twice', () => {
+    expect(() => SbbLanguageMixin(SbbLanguageMixinTestElement)).to.throw(
+      'The `SbbLanguageMixin` is already imported in `SbbLanguageMixinTestElement`; check your mixin chain.',
+    );
   });
 
   it('uses the lang attribute', async () => {
@@ -97,7 +99,7 @@ describe('SbbLanguageMixin', () => {
     const element = await createElement();
 
     expect(element.lang).to.equal('en');
-    expect(getSbbLanguage()).to.equal('en');
+    expect(resolveSbbLanguage()).to.equal('en');
   });
 
   it('uses English for an unsupported language', async () => {
