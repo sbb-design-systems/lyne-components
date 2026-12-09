@@ -51,7 +51,27 @@
 }
 
 // Always place the sbb-button on a new row
-::slotted(:state(sbb-button)) {
+::slotted(
+  :is(
+    :state(sbb-button),
+    .sbb-button,
+    .sbb-button-s,
+    .sbb-button-m,
+    .sbb-button-l,
+    .sbb-secondary-button,
+    .sbb-secondary-button-s,
+    .sbb-secondary-button-m,
+    .sbb-secondary-button-l,
+    .sbb-accent-button,
+    .sbb-accent-button-s,
+    .sbb-accent-button-m,
+    .sbb-accent-button-l,
+    .sbb-transparent-button,
+    .sbb-transparent-button-s,
+    .sbb-transparent-button-m,
+    .sbb-transparent-button-l
+  )
+) {
   grid-column-start: 1;
 }
 
