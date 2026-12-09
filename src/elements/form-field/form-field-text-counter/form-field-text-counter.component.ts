@@ -24,6 +24,7 @@ export class SbbFormFieldTextCounterElement extends SbbLanguageMixin(SbbHintElem
   public override connectedCallback(): void {
     super.connectedCallback();
 
+    this.slot = 'hint';
     this.internals.ariaHidden = 'true';
 
     this._abortController?.abort();
