@@ -243,12 +243,12 @@ guard against such cases in your component.
 
 #### Methods
 
-| Name             | Privacy | Description                                                                 | Parameters | Return | Inherited From          |
-| ---------------- | ------- | --------------------------------------------------------------------------- | ---------- | ------ | ----------------------- |
-| `close`          | public  | Closes the menu and all its nested menus.                                   |            | `void` | SbbOpenCloseBaseElement |
-| `closeAll`       | public  | Closes the menu and all related menus (nested and parent menus).            |            | `void` |                         |
-| `escapeStrategy` | public  | The method which is called on escape key press. Defaults to calling close() |            | `void` | SbbOpenCloseBaseElement |
-| `open`           | public  | Opens the menu on trigger click.                                            |            | `void` | SbbOpenCloseBaseElement |
+| Name             | Privacy | Description                                                                 | Parameters                         | Return | Inherited From          |
+| ---------------- | ------- | --------------------------------------------------------------------------- | ---------------------------------- | ------ | ----------------------- |
+| `close`          | public  | Closes the menu and all its nested menus.                                   | `result: any, target: HTMLElement` | `void` | SbbOpenCloseBaseElement |
+| `closeAll`       | public  | Closes the menu and all related menus (nested and parent menus).            |                                    | `void` |                         |
+| `escapeStrategy` | public  | The method which is called on escape key press. Defaults to calling close() |                                    | `void` | SbbOpenCloseBaseElement |
+| `open`           | public  | Opens the menu on trigger click.                                            | `source: HTMLElement`              | `void` | SbbOpenCloseBaseElement |
 
 #### Events
 

@@ -1,4 +1,4 @@
-import { type CSSResultGroup, type PropertyValues, type TemplateResult, unsafeCSS } from 'lit';
+import { type CSSResultGroup, type TemplateResult, unsafeCSS } from 'lit';
 import { property } from 'lit/decorators.js';
 import { ref } from 'lit/directives/ref.js';
 import { html } from 'lit/static-html.js';
@@ -61,15 +61,6 @@ export class SbbOverlayElement extends SbbOverlayBaseElement {
   protected closeAttribute: string = 'sbb-overlay-close';
   private _overlayContentElement: HTMLElement | null = null;
 
-  protected override firstUpdated(changedProperties: PropertyValues<this>): void {
-    super.firstUpdated(changedProperties);
-
-    // If the component is already open on firstUpdate, announce the title
-    if (this.isOpen) {
-      this.setAriaLiveRefContent();
-    }
-  }
-
   protected isZeroAnimationDuration(): boolean {
     return isZeroAnimationDuration(this, '--sbb-overlay-animation-duration');
   }
@@ -78,8 +69,6 @@ export class SbbOverlayElement extends SbbOverlayBaseElement {
     this.state = 'opened';
     this.inertController.activate();
     this.focusTrapController.focusInitialElement();
-    // Use timeout to read label after focused element
-    setTimeout(() => this.setAriaLiveRefContent(this.accessibilityLabel));
     this.focusTrapController.enabled = true;
     this.dispatchOpenEvent();
   }
@@ -87,7 +76,7 @@ export class SbbOverlayElement extends SbbOverlayBaseElement {
   protected override handleClosing(): void {
     this._overlayContentElement?.scrollTo(0, 0);
     this.state = 'closed';
-    this.hidePopover?.();
+    this.hidePopoverInternal();
     this.inertController.deactivate();
     if (!this.skipFocusRestoration) {
       // Manually focus last focused element

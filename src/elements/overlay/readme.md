@@ -141,11 +141,11 @@ an alternative element by listening to the `didClose` event.
 
 #### Methods
 
-| Name             | Privacy | Description                                                                 | Parameters    | Return | Inherited From          |
-| ---------------- | ------- | --------------------------------------------------------------------------- | ------------- | ------ | ----------------------- |
-| `close`          | public  | Closes the component.                                                       | `result: any` | `void` | SbbOpenCloseBaseElement |
-| `escapeStrategy` | public  | The method which is called on escape key press. Defaults to calling close() |               | `void` | SbbOpenCloseBaseElement |
-| `open`           | public  | Opens the component.                                                        |               | `void` | SbbOpenCloseBaseElement |
+| Name             | Privacy | Description                                                                 | Parameters                         | Return | Inherited From          |
+| ---------------- | ------- | --------------------------------------------------------------------------- | ---------------------------------- | ------ | ----------------------- |
+| `close`          | public  | Closes the component.                                                       | `result: any, target: HTMLElement` | `void` | SbbOpenCloseBaseElement |
+| `escapeStrategy` | public  | The method which is called on escape key press. Defaults to calling close() |                                    | `void` | SbbOpenCloseBaseElement |
+| `open`           | public  | Opens the component.                                                        | `source: HTMLElement`              | `void` | SbbOpenCloseBaseElement |
 
 #### Events
 

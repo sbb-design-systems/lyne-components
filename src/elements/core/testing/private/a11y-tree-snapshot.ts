@@ -110,6 +110,7 @@ export interface A11yNode {
   labelledby?: string;
   level?: string;
   live?: string;
+  modal?: boolean;
   multiline?: boolean;
   multiselectable?: boolean;
   orientation?: string;

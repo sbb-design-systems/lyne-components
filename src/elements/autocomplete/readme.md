@@ -249,11 +249,11 @@ buttons can't be reached via <kbd>Tab</kbd>, but only with the <kbd>Left</kbd>/<
 
 #### Methods
 
-| Name             | Privacy | Description                                                                 | Parameters | Return | Inherited From          |
-| ---------------- | ------- | --------------------------------------------------------------------------- | ---------- | ------ | ----------------------- |
-| `close`          | public  | Closes the autocomplete.                                                    |            | `void` | SbbOpenCloseBaseElement |
-| `escapeStrategy` | public  | The method which is called on escape key press. Defaults to calling close() |            | `void` | SbbOpenCloseBaseElement |
-| `open`           | public  | Opens the autocomplete.                                                     |            | `void` | SbbOpenCloseBaseElement |
+| Name             | Privacy | Description                                                                 | Parameters                         | Return | Inherited From          |
+| ---------------- | ------- | --------------------------------------------------------------------------- | ---------------------------------- | ------ | ----------------------- |
+| `close`          | public  | Closes the autocomplete.                                                    | `result: any, target: HTMLElement` | `void` | SbbOpenCloseBaseElement |
+| `escapeStrategy` | public  | The method which is called on escape key press. Defaults to calling close() |                                    | `void` | SbbOpenCloseBaseElement |
+| `open`           | public  | Opens the autocomplete.                                                     | `source: HTMLElement`              | `void` | SbbOpenCloseBaseElement |
 
 #### Events
 

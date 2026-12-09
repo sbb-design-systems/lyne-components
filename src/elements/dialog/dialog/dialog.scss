@@ -11,10 +11,26 @@
     var(--sbb-animation-duration-4x)
   );
 
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: var(--sbb-dialog-z-index, var(--sbb-overlay-default-z-index));
+  pointer-events: all;
+  inset-inline: 0;
+  inset-block: auto 0;
+  border-radius: var(--sbb-dialog-border-radius) var(--sbb-dialog-border-radius) 0 0;
+  color: var(--_sbb-dialog-color);
+  background-color: var(--sbb-dialog-background-color);
+  padding-block-end: env(safe-area-inset-bottom, 0);
+  overflow-x: hidden;
+
+  @media (forced-colors: active) {
+    outline: var(--sbb-border-width-1x) solid CanvasText;
+  }
+
+  @include sbb.mq($from: small) {
+    inset: 0;
+    border-radius: var(--sbb-dialog-border-radius);
+    margin: auto;
+    width: var(--sbb-dialog-width, fit-content);
+    height: var(--sbb-dialog-height, fit-content);
+  }
 }
 
 :host(:state(top-shadow)) {
@@ -22,12 +38,7 @@
 }
 
 :host(:is(:state(state-opening), :state(state-opened), :state(state-closing))) {
-  display: block;
-}
-
-:host(:is(:state(state-opening), :state(state-opened))) {
-  --sbb-dialog-pointer-events: all;
-  --sbb-dialog-backdrop-pointer-events: all;
+  display: grid;
 }
 
 // Support nested dialogs
@@ -59,70 +70,42 @@
   --sbb-dialog-backdrop-animation-name: backdrop-close;
 }
 
-.sbb-dialog__container {
-  pointer-events: var(--sbb-dialog-pointer-events);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  // Second positioning fixed element needed to cover the scrollbar in Firefox
-  position: fixed;
-  inset: 0;
-
-  // Dialog backdrop
-  &::before {
-    content: '';
-    pointer-events: var(--sbb-dialog-backdrop-pointer-events);
-    position: absolute;
-    inset: 0;
-    background-color: var(--sbb-dialog-backdrop-color, transparent);
-
-    animation: {
-      name: var(--sbb-dialog-backdrop-animation-name, backdrop-open);
-      duration: var(--sbb-dialog-animation-duration);
-      timing-function: var(--sbb-dialog-animation-easing);
-      fill-mode: forwards;
-    }
+:host(:is(:state(state-opening), :state(state-opened), :state(state-closing))) {
+  animation: {
+    name: open;
+    duration: var(--sbb-dialog-animation-duration);
+    timing-function: ease;
   }
 }
 
-.sbb-dialog {
-  display: none;
-  position: absolute;
-  inset-inline: 0;
-  inset-block: auto 0;
-  border: none;
-  border-radius: var(--sbb-dialog-border-radius) var(--sbb-dialog-border-radius) 0 0;
+:host(:state(state-closing)) {
+  pointer-events: none;
+  animation-name: close;
+}
+
+// Dialog backdrop
+:host::backdrop {
+  background-color: var(--sbb-dialog-backdrop-color, transparent);
+
+  animation: {
+    name: var(--sbb-dialog-backdrop-animation-name, backdrop-open);
+    duration: var(--sbb-dialog-animation-duration);
+    timing-function: var(--sbb-dialog-animation-easing);
+    fill-mode: forwards;
+  }
+}
+
+:host(:not(:state(has-intermediate-element))),
+:host(:state(has-intermediate-element)) ::slotted(:first-child) {
+  grid-template:
+    'title close-button' auto
+    'content content' 1fr
+    'actions actions' auto / 1fr auto;
+  gap: 0;
   max-width: var(--_sbb-dialog-max-width);
   max-height: var(--_sbb-dialog-max-height);
-  color: var(--_sbb-dialog-color);
-  background-color: var(--sbb-dialog-background-color);
-  flex-direction: column;
-  padding-block-end: env(safe-area-inset-bottom, 0);
-
-  :host(:is(:state(state-opening), :state(state-opened), :state(state-closing))) & {
-    display: flex;
-
-    animation: {
-      name: open;
-      duration: var(--sbb-dialog-animation-duration);
-      timing-function: ease;
-    }
-  }
-
-  :host(:state(state-closing)) & {
-    pointer-events: none;
-    animation-name: close;
-  }
-
-  @media (forced-colors: active) {
-    outline: var(--sbb-border-width-1x) solid CanvasText;
-  }
 
   @include sbb.mq($from: small) {
-    width: var(--sbb-dialog-width);
-    height: var(--sbb-dialog-height);
-
     // --sbb-dialog-max-width can be set by consumer or is used in lyne-angular
     // @protected --sbb-dialog-max-width
     max-width: var(--sbb-dialog-max-width, var(--_sbb-dialog-max-width));
@@ -130,30 +113,11 @@
     // --sbb-dialog-max-height can be set by consumer or is used in lyne-angular
     // @protected --sbb-dialog-max-height
     max-height: var(--sbb-dialog-max-height, var(--_sbb-dialog-max-height));
-    inset: unset;
-    border-radius: var(--sbb-dialog-border-radius);
-    overflow: hidden;
   }
 }
 
-:host(:state(has-intermediate-element)) ::slotted(:first-child),
-.sbb-dialog__wrapper {
-  display: flex;
-  flex-direction: column;
-
-  // Width min-height: 0 we allow the container to be adapted to the parent's height
-  min-height: 0;
-  max-height: 100%;
-}
-
-:host(:state(has-intermediate-element)) ::slotted(:first-child),
-:host(:not(:state(has-intermediate-element))) .sbb-dialog__wrapper {
+:host(:state(has-intermediate-element)) ::slotted(:first-child) {
   display: grid;
-  grid-template:
-    'title close-button' auto
-    'content content' 1fr
-    'actions actions' auto / 1fr auto;
-  gap: 0;
 }
 
 // It is necessary to use animations with keyframes instead of transitions in order not to alter

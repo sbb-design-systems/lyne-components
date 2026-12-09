@@ -237,11 +237,11 @@ If the attribute is not used, the first focusable element receives focus (recomm
 
 #### Methods
 
-| Name             | Privacy | Description                                                                 | Parameters | Return | Inherited From          |
-| ---------------- | ------- | --------------------------------------------------------------------------- | ---------- | ------ | ----------------------- |
-| `close`          | public  | Closes the navigation.                                                      |            | `void` | SbbOpenCloseBaseElement |
-| `escapeStrategy` | public  | The method which is called on escape key press. Defaults to calling close() |            | `void` | SbbOpenCloseBaseElement |
-| `open`           | public  | Opens the navigation.                                                       |            | `void` | SbbOpenCloseBaseElement |
+| Name             | Privacy | Description                                                                 | Parameters                         | Return | Inherited From          |
+| ---------------- | ------- | --------------------------------------------------------------------------- | ---------------------------------- | ------ | ----------------------- |
+| `close`          | public  | Closes the navigation.                                                      | `result: any, target: HTMLElement` | `void` | SbbOpenCloseBaseElement |
+| `escapeStrategy` | public  | The method which is called on escape key press. Defaults to calling close() |                                    | `void` | SbbOpenCloseBaseElement |
+| `open`           | public  | Opens the navigation.                                                       | `source: HTMLElement`              | `void` | SbbOpenCloseBaseElement |
 
 #### Events
 
@@ -337,11 +337,11 @@ If the attribute is not used, the first focusable element receives focus (recomm
 
 #### Methods
 
-| Name             | Privacy | Description                                                                 | Parameters | Return | Inherited From          |
-| ---------------- | ------- | --------------------------------------------------------------------------- | ---------- | ------ | ----------------------- |
-| `close`          | public  | Closes the navigation section.                                              |            | `void` | SbbOpenCloseBaseElement |
-| `escapeStrategy` | public  | The method which is called on escape key press. Defaults to calling close() |            | `void` | SbbOpenCloseBaseElement |
-| `open`           | public  | Opens the navigation section on trigger click.                              |            | `void` | SbbOpenCloseBaseElement |
+| Name             | Privacy | Description                                                                 | Parameters                         | Return | Inherited From          |
+| ---------------- | ------- | --------------------------------------------------------------------------- | ---------------------------------- | ------ | ----------------------- |
+| `close`          | public  | Closes the navigation section.                                              | `result: any, target: HTMLElement` | `void` | SbbOpenCloseBaseElement |
+| `escapeStrategy` | public  | The method which is called on escape key press. Defaults to calling close() |                                    | `void` | SbbOpenCloseBaseElement |
+| `open`           | public  | Opens the navigation section on trigger click.                              | `source: HTMLElement`              | `void` | SbbOpenCloseBaseElement |
 
 #### Events
 

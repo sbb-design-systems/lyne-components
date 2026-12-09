@@ -135,7 +135,7 @@ export class SbbNavigationElement extends SbbUpdateSchedulerMixin(SbbOpenCloseBa
       return;
     }
 
-    this.showPopover?.();
+    this.showPopoverInternal();
     this.state = 'opening';
     this._checkActiveActions();
     this._checkActiveSection();
@@ -193,7 +193,7 @@ export class SbbNavigationElement extends SbbUpdateSchedulerMixin(SbbOpenCloseBa
 
   private _handleClosing(): void {
     this.state = 'closed';
-    this.hidePopover?.();
+    this.hidePopoverInternal();
     this.navigationContent?.scrollTo(0, 0);
     this._inertController.deactivate();
     this._triggerElement?.focus();

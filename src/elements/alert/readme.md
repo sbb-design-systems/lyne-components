@@ -119,11 +119,11 @@ and therefore interrupts screen reader flow, to immediately read out the alert c
 
 #### Methods
 
-| Name             | Privacy | Description                                                                 | Parameters | Return | Inherited From          |
-| ---------------- | ------- | --------------------------------------------------------------------------- | ---------- | ------ | ----------------------- |
-| `close`          | public  | Close the alert.                                                            |            | `void` | SbbOpenCloseBaseElement |
-| `escapeStrategy` | public  | The method which is called on escape key press. Defaults to calling close() |            | `void` | SbbOpenCloseBaseElement |
-| `open`           | public  | Open the alert.                                                             |            | `void` | SbbOpenCloseBaseElement |
+| Name             | Privacy | Description                                                                 | Parameters                         | Return | Inherited From          |
+| ---------------- | ------- | --------------------------------------------------------------------------- | ---------------------------------- | ------ | ----------------------- |
+| `close`          | public  | Close the alert.                                                            | `result: any, target: HTMLElement` | `void` | SbbOpenCloseBaseElement |
+| `escapeStrategy` | public  | The method which is called on escape key press. Defaults to calling close() |                                    | `void` | SbbOpenCloseBaseElement |
+| `open`           | public  | Open the alert.                                                             | `source: HTMLElement`              | `void` | SbbOpenCloseBaseElement |
 
 #### Events
 
