@@ -16,8 +16,6 @@ import { SbbAutocompleteElement } from './autocomplete.component.ts';
 
 import '../../autocomplete.ts';
 
-// TODO: Create a 'sbb-autocomplete-base.spec' that factorize tests between the 'autocomplete' and the 'autocomplete-grid'
-
 describe(`sbb-autocomplete`, () => {
   let element: SbbAutocompleteElement, formField: SbbFormFieldElement, input: HTMLInputElement;
 
@@ -918,6 +916,88 @@ describe(`sbb-autocomplete`, () => {
       await sendKeys({ press: 'ArrowDown' });
       await waitForLitRender(element);
       expect(input).to.have.attribute('aria-expanded', 'false');
+    });
+
+    describe('window focus restoration', () => {
+      // Simulates the window losing the focus while the trigger is focused.
+      // The trigger stays the active element of the document, like in a real browser.
+      const blurWindow = (): void => {
+        input.dispatchEvent(new FocusEvent('blur'));
+        window.dispatchEvent(new FocusEvent('blur'));
+      };
+
+      it('does not reopen when focus is restored after the window lost focus', async () => {
+        const openSpy = new EventSpy(SbbAutocompleteElement.events.open, element);
+        const closeSpy = new EventSpy(SbbAutocompleteElement.events.close, element);
+
+        input.focus();
+        await openSpy.calledOnce();
+
+        blurWindow();
+        await closeSpy.calledOnce();
+
+        // Simulate the browser restoring the focus when the window becomes active again
+        window.dispatchEvent(new FocusEvent('focus'));
+        input.dispatchEvent(new FocusEvent('focus'));
+        await aTimeout(1);
+        expect(openSpy.count).to.be.equal(1);
+        expect(element).to.match(':state(state-closed)');
+
+        // A subsequent intentional focus should open the panel again
+        input.blur();
+        input.focus();
+        await openSpy.calledTimes(2);
+        expect(element).to.match(':state(state-opened)');
+      });
+
+      it('opens on focus if the focus was not restored after the window regained focus', async () => {
+        const openSpy = new EventSpy(SbbAutocompleteElement.events.open, element);
+        const closeSpy = new EventSpy(SbbAutocompleteElement.events.close, element);
+
+        input.focus();
+        await openSpy.calledOnce();
+
+        blurWindow();
+        await closeSpy.calledOnce();
+
+        // Window regains focus without restoring the focus on the trigger
+        window.dispatchEvent(new FocusEvent('focus'));
+        await aTimeout(0);
+
+        input.dispatchEvent(new FocusEvent('focus'));
+        await openSpy.calledTimes(2);
+        expect(element).to.match(':state(state-opened)');
+      });
+
+      it('does not reopen when focus is restored to a trigger inside a shadow root', async () => {
+        const host = await fixture(html`<div></div>`);
+        host.attachShadow({ mode: 'open' }).innerHTML = `
+          <sbb-form-field>
+            <input />
+            <sbb-autocomplete>
+              <sbb-option value="1">1</sbb-option>
+            </sbb-autocomplete>
+          </sbb-form-field>
+        `;
+        element = host.shadowRoot!.querySelector('sbb-autocomplete')!;
+        input = host.shadowRoot!.querySelector('input')!;
+        await waitForLitRender(element);
+
+        const openSpy = new EventSpy(SbbAutocompleteElement.events.open, element);
+        const closeSpy = new EventSpy(SbbAutocompleteElement.events.close, element);
+
+        input.focus();
+        await openSpy.calledOnce();
+
+        blurWindow();
+        await closeSpy.calledOnce();
+
+        window.dispatchEvent(new FocusEvent('focus'));
+        input.dispatchEvent(new FocusEvent('focus'));
+        await aTimeout(1);
+        expect(openSpy.count).to.be.equal(1);
+        expect(element).to.match(':state(state-closed)');
+      });
     });
 
     it('does not open if prevented', async () => {

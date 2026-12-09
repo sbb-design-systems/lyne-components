@@ -194,6 +194,9 @@ export abstract class SbbAutocompleteBaseElement<T = string> extends SbbNegative
   private _optionsCount = 0;
   private _previousElements?: Element[];
 
+  /** Whether the next focus of the trigger is a restoration after the window regains focus. */
+  private _skipNextFocus = false;
+
   /** Tracks input from keyboard. */
   private _lastUserInput: string | null = null;
 
@@ -497,10 +500,37 @@ export abstract class SbbAutocompleteBaseElement<T = string> extends SbbNegative
     this.setTriggerAttributes(this.triggerElement);
     this._triggerAbortController = new AbortController();
 
-    // Open the overlay on focus, click, input and `ArrowDown` event
-    this.triggerElement.addEventListener('focus', () => this.open(), {
+    // If the window loses focus while the trigger is focused, the browser restores the focus
+    // on the trigger when the window becomes active again. This focus must not reopen the panel,
+    // otherwise it could intercept a click intended for another element (e.g. an input below).
+    // The root node is checked, as the trigger can be located inside a shadow root.
+    window.addEventListener(
+      'blur',
+      () => {
+        const root = this.triggerElement?.getRootNode() as Document | ShadowRoot | undefined;
+        this._skipNextFocus = !!root && root.activeElement === this.triggerElement;
+      },
+      { signal: this._triggerAbortController.signal },
+    );
+
+    // The focus restoration happens right after the window focus. If it did not happen
+    // (e.g. focus was moved programmatically in the meantime), the flag must not be kept,
+    // otherwise a later intentional focus would not open the panel.
+    window.addEventListener('focus', () => setTimeout(() => (this._skipNextFocus = false)), {
       signal: this._triggerAbortController.signal,
     });
+
+    this.triggerElement.addEventListener(
+      'focus',
+      () => {
+        if (!this._skipNextFocus) {
+          this.open();
+        } else {
+          this._skipNextFocus = false;
+        }
+      },
+      { signal: this._triggerAbortController.signal },
+    );
     this.triggerElement.addEventListener('click', () => this.open(), {
       signal: this._triggerAbortController.signal,
     });
