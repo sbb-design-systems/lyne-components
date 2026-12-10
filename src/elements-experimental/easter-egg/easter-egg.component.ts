@@ -611,45 +611,35 @@ export class SbbEasterEggElement extends SbbDialogElement {
     const buttonLabel = this._gameOver ? i18nSnakeRestart[lang] : i18nSnakeStart[lang];
 
     return html`
-      <div class="sbb-dialog__container">
-        <div @animationend=${this.onOverlayAnimationEnd} class="sbb-dialog">
-          <div
-            @click=${(event: Event) => this.closeOnSbbOverlayCloseClick(event)}
-            class="sbb-dialog__wrapper"
-          >
-            <sbb-dialog-title ?negative=${this.negative}>${i18nSnakeTitle[lang]}</sbb-dialog-title>
-            <sbb-dialog-close-button ?negative=${this.negative}></sbb-dialog-close-button>
-            <sbb-dialog-content class="sbb-easter-egg__content">
-              <div class="sbb-easter-egg__score">
-                <span>${i18nSnakeScore[lang]}: ${this._score}</span>
-                <span>${i18nSnakeHighScore[lang]}: ${this._highScore}</span>
-              </div>
-              <div class="sbb-easter-egg__canvas-wrapper">
-                <canvas
-                  class="sbb-easter-egg__canvas"
-                  ${ref((el?: Element) => (this._canvas = (el as HTMLCanvasElement) ?? null))}
-                ></canvas>
-                ${
-                  showOverlay
-                    ? html`
-                        <div class="sbb-easter-egg__overlay">
-                          <sbb-button
-                            size="m"
-                            @click=${this._handleStartClick}
-                            class="sbb-easter-egg__button"
-                          >
-                            ${buttonLabel}
-                          </sbb-button>
-                        </div>
-                      `
-                    : nothing
-                }
-              </div>
-            </sbb-dialog-content>
-          </div>
+      <sbb-dialog-title ?negative=${this.negative}>${i18nSnakeTitle[lang]}</sbb-dialog-title>
+      <sbb-dialog-close-button ?negative=${this.negative}></sbb-dialog-close-button>
+      <sbb-dialog-content class="sbb-easter-egg__content">
+        <div class="sbb-easter-egg__score">
+          <span>${i18nSnakeScore[lang]}: ${this._score}</span>
+          <span>${i18nSnakeHighScore[lang]}: ${this._highScore}</span>
         </div>
-      </div>
-      <span class="sbb-screen-reader-only" aria-live="polite"></span>
+        <div class="sbb-easter-egg__canvas-wrapper">
+          <canvas
+            class="sbb-easter-egg__canvas"
+            ${ref((el?: Element) => (this._canvas = (el as HTMLCanvasElement) ?? null))}
+          ></canvas>
+          ${
+            showOverlay
+              ? html`
+                  <div class="sbb-easter-egg__overlay">
+                    <sbb-button
+                      size="m"
+                      @click=${this._handleStartClick}
+                      class="sbb-easter-egg__button"
+                    >
+                      ${buttonLabel}
+                    </sbb-button>
+                  </div>
+                `
+              : nothing
+          }
+        </div>
+      </sbb-dialog-content>
     `;
   }
 }
