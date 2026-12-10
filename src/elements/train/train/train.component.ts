@@ -19,10 +19,12 @@ import {
   type SbbHeadingLevel,
   SbbLanguageMixin,
   SbbNamedSlotListMixin,
+  SbbPropertyWatcherController,
   type WithListChildren,
 } from '../../core.ts';
 import { SbbIconElement } from '../../icon.pure.ts';
 import type { SbbTrainBlockedPassageElement } from '../train-blocked-passage/train-blocked-passage.component.ts';
+import type { SbbTrainFormationElement } from '../train-formation/train-formation.component.ts';
 import { SbbTrainFormationOrientationMixin } from '../train-formation-orientation-mixin.ts';
 import type { SbbTrainWagonMixinType } from '../train-wagon-common.ts';
 
@@ -79,6 +81,23 @@ export class SbbTrainElement extends SbbLanguageMixin(
 
   /** Controls the direction indicator to show the arrow left or right. Default is left.  */
   @property({ reflect: true }) public accessor direction: 'left' | 'right' = 'left';
+
+  public constructor() {
+    super();
+    this.addController(
+      new SbbPropertyWatcherController<SbbTrainFormationElement>(
+        this,
+        () => this.closest?.('sbb-train-formation'),
+        {
+          lang: (parent) => {
+            if (parent.langOverride) {
+              this.lang = parent.langOverride;
+            }
+          },
+        },
+      ),
+    );
+  }
 
   /**
    * Create the aria-label text out of the direction label, station and the accessibility label.

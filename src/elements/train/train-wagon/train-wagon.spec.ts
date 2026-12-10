@@ -230,4 +230,33 @@ describe(`sbb-train-wagon`, () => {
       }),
     ).to.be.eql([i18nWagonLabel.en, 'Sector, A', i18nBlockedPassage.both.en]);
   });
+
+  describe('lang propagation', () => {
+    it('parent set, wagon unset', async () => {
+      const root = await fixture(html`
+        <sbb-train-formation lang="fr"><sbb-train-wagon></sbb-train-wagon></sbb-train-formation>
+      `);
+      const wagon = root.querySelector<SbbTrainWagonElement>('sbb-train-wagon')!;
+      expect(wagon.lang).to.equal('fr');
+    });
+
+    it('parent unset, wagon set', async () => {
+      const root = await fixture(html`
+        <sbb-train-formation><sbb-train-wagon lang="it"></sbb-train-wagon></sbb-train-formation>
+      `);
+      const wagon = root.querySelector<SbbTrainWagonElement>('sbb-train-wagon')!;
+      await waitForLitRender(root);
+      expect(wagon.lang).to.equal('it');
+    });
+
+    it('parent set, wagon set', async () => {
+      const root = await fixture(html`
+        <sbb-train-formation lang="de"
+          ><sbb-train-wagon lang="it"></sbb-train-wagon
+        ></sbb-train-formation>
+      `);
+      const wagon = root.querySelector<SbbTrainWagonElement>('sbb-train-wagon')!;
+      expect(wagon.lang).to.equal('de');
+    });
+  });
 });

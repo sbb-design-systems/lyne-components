@@ -162,6 +162,11 @@ export const SbbTrainWagonMixin = <
               this.internals.states.add(`view-${this._view}`);
             }
           },
+          lang: (parent) => {
+            if (parent.langOverride) {
+              this.lang = parent.langOverride;
+            }
+          },
         }),
       );
     }
