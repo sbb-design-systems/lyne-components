@@ -39,7 +39,7 @@ export class SbbCalendarDayElement<T = Date> extends SbbLanguageMixin(
       const parent = this.getParent();
       this.internals.ariaLabel = this.dateAdapter.getAccessibilityFormatDate(
         date,
-        parent?.lang ?? this.lang,
+        parent?.langOverride ?? this.lang,
       );
       if (parent) {
         this.setDisabledFilteredState(parent);
@@ -57,11 +57,13 @@ export class SbbCalendarDayElement<T = Date> extends SbbLanguageMixin(
     this.addController(
       new SbbPropertyWatcherController(this, () => this.getParent(), {
         lang: (parent) => {
-          this.lang = parent.lang;
+          if (parent.langOverride) {
+            this.lang = parent.langOverride;
+          }
           if (this.value) {
             this.internals.ariaLabel = this.dateAdapter.getAccessibilityFormatDate(
               this.value,
-              parent.lang,
+              parent.langOverride ?? this.lang,
             );
           }
         },

@@ -75,6 +75,8 @@ export function subscribeToDocumentLanguage(listener: () => void): () => void {
 
 export declare class SbbLanguageMixinType {
   public accessor lang: SbbLanguage;
+  /** @internal */
+  public readonly langOverride: SbbLanguage | undefined;
 }
 
 /**
@@ -94,8 +96,8 @@ export const SbbLanguageMixin = <T extends AbstractConstructor<LitElement>>(
 
   abstract class SbbLanguageElement extends superClass implements Partial<SbbLanguageMixinType> {
     public static readonly [languageMixinMarker] = true;
-    private _languageOverride?: SbbLanguage;
-    private _previousLanguage?: SbbLanguage;
+    private _langOverride: SbbLanguage | undefined;
+    private _previousLanguage: SbbLanguage | undefined;
     private _unsubscribeLanguage?: () => void;
 
     /**
@@ -106,17 +108,25 @@ export const SbbLanguageMixin = <T extends AbstractConstructor<LitElement>>(
       if (value) {
         this.setAttribute('lang', value);
         const normalized = value?.split('-')[0];
-        this._languageOverride = SBB_SUPPORTED_LANGUAGES.find(
+        this._langOverride = SBB_SUPPORTED_LANGUAGES.find(
           (supported: SbbLanguage): boolean => supported === normalized,
         );
       } else {
         this.removeAttribute('lang');
-        this._languageOverride = undefined;
+        this._langOverride = undefined;
       }
     }
 
     public override get lang(): SbbLanguage {
-      return this._languageOverride ?? resolveSbbLanguage();
+      return this._langOverride ?? resolveSbbLanguage();
+    }
+
+    /**
+     * The explicitly set language, as opposed to `lang` which always returns a resolved value.
+     * @internal
+     */
+    public get langOverride(): SbbLanguage | undefined {
+      return this._langOverride;
     }
 
     public override connectedCallback(): void {

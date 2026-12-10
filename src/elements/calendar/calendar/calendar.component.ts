@@ -1596,7 +1596,7 @@ export class SbbCalendarElement<T = Date> extends SbbLanguageMixin(
       return html`
         <td class="sbb-calendar__table-data sbb-calendar__day-cell">
           <slot name=${day.value}>
-            <sbb-calendar-day slot=${day.value}></sbb-calendar-day>
+            <sbb-calendar-day slot=${day.value} lang=${this.lang}></sbb-calendar-day>
           </slot>
         </td>
       `;

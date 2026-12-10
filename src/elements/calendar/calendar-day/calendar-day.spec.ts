@@ -4,7 +4,7 @@ import { html } from 'lit/static-html.js';
 import { SbbCalendarElement } from '../../calendar.ts';
 import { elementInternalsSpy, fixture } from '../../core/testing/private.ts';
 import { waitForLitRender } from '../../core/testing.ts';
-import { defaultDateAdapter, type SbbLanguage } from '../../core.ts';
+import { defaultDateAdapter } from '../../core.ts';
 
 import { SbbCalendarDayElement } from './calendar-day.component.ts';
 import { createSlottedDays } from './calendar-day.helper.private.ts';
@@ -39,10 +39,14 @@ describe('sbb-calendar-day', () => {
 
     todayElement.lang = 'it';
     await waitForLitRender(todayElement);
-
-    const language: SbbLanguage = todayElement.lang;
-    expect(language).to.equal('it');
+    expect(todayElement.lang).to.equal('it');
     expect(previousLanguages).to.deep.equal(['fr']);
+
+    // Change calendar lang would override day lang
+    root.lang = 'de';
+    await waitForLitRender(root);
+    expect(todayElement.lang).to.equal('de');
+    expect(previousLanguages).to.deep.equal(['fr', 'it']);
   });
 
   it('should have the correct properties on todayElement', async () => {
