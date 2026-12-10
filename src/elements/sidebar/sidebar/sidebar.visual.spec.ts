@@ -353,8 +353,8 @@ describe('sbb-sidebar', () => {
           { padding: '0px' },
         );
 
-        // Taking a screenshot of the sbb-dialog covers also the background
-        setup.withSnapshotElement(document.querySelector('sbb-dialog')!);
+        // Taking a screenshot of the body also covers the background
+        setup.withSnapshotElement(document.body);
 
         setup.withPostSetupAction(() => {
           const dialogTrigger = document.querySelector<HTMLElement>('#dialog-trigger')!;

@@ -175,6 +175,25 @@ const DefaultTemplate = ({
   </sbb-dialog>
 `;
 
+const CommandForTemplate = ({ level, includeCloseButton, ...args }: Args): TemplateResult => html`
+  <button class="sbb-button" commandfor="commandfor-dialog" command="show-popover">
+    Open dialog
+  </button>
+  <sbb-dialog id="commandfor-dialog" ${sbbSpread(args)}>
+    ${dialogTitle(level)}
+    ${includeCloseButton ? html`<sbb-dialog-close-button></sbb-dialog-close-button>` : nothing}
+    <sbb-dialog-content>
+      This dialog is opened using the native <code>commandfor</code> and <code>command</code>
+      attributes.
+    </sbb-dialog-content>
+    <sbb-dialog-actions style="justify-content: end;">
+      <button class="sbb-button" commandfor="commandfor-dialog" command="hide-popover">
+        Close
+      </button>
+    </sbb-dialog-actions>
+  </sbb-dialog>
+`;
+
 const LongContentTemplate = ({ level, includeCloseButton, ...args }: Args): TemplateResult => html`
   ${triggerButton('dialog-trigger')}
   <sbb-dialog trigger="dialog-trigger" ${sbbSpread(args)}>
@@ -284,6 +303,15 @@ export const Default = meta.story({
   render: DefaultTemplate,
   argTypes: basicArgTypes,
   args: basicArgs,
+});
+
+export const CommandFor = meta.story({
+  render: CommandForTemplate,
+  argTypes: basicArgTypes,
+  args: {
+    ...basicArgs,
+    includeCloseButton: true,
+  },
 });
 
 export const DefaultWithCloseButton = meta.story({
