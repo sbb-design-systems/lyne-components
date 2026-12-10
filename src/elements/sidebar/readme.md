@@ -377,12 +377,12 @@ property when the navigation changes.
 
 #### Methods
 
-| Name             | Privacy | Description                                                                 | Parameters                         | Return | Inherited From          |
-| ---------------- | ------- | --------------------------------------------------------------------------- | ---------------------------------- | ------ | ----------------------- |
-| `close`          | public  | Closes the sidebar.                                                         | `result: any, target: HTMLElement` | `void` | SbbOpenCloseBaseElement |
-| `escapeStrategy` | public  | The method which is called on escape key press. Defaults to calling close() |                                    | `void` | SbbOpenCloseBaseElement |
-| `open`           | public  | Opens the sidebar.                                                          | `source: HTMLElement`              | `void` | SbbOpenCloseBaseElement |
-| `toggle`         | public  | Toggles the sidebar visibility.                                             |                                    | `void` |                         |
+| Name             | Privacy | Description                                                                 | Parameters | Return | Inherited From          |
+| ---------------- | ------- | --------------------------------------------------------------------------- | ---------- | ------ | ----------------------- |
+| `close`          | public  | Closes the sidebar.                                                         |            | `void` | SbbOpenCloseBaseElement |
+| `escapeStrategy` | public  | The method which is called on escape key press. Defaults to calling close() |            | `void` | SbbOpenCloseBaseElement |
+| `open`           | public  | Opens the sidebar.                                                          |            | `void` | SbbOpenCloseBaseElement |
+| `toggle`         | public  | Toggles the sidebar visibility.                                             |            | `void` |                         |
 
 #### Events
 

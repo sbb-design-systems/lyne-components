@@ -110,7 +110,7 @@ todayStub.restore();
 | ---------------- | ------- | --------------------------------------------------------------------------- | --------------------- | ------ | ----------------------- |
 | `close`          | public  | Closes the popover.                                                         | `target: HTMLElement` | `void` | SbbOpenCloseBaseElement |
 | `escapeStrategy` | public  | The method which is called on escape key press. Defaults to calling close() |                       | `void` | SbbOpenCloseBaseElement |
-| `open`           | public  | Opens the popover on trigger click.                                         | `source: HTMLElement` | `void` | SbbOpenCloseBaseElement |
+| `open`           | public  | Opens the popover on trigger click.                                         |                       | `void` | SbbOpenCloseBaseElement |
 
 #### Events
 
