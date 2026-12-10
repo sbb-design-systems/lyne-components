@@ -1,6 +1,9 @@
 import { assert, aTimeout, expect, fixture } from '@open-wc/testing';
 import type { SbbButtonElement } from '@sbb-esta/lyne-elements/button.js';
-import { sbbBreakpointLargeMinPx } from '@sbb-esta/lyne-elements/core/testing/private.js';
+import {
+  elementInternalsSpy,
+  sbbBreakpointLargeMinPx,
+} from '@sbb-esta/lyne-elements/core/testing/private.js';
 import { EventSpy, waitForLitRender } from '@sbb-esta/lyne-elements/core/testing.js';
 import { isSafari } from '@sbb-esta/lyne-elements/core.js';
 import { setViewport } from '@web/test-runner-commands';
@@ -22,6 +25,7 @@ async function openDialog(element: SbbEasterEggElement): Promise<void> {
 
 describe('sbb-easter-egg', () => {
   let element: SbbEasterEggElement;
+  const internals = elementInternalsSpy();
 
   beforeEach(async () => {
     document.documentElement.setAttribute('lang', 'en');
@@ -188,13 +192,13 @@ describe('sbb-easter-egg', () => {
   });
 
   it('keeps accessibilityLabel in sync with the current language', async () => {
-    expect(element.accessibilityLabel).to.be.equal(i18nSnakeTitle.en);
+    expect(internals.get(element)?.ariaLabel).to.be.equal(i18nSnakeTitle.en);
     document.documentElement.setAttribute('lang', 'fr');
     await waitForLitRender(element);
-    expect(element.accessibilityLabel).to.be.equal(i18nSnakeTitle.fr);
+    expect(internals.get(element)?.ariaLabel).to.be.equal(i18nSnakeTitle.fr);
     document.documentElement.setAttribute('lang', 'it');
     await waitForLitRender(element);
-    expect(element.accessibilityLabel).to.be.equal(i18nSnakeTitle.it);
+    expect(internals.get(element)?.ariaLabel).to.be.equal(i18nSnakeTitle.it);
   });
 
   it('shows a restart button with the localized label on game over', async () => {
