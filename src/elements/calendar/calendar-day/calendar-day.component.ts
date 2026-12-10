@@ -57,6 +57,7 @@ export class SbbCalendarDayElement<T = Date> extends SbbLanguageMixin(
     this.addController(
       new SbbPropertyWatcherController(this, () => this.getParent(), {
         lang: (parent) => {
+          this.lang = parent.lang;
           if (this.value) {
             this.internals.ariaLabel = this.dateAdapter.getAccessibilityFormatDate(
               this.value,
