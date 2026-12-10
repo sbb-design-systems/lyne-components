@@ -29,9 +29,9 @@ export abstract class SbbOpenCloseBaseElement extends SbbElement {
   private _state!: SbbOpenedClosedState;
 
   /** True while reacting to a native `beforetoggle` event (e.g. `showPopover()`, `hidePopover()`, `popovertarget`). */
-  protected isNativePopoverToggle = false;
-
+  private _isNativePopoverToggle = false;
   private _isInternalPopoverToggle = false;
+  private _lastBeforeOpenResult?: boolean;
 
   /** Whether the element is open. */
   public get isOpen(): boolean {
@@ -42,47 +42,24 @@ export abstract class SbbOpenCloseBaseElement extends SbbElement {
     super();
     this.state = 'closed';
 
-    this.addEventListener('beforetoggle', (event: Event) => {
+    // Handle native `beforetoggle` events, which are emitted by the native popover toggle button (e.g. `<button popovertarget>`).
+    this.addEventListener('beforetoggle', (event: ToggleEvent) => {
       if (this._isInternalPopoverToggle) {
         return;
       }
+      const source = event.source as HTMLElement | undefined;
 
-      const toggleEvent = event as ToggleEvent & { source?: HTMLElement | null };
-      if (toggleEvent.newState === 'open') {
-        // If a subclass already started opening and called `this.showPopover()` directly
-        // instead of `this.showPopoverInternal()`, don't re-enter `this.open()`.
-        if (this.state === 'opening' || this.state === 'opened') {
-          return;
+      if (event.newState === 'open') {
+        this._isNativePopoverToggle = true;
+        this.open(source);
+        if (!this._lastBeforeOpenResult) {
+          event.preventDefault();
         }
-        if (!this.canOpen()) {
-          toggleEvent.preventDefault();
-          return;
-        }
-        this.isNativePopoverToggle = true;
-        try {
-          this.open(toggleEvent.source ?? undefined);
-        } finally {
-          this.isNativePopoverToggle = false;
-        }
-      } else if (toggleEvent.newState === 'closed') {
-        // Same protection if a subclass set `state = 'closing' | 'closed'` and called `hidePopover()` directly
-        if (this.state === 'closing' || this.state === 'closed') {
-          return;
-        }
-        this.isNativePopoverToggle = true;
-        try {
-          this.close(undefined, toggleEvent.source ?? undefined);
-        } finally {
-          this.isNativePopoverToggle = false;
-        }
-      }
-    });
-    this.addEventListener('command', (event: Event) => {
-      const commandEvent = event as Event & { command: string; source?: HTMLElement | null };
-      if (commandEvent.command === '--show-modal' || commandEvent.command === '--open') {
-        this.open(commandEvent.source ?? undefined);
-      } else if (commandEvent.command === '--close') {
-        this.close(undefined, commandEvent.source ?? undefined);
+        this._isNativePopoverToggle = false;
+      } else if (event.newState === 'closed') {
+        this._isNativePopoverToggle = true;
+        this.close(undefined, source);
+        this._isNativePopoverToggle = false;
       }
     });
   }
@@ -93,14 +70,25 @@ export abstract class SbbOpenCloseBaseElement extends SbbElement {
   public abstract close(result?: any, target?: HTMLElement): void;
 
   /** Whether the component can currently be opened. */
-  protected canOpen(): boolean {
-    return this.state !== 'opening' && this.state !== 'opened' && this.dispatchBeforeOpenEvent();
+  protected requestOpen(): boolean {
+    return (this._lastBeforeOpenResult =
+      this.state !== 'opening' && this.state !== 'opened' && this.dispatchBeforeOpenEvent());
+  }
+
+  /** Whether the component can currently be closed. */
+  protected requestClose(): boolean {
+    return (
+      this.state !== 'closing' &&
+      this.state !== 'closed' &&
+      // Note: native `beforetoggle` on close is not cancelable by spec, so only abort when triggered programmatically / via command.
+      (this._isNativePopoverToggle || this.dispatchBeforeCloseEvent())
+    );
   }
 
   /** Shows the popover unless already triggered by a native popover toggle. */
   protected showPopoverInternal(): void {
     if (
-      this.isNativePopoverToggle ||
+      this._isNativePopoverToggle ||
       !this.hasAttribute('popover') ||
       this.matches?.(':popover-open')
     ) {
@@ -117,7 +105,7 @@ export abstract class SbbOpenCloseBaseElement extends SbbElement {
 
   /** Hides the popover unless already triggered by a native popover toggle. */
   protected hidePopoverInternal(): void {
-    if (this.isNativePopoverToggle || !this.matches?.(':popover-open')) {
+    if (this._isNativePopoverToggle || !this.matches?.(':popover-open')) {
       return;
     }
 

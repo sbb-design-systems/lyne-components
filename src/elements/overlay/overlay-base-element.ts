@@ -108,20 +108,16 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
     this.addEventListener('click', (event: Event) => this.closeOnSbbOverlayCloseClick(event));
   }
 
+  protected override requestOpen(): boolean {
+    return !this._hasClosedParent() && super.requestOpen();
+  }
   protected abstract handleOpening(): void;
   protected abstract handleClosing(): void;
   protected abstract isZeroAnimationDuration(): boolean;
-  protected abstract override dispatchBeforeCloseEvent(): boolean;
-  protected abstract override dispatchCloseEvent(): boolean;
-
-  protected override canOpen(): boolean {
-    return !this._hasClosedParent() && super.canOpen();
-  }
 
   /** Opens the component. */
   public override open(source?: HTMLElement): void {
-    // Native `beforetoggle` already called `canOpen()` before calling `open()`
-    if (!this.isNativePopoverToggle && !this.canOpen()) {
+    if (!this.requestOpen()) {
       return;
     }
 
@@ -150,16 +146,10 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
 
   /** Closes the component. */
   public override close(result?: any, target?: HTMLElement): void {
-    if (this.state === 'closing' || this.state === 'closed') {
-      return;
-    }
-
     this.lastResult = result ?? null;
     this.lastClosedTarget = target;
 
-    // Note: native `beforetoggle` on close is not cancelable by spec,
-    // so only abort when triggered programmatically / via command.
-    if (!this.dispatchBeforeCloseEvent() && !this.isNativePopoverToggle) {
+    if (!this.requestClose()) {
       return;
     }
     this.state = 'closing';
@@ -209,12 +199,15 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
       return;
     }
 
-    // TODO: avoid setting aria-expanded
     setAriaOverlayTriggerProperties(this, this._triggerElement, 'dialog', this.state);
     this._triggerAbortController = new AbortController();
-    this._triggerElement.addEventListener('click', () => this.open(), {
-      signal: this._triggerAbortController.signal,
-    });
+    this._triggerElement.addEventListener(
+      'click',
+      (event) => this.open(event.currentTarget as HTMLElement),
+      {
+        signal: this._triggerAbortController.signal,
+      },
+    );
   }
 
   protected override firstUpdated(changedProperties: PropertyValues<this>): void {

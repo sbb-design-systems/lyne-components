@@ -270,32 +270,45 @@ const NestedTemplate = ({
   </sbb-dialog>
 `;
 
-const StepperTemplate = ({ level, includeCloseButton, ...args }: Args): TemplateResult => html`
+const StepperTemplate = ({
+  level,
+  orientation,
+  linear,
+  includeCloseButton,
+  ...args
+}: Args): TemplateResult => html`
   ${triggerButton('dialog-trigger')}
-  <sbb-button id="trigger">Trigger</sbb-button>
-  <sbb-dialog trigger="trigger" negative>
-    <div>
-      ${dialogTitle(level)}
-      <sbb-dialog-close-button></sbb-dialog-close-button>
-      <sbb-dialog-content>
-        Frodo halted for a moment, looking back. Elrond was in his chair and the fire was on his
-        face like summer-light upon the trees. Near him sat the Lady Arwen. To his surprise Frodo
-        saw that Aragorn stood beside her; his dark cloak was thrown back, and he seemed to be clad
-        in elven-mail, and a star shone on his breast. They spoke together, and then suddenly it
-        seemed to Frodo that Arwen turned towards him, and the light of her eyes fell on him from
-        afar and pierced his heart.
-        <sbb-image
-          style="margin-block: 1rem;"
-          image-src=${sampleImages[1]}
-          alt="Natural landscape"
-        ></sbb-image>
-        He stood still enchanted, while the sweet syllables of the elvish song fell like clear
-        jewels of blended word and melody. 'It is a song to Elbereth,'' said Bilbo. 'They will sing
-        that, and other songs of the Blessed Realm, many times tonight. Come on!’ —J.R.R. Tolkien,
-        The Lord of the Rings: The Fellowship of the Ring, “Many Meetings” ${textBlock()}
-      </sbb-dialog-content>
-      ${dialogActions(args.negative, includeCloseButton)}
-    </div>
+  <sbb-dialog trigger="dialog-trigger" ${sbbSpread(args)}>
+    ${dialogTitle(level)}
+    ${includeCloseButton ? html`<sbb-dialog-close-button></sbb-dialog-close-button>` : nothing}
+    <sbb-dialog-content>
+      <sbb-stepper orientation="${orientation}" ?linear=${linear} size="m">
+        ${['First', 'Second', 'Third', 'Fourth'].map(
+          (element, index, arr) => html`
+            <sbb-step-label>${element} step</sbb-step-label>
+            <sbb-step>
+              <div
+                tabindex="0"
+                class="sbb-focus-outline"
+                style="margin-block-end: var(--sbb-spacing-fixed-4x)"
+              >
+                ${element} step content ${index === 0 || index === 2 ? loremIpsum : nothing}
+              </div>
+              ${
+                index !== 0
+                  ? html`<sbb-secondary-button sbb-stepper-previous>Back</sbb-secondary-button>`
+                  : nothing
+              }
+              ${
+                index !== arr.length - 1
+                  ? html`<sbb-button sbb-stepper-next>Next</sbb-button>`
+                  : html`<sbb-button sbb-stepper-next>Submit</sbb-button>`
+              }
+            </sbb-step>
+          `,
+        )}
+      </sbb-stepper>
+    </sbb-dialog-content>
   </sbb-dialog>
 `;
 
