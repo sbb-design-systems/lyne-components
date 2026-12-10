@@ -58,8 +58,6 @@ export class SbbDialogElement extends SbbOverlayBaseElement {
       passive: true,
       capture: true,
     });
-    this.addEventListener('animationend', (e) => this.onOverlayAnimationEnd(e));
-    this.addEventListener('click', (event: Event) => this.closeOnSbbOverlayCloseClick(event));
   }
 
   protected override attachOpenOverlayEvents(): void {
