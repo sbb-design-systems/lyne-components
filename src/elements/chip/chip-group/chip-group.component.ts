@@ -176,7 +176,8 @@ export class SbbChipGroupElement<T = string> extends SbbLanguageMixin(
     if (
       changedProperties.has('disabled') ||
       changedProperties.has('formDisabled') ||
-      changedProperties.has('negative')
+      changedProperties.has('negative') ||
+      changedProperties.has('lang')
     ) {
       this._proxyStateToChips();
     }
@@ -449,6 +450,9 @@ export class SbbChipGroupElement<T = string> extends SbbLanguageMixin(
       c.disabled = this.disabled || this.formDisabled;
       c.readOnly = this._inputElement?.hasAttribute('readonly') ?? false;
       c.negative = this.negative;
+      if (this.langOverride) {
+        c.lang = this.langOverride;
+      }
     });
   }
 

@@ -229,6 +229,7 @@ export class SbbSeatReservationElement extends SbbLanguageMixin(SeatReservationB
             (coachItemDetails: CoachItemDetails, index: number) => {
               return html`<li>
                 <sbb-seat-reservation-navigation-coach
+                  lang=${this.lang}
                   @selectcoach=${(event: SbbSelectCoachEvent) => this._onSelectNavCoach(event)}
                   @focuscoach=${() => this._onFocusNavCoach()}
                   @keyup=${(evt: KeyboardEvent) => this.onKeyNavigationNavCoachButton(evt, index)}
@@ -337,6 +338,7 @@ export class SbbSeatReservationElement extends SbbLanguageMixin(SeatReservationB
 
     return html`
       <sbb-seat-reservation-graphic
+        lang=${this.lang}
         class="${classMap({
           'sbb-sr-coach-has-overhanging-elements': hasOverhangingElements || false,
         })}"
@@ -419,6 +421,7 @@ export class SbbSeatReservationElement extends SbbLanguageMixin(SeatReservationB
             class="graphical-element"
           >
             <sbb-seat-reservation-place-control
+              lang=${this.lang}
               ${ref((element) =>
                 this._applyStyles(element, {
                   '--sbb-seat-reservation-place-control-text-scale-value': Math.min(
@@ -464,6 +467,7 @@ export class SbbSeatReservationElement extends SbbLanguageMixin(SeatReservationB
 
     return currCoachStructure.otherElements.map((graphicElement) => {
       return html` <sbb-seat-reservation-graphic
+        lang=${this.lang}
         ${ref((element) =>
           this._applyStyles(element, {
             '--sbb-seat-reservation-graphic-width': graphicElement.dimension.w,
@@ -519,6 +523,7 @@ export class SbbSeatReservationElement extends SbbLanguageMixin(SeatReservationB
             areaProperty
               ? html`
                   <sbb-seat-reservation-graphic
+                    lang=${this.lang}
                     ${ref((element) =>
                       this._applyStyles(element, {
                         '--sbb-seat-reservation-graphic-max-width': this.globalAreaIconDim.w,
@@ -561,6 +566,7 @@ export class SbbSeatReservationElement extends SbbLanguageMixin(SeatReservationB
       return html`
         <sbb-seat-reservation-graphic
           id="${triggerId}"
+          lang=${this.lang}
           ${ref((element) =>
             this._applyStyles(element, {
               '--sbb-seat-reservation-graphic-width': serviceElement.dimension.w,

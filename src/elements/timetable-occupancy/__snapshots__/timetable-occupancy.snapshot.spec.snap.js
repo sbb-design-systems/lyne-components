@@ -22,7 +22,10 @@ snapshots["sbb-timetable-occupancy renders Shadow DOM"] =
     <span class="sbb-screen-reader-only">
       First Class.
     </span>
-    <sbb-timetable-occupancy-icon class="sbb-timetable-occupancy__list-item-icon">
+    <sbb-timetable-occupancy-icon
+      class="sbb-timetable-occupancy__list-item-icon"
+      lang="en"
+    >
     </sbb-timetable-occupancy-icon>
   </li>
   <li class="sbb-timetable-occupancy__list-item">
@@ -35,7 +38,10 @@ snapshots["sbb-timetable-occupancy renders Shadow DOM"] =
     <span class="sbb-screen-reader-only">
       Second Class.
     </span>
-    <sbb-timetable-occupancy-icon class="sbb-timetable-occupancy__list-item-icon">
+    <sbb-timetable-occupancy-icon
+      class="sbb-timetable-occupancy__list-item-icon"
+      lang="en"
+    >
     </sbb-timetable-occupancy-icon>
   </li>
 </ul>
@@ -66,6 +72,7 @@ snapshots["sbb-timetable-occupancy renders negative Shadow DOM"] =
     </span>
     <sbb-timetable-occupancy-icon
       class="sbb-timetable-occupancy__list-item-icon"
+      lang="en"
       negative=""
     >
     </sbb-timetable-occupancy-icon>
@@ -82,6 +89,7 @@ snapshots["sbb-timetable-occupancy renders negative Shadow DOM"] =
     </span>
     <sbb-timetable-occupancy-icon
       class="sbb-timetable-occupancy__list-item-icon"
+      lang="en"
       negative=""
     >
     </sbb-timetable-occupancy-icon>
@@ -111,7 +119,10 @@ snapshots["sbb-timetable-occupancy renders only first class wagon Shadow DOM"] =
     <span class="sbb-screen-reader-only">
       First Class.
     </span>
-    <sbb-timetable-occupancy-icon class="sbb-timetable-occupancy__list-item-icon">
+    <sbb-timetable-occupancy-icon
+      class="sbb-timetable-occupancy__list-item-icon"
+      lang="en"
+    >
     </sbb-timetable-occupancy-icon>
   </li>
 </ul>
@@ -139,7 +150,10 @@ snapshots["sbb-timetable-occupancy renders only second class wagon Shadow DOM"] 
     <span class="sbb-screen-reader-only">
       Second Class.
     </span>
-    <sbb-timetable-occupancy-icon class="sbb-timetable-occupancy__list-item-icon">
+    <sbb-timetable-occupancy-icon
+      class="sbb-timetable-occupancy__list-item-icon"
+      lang="en"
+    >
     </sbb-timetable-occupancy-icon>
   </li>
 </ul>

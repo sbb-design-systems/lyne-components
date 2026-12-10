@@ -649,6 +649,7 @@ export class SbbTimetableRowElement extends SbbLanguageMixin(SbbElement) {
           </div>
           <sbb-pearl-chain-time
             role="gridcell"
+            lang=${this.lang}
             .legs=${legs}
             .departureTime=${departure?.time}
             .arrivalTime=${arrival?.time}
@@ -678,6 +679,7 @@ export class SbbTimetableRowElement extends SbbLanguageMixin(SbbElement) {
               (occupancy?.firstClass && occupancy?.firstClass !== 'UNKNOWN') ||
               (occupancy?.secondClass && occupancy.secondClass !== 'UNKNOWN')
                 ? html`<sbb-timetable-occupancy
+                    lang=${this.lang}
                     .firstClassOccupancy=${occupancy?.firstClass?.toLowerCase()}
                     .secondClassOccupancy=${occupancy?.secondClass?.toLowerCase()}
                   ></sbb-timetable-occupancy>`

@@ -60,6 +60,7 @@ export class SbbTimetableOccupancyElement extends SbbLanguageMixin(SbbNegativeMi
                   </span>
                   <sbb-timetable-occupancy-icon
                     class="sbb-timetable-occupancy__list-item-icon"
+                    lang=${this.lang}
                     ?negative=${this.negative}
                     .occupancy=${occupancy}
                   >

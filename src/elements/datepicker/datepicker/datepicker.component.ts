@@ -153,6 +153,7 @@ export class SbbDatepickerElement<T = Date>
     return html`
       <p id="status-container" class="sbb-screen-reader-only" role="status"></p>
       <sbb-calendar
+        lang=${this.lang}
         .view=${this.view}
         .min=${this.input?.min ?? null}
         .max=${this.input?.max ?? null}

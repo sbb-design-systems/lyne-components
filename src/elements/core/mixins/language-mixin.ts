@@ -74,8 +74,12 @@ export function subscribeToDocumentLanguage(listener: () => void): () => void {
 }
 
 export declare class SbbLanguageMixinType {
+  /** Component language, checked against supported languages. */
   public accessor lang: SbbLanguage;
-  /** @internal */
+  /**
+   * The explicitly set language, as opposed to `lang` which always returns a resolved value.
+   * @internal
+   */
   public readonly langOverride: SbbLanguage | undefined;
 }
 
@@ -100,9 +104,7 @@ export const SbbLanguageMixin = <T extends AbstractConstructor<LitElement>>(
     private _previousLanguage: SbbLanguage | undefined;
     private _unsubscribeLanguage?: () => void;
 
-    /**
-     * Component language, checked against supported languages.
-     */
+    /** Component language, checked against supported languages. */
     @property()
     public override set lang(value: string) {
       if (value) {

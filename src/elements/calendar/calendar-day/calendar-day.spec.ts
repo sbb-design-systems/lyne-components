@@ -66,6 +66,31 @@ describe('sbb-calendar-day', () => {
     );
   });
 
+  describe('lang propagation', () => {
+    it('parent set, day unset', async () => {
+      root.lang = 'fr';
+      await waitForLitRender(root);
+      expect(todayElement.lang).to.equal('fr');
+    });
+
+    it('parent unset, day set', async () => {
+      todayElement.lang = 'it';
+      await waitForLitRender(todayElement);
+      // Trigger a parent re-render unrelated to lang
+      root.min = new Date(`${year}-${month}-01`);
+      await waitForLitRender(root);
+      expect(todayElement.lang).to.equal('it');
+    });
+
+    it('parent set, day set', async () => {
+      todayElement.lang = 'it';
+      await waitForLitRender(todayElement);
+      root.lang = 'de';
+      await waitForLitRender(root);
+      expect(todayElement.lang).to.equal('de');
+    });
+  });
+
   it('should react to calendar property changes', async () => {
     root.value = new Date(`${year}-${month}-15`);
     root.min = new Date(`${year}-${month}-10`);

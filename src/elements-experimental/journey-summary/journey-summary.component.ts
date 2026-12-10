@@ -156,6 +156,7 @@ export class SbbJourneySummaryElement extends SbbLanguageMixin(SbbElement) {
           ${this._renderJourneyStart(removeTimezoneFromISOTimeString(departure), duration)}
         </div>
         <sbb-pearl-chain-time
+          lang=${this.lang}
           .arrivalTime=${arrival}
           .departureTime=${departure}
           .departureWalk=${departureWalk}
@@ -177,6 +178,7 @@ export class SbbJourneySummaryElement extends SbbLanguageMixin(SbbElement) {
           origin
             ? html`<sbb-journey-header
                 visual-level="4"
+                lang=${this.lang}
                 .level=${this.headerLevel || nothing}
                 .origin=${origin}
                 .destination=${destination}

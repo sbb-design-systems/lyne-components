@@ -37,7 +37,7 @@ snapshots["sbb-journey-summary renders Shadow DOM"] =
         </span>
       </time>
     </div>
-    <sbb-pearl-chain-time>
+    <sbb-pearl-chain-time lang="en">
     </sbb-pearl-chain-time>
   </div>
 </div>
@@ -67,7 +67,7 @@ snapshots["sbb-journey-summary renders without vias Shadow DOM"] =
         </span>
       </time>
     </div>
-    <sbb-pearl-chain-time>
+    <sbb-pearl-chain-time lang="en">
     </sbb-pearl-chain-time>
   </div>
 </div>
@@ -97,7 +97,7 @@ snapshots["sbb-journey-summary renders with second journey Shadow DOM"] =
         </span>
       </time>
     </div>
-    <sbb-pearl-chain-time>
+    <sbb-pearl-chain-time lang="en">
     </sbb-pearl-chain-time>
   </div>
   <div>
@@ -134,7 +134,7 @@ snapshots["sbb-journey-summary renders with second journey Shadow DOM"] =
           </span>
         </time>
       </div>
-      <sbb-pearl-chain-time>
+      <sbb-pearl-chain-time lang="en">
       </sbb-pearl-chain-time>
     </div>
   </div>

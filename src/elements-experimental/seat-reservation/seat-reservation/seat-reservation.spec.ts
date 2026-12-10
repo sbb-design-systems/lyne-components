@@ -631,6 +631,31 @@ describe(`sbb-seat-reservation`, () => {
       await expect(freePlacesNum.bicycles).to.equal(4);
     });
   });
+
+  describe('lang propagation', () => {
+    beforeEach(async () => {
+      element = await fixture(
+        html` <sbb-seat-reservation
+          .seatReservations=${dataFull}
+          has-navigation
+          base-grid-size="16"
+        ></sbb-seat-reservation>`,
+      );
+      await waitForLitRender(element);
+    });
+
+    it('propagates lang to shadow-rendered graphic and place-control', async () => {
+      const graphic = element.shadowRoot!.querySelector('sbb-seat-reservation-graphic')!;
+      const placeControl = element.shadowRoot!.querySelector('sbb-seat-reservation-place-control')!;
+      expect(graphic.lang).not.to.equal('fr');
+      expect(placeControl.lang).not.to.equal('fr');
+
+      element.lang = 'fr';
+      await waitForLitRender(element);
+      expect(graphic.lang).to.equal('fr');
+      expect(placeControl.lang).to.equal('fr');
+    });
+  });
 });
 
 declare global {

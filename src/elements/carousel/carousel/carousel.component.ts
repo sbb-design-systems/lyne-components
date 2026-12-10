@@ -80,6 +80,13 @@ export class SbbCarouselElement extends SbbLanguageMixin(SbbElement) {
     ];
   }
 
+  protected override willUpdate(changedProperties: PropertyValues): void {
+    super.willUpdate(changedProperties);
+    if (changedProperties.has('lang')) {
+      this._syncPaginatorLang();
+    }
+  }
+
   public override disconnectedCallback(): void {
     super.disconnectedCallback();
     this._abortController?.abort();
@@ -107,6 +114,14 @@ export class SbbCarouselElement extends SbbLanguageMixin(SbbElement) {
     if (paginator !== this._paginator) {
       this._paginator = paginator;
       this._setupPaginator();
+    }
+    this._syncPaginatorLang();
+  }
+
+  // Only override paginator lang when carousel has explicit lang; else keep paginator's own.
+  private _syncPaginatorLang(): void {
+    if (this._paginator && this.langOverride) {
+      this._paginator.lang = this.langOverride;
     }
   }
 

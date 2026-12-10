@@ -528,6 +528,7 @@ snapshots["sbb-paginator renders with options and accessibility labels Shadow DO
       </sbb-select-trigger>
       <sbb-select
         id="select"
+        lang="en"
         value="10"
       >
         <sbb-option

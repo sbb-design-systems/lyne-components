@@ -49,6 +49,7 @@ export class SbbSeatReservationNavigationServicesElement extends SbbLanguageMixi
       ${this.propertyIds?.map((signIcon: string) => {
         return html`
           <sbb-seat-reservation-graphic
+            lang=${this.lang}
             class="auto-width"
             name=${signIcon ?? nothing}
             title=${this.showTitleInfo ? getI18nSeatReservation(signIcon, this.lang) : nothing}

@@ -153,6 +153,7 @@ export class SbbPaginatorElement extends SbbPaginatorCommonElementMixin(SbbEleme
             >
               <sbb-select
                 id="select"
+                lang=${this.lang}
                 ?disabled=${this.disabled}
                 value=${
                   this.pageSizeOptions?.find((e) => e === this.pageSize) ?? this.pageSizeOptions![0]

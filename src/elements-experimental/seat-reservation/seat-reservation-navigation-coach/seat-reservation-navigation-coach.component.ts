@@ -144,6 +144,7 @@ export class SbbSeatReservationNavigationCoachElement extends SbbLanguageMixin(S
         ${
           this.coachItemDetails.propertyIds?.length
             ? html`<sbb-seat-reservation-navigation-services
+                lang=${this.lang}
                 ?vertical="${this.vertical}"
                 .propertyIds="${this.coachItemDetails.propertyIds}"
                 ?showTitleInfo="${this.showTitleInfo}"

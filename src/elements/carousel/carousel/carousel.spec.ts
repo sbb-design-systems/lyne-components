@@ -191,4 +191,29 @@ describe('sbb-carousel', () => {
     expect(showSpy.count).to.be.equal(3);
     expect(paginator.pageIndex).to.be.equal(1);
   });
+
+  describe('lang propagation', () => {
+    it('parent set, paginator unset', async () => {
+      element.lang = 'fr';
+      await waitForLitRender(element);
+      expect(paginator.lang).to.equal('fr');
+    });
+
+    it('parent unset, paginator set', async () => {
+      paginator.lang = 'it';
+      await waitForLitRender(paginator);
+      // Trigger a parent re-render unrelated to lang
+      element.shadow = true;
+      await waitForLitRender(element);
+      expect(paginator.lang).to.equal('it');
+    });
+
+    it('parent set, paginator set', async () => {
+      paginator.lang = 'it';
+      await waitForLitRender(paginator);
+      element.lang = 'de';
+      await waitForLitRender(element);
+      expect(paginator.lang).to.equal('de');
+    });
+  });
 });

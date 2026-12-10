@@ -147,6 +147,7 @@ export class SbbSeatReservationPlaceControlElement extends SbbLanguageMixin(SbbB
       aria-hidden="true"
     >
       <sbb-seat-reservation-graphic
+        lang=${this.lang}
         ${ref((element) =>
           this._applyStyles(element, {
             '--sbb-seat-reservation-graphic-width': width,
