@@ -3,7 +3,6 @@ import { property } from 'lit/decorators.js';
 
 import {
   forceType,
-  i18nDialog,
   idReference,
   popoverResetStyles,
   removeAriaOverlayTriggerProperties,
@@ -76,11 +75,6 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
   @property()
   public accessor trigger: HTMLElement | null = null;
 
-  /** This will be forwarded as aria-label to the relevant nested element to describe the purpose of the overlay. */
-  @forceType()
-  @property({ attribute: 'accessibility-label' })
-  public accessor accessibilityLabel: string = '';
-
   /**
    * Whether to skip restoring focus to the previously-focused element when the overlay is closed.
    * Note that automatic focus restoration is an accessibility feature, and it is recommended that
@@ -101,33 +95,35 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
   protected inertController = new SbbInertController(this);
   protected escapableOverlayController = new SbbEscapableOverlayController(this);
 
-  private _ariaLiveRefToggle = false;
-  private _ariaLiveRef?: HTMLElement;
   private _triggerElement: HTMLElement | null = null;
   private _triggerAbortController?: AbortController;
 
   protected abstract closeAttribute: string;
   protected closeTag?: string;
+
+  public constructor() {
+    super();
+
+    this.addEventListener('animationend', (e) => this.onOverlayAnimationEnd(e));
+    this.addEventListener('click', (event: Event) => this.closeOnSbbOverlayCloseClick(event));
+  }
+
+  protected override requestOpen(): boolean {
+    return !this._hasClosedParent() && super.requestOpen();
+  }
   protected abstract handleOpening(): void;
   protected abstract handleClosing(): void;
   protected abstract isZeroAnimationDuration(): boolean;
-  protected abstract override dispatchBeforeCloseEvent(): boolean;
-  protected abstract override dispatchCloseEvent(): boolean;
 
   /** Opens the component. */
-  public open(): void {
-    if (
-      this.state === 'opening' ||
-      this.state === 'opened' ||
-      this._hasClosedParent() ||
-      !this.dispatchBeforeOpenEvent()
-    ) {
+  public override open(source?: HTMLElement): void {
+    if (!this.requestOpen()) {
       return;
     }
 
-    this.lastFocusedElement = document.activeElement as HTMLElement;
+    this.lastFocusedElement = (source ?? (document.activeElement as HTMLElement)) || undefined;
 
-    this.showPopover?.();
+    this.showPopoverInternal();
     this.state = 'opening';
 
     if (this._triggerElement) {
@@ -149,18 +145,11 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
   }
 
   /** Closes the component. */
-  public close(result?: any): void {
-    this._close(result, undefined);
-  }
-
-  private _close(result: any, target: HTMLElement | undefined): void {
-    if (this.state === 'closing' || this.state === 'closed') {
-      return;
-    }
-
+  public override close(result?: any, target?: HTMLElement): void {
     this.lastResult = result ?? null;
     this.lastClosedTarget = target;
-    if (!this.dispatchBeforeCloseEvent()) {
+
+    if (!this.requestClose()) {
       return;
     }
     this.state = 'closing';
@@ -168,7 +157,6 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
     if (this._triggerElement) {
       this._triggerElement.ariaExpanded = 'false';
     }
-    this.removeAriaLiveRefContent();
 
     // If the animation duration is zero, the animationend event is not always fired reliably.
     // In this case we directly set the `closed` state.
@@ -213,15 +201,18 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
 
     setAriaOverlayTriggerProperties(this, this._triggerElement, 'dialog', this.state);
     this._triggerAbortController = new AbortController();
-    this._triggerElement.addEventListener('click', () => this.open(), {
-      signal: this._triggerAbortController.signal,
-    });
+    this._triggerElement.addEventListener(
+      'click',
+      (event) => this.open(event.currentTarget as HTMLElement),
+      {
+        signal: this._triggerAbortController.signal,
+      },
+    );
   }
 
   protected override firstUpdated(changedProperties: PropertyValues<this>): void {
     super.firstUpdated(changedProperties);
 
-    this._ariaLiveRef = this.shadowRoot!.querySelector<HTMLElement>('.sbb-screen-reader-only')!;
     this._configureTrigger();
 
     // If the component is already open on firstUpdate, fix the focus
@@ -257,19 +248,6 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
 
   protected attachOpenOverlayEvents(): void {
     this.openOverlayController = new AbortController();
-    // Remove overlay label as soon as it is not needed any more to prevent accessing it with browse mode.
-    window.addEventListener(
-      'keydown',
-      () => {
-        this.removeAriaLiveRefContent();
-      },
-      {
-        signal: this.openOverlayController.signal,
-      },
-    );
-    window.addEventListener('click', () => this.removeAriaLiveRefContent(), {
-      signal: this.openOverlayController.signal,
-    });
   }
 
   protected removeInstanceFromGlobalCollection(): void {
@@ -297,29 +275,8 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
     }
 
     if (overlayRefs.length) {
-      overlayRefs[overlayRefs.length - 1]._close(null, overlayCloseElement);
+      overlayRefs[overlayRefs.length - 1].close(null, overlayCloseElement);
     }
-  }
-
-  protected removeAriaLiveRefContent(): void {
-    if (!this._ariaLiveRef) {
-      return;
-    }
-    this._ariaLiveRef.textContent = '';
-  }
-
-  protected setAriaLiveRefContent(label?: string): void {
-    if (!this._ariaLiveRef) {
-      return;
-    }
-
-    this._ariaLiveRefToggle = !this._ariaLiveRefToggle;
-
-    // If the text content remains the same, on VoiceOver the aria-live region is not announced a second time.
-    // In order to support reading on every opening, we toggle an invisible space.
-    this._ariaLiveRef.textContent = `${i18nDialog[this.language.current]}${
-      label ? `, ${label}` : ''
-    }${this._ariaLiveRefToggle ? ' ' : ''}`;
   }
 
   // Wait for dialog transition to complete.

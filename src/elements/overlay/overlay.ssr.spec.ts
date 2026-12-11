@@ -13,7 +13,7 @@ describe(`sbb-overlay ssr`, () => {
   beforeEach(async () => {
     root = await ssrHydratedFixture(
       html`
-        <sbb-overlay id="my-overlay-1" accessibility-label="Label">
+        <sbb-overlay id="my-overlay-1">
           <p>Overlay content</p>
         </sbb-overlay>
       `,

@@ -118,7 +118,7 @@ export class SbbToastElement extends SbbIconNameMixin(SbbReadonlyMixin(SbbOpenCl
     }
 
     this._closeOtherToasts();
-    this.showPopover?.();
+    this.showPopoverInternal();
     this.state = 'opening';
 
     // If the animation duration is zero, the animationend event is not always fired reliably.
@@ -148,7 +148,7 @@ export class SbbToastElement extends SbbIconNameMixin(SbbReadonlyMixin(SbbOpenCl
 
   private _handleClosing(): void {
     this.state = 'closed';
-    this.hidePopover?.();
+    this.hidePopoverInternal();
     this.dispatchCloseEvent();
   }
 

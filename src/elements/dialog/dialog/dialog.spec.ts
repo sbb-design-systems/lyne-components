@@ -1,5 +1,5 @@
 import { assert, aTimeout, expect, fixture } from '@open-wc/testing';
-import { sendKeys, setViewport } from '@web/test-runner-commands';
+import { sendKeys, sendMouse, setViewport } from '@web/test-runner-commands';
 import { html } from 'lit/static-html.js';
 import type { Context } from 'mocha';
 
@@ -7,7 +7,7 @@ import type { SbbAutocompleteElement } from '../../autocomplete.pure.ts';
 import type { SbbButtonElement } from '../../button.ts';
 import { sbbBreakpointLargeMinPx, tabKey } from '../../core/testing/private.ts';
 import { EventSpy, waitForCondition, waitForLitRender } from '../../core/testing.ts';
-import { i18nDialog, pageScrollDisabled } from '../../core.ts';
+import { pageScrollDisabled } from '../../core.ts';
 import { SbbMenuElement } from '../../menu.ts';
 import { SbbStepElement } from '../../stepper/step/step.component.ts';
 
@@ -42,7 +42,7 @@ async function openDialog(element: SbbDialogElement): Promise<void> {
 
 describe('sbb-dialog', () => {
   describe('basic', () => {
-    let element: SbbDialogElement, ariaLiveRef: HTMLElement;
+    let element: SbbDialogElement;
 
     beforeEach(async () => {
       await setViewport({ width: sbbBreakpointLargeMinPx, height: 600 });
@@ -55,7 +55,6 @@ describe('sbb-dialog', () => {
           </sbb-dialog-actions>
         </sbb-dialog>
       `);
-      ariaLiveRef = element.shadowRoot!.querySelector('.sbb-screen-reader-only')!;
     });
 
     it('renders', () => {
@@ -89,8 +88,6 @@ describe('sbb-dialog', () => {
 
       await openDialog(element);
 
-      await waitForCondition(() => ariaLiveRef.textContent!.trim() === `${i18nDialog.en}, Title`);
-
       element.close();
       await waitForLitRender(element);
 
@@ -104,7 +101,6 @@ describe('sbb-dialog', () => {
 
       expect(element).to.match(':state(state-closed)');
       expect(element).not.to.match(':popover-open');
-      expect(ariaLiveRef.textContent).to.be.equal('');
     });
 
     it('does not close the dialog if prevented', async () => {
@@ -133,8 +129,7 @@ describe('sbb-dialog', () => {
       await openDialog(element);
 
       // Simulate backdrop click
-      element.dispatchEvent(new PointerEvent('pointerdown'));
-      element.dispatchEvent(new PointerEvent('pointerup'));
+      await sendMouse({ type: 'click', position: [25, 25] });
       await waitForLitRender(element);
 
       await beforeCloseSpy.calledOnce();
@@ -162,8 +157,7 @@ describe('sbb-dialog', () => {
       await openDialog(element);
 
       // Simulate backdrop click
-      element.dispatchEvent(new PointerEvent('pointerdown'));
-      element.dispatchEvent(new PointerEvent('pointerup'));
+      await sendMouse({ type: 'click', position: [25, 25] });
       await waitForLitRender(element);
 
       expect(beforeCloseSpy.count).to.be.equal(0);
@@ -182,9 +176,7 @@ describe('sbb-dialog', () => {
       await openDialog(element);
 
       // Simulate backdrop click
-      element
-        .shadowRoot!.querySelector('.sbb-dialog')!
-        .dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, composed: true }));
+      element.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, composed: true }));
       element.dispatchEvent(new PointerEvent('pointerup'));
       await waitForLitRender(element);
 
@@ -205,9 +197,7 @@ describe('sbb-dialog', () => {
 
       // Simulate backdrop click
       element.dispatchEvent(new PointerEvent('pointerdown'));
-      element
-        .shadowRoot!.querySelector('.sbb-dialog')!
-        .dispatchEvent(new PointerEvent('pointerup', { bubbles: true, composed: true }));
+      element.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, composed: true }));
       await waitForLitRender(element);
 
       expect(beforeCloseSpy.count).to.be.equal(0);
@@ -406,8 +396,7 @@ describe('sbb-dialog', () => {
       expect(innerElement).to.match(':state(state-opened)');
 
       // Simulate a click on the inner dialog's backdrop
-      innerElement.dispatchEvent(new PointerEvent('pointerdown'));
-      innerElement.dispatchEvent(new PointerEvent('pointerup'));
+      await sendMouse({ type: 'click', position: [25, 25] });
       await waitForLitRender(element);
 
       await beforeCloseSpy.calledOnce();
@@ -420,51 +409,6 @@ describe('sbb-dialog', () => {
 
       expect(innerElement).to.match(':state(state-closed)');
       expect(element).to.match(':state(state-opened)');
-    });
-
-    it('should remove ariaLiveRef content on any keyboard interaction', async () => {
-      await openDialog(element);
-
-      await waitForCondition(() => ariaLiveRef.textContent!.trim() === `${i18nDialog.en}, Title`);
-
-      await sendKeys({ press: tabKey });
-      await waitForLitRender(element);
-
-      expect(ariaLiveRef.textContent!.trim()).to.be.equal('');
-    });
-
-    it('should remove ariaLiveRef content on any click interaction', async () => {
-      await openDialog(element);
-
-      await waitForCondition(() => ariaLiveRef.textContent!.trim() === `${i18nDialog.en}, Title`);
-
-      element.click();
-      await waitForLitRender(element);
-
-      expect(ariaLiveRef.textContent).to.be.equal('');
-    });
-
-    it('should announce accessibility label in ariaLiveRef if explicitly set', async () => {
-      element.accessibilityLabel = 'Special Dialog';
-
-      await openDialog(element);
-
-      await waitForCondition(
-        () => ariaLiveRef.textContent!.trim() === `${i18nDialog.en}, Special Dialog`,
-      );
-
-      expect(ariaLiveRef.textContent!.trim()).to.be.equal(`${i18nDialog.en}, Special Dialog`);
-    });
-
-    it('should announce accessibility label by calling announceTitle()', async () => {
-      await openDialog(element);
-
-      await waitForCondition(() => ariaLiveRef.textContent!.trim() === `${i18nDialog.en}, Title`);
-
-      element.accessibilityLabel = 'Special Dialog';
-      element.announceTitle();
-
-      expect(ariaLiveRef.textContent!.trim()).to.be.equal(`${i18nDialog.en}, Special Dialog`);
     });
   });
 
@@ -952,9 +896,6 @@ describe('sbb-dialog', () => {
     element.open();
 
     await waitForLitRender(element);
-    expect(element.shadowRoot?.querySelector('.sbb-screen-reader-only')).to.have.trimmed.text(
-      'Dialog',
-    );
 
     // Wait until setTimeout of overlay base kicks in.
     await aTimeout(0);

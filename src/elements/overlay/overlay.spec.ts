@@ -6,7 +6,6 @@ import type { Context } from 'mocha';
 import type { SbbButtonElement } from '../button.ts';
 import { sbbBreakpointLargeMinPx, tabKey } from '../core/testing/private.ts';
 import { EventSpy, waitForCondition, waitForLitRender } from '../core/testing.ts';
-import { i18nDialog } from '../core.ts';
 
 import { assignOverlayResult, SbbOverlayCloseEvent } from './overlay-base-element.ts';
 import { SbbOverlayElement } from './overlay.component.ts';
@@ -33,19 +32,18 @@ async function openOverlay(element: SbbOverlayElement): Promise<void> {
 
 describe('sbb-overlay', () => {
   describe('basic', () => {
-    let element: SbbOverlayElement, ariaLiveRef: HTMLElement;
+    let element: SbbOverlayElement;
 
     beforeEach(async () => {
       await setViewport({ width: sbbBreakpointLargeMinPx, height: 600 });
       element = await fixture(html`
-        <sbb-overlay accessibility-label="Label">
+        <sbb-overlay>
           <p>Overlay content</p>
           <p>Overlay content</p>
           <p>Overlay content</p>
           <p>Overlay content</p>
         </sbb-overlay>
       `);
-      ariaLiveRef = element.shadowRoot!.querySelector('.sbb-screen-reader-only')!;
     });
 
     it('renders', () => {
@@ -79,8 +77,6 @@ describe('sbb-overlay', () => {
 
       await openOverlay(element);
 
-      await waitForCondition(() => ariaLiveRef.textContent!.trim() === `${i18nDialog.en}, Label`);
-
       element.close();
       await waitForLitRender(element);
 
@@ -91,7 +87,6 @@ describe('sbb-overlay', () => {
       expect(closeSpy.count).to.be.equal(1);
       expect(element).to.match(':state(state-closed)');
       expect(element).not.to.match(':popover-open');
-      expect(ariaLiveRef.textContent).to.be.equal('');
     });
 
     it('opens and closes the overlay with non-zero animation duration', async () => {
@@ -231,40 +226,6 @@ describe('sbb-overlay', () => {
 
       expect(stackedOverlay).to.match(':state(state-closed)');
       expect(element).to.match(':state(state-closed)');
-    });
-
-    it('should remove ariaLiveRef content on any keyboard interaction', async () => {
-      await openOverlay(element);
-
-      await waitForCondition(() => ariaLiveRef.textContent!.trim() === `${i18nDialog.en}, Label`);
-
-      await sendKeys({ press: tabKey });
-      await waitForLitRender(element);
-
-      expect(ariaLiveRef.textContent!.trim()).to.be.equal('');
-    });
-
-    it('should remove ariaLiveRef content on any click interaction', async () => {
-      await openOverlay(element);
-
-      await waitForCondition(() => ariaLiveRef.textContent!.trim() === `${i18nDialog.en}, Label`);
-
-      element.click();
-      await waitForLitRender(element);
-
-      expect(ariaLiveRef.textContent).to.be.equal('');
-    });
-
-    it('should announce accessibility label in ariaLiveRef if explicitly set', async () => {
-      element.accessibilityLabel = 'Special Overlay';
-
-      await openOverlay(element);
-
-      await waitForCondition(
-        () => ariaLiveRef.textContent!.trim() === `${i18nDialog.en}, Special Overlay`,
-      );
-
-      expect(ariaLiveRef.textContent!.trim()).to.be.equal(`${i18nDialog.en}, Special Overlay`);
     });
 
     it('does forward scroll event to document', async () => {

@@ -8,37 +8,26 @@ snapshots["sbb-overlay renders DOM"] =
 /* end snapshot sbb-overlay renders DOM */
 
 snapshots["sbb-overlay renders Shadow DOM"] = 
-`<div class="sbb-overlay__container">
-  <div class="sbb-overlay">
-    <div class="sbb-overlay__wrapper">
-      <div class="sbb-overlay__header">
-        <sbb-secondary-button
-          aria-label="Close secondary window"
-          class="sbb-overlay__close"
-          icon-name="cross-small"
-          sbb-overlay-close=""
-          size="m"
-          tabindex="0"
-        >
-        </sbb-secondary-button>
-      </div>
-      <div class="sbb-overlay__content sbb-scrollbar">
-        <sbb-container
-          class="sbb-overlay__content-container"
-          color="transparent"
-        >
-          <slot>
-          </slot>
-        </sbb-container>
-      </div>
-    </div>
-  </div>
+`<div class="sbb-overlay__header">
+  <sbb-secondary-button
+    aria-label="Close secondary window"
+    class="sbb-overlay__close"
+    icon-name="cross-small"
+    sbb-overlay-close=""
+    size="m"
+    tabindex="0"
+  >
+  </sbb-secondary-button>
 </div>
-<span
-  aria-live="polite"
-  class="sbb-screen-reader-only"
->
-</span>
+<div class="sbb-overlay__content sbb-scrollbar">
+  <sbb-container
+    class="sbb-overlay__content-container"
+    color="transparent"
+  >
+    <slot>
+    </slot>
+  </sbb-container>
+</div>
 `;
 /* end snapshot sbb-overlay renders Shadow DOM */
 
