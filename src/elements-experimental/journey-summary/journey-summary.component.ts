@@ -111,7 +111,7 @@ export class SbbJourneySummaryElement extends SbbLanguageMixin(SbbElement) {
     if (isValid(departureTime)) {
       return html`
         <time datetime=${format(departureTime!, 'd') + ' ' + format(departureTime!, 'M')}>
-          ${dateAdapter.format(departureTime).replace(',', '.')}</time
+          ${dateAdapter.format(departureTime, { language: this.lang }).replace(',', '.')}</time
         >${
           duration && duration > 0
             ? html`,<time>
