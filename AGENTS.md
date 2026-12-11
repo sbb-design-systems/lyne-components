@@ -90,12 +90,15 @@ class SbbButtonElement extends SbbButtonCommonElementMixin(
 
 ### I18n
 
-Always use `SbbLanguageController` for UI strings; provide translations for EN/FR/DE/IT in `src/elements/core/i18n/`:
+Use `SbbLanguageMixin` for UI strings and provide translations for EN/FR/DE/IT in `src/elements/core/i18n/`.
+Apply the mixin only if it is not already present in the base class:
 
 ```ts
-private _language = new SbbLanguageController(this);
-// in render:
-i18nExample[this._language.current]
+class SbbExampleElement extends SbbLanguageMixin(SbbElement) {
+  protected override render(): TemplateResult {
+    return html`${i18nExample[this.lang]}`;
+  }
+}
 ```
 
 ### States (CSS `:state()`)
@@ -148,15 +151,15 @@ This project uses [Conventional Commits](https://www.conventionalcommits.org/) (
 
 ## Key Files
 
-| Path                                         | Purpose                                                                                         |
-| -------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `src/elements/core/base-elements/element.ts` | `SbbElement` — root base class, hydration, states, style merging                                |
-| `src/elements/core/mixins/`                  | Reusable mixins (disabled, negative, readonly, form-associated, …)                              |
-| `src/elements/core/controllers/`             | Reactive controllers (language, property-watcher, overlay/escapable-overlay, media-matchers, …) |
-| `src/elements/core/decorators/`              | Lit decorators (`@forceType`, `@handleDistinctChange`, …)                                       |
-| `src/elements/core/styles/`                  | Global SCSS design tokens and mixins                                                            |
-| `docs/CODING_STANDARDS.md`                   | Full coding conventions reference                                                               |
-| `docs/CONTRIBUTING.md`                       | Commit message format, PR/coding rules, package overview                                        |
+| Path                                         | Purpose                                                                               |
+| -------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `src/elements/core/base-elements/element.ts` | `SbbElement` — root base class, hydration, states, style merging                      |
+| `src/elements/core/mixins/`                  | Reusable mixins (disabled, negative, readonly, form-associated, …)                    |
+| `src/elements/core/controllers/`             | Reactive controllers (property-watcher, overlay/escapable-overlay, media-matchers, …) |
+| `src/elements/core/decorators/`              | Lit decorators (`@forceType`, `@handleDistinctChange`, …)                             |
+| `src/elements/core/styles/`                  | Global SCSS design tokens and mixins                                                  |
+| `docs/CODING_STANDARDS.md`                   | Full coding conventions reference                                                     |
+| `docs/CONTRIBUTING.md`                       | Commit message format, PR/coding rules, package overview                              |
 
 ## Agent instructions
 

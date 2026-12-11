@@ -75,4 +75,20 @@ describe('sbb-seat-reservation-navigation-services', () => {
       expect(autoWidthElements?.[1].getAttribute('title')).to.be.null;
     });
   });
+
+  describe('lang propagation', () => {
+    beforeEach(async () => {
+      element.setAttribute('property-ids', '["BISTRO"]');
+      await waitForLitRender(element);
+    });
+
+    it('propagates lang to the shadow-rendered graphic', async () => {
+      const graphic = element.shadowRoot!.querySelector('sbb-seat-reservation-graphic')!;
+      expect(graphic.lang).not.to.equal('fr');
+
+      element.lang = 'fr';
+      await waitForLitRender(element);
+      expect(graphic.lang).to.equal('fr');
+    });
+  });
 });

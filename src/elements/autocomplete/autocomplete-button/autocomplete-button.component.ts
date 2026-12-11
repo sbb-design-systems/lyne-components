@@ -9,7 +9,7 @@ import {
   SbbActionBaseElement,
   SbbDisabledMixin,
   sbbLiveAnnouncer,
-  SbbLanguageController,
+  SbbLanguageMixin,
   SbbNegativeMixin,
   SbbPropertyWatcherController,
 } from '../../core.ts';
@@ -21,8 +21,8 @@ import type { SbbOptGroupElement, SbbOptionElement } from '../../option.pure.ts'
  *
  * @slot icon - Slot used to display the icon, if one is set
  */
-export class SbbAutocompleteButtonElement extends SbbDisabledMixin(
-  SbbNegativeMixin(SbbIconNameMixin(SbbActionBaseElement)),
+export class SbbAutocompleteButtonElement extends SbbLanguageMixin(
+  SbbDisabledMixin(SbbNegativeMixin(SbbIconNameMixin(SbbActionBaseElement))),
 ) {
   public static override readonly elementName: string = 'sbb-autocomplete-button';
   public static override readonly role = isSafari ? 'button' : 'option';
@@ -40,17 +40,15 @@ export class SbbAutocompleteButtonElement extends SbbDisabledMixin(
     return this.closest('sbb-optgroup');
   }
 
-  private _languageController = new SbbLanguageController(this);
-
   public constructor() {
     super();
     this.internals.states.add('button');
     if (!isSafari) {
       this.internals.ariaRoleDescription = '';
-      const updateDescription = (): unknown =>
-        (this.internals.ariaDescription = i18nButton[this._languageController.current]);
-      updateDescription();
-      this._languageController.withHandler(updateDescription);
+      this.internals.ariaDescription = i18nButton[this.lang];
+      this.addEventListener('languagechange', () => {
+        this.internals.ariaDescription = i18nButton[this.lang];
+      });
     }
 
     if (!isServer) {
@@ -91,7 +89,7 @@ export class SbbAutocompleteButtonElement extends SbbDisabledMixin(
         output.push(this._textContent(this.ariaDescribedByElements));
       }
 
-      output.push(i18nButton[this._languageController.current]);
+      output.push(i18nButton[this.lang]);
 
       sbbLiveAnnouncer.announce(output.join(', '), 'assertive');
     }

@@ -1,7 +1,7 @@
 import { type CSSResultGroup, type PropertyValues, type TemplateResult, unsafeCSS } from 'lit';
 
 import { SbbSecondaryButtonElement } from '../../button.pure.ts';
-import { i18nCloseSidebar, SbbLanguageController } from '../../core.ts';
+import { i18nCloseSidebar, SbbLanguageMixin } from '../../core.ts';
 
 import style from './sidebar-close-button.scss?inline';
 
@@ -11,11 +11,9 @@ import style from './sidebar-close-button.scss?inline';
  * @slot - Use the unnamed slot to add content to the sidebar-close-button. Not intended to be used in this context.
  * @slot icon - Slot used to display the icon, if one is set. Not intended to be used in this context.
  */
-export class SbbSidebarCloseButtonElement extends SbbSecondaryButtonElement {
+export class SbbSidebarCloseButtonElement extends SbbLanguageMixin(SbbSecondaryButtonElement) {
   public static override readonly elementName: string = 'sbb-sidebar-close-button';
   public static override styles: CSSResultGroup = [unsafeCSS(style)];
-
-  private _languageController = new SbbLanguageController(this);
 
   public constructor() {
     super();
@@ -29,7 +27,7 @@ export class SbbSidebarCloseButtonElement extends SbbSecondaryButtonElement {
 
   protected override willUpdate(changedProperties: PropertyValues<this>): void {
     super.willUpdate(changedProperties);
-    this.internals.ariaLabel = i18nCloseSidebar[this._languageController.current];
+    this.internals.ariaLabel = i18nCloseSidebar[this.lang];
   }
 
   protected override renderTemplate(): TemplateResult {

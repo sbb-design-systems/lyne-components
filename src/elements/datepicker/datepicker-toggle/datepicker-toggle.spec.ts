@@ -1,8 +1,9 @@
 import { assert, expect } from '@open-wc/testing';
 import { html } from 'lit/static-html.js';
 
-import { fixture } from '../../core/testing/private.ts';
+import { elementInternalsSpy, fixture } from '../../core/testing/private.ts';
 import { EventSpy, waitForLitRender } from '../../core/testing.ts';
+import { i18nShowCalendar } from '../../core.ts';
 import type { SbbDateInputElement } from '../../date-input.ts';
 import type { SbbFormFieldElement } from '../../form-field.ts';
 import { SbbPopoverElement } from '../../popover.ts';
@@ -15,11 +16,24 @@ import '../../date-input.ts';
 import '../../form-field.ts';
 
 describe(`sbb-datepicker-toggle`, () => {
+  const elementInternals = elementInternalsSpy();
+
   it('renders', async () => {
     const element: SbbDatepickerToggleElement = await fixture(
       html`<sbb-datepicker-toggle></sbb-datepicker-toggle>`,
     );
     assert.instanceOf(element, SbbDatepickerToggleElement);
+  });
+
+  it('updates the aria-label when the element language changes', async () => {
+    const element = await fixture<SbbDatepickerToggleElement>(
+      html`<sbb-datepicker-toggle lang="en"></sbb-datepicker-toggle>`,
+    );
+    expect(elementInternals.get(element)!.ariaLabel).to.equal(i18nShowCalendar.en);
+
+    element.lang = 'fr';
+    await waitForLitRender(element);
+    expect(elementInternals.get(element)!.ariaLabel).to.equal(i18nShowCalendar.fr);
   });
 
   it('renders and opens datepicker via click', async () => {

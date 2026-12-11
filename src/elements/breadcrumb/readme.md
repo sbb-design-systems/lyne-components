@@ -71,6 +71,7 @@ the last element of the list receives the attribute `accessibility-current="page
 | `download`             | `download`              | public  | `boolean`                                              | `false` | Whether the browser will show the download dialog on click.                                                                      |
 | `href`                 | `href`                  | public  | `string`                                               | `''`    | The href value you want to link to.                                                                                              |
 | `iconName`             | `icon-name`             | public  | `string`                                               | `''`    | The icon name we want to use, choose from the small icon variants from the ui-icons category from here https://icons.app.sbb.ch. |
+| `lang`                 | `lang`                  | public  | `'en' \| 'de' \| 'fr' \| 'it'`                         |         | Component language, checked against supported languages.                                                                         |
 | `rel`                  | `rel`                   | public  | `string`                                               | `''`    | The relationship of the linked URL as space-separated link types.                                                                |
 | `target`               | `target`                | public  | `'_blank' \| '_self' \| '_parent' \| '_top' \| string` | `''`    | Where to display the linked URL.                                                                                                 |
 
@@ -82,6 +83,12 @@ the last element of the list receives the attribute `accessibility-current="page
 | `icon` | Use this to display an icon as breadcrumb.             |
 
 ### class: `SbbBreadcrumbGroupElement`, `sbb-breadcrumb-group`
+
+#### Properties
+
+| Name   | Attribute | Privacy | Type                           | Default | Description                                              |
+| ------ | --------- | ------- | ------------------------------ | ------- | -------------------------------------------------------- |
+| `lang` | `lang`    | public  | `'en' \| 'de' \| 'fr' \| 'it'` |         | Component language, checked against supported languages. |
 
 #### Slots
 

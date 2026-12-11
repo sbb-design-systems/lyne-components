@@ -11,6 +11,11 @@ describe('TemporalDateAdapter', () => {
     dateAdapter = new TemporalDateAdapter();
   });
 
+  it('uses the supplied language for month and weekday names', () => {
+    expect(dateAdapter.getMonthNames('long', 'fr')[0]).to.equal('janvier');
+    expect(dateAdapter.getDayOfWeekNames('long', 'fr')[0]).to.equal('dimanche');
+  });
+
   it('getFirstWeekOffset should return the right value', () => {
     expect(
       dateAdapter.getFirstWeekOffset(Temporal.PlainDate.from({ year: 2023, month: 5, day: 1 })),
@@ -287,6 +292,12 @@ describe('TemporalDateAdapter', () => {
         Temporal.PlainDate.from({ year: 2018, month: 8, day: 15 }),
       ),
     ).to.be.equal('15 août 2018');
+    expect(
+      dateAdapter.getAccessibilityFormatDate(
+        Temporal.PlainDate.from({ year: 2018, month: 8, day: 15 }),
+        'en',
+      ),
+    ).to.equal('August 15, 2018');
   });
 
   it('should convert to ISO8601 format', () => {

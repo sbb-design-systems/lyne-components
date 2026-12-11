@@ -79,6 +79,19 @@ describe(`sbb-calendar`, () => {
     todayStub.restore();
   });
 
+  it('updates month names when the element language changes', async () => {
+    const element = await fixture<SbbCalendarElement>(
+      html`<sbb-calendar value="2023-01-15" lang="fr"></sbb-calendar>`,
+    );
+    const header = (): string =>
+      element.shadowRoot!.querySelector('.sbb-calendar__table-header span')!.textContent!.trim();
+
+    expect(header()).to.equal('janvier 2023');
+    element.lang = 'de';
+    await waitForLitRender(element);
+    expect(header()).to.equal('Januar 2023');
+  });
+
   ['default', 'enhanced', 'mixed'].forEach((variant) => {
     let element: SbbCalendarElement;
 

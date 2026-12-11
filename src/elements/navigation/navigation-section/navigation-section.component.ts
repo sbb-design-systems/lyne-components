@@ -22,11 +22,12 @@ import {
   type SbbElementType,
   SbbFocusTrapController,
   sbbInputModalityDetector,
-  SbbLanguageController,
+  SbbLanguageMixin,
   SbbMediaMatcherController,
   SbbMediaQueryBreakpointSmallAndBelow,
   SbbOpenCloseBaseElement,
   type SbbOpenedClosedState,
+  SbbPropertyWatcherController,
   SbbUpdateSchedulerMixin,
   scrollbarStyles,
   setAriaOverlayTriggerProperties,
@@ -43,7 +44,9 @@ import style from './navigation-section.scss?inline';
  *
  * @slot - Use the unnamed slot to add content into the `sbb-navigation-section`.
  */
-export class SbbNavigationSectionElement extends SbbUpdateSchedulerMixin(SbbOpenCloseBaseElement) {
+export class SbbNavigationSectionElement extends SbbLanguageMixin(
+  SbbUpdateSchedulerMixin(SbbOpenCloseBaseElement),
+) {
   public static override readonly elementName: string = 'sbb-navigation-section';
   public static override elementDependencies: SbbElementType[] = [SbbTransparentButtonElement];
   public static override styles: CSSResultGroup = [scrollbarStyles, unsafeCSS(style)];
@@ -91,7 +94,6 @@ export class SbbNavigationSectionElement extends SbbUpdateSchedulerMixin(SbbOpen
   private _triggerElement: HTMLElement | null = null;
   private _triggerAbortController!: AbortController;
   private _windowEventsController!: AbortController;
-  private _language = new SbbLanguageController(this);
   private _focusTrapController = new SbbFocusTrapController(this);
   private _lastKeydownEvent: KeyboardEvent | null = null;
   private _mediaMatcherController = new SbbMediaMatcherController(this, {
@@ -104,6 +106,19 @@ export class SbbNavigationSectionElement extends SbbUpdateSchedulerMixin(SbbOpen
 
   public constructor() {
     super();
+    this.addController(
+      new SbbPropertyWatcherController(
+        this,
+        () => this.closest<SbbNavigationElement>('sbb-navigation'),
+        {
+          lang: (parent) => {
+            if (parent.langOverride) {
+              this.lang = parent.langOverride;
+            }
+          },
+        },
+      ),
+    );
 
     this.addEventListener?.('keydown', (e) => {
       this._lastKeydownEvent = e;
@@ -368,7 +383,7 @@ export class SbbNavigationSectionElement extends SbbUpdateSchedulerMixin(SbbOpen
                 <sbb-transparent-button
                   id="sbb-navigation-section-back-button"
                   class="sbb-navigation-section__back"
-                  aria-label=${this.accessibilityBackLabel || i18nGoBack[this._language.current]}
+                  aria-label=${this.accessibilityBackLabel || i18nGoBack[this.lang]}
                   negative
                   size="m"
                   icon-name="chevron-small-left-small"

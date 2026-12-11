@@ -29,12 +29,66 @@ describe('sbb-calendar-day', () => {
     assert.instanceOf(todayElement, SbbCalendarDayElement);
   });
 
+  it('resolves its language and emits language changes', async () => {
+    todayElement.lang = 'fr';
+    await waitForLitRender(todayElement);
+    const previousLanguages: (string | undefined)[] = [];
+    todayElement.addEventListener('languagechange', (event) =>
+      previousLanguages.push(event.previousLanguage),
+    );
+
+    todayElement.lang = 'it';
+    await waitForLitRender(todayElement);
+    expect(todayElement.lang).to.equal('it');
+    expect(previousLanguages).to.deep.equal(['fr']);
+
+    // Change calendar lang would override day lang
+    root.lang = 'de';
+    await waitForLitRender(root);
+    expect(todayElement.lang).to.equal('de');
+    expect(previousLanguages).to.deep.equal(['fr', 'it']);
+  });
+
   it('should have the correct properties on todayElement', async () => {
     expect(todayElement).to.match(':state(current)');
     expect(todayElement).not.to.match(':state(crossed-out)');
     expect(todayElement).not.to.match(':state(selected)');
     expect(todayElement.disabled).to.be.false;
     expect(elementInternals.get(todayElement)!.ariaCurrent).to.be.equal('date');
+  });
+
+  it('updates the date label when the calendar language changes', async () => {
+    root.lang = 'fr';
+    await waitForLitRender(root);
+
+    expect(elementInternals.get(todayElement)!.ariaLabel).to.equal(
+      defaultDateAdapter.getAccessibilityFormatDate(today, 'fr'),
+    );
+  });
+
+  describe('lang propagation', () => {
+    it('parent set, day unset', async () => {
+      root.lang = 'fr';
+      await waitForLitRender(root);
+      expect(todayElement.lang).to.equal('fr');
+    });
+
+    it('parent unset, day set', async () => {
+      todayElement.lang = 'it';
+      await waitForLitRender(todayElement);
+      // Trigger a parent re-render unrelated to lang
+      root.min = new Date(`${year}-${month}-01`);
+      await waitForLitRender(root);
+      expect(todayElement.lang).to.equal('it');
+    });
+
+    it('parent set, day set', async () => {
+      todayElement.lang = 'it';
+      await waitForLitRender(todayElement);
+      root.lang = 'de';
+      await waitForLitRender(root);
+      expect(todayElement.lang).to.equal('de');
+    });
   });
 
   it('should react to calendar property changes', async () => {

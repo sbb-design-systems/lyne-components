@@ -11,6 +11,11 @@ describe('NativeDateAdapter', () => {
     dateAdapter = new NativeDateAdapter();
   });
 
+  it('uses the supplied language for month and weekday names', () => {
+    expect(dateAdapter.getMonthNames('long', 'fr')[0]).to.equal('janvier');
+    expect(dateAdapter.getDayOfWeekNames('long', 'fr')[0]).to.equal('dimanche');
+  });
+
   it('getFirstWeekOffset should return the right value', () => {
     expect(dateAdapter.getFirstWeekOffset(new Date(2023, 4, 1))).to.be.equal(0);
     expect(dateAdapter.getFirstWeekOffset(new Date(2023, 7, 1))).to.be.equal(1);
@@ -226,6 +231,9 @@ describe('NativeDateAdapter', () => {
     document.documentElement.setAttribute('lang', 'fr-FR');
     expect(dateAdapter.getAccessibilityFormatDate(new Date(2018, 7, 15, 0, 0, 0))).to.be.equal(
       '15 août 2018',
+    );
+    expect(dateAdapter.getAccessibilityFormatDate(new Date(2018, 7, 15), 'en')).to.equal(
+      'August 15, 2018',
     );
   });
 

@@ -13,7 +13,7 @@ import {
   i18nConnectionRoundtrip,
   i18nConnectionTo,
   type SbbElementType,
-  SbbLanguageController,
+  SbbLanguageMixin,
   SbbNegativeMixin,
 } from '../core.ts';
 import { SbbIconElement } from '../icon.pure.ts';
@@ -24,7 +24,7 @@ import style from './journey-header.scss?inline';
 /**
  * Combined with the `sbb-journey-summary`, it displays the journey's detail.
  */
-export class SbbJourneyHeaderElement extends SbbNegativeMixin(SbbTitleBase) {
+export class SbbJourneyHeaderElement extends SbbLanguageMixin(SbbNegativeMixin(SbbTitleBase)) {
   public static override readonly elementName: string = 'sbb-journey-header';
   public static override elementDependencies: SbbElementType[] = [SbbIconElement];
   public static override styles: CSSResultGroup = [unsafeCSS(style)];
@@ -44,13 +44,14 @@ export class SbbJourneyHeaderElement extends SbbNegativeMixin(SbbTitleBase) {
   @property({ attribute: 'round-trip', type: Boolean })
   public accessor roundTrip: boolean = false;
 
-  private _language = new SbbLanguageController(this).withHandler(() => this._setAriaLabel());
-
   public constructor() {
     super();
 
     this.level = '3' as this['level'];
     this.visualLevel = '5' as this['visualLevel'];
+    this.addEventListener('languagechange', () => {
+      this._setAriaLabel();
+    });
   }
 
   public override requestUpdate(
@@ -66,7 +67,7 @@ export class SbbJourneyHeaderElement extends SbbNegativeMixin(SbbTitleBase) {
   }
 
   private _setAriaLabel(): void {
-    this.internals.ariaLabel = `${i18nConnectionFrom[this._language.current]} ${this.origin} ${i18nConnectionTo[this._language.current]} ${this.destination} ${this.roundTrip ? i18nConnectionRoundtrip(this.origin)[this._language.current] : ''}`;
+    this.internals.ariaLabel = `${i18nConnectionFrom[this.lang]} ${this.origin} ${i18nConnectionTo[this.lang]} ${this.destination} ${this.roundTrip ? i18nConnectionRoundtrip(this.origin)[this.lang] : ''}`;
   }
 
   protected override render(): TemplateResult {

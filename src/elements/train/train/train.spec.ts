@@ -2,6 +2,7 @@ import { assert, expect, fixture } from '@open-wc/testing';
 import { html } from 'lit/static-html.js';
 
 import { EventSpy, waitForLitRender } from '../../core/testing.ts';
+import type { SbbTrainFormationElement } from '../train-formation/train-formation.component.ts';
 
 import { SbbTrainElement } from './train.component.ts';
 
@@ -86,6 +87,33 @@ describe(`sbb-train`, () => {
       expect(
         element.shadowRoot!.querySelector('.sbb-screen-reader-only')!.textContent!.trim(),
       ).to.be.equal('Train, Direction of Travel Bern, Additional label.');
+    });
+  });
+
+  describe('lang propagation', () => {
+    it('parent set, train unset', async () => {
+      const root = await fixture(html`
+        <sbb-train-formation lang="fr"><sbb-train></sbb-train></sbb-train-formation>
+      `);
+      const train = root.querySelector<SbbTrainElement>('sbb-train')!;
+      expect(train.lang).to.equal('fr');
+    });
+
+    it('parent unset, train set', async () => {
+      const root: SbbTrainFormationElement = await fixture(html`
+        <sbb-train-formation><sbb-train lang="it"></sbb-train></sbb-train-formation>
+      `);
+      const train = root.querySelector<SbbTrainElement>('sbb-train')!;
+      await waitForLitRender(root);
+      expect(train.lang).to.equal('it');
+    });
+
+    it('parent set, train set', async () => {
+      const root = await fixture(html`
+        <sbb-train-formation lang="de"><sbb-train lang="it"></sbb-train></sbb-train-formation>
+      `);
+      const train = root.querySelector<SbbTrainElement>('sbb-train')!;
+      expect(train.lang).to.equal('de');
     });
   });
 });

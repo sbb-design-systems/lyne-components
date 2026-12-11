@@ -9,7 +9,7 @@ import {
   i18nPreviousSlide,
   i18nSlide,
   SbbElement,
-  SbbLanguageController,
+  SbbLanguageMixin,
   screenReaderOnlyStyles,
 } from '../../core.ts';
 import type { SbbCompactPaginatorElement } from '../../paginator.pure.ts';
@@ -26,7 +26,7 @@ import style from './carousel.scss?inline';
  *
  * @slot - Use the unnamed slot to add the `sbb-carousel-list` for content and a `sbb-paginator` for controls.
  */
-export class SbbCarouselElement extends SbbElement {
+export class SbbCarouselElement extends SbbLanguageMixin(SbbElement) {
   public static override readonly elementName: string = 'sbb-carousel';
   public static override styles: CSSResultGroup = [screenReaderOnlyStyles, unsafeCSS(style)];
 
@@ -39,7 +39,6 @@ export class SbbCarouselElement extends SbbElement {
 
   private _paginator: SbbCompactPaginatorElement | null = null;
   private _abortController: AbortController | null = null;
-  private _language = new SbbLanguageController(this);
   private _requestedPageIndexByPaginator = -1;
 
   public constructor() {
@@ -81,6 +80,13 @@ export class SbbCarouselElement extends SbbElement {
     ];
   }
 
+  protected override willUpdate(changedProperties: PropertyValues): void {
+    super.willUpdate(changedProperties);
+    if (changedProperties.has('lang')) {
+      this._syncPaginatorLang();
+    }
+  }
+
   public override disconnectedCallback(): void {
     super.disconnectedCallback();
     this._abortController?.abort();
@@ -101,13 +107,21 @@ export class SbbCarouselElement extends SbbElement {
       paginator.length = items.length;
       paginator.pageSize = 1;
     }
-    paginator.accessibilityNextPageLabel ||= i18nNextSlide[this._language.current];
-    paginator.accessibilityPreviousPageLabel ||= i18nPreviousSlide[this._language.current];
-    paginator.accessibilityPageLabel ||= i18nSlide[this._language.current];
+    paginator.accessibilityNextPageLabel ||= i18nNextSlide[this.lang];
+    paginator.accessibilityPreviousPageLabel ||= i18nPreviousSlide[this.lang];
+    paginator.accessibilityPageLabel ||= i18nSlide[this.lang];
 
     if (paginator !== this._paginator) {
       this._paginator = paginator;
       this._setupPaginator();
+    }
+    this._syncPaginatorLang();
+  }
+
+  // Only override paginator lang when carousel has explicit lang; else keep paginator's own.
+  private _syncPaginatorLang(): void {
+    if (this._paginator && this.langOverride) {
+      this._paginator.lang = this.langOverride;
     }
   }
 
@@ -155,7 +169,7 @@ export class SbbCarouselElement extends SbbElement {
     return html`
       <div class="sbb-carousel">
         <span class="sbb-screen-reader-only" id="sbb-carousel-arrows-navigation-hint"
-          >${i18nCarouselArrowsNavigationHint[this._language.current]}</span
+          >${i18nCarouselArrowsNavigationHint[this.lang]}</span
         >
         <slot @slotchange=${this._handleSlotchange}></slot>
       </div>

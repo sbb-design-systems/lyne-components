@@ -42,7 +42,7 @@ snapshots["sbb-seat-reservation-navigation-coach renders a navigation coach Shad
       </div>
     </span>
   </button>
-  <sbb-seat-reservation-navigation-services>
+  <sbb-seat-reservation-navigation-services lang="en">
   </sbb-seat-reservation-navigation-services>
 </div>
 `;
@@ -90,7 +90,13 @@ snapshots["sbb-seat-reservation-navigation-coach renders a navigation coach A11y
                   "children": [
                     {
                       "ignored": true,
-                      "role": "none"
+                      "role": "none",
+                      "children": [
+                        {
+                          "ignored": true,
+                          "role": "none"
+                        }
+                      ]
                     }
                   ]
                 },
@@ -100,7 +106,13 @@ snapshots["sbb-seat-reservation-navigation-coach renders a navigation coach A11y
                   "children": [
                     {
                       "ignored": true,
-                      "role": "none"
+                      "role": "none",
+                      "children": [
+                        {
+                          "ignored": true,
+                          "role": "none"
+                        }
+                      ]
                     }
                   ]
                 }

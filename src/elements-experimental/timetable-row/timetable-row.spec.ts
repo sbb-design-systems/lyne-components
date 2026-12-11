@@ -251,4 +251,15 @@ describe(`sbb-timetable-row`, () => {
       expect(filterNotices(walkTimeTrip?.notices as Notice[])).to.be.eql([]);
     });
   });
+
+  describe('lang propagation', () => {
+    it('propagates lang to the shadow-rendered pearl-chain-time', async () => {
+      const pearlChainTime = element.shadowRoot!.querySelector('sbb-pearl-chain-time')!;
+      expect(pearlChainTime.lang).not.to.equal('fr');
+
+      element.lang = 'fr';
+      await waitForLitRender(element);
+      expect(pearlChainTime.lang).to.equal('fr');
+    });
+  });
 });

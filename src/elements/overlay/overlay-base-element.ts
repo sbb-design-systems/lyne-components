@@ -10,7 +10,7 @@ import {
   SbbEscapableOverlayController,
   SbbFocusTrapController,
   SbbInertController,
-  SbbLanguageController,
+  SbbLanguageMixin,
   SbbNegativeMixin,
   SbbOpenCloseBaseElement,
   SbbScrollController,
@@ -64,7 +64,9 @@ export function assignOverlayResult<T>(element: HTMLElement, result: T): void {
 // A global collection of existing overlays.
 export const overlayRefs: SbbOverlayBaseElement[] = [];
 
-export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenCloseBaseElement) {
+export abstract class SbbOverlayBaseElement extends SbbLanguageMixin(
+  SbbNegativeMixin(SbbOpenCloseBaseElement),
+) {
   public static override styles: CSSResultGroup = [popoverResetStyles, screenReaderOnlyStyles];
 
   /**
@@ -97,7 +99,6 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
   protected focusTrapController = new SbbFocusTrapController(this);
   protected scrollHandler = new SbbScrollController(this);
   protected lastResult: any;
-  protected language = new SbbLanguageController(this);
   protected inertController = new SbbInertController(this);
   protected escapableOverlayController = new SbbEscapableOverlayController(this);
 
@@ -317,7 +318,7 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
 
     // If the text content remains the same, on VoiceOver the aria-live region is not announced a second time.
     // In order to support reading on every opening, we toggle an invisible space.
-    this._ariaLiveRef.textContent = `${i18nDialog[this.language.current]}${
+    this._ariaLiveRef.textContent = `${i18nDialog[this.lang]}${
       label ? `, ${label}` : ''
     }${this._ariaLiveRefToggle ? ' ' : ''}`;
   }

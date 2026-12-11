@@ -57,6 +57,7 @@ The following one will be read as (locale: EN): `Connection from Point A to Poin
 | Name          | Attribute      | Privacy | Type                                             | Default | Description                                                                       |
 | ------------- | -------------- | ------- | ------------------------------------------------ | ------- | --------------------------------------------------------------------------------- |
 | `destination` | `destination`  | public  | `string`                                         | `''`    | Destination location for the journey header.                                      |
+| `lang`        | `lang`         | public  | `'en' \| 'de' \| 'fr' \| 'it'`                   |         | Component language, checked against supported languages.                          |
 | `level`       | `level`        | public  | `'1' \| '2' \| '3' \| '4' \| '5' \| '6'`         | `'3'`   | Title level                                                                       |
 | `negative`    | `negative`     | public  | `boolean`                                        | `false` | Negative coloring variant flag.                                                   |
 | `origin`      | `origin`       | public  | `string`                                         | `''`    | Origin location for the journey header.                                           |

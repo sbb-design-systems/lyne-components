@@ -190,6 +190,7 @@ To improve coloring, it's needed to manually define styles for Window high contr
 | `active`               | `active`                | public  | `boolean`                                              | `false` | Whether the card is active.                                         |
 | `download`             | `download`              | public  | `boolean`                                              | `false` | Whether the browser will show the download dialog on click.         |
 | `href`                 | `href`                  | public  | `string`                                               | `''`    | The href value you want to link to.                                 |
+| `lang`                 | `lang`                  | public  | `'en' \| 'de' \| 'fr' \| 'it'`                         |         | Component language, checked against supported languages.            |
 | `rel`                  | `rel`                   | public  | `string`                                               | `''`    | The relationship of the linked URL as space-separated link types.   |
 | `target`               | `target`                | public  | `'_blank' \| '_self' \| '_parent' \| '_top' \| string` | `''`    | Where to display the linked URL.                                    |
 

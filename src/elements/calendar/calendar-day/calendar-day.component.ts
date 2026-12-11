@@ -1,6 +1,7 @@
 import { type CSSResultGroup, html, type TemplateResult, unsafeCSS } from 'lit';
 import { property, state } from 'lit/decorators.js';
 
+import { SbbLanguageMixin, SbbPropertyWatcherController } from '../../core.ts';
 import type { SbbCalendarElement } from '../calendar/calendar.component.ts';
 import { SbbCalendarCellBaseElement } from '../common/calendar-cell-base-element.ts';
 
@@ -11,7 +12,9 @@ import style from './calendar-day.scss?inline';
  *
  * @slot - Use the unnamed slot to add some custom content to the day.
  */
-export class SbbCalendarDayElement<T = Date> extends SbbCalendarCellBaseElement<T> {
+export class SbbCalendarDayElement<T = Date> extends SbbLanguageMixin(
+  SbbCalendarCellBaseElement,
+)<T> {
   public static override readonly elementName: string = 'sbb-calendar-day';
   public static override styles: CSSResultGroup = [unsafeCSS(style)];
 
@@ -33,8 +36,11 @@ export class SbbCalendarDayElement<T = Date> extends SbbCalendarCellBaseElement<
       const isToday = this.dateAdapter.sameDate(date, this.dateAdapter.today());
       this.toggleState('current', isToday);
       this.internals.ariaCurrent = isToday ? 'date' : null;
-      this.internals.ariaLabel = this.dateAdapter.getAccessibilityFormatDate(date);
       const parent = this.getParent();
+      this.internals.ariaLabel = this.dateAdapter.getAccessibilityFormatDate(
+        date,
+        parent?.langOverride ?? this.lang,
+      );
       if (parent) {
         this.setDisabledFilteredState(parent);
         this.setSelectedState(parent);
@@ -45,6 +51,25 @@ export class SbbCalendarDayElement<T = Date> extends SbbCalendarCellBaseElement<
     return this._value;
   }
   private _value: T | null = null;
+
+  public constructor() {
+    super();
+    this.addController(
+      new SbbPropertyWatcherController(this, () => this.getParent(), {
+        lang: (parent) => {
+          if (parent.langOverride) {
+            this.lang = parent.langOverride;
+          }
+          if (this.value) {
+            this.internals.ariaLabel = this.dateAdapter.getAccessibilityFormatDate(
+              this.value,
+              parent.langOverride ?? this.lang,
+            );
+          }
+        },
+      }),
+    );
+  }
 
   public override connectedCallback(): void {
     super.connectedCallback();

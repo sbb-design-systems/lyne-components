@@ -4,7 +4,6 @@ import { property } from 'lit/decorators.js';
 import { getNextElementIndex, isArrowKeyPressed } from '../a11y/arrow-navigation.ts';
 import { interactivityChecker } from '../a11y/interactivity-checker.ts';
 import type { SbbElement, SbbElementConstructor } from '../base-elements/element.ts';
-import { SbbLanguageController } from '../controllers/language-controller.ts';
 import { SbbTemporaryFocusController } from '../controllers/temporary-focus-controller.ts';
 import { i18nSelectionRequired } from '../i18n/i18n.ts';
 
@@ -15,6 +14,7 @@ import {
   type FormRestoreState,
   SbbFormAssociatedMixin,
 } from './form-associated-mixin.ts';
+import { SbbLanguageMixin } from './language-mixin.ts';
 import { SbbRequiredMixin } from './required-mixin.ts';
 
 /**
@@ -29,8 +29,8 @@ export const radioButtonRegistry = new WeakMap<
   Map<string, Set<SbbFormAssociatedRadioButtonMixinType>>
 >();
 
-export declare abstract class SbbFormAssociatedRadioButtonMixinType extends SbbDisabledMixin(
-  SbbRequiredMixin(SbbFormAssociatedMixin(SbbElement)),
+export declare abstract class SbbFormAssociatedRadioButtonMixinType extends SbbLanguageMixin(
+  SbbDisabledMixin(SbbRequiredMixin(SbbFormAssociatedMixin(SbbElement))),
 ) {
   public accessor checked: boolean;
 
@@ -56,7 +56,7 @@ export const SbbFormAssociatedRadioButtonMixin = <
   superClass: T,
 ): AbstractConstructor<SbbFormAssociatedRadioButtonMixinType> & T => {
   abstract class SbbFormAssociatedRadioButtonElement
-    extends SbbDisabledMixin(SbbRequiredMixin(SbbFormAssociatedMixin(superClass)))
+    extends SbbLanguageMixin(SbbDisabledMixin(SbbRequiredMixin(SbbFormAssociatedMixin(superClass))))
     implements Partial<SbbFormAssociatedRadioButtonMixinType>
   {
     public static override readonly role = 'radio';
@@ -136,7 +136,6 @@ export const SbbFormAssociatedRadioButtonMixin = <
      */
     protected associatedRadioButtons?: Set<SbbFormAssociatedRadioButtonElement>;
     private _radioButtonGroupsMap?: Map<string, Set<SbbFormAssociatedRadioButtonMixinType>>;
-    private _languageController = new SbbLanguageController(this);
     private _tabindexState = SbbFormAssociatedRadioButtonElement._tabindexState;
 
     protected constructor() {
@@ -242,10 +241,7 @@ export const SbbFormAssociatedRadioButtonMixin = <
 
       if (required && !checked) {
         this.associatedRadioButtons.forEach((r) =>
-          r.setValidityFlag(
-            'valueMissing',
-            i18nSelectionRequired[this._languageController.current],
-          ),
+          r.setValidityFlag('valueMissing', i18nSelectionRequired[this.lang]),
         );
       } else {
         this.associatedRadioButtons.forEach((r) => r.removeValidityFlag('valueMissing'));

@@ -6,7 +6,7 @@ import {
   isIOS,
   isSafari,
   SbbElement,
-  SbbLanguageController,
+  SbbLanguageMixin,
   SbbPropertyWatcherController,
 } from '../../core.ts';
 
@@ -17,19 +17,18 @@ import style from './autocomplete-row.scss?inline';
  *
  * @slot - Use the unnamed slot to add a `sbb-option` followed by one or more `sbb-autocomplete-button` elements.
  */
-export class SbbAutocompleteRowElement extends SbbElement {
+export class SbbAutocompleteRowElement extends SbbLanguageMixin(SbbElement) {
   public static override readonly elementName: string = 'sbb-autocomplete-row';
   public static override readonly role: string = 'group';
   public static override styles: CSSResultGroup = [unsafeCSS(style)];
 
   private _assignedDescription?: string;
-  private _languageController = new SbbLanguageController(this).withHandler(() =>
-    this._updateAriaDescription(),
-  );
 
   public constructor() {
     super();
-
+    this.addEventListener('languagechange', () => {
+      this._updateAriaDescription();
+    });
     this.addController(
       new SbbPropertyWatcherController(this, () => this.closest('sbb-autocomplete'), {
         negative: (e) => this.toggleState('negative', e.negative),
@@ -58,8 +57,7 @@ export class SbbAutocompleteRowElement extends SbbElement {
     }
 
     if (hasButton) {
-      option['internals'].ariaDescription =
-        i18nAutocompleteActionsHint[this._languageController.current];
+      option['internals'].ariaDescription = i18nAutocompleteActionsHint[this.lang];
     } else if (!hasButton && option['internals'].ariaDescription) {
       option['internals'].ariaDescription = null;
     }
@@ -72,10 +70,9 @@ export class SbbAutocompleteRowElement extends SbbElement {
         (!option.ariaDescription ||
           (this._assignedDescription &&
             option.ariaDescription === this._assignedDescription &&
-            option.ariaDescription !==
-              i18nAutocompleteActionsHint[this._languageController.current]))
+            option.ariaDescription !== i18nAutocompleteActionsHint[this.lang]))
       ) {
-        option.ariaDescription = i18nAutocompleteActionsHint[this._languageController.current];
+        option.ariaDescription = i18nAutocompleteActionsHint[this.lang];
         this._assignedDescription = option.ariaDescription;
       } else if (
         !hasButton &&
