@@ -27,6 +27,7 @@ import {
   SbbMediaQueryBreakpointSmallAndBelow,
   SbbOpenCloseBaseElement,
   type SbbOpenedClosedState,
+  SbbPropertyWatcherController,
   SbbUpdateSchedulerMixin,
   scrollbarStyles,
   setAriaOverlayTriggerProperties,
@@ -105,6 +106,19 @@ export class SbbNavigationSectionElement extends SbbLanguageMixin(
 
   public constructor() {
     super();
+    this.addController(
+      new SbbPropertyWatcherController(
+        this,
+        () => this.closest<SbbNavigationElement>('sbb-navigation'),
+        {
+          lang: (parent) => {
+            if (parent.langOverride) {
+              this.lang = parent.langOverride;
+            }
+          },
+        },
+      ),
+    );
 
     this.addEventListener?.('keydown', (e) => {
       this._lastKeydownEvent = e;

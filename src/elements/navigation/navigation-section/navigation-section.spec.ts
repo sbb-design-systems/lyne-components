@@ -316,4 +316,26 @@ describe(`sbb-navigation-section`, () => {
     await waitForCondition(() => !navigationContent.inert);
     expect(navigationContent).not.to.have.attribute('inert');
   });
+
+  describe('lang propagation', () => {
+    it('parent set, section unset', async () => {
+      root.lang = 'fr';
+      await waitForLitRender(root);
+      expect(element.lang).to.equal('fr');
+    });
+
+    it('parent unset, section set', async () => {
+      element.lang = 'it';
+      await waitForLitRender(element);
+      expect(element.lang).to.equal('it');
+    });
+
+    it('parent set, section set', async () => {
+      element.lang = 'it';
+      await waitForLitRender(element);
+      root.lang = 'de';
+      await waitForLitRender(root);
+      expect(element.lang).to.equal('de');
+    });
+  });
 });
