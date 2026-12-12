@@ -1990,17 +1990,17 @@
     "@sinonjs/commons" "^3.0.1"
     type-detect "^4.1.0"
 
-"@storybook/addon-a11y@11.0.3":
-  version "11.0.3"
-  resolved "https://registry.yarnpkg.com/@storybook/addon-a11y/-/addon-a11y-11.0.3.tgz#79e3bdb7fbadb7d6b506144e462ddb7eca3ff70a"
-  integrity sha512-RgBHW0Sv63Gng7mEtjSLgwT0+ADgdMXDy8xS3OIM7ThVLH123WwxaggUniypc5NGLwwJJ5ur/fTbOnt5C+2YiQ==
+"@storybook/addon-a11y@11.0.5":
+  version "11.0.5"
+  resolved "https://registry.yarnpkg.com/@storybook/addon-a11y/-/addon-a11y-11.0.5.tgz#2b6452a5a157685ef8703eeb6ed0c5c413a3a83d"
+  integrity sha512-8jO/Y4x1JMP+gEIFRFx+dus85Iq1Jf/bPrdK8YvO3a1Hk/bhDBd2fR8cQX78kG3KeHMKNdaWCSA5Mw8n4KaMqQ==
   dependencies:
     axe-core "^4.2.0"
 
-"@storybook/addon-docs@11.0.3":
-  version "11.0.3"
-  resolved "https://registry.yarnpkg.com/@storybook/addon-docs/-/addon-docs-11.0.3.tgz#e86096bc8d9f1663206e520639902d940d01ccfe"
-  integrity sha512-SNwD9k6jZG9muTUxxAF2NMNVfl20qPtpGkayHFsvUO0WBFpVMABuKebZNrlSFCYb1uweJSd2/uiSHqevFFxkQA==
+"@storybook/addon-docs@11.0.5":
+  version "11.0.5"
+  resolved "https://registry.yarnpkg.com/@storybook/addon-docs/-/addon-docs-11.0.5.tgz#e193a68ca784d65a4608bd7f651e50a697a5b7b3"
+  integrity sha512-MANvB0OXJ2sqKGcdX9nDe9Q1rmjSrhg+iQAysaydPDSiKQrs0M0u6xS5hdwcgzBHZcmomlqy+EtrfC4riGKvZw==
   dependencies:
     "@mdx-js/react" "^3.0.0"
     "@storybook/icons" "^2.0.2"
@@ -2008,15 +2008,15 @@
     react-dom "^18.0.0 || ^19.0.0"
     unplugin "^2.3.5"
 
-"@storybook/addon-links@11.0.3":
-  version "11.0.3"
-  resolved "https://registry.yarnpkg.com/@storybook/addon-links/-/addon-links-11.0.3.tgz#4c06d5874c82b21a8f43401c3fafa408eabb0cf8"
-  integrity sha512-U6WOuikvBDiHA7UXYjmlOf6a+SKM7l4WprWKwFSLf++JKww4ahfqn2FP6V1ZvWJWJMsezNYaEuIBvFcKwHRBCg==
+"@storybook/addon-links@11.0.5":
+  version "11.0.5"
+  resolved "https://registry.yarnpkg.com/@storybook/addon-links/-/addon-links-11.0.5.tgz#4aa122f3f6918988e99d72e6fd53858f826c8c5f"
+  integrity sha512-OElxm+oOnkjSVAsWQa7CFmp2DUe35S6tgebyCMryhq02OR9Vo/O4a8Oicj/GwH1Iva1x/yw8w1shd7Emgro++Q==
 
-"@storybook/builder-vite@11.0.3":
-  version "11.0.3"
-  resolved "https://registry.yarnpkg.com/@storybook/builder-vite/-/builder-vite-11.0.3.tgz#4a56c29be9dbf3bd17a71dc900aa625fe08af0d0"
-  integrity sha512-tEN341X+iQQ3Jo5EDQK/wlSoH656/aMEHzAGmg31U6Epq8h3S8M6DgeYMAJw8Fi3ed5fLQjt1KZ3oB7rIeWpfg==
+"@storybook/builder-vite@11.0.5":
+  version "11.0.5"
+  resolved "https://registry.yarnpkg.com/@storybook/builder-vite/-/builder-vite-11.0.5.tgz#2784f2cce0f958b6f8a3d203db20b51d7a613563"
+  integrity sha512-ItSJsFVEwtuVYb/ZJqyIwjj/tkOZePYaQXS2aJ9E+dp+9MsYyGScXRz8UPg85AJrtxdhdpdgLrvMK6guBZCcLA==
 
 "@storybook/global@^5.0.0":
   version "5.0.0"
@@ -2028,18 +2028,18 @@
   resolved "https://registry.yarnpkg.com/@storybook/icons/-/icons-2.2.0.tgz#a65e846a7af18f6b4d6d2b43aa9e14f3dbb990cc"
   integrity sha512-FpUB/xizIrV1ILhCIYFo+TtQNN9YEoLjfcnAW0JtOXL+BcM2aisSysI0B54JMWDnljriXySBHgN6ps4s9lb75A==
 
-"@storybook/web-components-vite@11.0.3":
-  version "11.0.3"
-  resolved "https://registry.yarnpkg.com/@storybook/web-components-vite/-/web-components-vite-11.0.3.tgz#6822dacb2c8c1fc8bd24e367a34f9fe9bd0d520d"
-  integrity sha512-OlhT5P52qUaP+w8pYtTfv4+Qv76BrqowssaGUf7R96Z5zYsUkX118qRR6rQJzHV8t6AdXR+yiZJLYnPpUHDoXA==
+"@storybook/web-components-vite@11.0.5":
+  version "11.0.5"
+  resolved "https://registry.yarnpkg.com/@storybook/web-components-vite/-/web-components-vite-11.0.5.tgz#2661ca959910cdbaf1dea294600d6d1d1e6cf801"
+  integrity sha512-mGXTyL+uZVCDe/sxU1i8CBHKXBltVIOAddY5rIE2NCB+UhUiJ77Yh8iF6D7sR+WH5jwuzCaWrORYuENfHlSgfg==
   dependencies:
-    "@storybook/builder-vite" "11.0.3"
-    "@storybook/web-components" "11.0.3"
+    "@storybook/builder-vite" "11.0.5"
+    "@storybook/web-components" "11.0.5"
 
-"@storybook/web-components@11.0.3":
-  version "11.0.3"
-  resolved "https://registry.yarnpkg.com/@storybook/web-components/-/web-components-11.0.3.tgz#a8873368cdd9a626243264724eb82223a8aa9507"
-  integrity sha512-nSHAiIZnI8uoR0RAXi7JSlhqeTWrd2oJNlKlwzdN9aravioP4AgzOcCiFcsuLGBQilouXmpuykToInJsCnSTGw==
+"@storybook/web-components@11.0.5":
+  version "11.0.5"
+  resolved "https://registry.yarnpkg.com/@storybook/web-components/-/web-components-11.0.5.tgz#146193162a87964afa89b03b296706ca21573d17"
+  integrity sha512-j3xvrR1SsTOPLW+FvuHdEB9LapwWT5ccj+oGWR1ykyVIFaU4Wm6Za4q/84q3gsSAglcKnpjGbbDJ6AuAni/ekQ==
   dependencies:
     "@wc-toolkit/cem-generator" "^0.2.1"
     "@wc-toolkit/cem-generator-lit" "^0.1.16"
@@ -9086,10 +9086,10 @@ stop-iteration-iterator@^1.1.0:
     es-errors "^1.3.0"
     internal-slot "^1.1.0"
 
-storybook@11.0.3:
-  version "11.0.3"
-  resolved "https://registry.yarnpkg.com/storybook/-/storybook-11.0.3.tgz#c288bb62a421a3e544ff14af555ec46a9f17b072"
-  integrity sha512-xbC8nG9rdZWpXe8L6nbZl/GGWZBR+Ib5YBivd+e7FRD8Q+HJYOcfl6u0qNbMMR1qI6nfrTE+poWpEIBxuSB1qg==
+storybook@11.0.5:
+  version "11.0.5"
+  resolved "https://registry.yarnpkg.com/storybook/-/storybook-11.0.5.tgz#ea26701e3696452a1f94a666702c36212c4bad1d"
+  integrity sha512-Qiz/9POV4OBDEPXPVE7KgRVKThXiqRZPiJ8JNyZgYqoTDb/kaNWB5xfviUUqG3E4UoIXuE+fsAgq5qutDdH0xw==
   dependencies:
     "@storybook/global" "^5.0.0"
     "@storybook/icons" "^2.0.2"
