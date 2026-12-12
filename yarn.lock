@@ -4344,11 +4344,6 @@ domhandler@^6.0.1:
   dependencies:
     domelementtype "^3.0.0"
 
-dts-resolver@^3.0.0:
-  version "3.0.0"
-  resolved "https://registry.yarnpkg.com/dts-resolver/-/dts-resolver-3.0.0.tgz#5b8787569f3ca7727b6989c884d6b3615787a61e"
-  integrity sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==
-
 dunder-proto@^1.0.0, dunder-proto@^1.0.1:
   version "1.0.1"
   resolved "https://registry.yarnpkg.com/dunder-proto/-/dunder-proto-1.0.1.tgz#d7ae667e1dc83482f8b70fd0f6eefc50da30f58a"
@@ -8564,12 +8559,11 @@ rimraf@^6.1.3:
     glob "^14.0.3"
     package-json-from-dist "^1.0.1"
 
-rolldown-plugin-dts@^0.30.5:
-  version "0.30.5"
-  resolved "https://registry.yarnpkg.com/rolldown-plugin-dts/-/rolldown-plugin-dts-0.30.5.tgz#123edbd56bb8cf990c1b1eef0c0796f0ed1e0315"
-  integrity sha512-mG66KL/fHhHhzBjRgz7Qu15KIT+7jUpUAd3Mk0bGFNVAmQGjwXFTGgk1VmHXM/MnOiAkL6PdFuOV8cKj3Qy4zw==
+rolldown-plugin-dts@^0.31.0:
+  version "0.31.0"
+  resolved "https://registry.yarnpkg.com/rolldown-plugin-dts/-/rolldown-plugin-dts-0.31.0.tgz#8af3a47d2366df1b44cb171f725ceeded40dacfd"
+  integrity sha512-SPVqnLmdRYVGBoKzMR2wr6sKGW5b5Ykt7tzWCzfypucTu2p8iAK0n3xZnIwdU89tF0qyX0UIUBmqz4cVAjHVOw==
   dependencies:
-    dts-resolver "^3.0.0"
     get-tsconfig "5.0.0-beta.7"
     obug "^3.0.0"
     yuku "^0.30.1"
@@ -9510,10 +9504,10 @@ tsconfig-paths@^4.2.0:
     minimist "^1.2.6"
     strip-bom "^3.0.0"
 
-tsdown@0.23.9:
-  version "0.23.9"
-  resolved "https://registry.yarnpkg.com/tsdown/-/tsdown-0.23.9.tgz#458e94fbae7dec3f43b928ab879fa31e9eb8c0fa"
-  integrity sha512-pbihVDEv/VoOfe1U1ub1/MA7ha42F1D5Q4HjQyGPRlmqp7Y6QuWDYzr/7DNg4h20M1DFVHsOQ5JBWjZ2mt/S4Q==
+tsdown@0.23.10:
+  version "0.23.10"
+  resolved "https://registry.yarnpkg.com/tsdown/-/tsdown-0.23.10.tgz#ab06264bd16db99de74dd07675dc5bb37696b5bc"
+  integrity sha512-xNdB3cr1deeYZl6if1b4GUcRN+3wO6bJSUj04Fd0Qtm6jWjQX29oybtPGSgDSqjt8qCOW6/qSwweK0qovOJnCw==
   dependencies:
     cac "^7.1.1"
     defu "^6.1.7"
@@ -9522,8 +9516,8 @@ tsdown@0.23.9:
     import-without-cache "^0.4.1"
     obug "^3.0.0"
     picomatch "^4.0.7"
-    rolldown "~1.4.0"
-    rolldown-plugin-dts "^0.30.5"
+    rolldown "~1.5.0"
+    rolldown-plugin-dts "^0.31.0"
     tinyexec "^1.5.1"
     tinyglobby "^0.2.17"
     tinyps "^0.5.2"
