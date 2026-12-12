@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [5.16.1](https://github.com/sbb-design-systems/lyne-components/compare/v5.16.0...v5.16.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **autocomplete:** improve focus restoration after window blur ([#5467](https://github.com/sbb-design-systems/lyne-components/issues/5467)) ([ae21afd](https://github.com/sbb-design-systems/lyne-components/commit/ae21afdfbee6edcd0b141ba2b959cc018ab22859)), closes [#5463](https://github.com/sbb-design-systems/lyne-components/issues/5463)
+* **navigation:** respect CSS button classes beside sbb-button ([#5469](https://github.com/sbb-design-systems/lyne-components/issues/5469)) ([4003a45](https://github.com/sbb-design-systems/lyne-components/commit/4003a45ddb596566a571b46aae208cca5969f183))
+
 ## [5.16.0](https://github.com/sbb-design-systems/lyne-components/compare/v5.15.0...v5.16.0) (2026-12-08)
 
 
