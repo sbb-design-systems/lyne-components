@@ -8,6 +8,8 @@ clicking on the content area does not toggle anything.
 The selection panel can also be used inside a [sbb-radio-button-group](/docs/elements-radio-button-group--docs)
 or a [sbb-checkbox-group](/docs/elements-checkbox-group--docs).
 
+The expanded or collapsed announcement follows the selection expansion panel's language.
+
 ### With `<sbb-radio-button-group>`
 
 ```html

@@ -73,6 +73,7 @@ export class SbbSelectionExpansionPanelElement extends SbbLanguageMixin(
     super();
 
     this._state = 'closed';
+    this.addEventListener?.('languagechange', () => this._updateExpandedLabel());
   }
 
   protected override willUpdate(changedProperties: PropertyValues<this>): void {
@@ -97,7 +98,7 @@ export class SbbSelectionExpansionPanelElement extends SbbLanguageMixin(
     } else {
       this._close();
     }
-    this._updateExpandedLabel(this.forceOpen || this.matches(':state(checked)'));
+    this._updateExpandedLabel();
   }
 
   private _open(): void {
@@ -156,7 +157,7 @@ export class SbbSelectionExpansionPanelElement extends SbbLanguageMixin(
     }
   }
 
-  private async _updateExpandedLabel(open: boolean): Promise<void> {
+  private async _updateExpandedLabel(): Promise<void> {
     await this.hydrationComplete;
 
     const panelElement = this.panel;
@@ -169,9 +170,10 @@ export class SbbSelectionExpansionPanelElement extends SbbLanguageMixin(
       return;
     }
 
-    panelElement.expansionState = open
-      ? ', ' + i18nExpanded[this.lang]
-      : ', ' + i18nCollapsed[this.lang];
+    panelElement.expansionState =
+      this.forceOpen || this.matches(':state(checked)')
+        ? ', ' + i18nExpanded[this.lang]
+        : ', ' + i18nCollapsed[this.lang];
   }
 
   protected override render(): TemplateResult {
