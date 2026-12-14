@@ -241,7 +241,7 @@ export const SbbFormAssociatedRadioButtonMixin = <
 
       if (required && !checked) {
         this.associatedRadioButtons.forEach((r) =>
-          r.setValidityFlag('valueMissing', i18nSelectionRequired[this.lang]),
+          r.setValidityFlag('valueMissing', i18nSelectionRequired[r.lang]),
         );
       } else {
         this.associatedRadioButtons.forEach((r) => r.removeValidityFlag('valueMissing'));
