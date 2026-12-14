@@ -123,7 +123,7 @@
     "playwright": "1.66.0",
     "postcss": "8.5.35",
     "postcss-value-parser": "4.2.0",
-    "prettier": "3.10.2",
+    "prettier": "3.10.3",
     "remark-gfm": "^4.0.1",
     "sass-embedded": "1.109.0",
     "sinon": "22.1.0",
