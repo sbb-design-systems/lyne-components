@@ -89,6 +89,28 @@ describe('sbb-calendar-day', () => {
       await waitForLitRender(root);
       expect(todayElement.lang).to.equal('de');
     });
+
+    it('propagates an explicit parent lang even when the resolved lang stays unchanged', async () => {
+      const originalDocumentLang = document.documentElement.getAttribute('lang');
+      document.documentElement.setAttribute('lang', 'en');
+      try {
+        todayElement.lang = 'it';
+        await waitForLitRender(todayElement);
+
+        // root has no override, so its resolved lang already is 'en' (document fallback);
+        // explicitly setting it to the same resolved value must still propagate.
+        expect(root.lang).to.equal('en');
+        root.lang = 'en';
+        await waitForLitRender(root);
+        expect(todayElement.lang).to.equal('en');
+      } finally {
+        if (originalDocumentLang === null) {
+          document.documentElement.removeAttribute('lang');
+        } else {
+          document.documentElement.setAttribute('lang', originalDocumentLang);
+        }
+      }
+    });
   });
 
   it('should react to calendar property changes', async () => {

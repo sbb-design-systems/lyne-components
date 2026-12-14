@@ -53,5 +53,34 @@ describe(`sbb-train-wagon-link`, () => {
       const wagon = root.querySelector<SbbTrainWagonLinkElement>('sbb-train-wagon-link')!;
       expect(wagon.lang).to.equal('de');
     });
+
+    it('propagates an explicit parent lang even when the resolved lang stays unchanged', async () => {
+      const originalDocumentLang = document.documentElement.getAttribute('lang');
+      document.documentElement.setAttribute('lang', 'en');
+      try {
+        const root = await fixture(html`
+          <sbb-train-formation>
+            <sbb-train-wagon>
+              <sbb-train-wagon-link href="#" lang="it"></sbb-train-wagon-link>
+            </sbb-train-wagon>
+          </sbb-train-formation>
+        `);
+        const wagon = root.querySelector<SbbTrainWagonLinkElement>('sbb-train-wagon-link')!;
+        await waitForLitRender(root);
+
+        // root has no override, so its resolved lang already is 'en' (document fallback);
+        // explicitly setting it to the same resolved value must still propagate.
+        expect(root.lang).to.equal('en');
+        root.lang = 'en';
+        await waitForLitRender(root);
+        expect(wagon.lang).to.equal('en');
+      } finally {
+        if (originalDocumentLang === null) {
+          document.documentElement.removeAttribute('lang');
+        } else {
+          document.documentElement.setAttribute('lang', originalDocumentLang);
+        }
+      }
+    });
   });
 });

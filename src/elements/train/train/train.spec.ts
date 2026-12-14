@@ -115,5 +115,30 @@ describe(`sbb-train`, () => {
       const train = root.querySelector<SbbTrainElement>('sbb-train')!;
       expect(train.lang).to.equal('de');
     });
+
+    it('propagates an explicit parent lang even when the resolved lang stays unchanged', async () => {
+      const originalDocumentLang = document.documentElement.getAttribute('lang');
+      document.documentElement.setAttribute('lang', 'en');
+      try {
+        const root: SbbTrainFormationElement = await fixture(html`
+          <sbb-train-formation><sbb-train lang="it"></sbb-train></sbb-train-formation>
+        `);
+        const train = root.querySelector<SbbTrainElement>('sbb-train')!;
+        await waitForLitRender(root);
+
+        // root has no override, so its resolved lang already is 'en' (document fallback);
+        // explicitly setting it to the same resolved value must still propagate.
+        expect(root.lang).to.equal('en');
+        root.lang = 'en';
+        await waitForLitRender(root);
+        expect(train.lang).to.equal('en');
+      } finally {
+        if (originalDocumentLang === null) {
+          document.documentElement.removeAttribute('lang');
+        } else {
+          document.documentElement.setAttribute('lang', originalDocumentLang);
+        }
+      }
+    });
   });
 });

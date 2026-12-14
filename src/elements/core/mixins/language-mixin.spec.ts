@@ -172,6 +172,21 @@ describe('SbbLanguageMixin', () => {
     expect(element.changes).to.deep.equal([[undefined, 'en']]);
   });
 
+  it('re-renders when lang is explicitly set to the already resolved value', async () => {
+    const element = await createElement();
+    expect(element.lang).to.equal('en');
+    expect(element.langOverride).to.be.undefined;
+    const renderCount = element.renderCount;
+
+    // The override transitions from `undefined` to `'en'`, but the resolved `lang`
+    // stays `'en'` both before and after; the update must still be scheduled.
+    element.lang = 'en';
+    await waitForLitRender(element);
+
+    expect(element.renderCount).to.be.greaterThan(renderCount);
+    expect(element.langOverride).to.equal('en');
+  });
+
   it('uses the fallback when the lang attribute is empty', async () => {
     document.documentElement.setAttribute('lang', 'de');
     const element = await createElement('it');

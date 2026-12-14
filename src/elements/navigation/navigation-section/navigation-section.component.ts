@@ -111,7 +111,7 @@ export class SbbNavigationSectionElement extends SbbLanguageMixin(
         this,
         () => this.closest<SbbNavigationElement>('sbb-navigation'),
         {
-          lang: (parent) => {
+          langOverride: (parent) => {
             if (parent.langOverride) {
               this.lang = parent.langOverride;
             }

@@ -56,7 +56,7 @@ export class SbbCalendarDayElement<T = Date> extends SbbLanguageMixin(
     super();
     this.addController(
       new SbbPropertyWatcherController(this, () => this.getParent(), {
-        lang: (parent) => {
+        langOverride: (parent) => {
           if (parent.langOverride) {
             this.lang = parent.langOverride;
           }

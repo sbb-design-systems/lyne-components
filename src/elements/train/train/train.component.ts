@@ -89,7 +89,7 @@ export class SbbTrainElement extends SbbLanguageMixin(
         this,
         () => this.closest?.('sbb-train-formation'),
         {
-          lang: (parent) => {
+          langOverride: (parent) => {
             if (parent.langOverride) {
               this.lang = parent.langOverride;
             }

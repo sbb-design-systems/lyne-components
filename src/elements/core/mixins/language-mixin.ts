@@ -105,14 +105,11 @@ export const SbbLanguageMixin = <T extends AbstractConstructor<LitElement>>(
     private _unsubscribeLanguage?: () => void;
 
     /** Component language, checked against supported languages. */
-    @property()
+    @property({ hasChanged: () => true })
     public override set lang(value: string) {
       if (value) {
         this.setAttribute('lang', value);
-        const normalized = value?.split('-')[0];
-        this._langOverride = SBB_SUPPORTED_LANGUAGES.find(
-          (supported: SbbLanguage): boolean => supported === normalized,
-        );
+        this._langOverride = resolveSbbLanguage(value);
       } else {
         this.removeAttribute('lang');
         this._langOverride = undefined;
