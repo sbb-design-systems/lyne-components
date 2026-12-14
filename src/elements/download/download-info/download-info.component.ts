@@ -15,6 +15,7 @@ import {
   omitEmptyConverter,
   readConfig,
   SbbElement,
+  type SbbLanguage,
   SbbLanguageMixin,
   SbbPropertyWatcherController,
 } from '../../core.ts';
@@ -63,6 +64,8 @@ export class SbbDownloadInfoElement extends SbbLanguageMixin(SbbElement) {
   private _typeRedundant: boolean = false;
   private _resolvedSize: string = '';
   private _resolvedChanged: string = '';
+  private _inheritedLanguage?: SbbLanguage;
+  private _ownLanguage: string | null = null;
 
   public constructor() {
     super();
@@ -71,12 +74,12 @@ export class SbbDownloadInfoElement extends SbbLanguageMixin(SbbElement) {
     /** @internal */
     this.internals.ariaHidden = 'true';
 
-    // The type can be derived from the parent download's `href`, so re-resolve
-    // it whenever that `href` changes.
+    // The type and language can be derived from the parent download.
     this.addController(
       new SbbPropertyWatcherController(this, () => this.closest('sbb-download'), {
         href: () => this.requestUpdate(),
         label: () => this.requestUpdate(),
+        langOverride: (download) => this._syncParentLanguage(download.langOverride),
       }),
     );
   }
@@ -88,13 +91,15 @@ export class SbbDownloadInfoElement extends SbbLanguageMixin(SbbElement) {
     // place the element in the unnamed slot without setting the slot manually.
     this.slot ||= 'info';
 
-    // The type is derived from the parent download, so re-resolve it whenever
-    // the element is (re)connected, e.g. when moved between different downloads.
+    // The type and language are derived from the parent download, so re-resolve
+    // them whenever the element is (re)connected, e.g. when moved between different downloads.
+    this._syncParentLanguage(this.closest('sbb-download')?.langOverride);
     this.requestUpdate();
   }
 
   protected override willUpdate(changedProperties: PropertyValues<this>): void {
     super.willUpdate(changedProperties);
+    this._syncParentLanguage(this.closest?.('sbb-download')?.langOverride);
 
     // The type and its redundancy are derived from the parent download, which
     // is not a reactive property of this element, so they are resolved on every
@@ -111,6 +116,30 @@ export class SbbDownloadInfoElement extends SbbLanguageMixin(SbbElement) {
 
     if (changedProperties.has('changed')) {
       this._resolvedChanged = this._resolveChanged();
+    }
+  }
+
+  private _syncParentLanguage(language: SbbLanguage | undefined): void {
+    const currentLanguage = this.getAttribute('lang');
+    if (this._inheritedLanguage && currentLanguage !== this._inheritedLanguage) {
+      this._ownLanguage = currentLanguage;
+    } else if (!this._inheritedLanguage && language) {
+      this._ownLanguage = currentLanguage;
+    }
+
+    if (language) {
+      this._inheritedLanguage = language;
+      if (currentLanguage !== language) {
+        this.lang = language;
+      }
+    } else if (this._inheritedLanguage) {
+      this._inheritedLanguage = undefined;
+      if (this._ownLanguage === null) {
+        this.removeAttribute('lang');
+      } else {
+        this.setAttribute('lang', this._ownLanguage);
+      }
+      this._ownLanguage = null;
     }
   }
 

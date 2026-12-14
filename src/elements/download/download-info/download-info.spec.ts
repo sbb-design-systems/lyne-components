@@ -28,6 +28,133 @@ describe(`sbb-download-info`, () => {
     expect(element.shadowRoot!.textContent!.trim()).to.be.equal('FOO, not accessible');
   });
 
+  it('uses the parent language and restores the info language when the override is removed', async () => {
+    const download = await fixture<SbbDownloadElement>(html`
+      <sbb-download lang="fr">
+        <sbb-download-info lang="it-CH" non-accessible></sbb-download-info>
+      </sbb-download>
+    `);
+    const info = download.querySelector('sbb-download-info')!;
+    const assertLabel = (label: string): void => {
+      expect(info.shadowRoot!.textContent!.trim()).to.equal(label);
+      expect(elementInternals.get(info)!.ariaLabel).to.equal(label);
+    };
+
+    await waitForLitRender(download);
+    assertLabel('non accessible');
+    expect(info.lang).to.equal('fr');
+    download.lang = 'de';
+    await waitForLitRender(download);
+    assertLabel('nicht barrierefrei');
+    download.removeAttribute('lang');
+    await waitForLitRender(download);
+    assertLabel('non accessibile');
+    expect(info.lang).to.equal('it');
+    expect(info.getAttribute('lang')).to.equal('it-CH');
+  });
+
+  it('restores a language set on the info while the parent overrides it', async () => {
+    const download = await fixture<SbbDownloadElement>(html`
+      <sbb-download lang="fr">
+        <sbb-download-info non-accessible></sbb-download-info>
+      </sbb-download>
+    `);
+    const info = download.querySelector('sbb-download-info')!;
+    info.lang = 'it';
+    await waitForLitRender(download);
+    expect(info.lang).to.equal('fr');
+    expect(info.shadowRoot!.textContent!.trim()).to.equal('non accessible');
+
+    download.removeAttribute('lang');
+    await waitForLitRender(download);
+    expect(info.lang).to.equal('it');
+    expect(info.shadowRoot!.textContent!.trim()).to.equal('non accessibile');
+  });
+
+  it('uses the fallback language after the parent override is removed', async () => {
+    const download = await fixture<SbbDownloadElement>(html`
+      <sbb-download lang="fr"><sbb-download-info non-accessible></sbb-download-info></sbb-download>
+    `);
+    const info = download.querySelector('sbb-download-info')!;
+    expect(info.shadowRoot!.textContent!.trim()).to.equal('non accessible');
+
+    download.removeAttribute('lang');
+    await waitForLitRender(download);
+    expect(info.shadowRoot!.textContent!.trim()).to.equal('not accessible');
+    expect(elementInternals.get(info)!.ariaLabel).to.equal('not accessible');
+  });
+
+  it('updates the language when moved between downloads or outside a download', async () => {
+    const root = await fixture<HTMLDivElement>(html`
+      <div>
+        <sbb-download lang="fr"
+          ><sbb-download-info non-accessible></sbb-download-info
+        ></sbb-download>
+        <sbb-download lang="de"></sbb-download>
+      </div>
+    `);
+    const [first, second] = root.querySelectorAll('sbb-download');
+    const info = first.querySelector('sbb-download-info')!;
+    expect(info.shadowRoot!.textContent!.trim()).to.equal('non accessible');
+
+    second.append(info);
+    await waitForLitRender(root);
+    expect(info.shadowRoot!.textContent!.trim()).to.equal('nicht barrierefrei');
+    root.append(info);
+    await waitForLitRender(root);
+    expect(info.shadowRoot!.textContent!.trim()).to.equal('not accessible');
+
+    first.lang = 'it';
+    await waitForLitRender(root);
+    expect(info.shadowRoot!.textContent!.trim()).to.equal('not accessible');
+  });
+
+  it('restores its own language after leaving the download and ignores the former parent', async () => {
+    const download = await fixture<SbbDownloadElement>(html`
+      <sbb-download lang="fr">
+        <sbb-download-info lang="it" non-accessible></sbb-download-info>
+      </sbb-download>
+    `);
+    const info = download.querySelector('sbb-download-info')!;
+    info.remove();
+    download.lang = 'de';
+    await waitForLitRender(download);
+    expect(info.lang).to.equal('fr');
+
+    document.body.append(info);
+    await waitForLitRender(info);
+    expect(info.lang).to.equal('it');
+    expect(info.shadowRoot!.textContent!.trim()).to.equal('non accessibile');
+    info.remove();
+  });
+
+  it('tracks document language unless the parent specifies a language', async () => {
+    const download = await fixture<SbbDownloadElement>(html`
+      <sbb-download><sbb-download-info non-accessible></sbb-download-info></sbb-download>
+    `);
+    const info = download.querySelector('sbb-download-info')!;
+    const originalLanguage = document.documentElement.getAttribute('lang');
+    try {
+      const changed = new Promise<void>((resolve) =>
+        info.addEventListener('languagechange', () => resolve(), { once: true }),
+      );
+      document.documentElement.lang = 'it';
+      await changed;
+      await waitForLitRender(download);
+      expect(info.shadowRoot!.textContent!.trim()).to.equal('non accessibile');
+
+      download.lang = 'fr';
+      await waitForLitRender(download);
+      expect(info.shadowRoot!.textContent!.trim()).to.equal('non accessible');
+    } finally {
+      if (originalLanguage === null) {
+        document.documentElement.removeAttribute('lang');
+      } else {
+        document.documentElement.setAttribute('lang', originalLanguage);
+      }
+    }
+  });
+
   it('renders all values in order separated by commas', async () => {
     element.type = 'PDF';
     element.size = '1234567';

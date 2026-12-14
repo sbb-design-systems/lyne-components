@@ -90,7 +90,9 @@ skipping any value that has not been provided.
 - `size`, if it contains only digits, is interpreted as a number of bytes and shortened to the
   closest unit (e.g. `1234567` becomes `1 MB`); otherwise it is displayed as is.
 - `changed` accepts an ISO 8601 date string and is rendered as a formatted date.
-- `nonAccessible` renders a localized "not accessible" hint.
+- `nonAccessible` renders a localized "not accessible" hint. An explicit language on the parent
+  download takes precedence over the info's language; otherwise the info uses its own language,
+  then the global configuration, then the document language.
 
 ```html
 <sbb-download href="report.pdf">
