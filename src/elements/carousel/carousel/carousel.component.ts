@@ -21,6 +21,14 @@ import type { SbbCarouselListElement } from '../carousel-list/carousel-list.comp
 
 import style from './carousel.scss?inline';
 
+type PaginatorLabel =
+  'accessibilityNextPageLabel' | 'accessibilityPreviousPageLabel' | 'accessibilityPageLabel';
+
+const generatedPaginatorLabels = new WeakMap<
+  SbbCompactPaginatorElement,
+  Partial<Record<PaginatorLabel, string>>
+>();
+
 /**
  * It displays a carousel component.
  *
@@ -84,6 +92,7 @@ export class SbbCarouselElement extends SbbLanguageMixin(SbbElement) {
     super.willUpdate(changedProperties);
     if (changedProperties.has('lang')) {
       this._syncPaginatorLang();
+      this._updatePaginatorLabels();
     }
   }
 
@@ -100,6 +109,8 @@ export class SbbCarouselElement extends SbbLanguageMixin(SbbElement) {
       (el) => el.localName === 'sbb-carousel-list',
     ) as SbbCarouselListElement;
     if (!paginator || !list) {
+      this._abortController?.abort();
+      this._paginator = null;
       return;
     }
     const items = list.querySelectorAll<SbbCarouselItemElement>('sbb-carousel-item');
@@ -107,15 +118,35 @@ export class SbbCarouselElement extends SbbLanguageMixin(SbbElement) {
       paginator.length = items.length;
       paginator.pageSize = 1;
     }
-    paginator.accessibilityNextPageLabel ||= i18nNextSlide[this.lang];
-    paginator.accessibilityPreviousPageLabel ||= i18nPreviousSlide[this.lang];
-    paginator.accessibilityPageLabel ||= i18nSlide[this.lang];
-
     if (paginator !== this._paginator) {
       this._paginator = paginator;
       this._setupPaginator();
     }
     this._syncPaginatorLang();
+    this._updatePaginatorLabels();
+  }
+
+  private _updatePaginatorLabels(): void {
+    const paginator = this._paginator;
+    if (!paginator) {
+      return;
+    }
+
+    const generated = generatedPaginatorLabels.get(paginator) ?? {};
+    const labels: [PaginatorLabel, string][] = [
+      ['accessibilityNextPageLabel', i18nNextSlide[paginator.lang]],
+      ['accessibilityPreviousPageLabel', i18nPreviousSlide[paginator.lang]],
+      ['accessibilityPageLabel', i18nSlide[paginator.lang]],
+    ];
+    for (const [property, label] of labels) {
+      if (!paginator[property] || paginator[property] === generated[property]) {
+        paginator[property] = label;
+        generated[property] = label;
+      } else {
+        delete generated[property];
+      }
+    }
+    generatedPaginatorLabels.set(paginator, generated);
   }
 
   // Only override paginator lang when carousel has explicit lang; else keep paginator's own.
@@ -139,6 +170,10 @@ export class SbbCarouselElement extends SbbLanguageMixin(SbbElement) {
     this._paginator.addEventListener('click', () => this._scrollAtPaginatorChange(), {
       signal: this._abortController.signal,
     });
+    this._paginator.addEventListener('languagechange', () => this._updatePaginatorLabels(), {
+      signal: this._abortController.signal,
+    });
+    this._updatePaginatorLabels();
   }
 
   private _scrollAtPaginatorChange(): void {

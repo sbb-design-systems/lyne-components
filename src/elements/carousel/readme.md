@@ -35,7 +35,8 @@ are automatically set based on the number of slotted images.
 
 The values of the `accessibilityPageLabel`, `accessibilityPreviousPageLabel` and `accessibilityNextPageLabel` properties
 are also set, in order to automatically override the 'page' keyword to the 'slide' one.
-If needed, consumers can provide their own values.
+Generated labels follow the paginator's language, including changes to the carousel's language.
+If needed, consumers can provide their own values, which are preserved.
 
 The `<sbb-carousel-item>` supports native `img` tags, `<sbb-image>`, `picture`
 and also custom content, appropriately formatted.
@@ -73,8 +74,8 @@ Manually set dimensions will take precedence over the automatically read dimensi
 
 Following the [ARIA carousel pattern](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/),
 the `<sbb-carousel>` component has `role="region"` and `aria-label="carousel"` and the `<sbb-carousel-list>` component has `aria-atomic='true'` and `aria-live='polite'`.
-If no `aria-label` is provided on the slotted `<sbb-carousel-item>`
-instances, the component sets a default value on them..
+If no `aria-label` is provided on the slotted `<sbb-carousel-item>` instances, the component sets a default value on them.
+Generated labels update when the list language or the number or order of items changes while consumer-provided labels are preserved.
 
 To not break the accessibility when links are used together with images, please place the image within the anchor tag.
 

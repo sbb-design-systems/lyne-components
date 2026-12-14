@@ -216,4 +216,138 @@ describe('sbb-carousel', () => {
       expect(paginator.lang).to.equal('de');
     });
   });
+
+  describe('paginator accessibility labels', () => {
+    it('updates generated labels when carousel language changes', async () => {
+      await waitForLitRender(paginator);
+      expect(paginator.accessibilityNextPageLabel).to.equal('Next slide');
+      expect(paginator.accessibilityPreviousPageLabel).to.equal('Previous slide');
+      expect(paginator.accessibilityPageLabel).to.equal('Slide');
+
+      element.lang = 'de';
+      await waitForLitRender(element);
+      await waitForLitRender(paginator);
+      expect(paginator.accessibilityNextPageLabel).to.equal('Nächste Folie');
+      expect(paginator.accessibilityPreviousPageLabel).to.equal('Vorherige Folie');
+      expect(paginator.accessibilityPageLabel).to.equal('Folie');
+
+      element.lang = 'fr';
+      await waitForLitRender(element);
+      await waitForLitRender(paginator);
+      expect(paginator.accessibilityNextPageLabel).to.equal('Diapositive suivante');
+      expect(paginator.accessibilityPreviousPageLabel).to.equal('Diapositive précédente');
+      expect(paginator.accessibilityPageLabel).to.equal('Diapositive');
+      expect(paginator.shadowRoot!.textContent).to.contain('Diapositive 1 sur 3');
+    });
+
+    it('preserves custom labels and regenerates labels cleared by consumers', async () => {
+      await waitForLitRender(paginator);
+      paginator.accessibilityNextPageLabel = 'Custom next';
+      paginator.accessibilityPageLabel = 'Custom page';
+      element.lang = 'de';
+      await waitForLitRender(element);
+      await waitForLitRender(paginator);
+      expect(paginator.accessibilityNextPageLabel).to.equal('Custom next');
+      expect(paginator.accessibilityPreviousPageLabel).to.equal('Vorherige Folie');
+      expect(paginator.accessibilityPageLabel).to.equal('Custom page');
+
+      paginator.accessibilityNextPageLabel = '';
+      element.lang = 'fr';
+      await waitForLitRender(element);
+      await waitForLitRender(paginator);
+      expect(paginator.accessibilityNextPageLabel).to.equal('Diapositive suivante');
+      expect(paginator.accessibilityPreviousPageLabel).to.equal('Diapositive précédente');
+      expect(paginator.accessibilityPageLabel).to.equal('Custom page');
+    });
+
+    it('follows paginator language when carousel language is unset', async () => {
+      paginator.lang = 'de';
+      await waitForLitRender(paginator);
+      expect(paginator.accessibilityNextPageLabel).to.equal('Nächste Folie');
+      expect(paginator.accessibilityPreviousPageLabel).to.equal('Vorherige Folie');
+      expect(paginator.accessibilityPageLabel).to.equal('Folie');
+    });
+
+    it('updates labels after reconnecting', async () => {
+      await waitForLitRender(paginator);
+      const parent = element.parentElement!;
+      element.remove();
+      element.lang = 'de';
+      parent.append(element);
+      await waitForLitRender(element);
+      await waitForLitRender(paginator);
+      expect(paginator.accessibilityNextPageLabel).to.equal('Nächste Folie');
+      expect(paginator.accessibilityPreviousPageLabel).to.equal('Vorherige Folie');
+      expect(paginator.accessibilityPageLabel).to.equal('Folie');
+    });
+
+    it('updates a replacement paginator without changing the removed paginator', async () => {
+      await waitForLitRender(paginator);
+      const slot = element.shadowRoot!.querySelector('slot')!;
+      const slotChanged = new Promise<void>((resolve) =>
+        slot.addEventListener('slotchange', () => resolve(), { once: true }),
+      );
+      const replacement = document.createElement('sbb-compact-paginator');
+      paginator.replaceWith(replacement);
+      await slotChanged;
+
+      element.lang = 'de';
+      await waitForLitRender(element);
+      await waitForLitRender(replacement);
+      expect(replacement.accessibilityNextPageLabel).to.equal('Nächste Folie');
+      expect(replacement.accessibilityPreviousPageLabel).to.equal('Vorherige Folie');
+      expect(replacement.accessibilityPageLabel).to.equal('Folie');
+      expect(paginator.accessibilityNextPageLabel).to.equal('Next slide');
+    });
+
+    it('follows document language changes', async () => {
+      await waitForLitRender(paginator);
+      const originalLanguage = document.documentElement.lang;
+      try {
+        const languageChanged = new Promise<void>((resolve) =>
+          paginator.addEventListener('languagechange', () => resolve(), { once: true }),
+        );
+        document.documentElement.lang = 'fr';
+        await languageChanged;
+        await waitForLitRender(paginator);
+        expect(paginator.accessibilityNextPageLabel).to.equal('Diapositive suivante');
+        expect(paginator.accessibilityPreviousPageLabel).to.equal('Diapositive précédente');
+        expect(paginator.accessibilityPageLabel).to.equal('Diapositive');
+      } finally {
+        document.documentElement.lang = originalLanguage;
+      }
+    });
+
+    it('preserves initial custom labels and refreshes labels moved between carousels', async () => {
+      const root = await fixture<HTMLDivElement>(html`
+        <div>
+          <sbb-carousel>
+            <sbb-carousel-list></sbb-carousel-list>
+            <sbb-compact-paginator
+              accessibility-next-page-label="Custom next"
+            ></sbb-compact-paginator>
+          </sbb-carousel>
+          <sbb-carousel lang="de">
+            <sbb-carousel-list></sbb-carousel-list>
+          </sbb-carousel>
+        </div>
+      `);
+      const [source, destination] = root.querySelectorAll('sbb-carousel');
+      const movedPaginator = source.querySelector('sbb-compact-paginator')!;
+      await waitForLitRender(movedPaginator);
+      expect(movedPaginator.accessibilityNextPageLabel).to.equal('Custom next');
+      expect(movedPaginator.accessibilityPreviousPageLabel).to.equal('Previous slide');
+
+      const slot = destination.shadowRoot!.querySelector('slot')!;
+      const slotChanged = new Promise<void>((resolve) =>
+        slot.addEventListener('slotchange', () => resolve(), { once: true }),
+      );
+      destination.append(movedPaginator);
+      await slotChanged;
+      await waitForLitRender(movedPaginator);
+      expect(movedPaginator.accessibilityNextPageLabel).to.equal('Custom next');
+      expect(movedPaginator.accessibilityPreviousPageLabel).to.equal('Vorherige Folie');
+      expect(movedPaginator.accessibilityPageLabel).to.equal('Folie');
+    });
+  });
 });
