@@ -300,6 +300,7 @@ export const SbbTrainWagonMixin = <
                         class="sbb-train-wagon__occupancy"
                         role="listitem"
                         occupancy=${this.occupancy}
+                        lang=${this.lang}
                       ></sbb-timetable-occupancy-icon>`
                     : nothing
                 }
@@ -331,6 +332,7 @@ export const SbbTrainWagonMixin = <
                     ? html`<sbb-timetable-occupancy-icon
                         class="sbb-train-wagon__occupancy"
                         occupancy=${this.occupancy}
+                        lang=${this.lang}
                       ></sbb-timetable-occupancy-icon>`
                     : nothing
                 }

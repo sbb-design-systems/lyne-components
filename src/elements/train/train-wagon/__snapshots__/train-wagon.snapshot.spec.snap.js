@@ -35,6 +35,7 @@ snapshots["sbb-train-wagon should render as type wagon Shadow DOM"] =
     </li>
     <sbb-timetable-occupancy-icon
       class="sbb-train-wagon__occupancy"
+      lang="en"
       occupancy="none"
       role="listitem"
     >
