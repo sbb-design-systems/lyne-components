@@ -1961,55 +1961,91 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
       <tbody>
         <tr>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="0">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="0"
+            >
             </sbb-calendar-month>
           </td>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
             </sbb-calendar-month>
           </td>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
             </sbb-calendar-month>
           </td>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
-            </sbb-calendar-month>
-          </td>
-        </tr>
-        <tr>
-          <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
-            </sbb-calendar-month>
-          </td>
-          <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
-            </sbb-calendar-month>
-          </td>
-          <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
-            </sbb-calendar-month>
-          </td>
-          <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
             </sbb-calendar-month>
           </td>
         </tr>
         <tr>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
             </sbb-calendar-month>
           </td>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
             </sbb-calendar-month>
           </td>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
             </sbb-calendar-month>
           </td>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
+            </sbb-calendar-month>
+          </td>
+        </tr>
+        <tr>
+          <td class="sbb-calendar__table-data">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
+            </sbb-calendar-month>
+          </td>
+          <td class="sbb-calendar__table-data">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
+            </sbb-calendar-month>
+          </td>
+          <td class="sbb-calendar__table-data">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
+            </sbb-calendar-month>
+          </td>
+          <td class="sbb-calendar__table-data">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
             </sbb-calendar-month>
           </td>
         </tr>
@@ -6848,55 +6884,91 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
       <tbody>
         <tr>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="0">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="0"
+            >
             </sbb-calendar-month>
           </td>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
             </sbb-calendar-month>
           </td>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
             </sbb-calendar-month>
           </td>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
-            </sbb-calendar-month>
-          </td>
-        </tr>
-        <tr>
-          <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
-            </sbb-calendar-month>
-          </td>
-          <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
-            </sbb-calendar-month>
-          </td>
-          <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
-            </sbb-calendar-month>
-          </td>
-          <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
             </sbb-calendar-month>
           </td>
         </tr>
         <tr>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
             </sbb-calendar-month>
           </td>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
             </sbb-calendar-month>
           </td>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
             </sbb-calendar-month>
           </td>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
+            </sbb-calendar-month>
+          </td>
+        </tr>
+        <tr>
+          <td class="sbb-calendar__table-data">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
+            </sbb-calendar-month>
+          </td>
+          <td class="sbb-calendar__table-data">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
+            </sbb-calendar-month>
+          </td>
+          <td class="sbb-calendar__table-data">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
+            </sbb-calendar-month>
+          </td>
+          <td class="sbb-calendar__table-data">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
             </sbb-calendar-month>
           </td>
         </tr>

@@ -1727,6 +1727,7 @@ export class SbbCalendarElement<T = Date> extends SbbLanguageMixin(
                     return html`
                       <td class="sbb-calendar__table-data">
                         <sbb-calendar-month
+                          lang=${this.lang}
                           .value="${this._chosenYear}-${month.value}"
                           @click=${() =>
                             this._onMonthSelection(month.monthValue, this._chosenYear!)}

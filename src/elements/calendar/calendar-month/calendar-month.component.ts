@@ -1,18 +1,22 @@
-import { html, type TemplateResult } from 'lit';
+import { html, type PropertyValues, type TemplateResult } from 'lit';
 import { state } from 'lit/decorators.js';
 
+import { SbbLanguageMixin } from '../../core.ts';
 import type { SbbCalendarElement } from '../calendar/calendar.component.ts';
 import { SbbCalendarCellBaseElement } from '../common/calendar-cell-base-element.ts';
 
 /**
  * It displays a single month cell in the `sbb-calendar` months view.
  */
-export class SbbCalendarMonthElement<T = Date> extends SbbCalendarCellBaseElement<T> {
+export class SbbCalendarMonthElement<T = Date> extends SbbLanguageMixin(
+  SbbCalendarCellBaseElement,
+)<T> {
   public static override readonly elementName: string = 'sbb-calendar-month';
 
   private static readonly _monthFormatRegex = /^\d{4}-(0[1-9]|1[0-2])$/;
-  private _monthShortNames: string[] = this.dateAdapter.getMonthNames('short');
-  private _monthLongNames: string[] = this.dateAdapter.getMonthNames('long');
+  private _monthNamesLanguage = this.lang;
+  private _monthShortNames: string[] = this.dateAdapter.getMonthNames('short', this.lang);
+  private _monthLongNames: string[] = this.dateAdapter.getMonthNames('long', this.lang);
   private _monthValue: number | null = null;
   private _yearValue: number | null = null;
 
@@ -33,7 +37,7 @@ export class SbbCalendarMonthElement<T = Date> extends SbbCalendarCellBaseElemen
       this._yearValue === this.dateAdapter.getYear(this.dateAdapter.today()) &&
       this._monthValue === this.dateAdapter.getMonth(this.dateAdapter.today());
     this.toggleState('current', isToday);
-    this.internals.ariaLabel = `${this._monthLongNames[this._monthValue - 1]} ${this._yearValue}`;
+    this._updateAriaLabel();
     const parent = this.getParent();
     if (parent) {
       this.setDisabledFilteredState(parent);
@@ -44,6 +48,32 @@ export class SbbCalendarMonthElement<T = Date> extends SbbCalendarCellBaseElemen
     return this._value;
   }
   private _value: string | null = null;
+
+  public constructor() {
+    super();
+    this.addEventListener('languagechange', () => this._updateMonthNames());
+  }
+
+  protected override willUpdate(changedProperties: PropertyValues<this>): void {
+    super.willUpdate(changedProperties);
+    this._updateMonthNames();
+  }
+
+  private _updateMonthNames(): void {
+    if (this._monthNamesLanguage === this.lang) {
+      return;
+    }
+    this._monthNamesLanguage = this.lang;
+    this._monthShortNames = this.dateAdapter.getMonthNames('short', this.lang);
+    this._monthLongNames = this.dateAdapter.getMonthNames('long', this.lang);
+    this._updateAriaLabel();
+  }
+
+  private _updateAriaLabel(): void {
+    if (this._monthValue !== null && this._yearValue !== null) {
+      this.internals.ariaLabel = `${this._monthLongNames[this._monthValue - 1]} ${this._yearValue}`;
+    }
+  }
 
   public override connectedCallback(): void {
     super.connectedCallback();
