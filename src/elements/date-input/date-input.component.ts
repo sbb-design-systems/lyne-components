@@ -239,6 +239,10 @@ export class SbbDateInputElement<T = Date> extends SbbFormAssociatedInputMixin(S
     }
   }
 
+  protected override languageChanged(): void {
+    this._updateValueDateFormat();
+  }
+
   private _formatDate(): string {
     return this._dateAdapter.format(this.valueAsDate, {
       weekdayStyle: this.weekdayStyle,
