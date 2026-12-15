@@ -81,7 +81,7 @@ describe(`sbb-block-link-button`, () => {
           state.with(async (setup) => {
             await setup.withFixture(
               html`<button
-                class="sbb-block-link ${negative ? 'sbb-negative' : nothing} ${active ? 'sbb-active' : nothing}"
+                class="sbb-block-link ${negative ? 'sbb-negative' : ''} ${active ? 'sbb-active' : ''}"
               >
                 Travelcards & tickets
               </button>`,
