@@ -16,7 +16,6 @@ import leanTheme from '../../elements/core/styles/lean-theme.scss?inline';
 import offBrandTheme from '../../elements/core/styles/off-brand-theme.scss?inline';
 import safetyTheme from '../../elements/core/styles/safety-theme.scss?inline';
 import standardTheme from '../../elements/core/styles/standard-theme.scss?inline';
-import { mergeConfig } from '../../elements/core.ts';
 import experimentalLeanOffBrandTheme from '../../elements-experimental/core/styles/lean-off-brand-theme.scss?inline';
 import experimentalLeanSafetyTheme from '../../elements-experimental/core/styles/lean-safety-theme.scss?inline';
 import experimentalLeanTheme from '../../elements-experimental/core/styles/lean-theme.scss?inline';
@@ -113,9 +112,6 @@ export default definePreview({
   addons: [addonA11y(), addonDocs(), addonLinks()],
   decorators: [
     (story, context) => {
-      mergeConfig({
-        language: 'de',
-      });
       const backgroundColor = context.parameters.backgroundColor as
         ((context: StoryContext) => string) | undefined;
 
