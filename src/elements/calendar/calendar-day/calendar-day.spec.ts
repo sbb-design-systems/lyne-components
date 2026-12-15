@@ -90,6 +90,33 @@ describe('sbb-calendar-day', () => {
       expect(todayElement.lang).to.equal('de');
     });
 
+    it('restores the slotted day language and date label when the calendar override is removed', async () => {
+      todayElement.lang = 'it';
+      await waitForLitRender(todayElement);
+      root.lang = 'fr';
+      await waitForLitRender(root);
+      expect(todayElement.lang).to.equal('fr');
+      root.removeAttribute('lang');
+      await waitForLitRender(root);
+      expect(todayElement.lang).to.equal('it');
+      expect(elementInternals.get(todayElement)!.ariaLabel).to.equal(
+        defaultDateAdapter.getAccessibilityFormatDate(today, 'it'),
+      );
+    });
+
+    it('releases the calendar language and date label when moved out of the calendar', async () => {
+      todayElement.lang = 'it';
+      root.lang = 'fr';
+      await waitForLitRender(root);
+      expect(todayElement.lang).to.equal('fr');
+
+      root.parentElement!.append(todayElement);
+      expect(todayElement.lang).to.equal('it');
+      expect(elementInternals.get(todayElement)!.ariaLabel).to.equal(
+        defaultDateAdapter.getAccessibilityFormatDate(today, 'it'),
+      );
+    });
+
     it('propagates an explicit parent lang even when the resolved lang stays unchanged', async () => {
       const originalDocumentLang = document.documentElement.getAttribute('lang');
       document.documentElement.setAttribute('lang', 'en');

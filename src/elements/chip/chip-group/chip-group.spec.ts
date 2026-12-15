@@ -894,5 +894,38 @@ describe('sbb-chip-group', () => {
       await waitForLitRender(group);
       expect(chip.lang).to.equal('de');
     });
+
+    it('restores chip language when the group override is removed', async () => {
+      chip.lang = 'it';
+      await waitForLitRender(chip);
+      group.lang = 'fr';
+      await waitForLitRender(group);
+      expect(chip.lang).to.equal('fr');
+      group.removeAttribute('lang');
+      await waitForLitRender(group);
+      expect(chip.lang).to.equal('it');
+    });
+
+    it('releases the group language when a chip is moved out of the group', async () => {
+      const fallbackLanguage = chip.lang;
+      group.lang = 'fr';
+      await waitForLitRender(group);
+      expect(chip.lang).to.equal('fr');
+
+      group.parentElement!.append(chip);
+      await aTimeout(0);
+      await waitForLitRender(group);
+      expect(chip.lang).to.equal(fallbackLanguage);
+    });
+
+    it('releases the group language for a chip without its own override', async () => {
+      const fallbackLanguage = chip.lang;
+      group.lang = 'fr';
+      await waitForLitRender(group);
+      group.removeAttribute('lang');
+      await waitForLitRender(group);
+      expect(chip.lang).to.equal(fallbackLanguage);
+      expect(chip.hasAttribute('lang')).to.be.false;
+    });
   });
 });

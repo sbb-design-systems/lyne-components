@@ -81,6 +81,8 @@ export declare class SbbLanguageMixinType {
    * @internal
    */
   public readonly langOverride: SbbLanguage | undefined;
+  /** @internal */
+  public setInheritedLanguage(language: SbbLanguage | undefined): void;
 }
 
 /**
@@ -101,6 +103,7 @@ export const SbbLanguageMixin = <T extends AbstractConstructor<LitElement>>(
   abstract class SbbLanguageElement extends superClass implements Partial<SbbLanguageMixinType> {
     public static readonly [languageMixinMarker] = true;
     private _langOverride: SbbLanguage | undefined;
+    private _inheritedLanguage: SbbLanguage | undefined;
     private _previousLanguage: SbbLanguage | undefined;
     private _unsubscribeLanguage?: () => void;
 
@@ -117,7 +120,7 @@ export const SbbLanguageMixin = <T extends AbstractConstructor<LitElement>>(
     }
 
     public override get lang(): SbbLanguage {
-      return this._langOverride ?? resolveSbbLanguage();
+      return this._inheritedLanguage ?? this._langOverride ?? resolveSbbLanguage();
     }
 
     /**
@@ -126,6 +129,20 @@ export const SbbLanguageMixin = <T extends AbstractConstructor<LitElement>>(
      */
     public get langOverride(): SbbLanguage | undefined {
       return this._langOverride;
+    }
+
+    /**
+     * Applies the language of a parent component, which takes precedence over the own language.
+     * The `lang` attribute is not changed, so the own language is restored when released.
+     * @internal
+     */
+    public setInheritedLanguage(language: SbbLanguage | undefined): void {
+      if (this._inheritedLanguage === language) {
+        return;
+      }
+      const previousLanguage = this.lang;
+      this._inheritedLanguage = language;
+      this.requestUpdate('lang', previousLanguage);
     }
 
     public override connectedCallback(): void {

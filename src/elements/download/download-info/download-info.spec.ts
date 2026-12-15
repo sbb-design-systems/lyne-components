@@ -117,9 +117,10 @@ describe(`sbb-download-info`, () => {
     `);
     const info = download.querySelector('sbb-download-info')!;
     info.remove();
+    expect(info.lang).to.equal('it');
     download.lang = 'de';
     await waitForLitRender(download);
-    expect(info.lang).to.equal('fr');
+    expect(info.lang).to.equal('it');
 
     document.body.append(info);
     await waitForLitRender(info);

@@ -112,9 +112,7 @@ export class SbbNavigationSectionElement extends SbbLanguageMixin(
         () => this.closest<SbbNavigationElement>('sbb-navigation'),
         {
           langOverride: (parent) => {
-            if (parent.langOverride) {
-              this.lang = parent.langOverride;
-            }
+            this.setInheritedLanguage(parent.langOverride);
           },
         },
       ),
@@ -348,6 +346,10 @@ export class SbbNavigationSectionElement extends SbbLanguageMixin(
     this._triggerElement = null;
     this._triggerAbortController?.abort();
     this._windowEventsController?.abort();
+    // Release the navigation language when moved out of the navigation.
+    if (!this.closest('sbb-navigation')) {
+      this.setInheritedLanguage(undefined);
+    }
   }
 
   public override requestUpdate(

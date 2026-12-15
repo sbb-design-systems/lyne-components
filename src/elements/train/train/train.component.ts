@@ -90,13 +90,19 @@ export class SbbTrainElement extends SbbLanguageMixin(
         () => this.closest?.('sbb-train-formation'),
         {
           langOverride: (parent) => {
-            if (parent.langOverride) {
-              this.lang = parent.langOverride;
-            }
+            this.setInheritedLanguage(parent.langOverride);
           },
         },
       ),
     );
+  }
+
+  public override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    // Release the formation language when moved out of the formation.
+    if (!this.closest('sbb-train-formation')) {
+      this.setInheritedLanguage(undefined);
+    }
   }
 
   /**

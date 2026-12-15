@@ -116,6 +116,45 @@ describe(`sbb-train`, () => {
       expect(train.lang).to.equal('de');
     });
 
+    it('releases the parent language when moved out of the formation', async () => {
+      const root: SbbTrainFormationElement = await fixture(html`
+        <sbb-train-formation lang="fr"><sbb-train lang="it"></sbb-train></sbb-train-formation>
+      `);
+      const train = root.querySelector<SbbTrainElement>('sbb-train')!;
+      expect(train.lang).to.equal('fr');
+
+      root.remove();
+      document.body.append(root);
+      expect(train.lang).to.equal('fr');
+
+      document.body.append(train);
+      await waitForLitRender(train);
+      expect(train.lang).to.equal('it');
+      train.remove();
+      root.remove();
+    });
+
+    it('releases the parent language and restores each train language', async () => {
+      const root: SbbTrainFormationElement = await fixture(html`
+        <sbb-train-formation>
+          <sbb-train lang="it"></sbb-train>
+          <sbb-train></sbb-train>
+        </sbb-train-formation>
+      `);
+      const [explicit, fallback] = root.querySelectorAll<SbbTrainElement>('sbb-train');
+      const fallbackLanguage = fallback.lang;
+      root.lang = 'fr';
+      await waitForLitRender(root);
+      expect(explicit.lang).to.equal('fr');
+      expect(fallback.lang).to.equal('fr');
+
+      root.removeAttribute('lang');
+      await waitForLitRender(root);
+      expect(explicit.lang).to.equal('it');
+      expect(fallback.lang).to.equal(fallbackLanguage);
+      expect(fallback.langOverride).to.be.undefined;
+    });
+
     it('propagates an explicit parent lang even when the resolved lang stays unchanged', async () => {
       const originalDocumentLang = document.documentElement.getAttribute('lang');
       document.documentElement.setAttribute('lang', 'en');

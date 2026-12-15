@@ -215,6 +215,63 @@ describe('sbb-carousel', () => {
       await waitForLitRender(element);
       expect(paginator.lang).to.equal('de');
     });
+
+    it('restores the paginator language and labels when the carousel override is removed', async () => {
+      paginator.lang = 'en';
+      await waitForLitRender(paginator);
+      element.lang = 'fr';
+      await waitForLitRender(element);
+      expect(paginator.lang).to.equal('fr');
+      element.removeAttribute('lang');
+      await waitForLitRender(element);
+      expect(paginator.lang).to.equal('en');
+      expect(paginator.accessibilityNextPageLabel).to.equal('Next slide');
+    });
+
+    it('releases the carousel language for a paginator without its own override', async () => {
+      const fallbackLanguage = paginator.lang;
+      element.lang = 'fr';
+      await waitForLitRender(element);
+      element.removeAttribute('lang');
+      await waitForLitRender(element);
+      expect(paginator.lang).to.equal(fallbackLanguage);
+      expect(paginator.hasAttribute('lang')).to.be.false;
+    });
+
+    it('releases the carousel language when the paginator is removed', async () => {
+      const fallbackLanguage = paginator.lang;
+      element.lang = 'fr';
+      await waitForLitRender(element);
+      expect(paginator.lang).to.equal('fr');
+
+      const slot = element.shadowRoot!.querySelector('slot')!;
+      const slotChanged = new Promise<void>((resolve) =>
+        slot.addEventListener('slotchange', () => resolve(), { once: true }),
+      );
+      paginator.remove();
+      await slotChanged;
+      expect(paginator.lang).to.equal(fallbackLanguage);
+    });
+
+    it('defers paginator language sync until the paginator is upgraded', async () => {
+      const setInheritedLanguage = paginator.setInheritedLanguage;
+      let reads = 0;
+      // Simulate a paginator which is not upgraded on the first sync attempt.
+      Object.defineProperty(paginator, 'setInheritedLanguage', {
+        configurable: true,
+        get: () => (reads++ === 0 ? undefined : setInheritedLanguage),
+      });
+      try {
+        element.lang = 'fr';
+        await waitForLitRender(element);
+        await customElements.whenDefined('sbb-compact-paginator');
+        await waitForLitRender(paginator);
+        expect(reads).to.be.greaterThan(1);
+        expect(paginator.lang).to.equal('fr');
+      } finally {
+        delete (paginator as Partial<SbbCompactPaginatorElement>).setInheritedLanguage;
+      }
+    });
   });
 
   describe('paginator accessibility labels', () => {

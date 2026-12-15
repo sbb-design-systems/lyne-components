@@ -57,23 +57,31 @@ export class SbbCalendarDayElement<T = Date> extends SbbLanguageMixin(
     this.addController(
       new SbbPropertyWatcherController(this, () => this.getParent(), {
         langOverride: (parent) => {
-          if (parent.langOverride) {
-            this.lang = parent.langOverride;
-          }
-          if (this.value) {
-            this.internals.ariaLabel = this.dateAdapter.getAccessibilityFormatDate(
-              this.value,
-              parent.langOverride ?? this.lang,
-            );
-          }
+          this.setInheritedLanguage(parent.langOverride);
+          this._updateAriaLabel();
         },
       }),
     );
   }
 
+  private _updateAriaLabel(): void {
+    if (this.value) {
+      this.internals.ariaLabel = this.dateAdapter.getAccessibilityFormatDate(this.value, this.lang);
+    }
+  }
+
   public override connectedCallback(): void {
     super.connectedCallback();
     this.tabIndex = -1;
+  }
+
+  public override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    // Release the calendar language when moved out of the calendar.
+    if (!this.getParent()) {
+      this.setInheritedLanguage(undefined);
+      this._updateAriaLabel();
+    }
   }
 
   /**

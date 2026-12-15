@@ -260,6 +260,21 @@ describe(`sbb-train-wagon`, () => {
       expect(wagon.lang).to.equal('de');
     });
 
+    it('restores the wagon language when the formation override is removed', async () => {
+      const root: SbbTrainFormationElement = await fixture(html`
+        <sbb-train-formation>
+          <sbb-train-wagon lang="it"></sbb-train-wagon>
+        </sbb-train-formation>
+      `);
+      const wagon = root.querySelector<SbbTrainWagonElement>('sbb-train-wagon')!;
+      root.lang = 'fr';
+      await waitForLitRender(root);
+      expect(wagon.lang).to.equal('fr');
+      root.removeAttribute('lang');
+      await waitForLitRender(root);
+      expect(wagon.lang).to.equal('it');
+    });
+
     it('propagates an explicit parent lang even when the resolved lang stays unchanged', async () => {
       const originalDocumentLang = document.documentElement.getAttribute('lang');
       document.documentElement.setAttribute('lang', 'en');

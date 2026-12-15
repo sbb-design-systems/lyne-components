@@ -164,6 +164,71 @@ describe('SbbLanguageMixin', () => {
     expect(element.shadowRoot!.textContent).to.equal('en');
   });
 
+  it('restores an explicit language after releasing an inherited language', async () => {
+    const element = await createElement('it-CH');
+    element.setInheritedLanguage('fr');
+    await waitForLitRender(element);
+
+    expect(element.lang).to.equal('fr');
+    expect(element.langOverride).to.equal('it');
+    expect(element.getAttribute('lang')).to.equal('it-CH');
+
+    element.setInheritedLanguage(undefined);
+    await waitForLitRender(element);
+    expect(element.lang).to.equal('it');
+    expect(element.getAttribute('lang')).to.equal('it-CH');
+    expect(element.changes).to.deep.equal([
+      [undefined, 'it'],
+      ['it', 'fr'],
+      ['fr', 'it'],
+    ]);
+  });
+
+  it('returns to document language after releasing an inherited language', async () => {
+    const element = await createElement();
+    element.setInheritedLanguage('fr');
+    await waitForLitRender(element);
+    document.documentElement.setAttribute('lang', 'de');
+    await aTimeout(0);
+    expect(element.lang).to.equal('fr');
+
+    element.setInheritedLanguage(undefined);
+    await waitForLitRender(element);
+    expect(element.lang).to.equal('de');
+    expect(element.hasAttribute('lang')).to.be.false;
+    document.documentElement.setAttribute('lang', 'it');
+    await aTimeout(0);
+    expect(element.lang).to.equal('it');
+  });
+
+  it('keeps the inherited language until released when the own language changes', async () => {
+    const element = await createElement('it');
+    element.setInheritedLanguage('fr');
+    await waitForLitRender(element);
+    element.lang = 'de';
+    await waitForLitRender(element);
+    expect(element.lang).to.equal('fr');
+    expect(element.langOverride).to.equal('de');
+
+    element.setInheritedLanguage('it');
+    await waitForLitRender(element);
+    expect(element.lang).to.equal('it');
+
+    element.setInheritedLanguage(undefined);
+    await waitForLitRender(element);
+    expect(element.lang).to.equal('de');
+  });
+
+  it('does not take the inherited language over when the own attribute is rewritten', async () => {
+    const element = await createElement('it');
+    element.setInheritedLanguage('fr');
+    await waitForLitRender(element);
+    element.setAttribute('lang', element.getAttribute('lang')!);
+    element.setInheritedLanguage(undefined);
+    await waitForLitRender(element);
+    expect(element.lang).to.equal('it');
+  });
+
   it('keeps an explicit language even when it matches the fallback', async () => {
     const element = await createElement('en');
     document.documentElement.setAttribute('lang', 'de');

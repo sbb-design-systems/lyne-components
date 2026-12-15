@@ -110,6 +110,7 @@ export class SbbCarouselElement extends SbbLanguageMixin(SbbElement) {
     ) as SbbCarouselListElement;
     if (!paginator || !list) {
       this._abortController?.abort();
+      this._releasePaginator();
       this._paginator = null;
       return;
     }
@@ -119,6 +120,7 @@ export class SbbCarouselElement extends SbbLanguageMixin(SbbElement) {
       paginator.pageSize = 1;
     }
     if (paginator !== this._paginator) {
+      this._releasePaginator();
       this._paginator = paginator;
       this._setupPaginator();
     }
@@ -149,10 +151,29 @@ export class SbbCarouselElement extends SbbLanguageMixin(SbbElement) {
     generatedPaginatorLabels.set(paginator, generated);
   }
 
-  // Only override paginator lang when carousel has explicit lang; else keep paginator's own.
   private _syncPaginatorLang(): void {
-    if (this._paginator && this.langOverride) {
-      this._paginator.lang = this.langOverride;
+    const paginator = this._paginator;
+    if (!paginator) {
+      return;
+    }
+    // The carousel entry point does not define the paginator, so it may not be upgraded yet.
+    if (typeof paginator.setInheritedLanguage !== 'function') {
+      customElements.whenDefined(paginator.localName).then(() => {
+        if (paginator === this._paginator) {
+          paginator.setInheritedLanguage?.(this.langOverride);
+        }
+      });
+      return;
+    }
+    paginator.setInheritedLanguage(this.langOverride);
+  }
+
+  /** Releases the carousel language of a paginator which is no longer slotted. */
+  private _releasePaginator(): void {
+    const paginator = this._paginator;
+    // A paginator moved to another carousel gets its language from that carousel.
+    if (paginator && paginator.parentElement?.localName !== 'sbb-carousel') {
+      paginator.setInheritedLanguage?.(undefined);
     }
   }
 

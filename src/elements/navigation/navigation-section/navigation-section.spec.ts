@@ -318,6 +318,17 @@ describe(`sbb-navigation-section`, () => {
   });
 
   describe('lang propagation', () => {
+    it('restores the section language when the navigation override is removed', async () => {
+      element.lang = 'it';
+      await waitForLitRender(element);
+      root.lang = 'fr';
+      await waitForLitRender(root);
+      expect(element.lang).to.equal('fr');
+      root.removeAttribute('lang');
+      await waitForLitRender(root);
+      expect(element.lang).to.equal('it');
+    });
+
     it('parent set, section unset', async () => {
       root.lang = 'fr';
       await waitForLitRender(root);

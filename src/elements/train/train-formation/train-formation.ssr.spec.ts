@@ -1,7 +1,8 @@
-import { assert } from '@open-wc/testing';
+import { assert, expect } from '@open-wc/testing';
 import { html } from 'lit';
 
 import { ssrHydratedFixture } from '../../core/testing/private.ts';
+import { waitForLitRender } from '../../core/testing.ts';
 
 import { SbbTrainFormationElement } from './train-formation.component.ts';
 
@@ -18,5 +19,18 @@ describe(`sbb-train-formation ssr`, () => {
 
   it('renders', () => {
     assert.instanceOf(root, SbbTrainFormationElement);
+  });
+
+  it('restores a train language after hydration when the formation override is removed', async () => {
+    const formation = await ssrHydratedFixture<SbbTrainFormationElement>(
+      html`<sbb-train-formation lang="fr"><sbb-train lang="it"></sbb-train></sbb-train-formation>`,
+      { modules: ['../../train.ts'] },
+    );
+    const train = formation.querySelector('sbb-train')!;
+    expect(train.lang).to.equal('fr');
+    formation.removeAttribute('lang');
+    await waitForLitRender(formation);
+    expect(train.lang).to.equal('it');
+    expect(train.getAttribute('lang')).to.equal('it');
   });
 });
