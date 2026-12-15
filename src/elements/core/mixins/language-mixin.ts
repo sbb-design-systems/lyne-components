@@ -75,7 +75,8 @@ export function subscribeToDocumentLanguage(listener: () => void): () => void {
 
 export declare class SbbLanguageMixinType {
   /** Component language, checked against supported languages. */
-  public accessor lang: SbbLanguage;
+  public set lang(value: string);
+  public get lang(): SbbLanguage;
   /**
    * The explicitly set language, as opposed to `lang` which always returns a resolved value.
    * @internal

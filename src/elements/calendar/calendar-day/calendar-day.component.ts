@@ -64,6 +64,10 @@ export class SbbCalendarDayElement<T = Date> extends SbbLanguageMixin(
     );
   }
 
+  protected override languageChanged(): void {
+    this._updateAriaLabel();
+  }
+
   private _updateAriaLabel(): void {
     if (this.value) {
       this.internals.ariaLabel = this.dateAdapter.getAccessibilityFormatDate(this.value, this.lang);
