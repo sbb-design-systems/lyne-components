@@ -83,7 +83,7 @@ describe(`sbb-block-link`, () => {
             await setup.withFixture(
               html`<a
                 href="#"
-                class="sbb-block-link ${negative ? 'sbb-negative' : nothing} ${active ? 'sbb-active' : nothing}"
+                class="sbb-block-link ${negative ? 'sbb-negative' : ''} ${active ? 'sbb-active' : ''}"
               >
                 Travelcards & tickets
               </a>`,

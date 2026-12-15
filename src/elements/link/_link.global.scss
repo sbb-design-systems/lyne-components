@@ -115,7 +115,7 @@ $active: ':active, :state(active)';
 }
 
 @mixin disabled-rules {
-  pointer-events: none;
+  pointer-events: auto;
   cursor: var(--sbb-cursor-default);
 
   @media (forced-colors: active) {
@@ -190,6 +190,7 @@ $active: ':active, :state(active)';
 
     // Native buttons don't inherit font by default
     font: inherit;
+    text-align: inherit;
 
     &:is(button) {
       @include variables--button;
