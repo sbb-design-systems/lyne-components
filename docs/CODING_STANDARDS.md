@@ -137,13 +137,22 @@ regional tags such as `de-CH` resolve to their base language.
 The `lang` property returns the resolved language; remove its attribute to restore fallback behavior.
 
 The mixin observes document language changes while the component is connected.
-Changes to `sbbConfig.language` are not observed automatically;
-listening to `languagechange` event when additional state must be updated before rendering.
+Changes to `sbbConfig.language` are not observed automatically.
+When additional state must be derived from the language (e.g. ARIA labels),
+override the internal `languageChanged()` hook instead of listening to the `languagechange` event.
+The hook is called for the initial language and on every change, also during SSR,
+where the event is never dispatched. Guard browser-only APIs with `isServer` inside the hook.
+During hydration, the language resolved on the server (own `lang`, `sbbConfig.language` or English)
+is used, so the rendered content matches; afterward, the client language is applied in a further update.
 
 ```ts
 import { SbbLanguageMixin } from '../core.ts';
 
 export class Component extends SbbLanguageMixin(SbbElement) {
+  protected override languageChanged(): void {
+    this.internals.ariaLabel = i18nExampleLabel[this.lang];
+  }
+
   protected override render(): TemplateResult {
     return html` ... ${i18nExample[this.lang]} ... `;
   }

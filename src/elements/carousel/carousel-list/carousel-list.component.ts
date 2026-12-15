@@ -76,7 +76,10 @@ export class SbbCarouselListElement extends SbbLanguageMixin(SbbElement) {
     super();
 
     this.addEventListener?.('keydown', (e) => this._onKeyDown(e));
-    this.addEventListener?.('languagechange', () => this._updateItemLabels());
+  }
+
+  protected override languageChanged(): void {
+    this._updateItemLabels();
   }
 
   /** Gets the slotted items. */

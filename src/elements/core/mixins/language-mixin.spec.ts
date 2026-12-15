@@ -36,6 +36,26 @@ export class SbbLanguageMixinTestElement extends SbbLanguageMixin(LitElement) {
   }
 }
 
+/**
+ * Test-only element which derives its rendered content in `languageChanged`.
+ * @internal
+ */
+// eslint-disable-next-line lyne/class-decorator-position-rule
+@customElement('sbb-language-mixin-hook-test')
+export class SbbLanguageMixinHookTestElement extends SbbLanguageMixin(LitElement) {
+  public hookCalls: [SbbLanguage | undefined, SbbLanguage][] = [];
+  private _label = `initial-${this.lang}`;
+
+  protected override languageChanged(previousLanguage: SbbLanguage | undefined): void {
+    this.hookCalls.push([previousLanguage, this.lang]);
+    this._label = `label-${this.lang}`;
+  }
+
+  protected override render(): unknown {
+    return html`${this._label}`;
+  }
+}
+
 describe('SbbLanguageMixin', () => {
   let documentLanguage: string | null;
   let configuredLanguage: string | undefined;
@@ -308,6 +328,26 @@ describe('SbbLanguageMixin', () => {
     ]);
   });
 
+  it('calls languageChanged initially and on every language change', async () => {
+    const element = await fixture<SbbLanguageMixinHookTestElement>(
+      html`<sbb-language-mixin-hook-test lang="fr"></sbb-language-mixin-hook-test>`,
+    );
+    expect(element.shadowRoot!.textContent).to.equal('label-fr');
+
+    element.lang = 'it';
+    await waitForLitRender(element);
+    document.documentElement.setAttribute('lang', 'de');
+    element.removeAttribute('lang');
+    await waitForLitRender(element);
+
+    expect(element.shadowRoot!.textContent).to.equal('label-de');
+    expect(element.hookCalls).to.deep.equal([
+      [undefined, 'fr'],
+      ['fr', 'it'],
+      ['it', 'de'],
+    ]);
+  });
+
   describe('ssr', () => {
     it('falls back to English on the server when no language is set', async () => {
       const root = await ssrHydratedFixture<SbbLanguageMixinTestElement>(
@@ -333,5 +373,7 @@ declare global {
   interface HTMLElementTagNameMap {
     // eslint-disable-next-line @typescript-eslint/naming-convention
     'sbb-language-mixin-test': SbbLanguageMixinTestElement;
+    // eslint-disable-next-line @typescript-eslint/naming-convention
+    'sbb-language-mixin-hook-test': SbbLanguageMixinHookTestElement;
   }
 }

@@ -1,6 +1,7 @@
 import {
   type CSSResultGroup,
   html,
+  isServer,
   type PropertyValues,
   type TemplateResult,
   unsafeCSS,
@@ -73,7 +74,13 @@ export class SbbSelectionExpansionPanelElement extends SbbLanguageMixin(
     super();
 
     this._state = 'closed';
-    this.addEventListener?.('languagechange', () => this._updateExpandedLabel());
+  }
+
+  protected override languageChanged(): void {
+    // The expansion state is set on the slotted panel, which is not available during SSR.
+    if (!isServer) {
+      this._updateExpandedLabel();
+    }
   }
 
   protected override willUpdate(changedProperties: PropertyValues<this>): void {

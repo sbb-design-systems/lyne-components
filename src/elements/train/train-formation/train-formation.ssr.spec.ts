@@ -33,4 +33,17 @@ describe(`sbb-train-formation ssr`, () => {
     expect(train.lang).to.equal('it');
     expect(train.getAttribute('lang')).to.equal('it');
   });
+
+  it('renders the inherited language after hydration', async () => {
+    const formation = await ssrHydratedFixture<SbbTrainFormationElement>(
+      html`<sbb-train-formation lang="de">
+        <sbb-train direction-label="Richtung" station="Bern"></sbb-train>
+      </sbb-train-formation>`,
+      { modules: ['../../train.ts'] },
+    );
+    const train = formation.querySelector('sbb-train')!;
+    await waitForLitRender(train);
+
+    expect(train.shadowRoot!.textContent).to.contain('Zug, Richtung Bern.');
+  });
 });

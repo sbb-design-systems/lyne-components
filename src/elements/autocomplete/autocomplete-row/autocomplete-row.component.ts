@@ -1,4 +1,4 @@
-import { type CSSResultGroup, html, type TemplateResult, unsafeCSS } from 'lit';
+import { type CSSResultGroup, html, isServer, type TemplateResult, unsafeCSS } from 'lit';
 
 import {
   i18nAutocompleteActionsHint,
@@ -26,9 +26,6 @@ export class SbbAutocompleteRowElement extends SbbLanguageMixin(SbbElement) {
 
   public constructor() {
     super();
-    this.addEventListener('languagechange', () => {
-      this._updateAriaDescription();
-    });
     this.addController(
       new SbbPropertyWatcherController(this, () => this.closest('sbb-autocomplete'), {
         negative: (e) => this.toggleState('negative', e.negative),
@@ -40,6 +37,13 @@ export class SbbAutocompleteRowElement extends SbbLanguageMixin(SbbElement) {
         disabled: (e) => this.toggleState('disabled', e.disabled),
       }),
     );
+  }
+
+  protected override languageChanged(): void {
+    // The description is set on the slotted option, which is not available during SSR.
+    if (!isServer) {
+      this._updateAriaDescription();
+    }
   }
 
   private _updateAriaDescription(): void {

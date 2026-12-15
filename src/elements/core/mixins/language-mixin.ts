@@ -83,6 +83,12 @@ export declare class SbbLanguageMixinType {
   public readonly langOverride: SbbLanguage | undefined;
   /** @internal */
   public setInheritedLanguage(language: SbbLanguage | undefined): void;
+  /**
+   * Called whenever the resolved language changes, including the initial resolution.
+   * Also runs during SSR, so it should be used to update language dependent state.
+   * @internal
+   */
+  protected languageChanged(previousLanguage: SbbLanguage | undefined): void;
 }
 
 /**
@@ -106,6 +112,8 @@ export const SbbLanguageMixin = <T extends AbstractConstructor<LitElement>>(
     private _inheritedLanguage: SbbLanguage | undefined;
     private _previousLanguage: SbbLanguage | undefined;
     private _unsubscribeLanguage?: () => void;
+    // A shadow root available at construction time has been rendered on the server.
+    private _hydrating = !isServer && !!this.shadowRoot;
 
     /** Component language, checked against supported languages. */
     @property({ hasChanged: () => true })
@@ -120,6 +128,13 @@ export const SbbLanguageMixin = <T extends AbstractConstructor<LitElement>>(
     }
 
     public override get lang(): SbbLanguage {
+      if (this._hydrating) {
+        // Hydration must render the same content as the server, which neither knows the
+        // document language nor the language inherited from a parent.
+        return (
+          this._langOverride ?? resolveSbbLanguage(readConfig().language || SBB_DEFAULT_LANGUAGE)
+        );
+      }
       return this._inheritedLanguage ?? this._langOverride ?? resolveSbbLanguage();
     }
 
@@ -160,10 +175,34 @@ export const SbbLanguageMixin = <T extends AbstractConstructor<LitElement>>(
       this._unsubscribeLanguage = undefined;
     }
 
+    /**
+     * Called whenever the resolved language changes, including the initial resolution.
+     * Also runs during SSR, so it should be used to update language dependent state.
+     * @internal
+     */
+    protected languageChanged(_previousLanguage: SbbLanguage | undefined): void {}
+
     protected override willUpdate(changedProperties: PropertyValues<this>): void {
       super.willUpdate(changedProperties);
-      if (this.isConnected && !isServer) {
+      // During SSR, `willUpdate` is the only lifecycle hook called after attributes are applied.
+      if (isServer) {
+        this._updateLanguage(false);
+      } else if (this.isConnected) {
         this._updateLanguage(true);
+      }
+    }
+
+    protected override update(changedProperties: PropertyValues<this>): void {
+      super.update(changedProperties);
+      if (this._hydrating) {
+        this._hydrating = false;
+        // Lit does not patch values differing from the server rendered content during hydration,
+        // so the client language has to be applied in a subsequent update.
+        this.updateComplete.then(() => {
+          if (this.isConnected) {
+            this._updateLanguage(true);
+          }
+        });
       }
     }
 
@@ -177,6 +216,10 @@ export const SbbLanguageMixin = <T extends AbstractConstructor<LitElement>>(
       //  https://github.com/open-wc/custom-elements-manifest/issues/149
       const languagechange = this._previousLanguage;
       this._previousLanguage = currentLanguage;
+      this.languageChanged(languagechange);
+      if (isServer) {
+        return;
+      }
       /**
        * Emits whenever the component or document `lang` is changed.
        * @internal

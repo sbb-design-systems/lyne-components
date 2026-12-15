@@ -49,11 +49,6 @@ export class SbbCalendarMonthElement<T = Date> extends SbbLanguageMixin(
   }
   private _value: string | null = null;
 
-  public constructor() {
-    super();
-    this.addEventListener('languagechange', () => this._updateMonthNames());
-  }
-
   protected override willUpdate(changedProperties: PropertyValues<this>): void {
     super.willUpdate(changedProperties);
     this._updateMonthNames();

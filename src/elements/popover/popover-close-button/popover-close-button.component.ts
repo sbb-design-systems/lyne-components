@@ -21,9 +21,10 @@ export class SbbPopoverCloseButtonElement extends SbbLanguageMixin(SbbSecondaryB
         negative: (p) => (this.negative = p.negative),
       }),
     );
-    this.addEventListener('languagechange', () => {
-      this.internals.ariaLabel = i18nClosePopover[this.lang];
-    });
+  }
+
+  protected override languageChanged(): void {
+    this.internals.ariaLabel = i18nClosePopover[this.lang];
   }
 
   protected override renderTemplate(): TemplateResult {

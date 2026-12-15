@@ -296,7 +296,7 @@ export class SbbCalendarElement<T = Date> extends SbbLanguageMixin(
   private _years!: number[][];
 
   /** An array containing all the month names in the current language. */
-  private _monthNames: string[] = this._dateAdapter.getMonthNames('long', this.lang);
+  private _monthNames!: string[];
 
   /** An array containing the weeks' numbers for the current month. */
   private _weekNumbers!: number[][];
@@ -323,7 +323,6 @@ export class SbbCalendarElement<T = Date> extends SbbLanguageMixin(
   public constructor() {
     super();
     this._createMonthRows();
-    this._setWeekdays();
 
     // We need to track the focus as we should only take focus into the calendar, when the
     // focus was once set into the calendar.
@@ -338,11 +337,11 @@ export class SbbCalendarElement<T = Date> extends SbbLanguageMixin(
     });
     this.addEventListener('keydown', (event) => this._handleCellKeydown(event));
     this.addEventListener('blur', () => (this._lastSelection = null));
-    this.addEventListener('languagechange', () => {
-      this._monthNames = this._dateAdapter.getMonthNames('long', this.lang);
-      this._setWeekdays();
-      this._createMonthRows();
-    });
+  }
+
+  protected override languageChanged(): void {
+    this._monthNames = this._dateAdapter.getMonthNames('long', this.lang);
+    this._setWeekdays();
   }
 
   /** A list of calendar's cells corresponding to days, months or years depending on the view. */

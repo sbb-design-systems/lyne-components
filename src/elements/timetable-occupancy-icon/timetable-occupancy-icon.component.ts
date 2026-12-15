@@ -36,11 +36,8 @@ export class SbbTimetableOccupancyIconElement extends SbbLanguageMixin(
 
   private _forcedColors: boolean = this._mediaMatcher.matches(SbbMediaQueryForcedColors) ?? false;
 
-  public constructor() {
-    super();
-    this.addEventListener('languagechange', () => {
-      this._setAriaLabel();
-    });
+  protected override languageChanged(): void {
+    this._setAriaLabel();
   }
 
   private async _setNameAndAriaLabel(): Promise<void> {
