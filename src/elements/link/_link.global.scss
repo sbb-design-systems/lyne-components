@@ -1,6 +1,8 @@
 @use '../core/styles' as sbb;
 
 $theme: 'standard' !default;
+$disabled: '[disabled], :disabled, [disabled-interactive], .sbb-disabled-interactive';
+$active: ':active, :state(active)';
 
 @mixin common-variables {
   --sbb-link-color-hover: light-dark(var(--sbb-color-primary125), var(--sbb-color-graphite));
@@ -71,11 +73,53 @@ $theme: 'standard' !default;
   }
 }
 
+// TODO: If element-rules is deprecated, merge this with 'base-rules'
+@mixin action-rules {
+  @include base-rules;
+
+  align-items: center;
+  cursor: var(--sbb-cursor-pointer);
+  padding: var(--sbb-link-padding, 0);
+  outline: none;
+}
+
+@mixin block-size($size) {
+  --sbb-block-link-font-size: var(--sbb-text-font-size-#{$size});
+}
+
+@mixin block-base-rules {
+  gap: var(--sbb-block-link-gap);
+  font-size: var(--sbb-block-link-font-size);
+  letter-spacing: var(--sbb-letter-spacing-text);
+  line-height: var(--sbb-typo-line-height-text);
+}
+
+@mixin block-icon-rules {
+  height: calc(var(--sbb-typo-line-height-text) * 1em);
+  width: var(--sbb-block-link-icon-size);
+  flex: 0 0 auto;
+  align-self: start;
+}
+
+@mixin focus-visible-rules {
+  @include sbb.focus-outline;
+
+  border-radius: calc(var(--sbb-border-radius-4x) - var(--sbb-focus-outline-offset));
+}
+
+// TODO: If element-rules is deprecated, this can be removed
 @mixin focus-visible {
   &:focus-visible {
-    @include sbb.focus-outline;
+    @include focus-visible-rules;
+  }
+}
 
-    border-radius: calc(var(--sbb-border-radius-4x) - var(--sbb-focus-outline-offset));
+@mixin disabled-rules {
+  pointer-events: none;
+  cursor: var(--sbb-cursor-default);
+
+  @media (forced-colors: active) {
+    color: GrayText;
   }
 }
 
@@ -104,6 +148,7 @@ $theme: 'standard' !default;
   }
 }
 
+// TODO: possibly deprecated
 @mixin consolidation {
   @include base-rules;
   @include focus-visible;
@@ -113,11 +158,13 @@ $theme: 'standard' !default;
   @include active;
 }
 
+// TODO: possibly deprecated
 @mixin element-rules {
   @include variables;
   @include consolidation;
 }
 
+// TODO: possibly deprecated
 @mixin element-rules-negative {
   @include variables;
   @include variables--negative;
@@ -134,4 +181,82 @@ $theme: 'standard' !default;
       ),
       $theme
     )};
+}
+
+@mixin rules {
+  :is(.sbb-link, .sbb-block-link, .sbb-block-link-xs, .sbb-block-link-s, .sbb-block-link-m) {
+    @include sbb.button-reset;
+    @include action-rules;
+
+    // Native buttons don't inherit font by default
+    font: inherit;
+
+    &:is(button) {
+      @include variables--button;
+    }
+
+    &:focus-visible {
+      @include focus-visible-rules;
+    }
+
+    &:not(#{$disabled}):is(:hover, .sbb-hover) {
+      @include hover-rules;
+    }
+
+    // Active definitions have to be after :hover definitions
+    &:not(#{$disabled}):is(#{$active}) {
+      @include active-rules;
+    }
+
+    &:is(#{$disabled}) {
+      @include disabled-rules;
+    }
+  }
+
+  :is(.sbb-link) {
+    @include variables;
+
+    &:is(.sbb-negative) {
+      @include variables--negative;
+    }
+  }
+
+  :is(.sbb-block-link, .sbb-block-link-xs, .sbb-block-link-s, .sbb-block-link-m) {
+    @include block-variables;
+    @include block-base-rules;
+
+    display: flex;
+    width: 100%;
+
+    &.sbb-negative {
+      @include block-variables--negative;
+    }
+
+    &.sbb-active {
+      @include block-variables--active;
+    }
+
+    &.sbb-active.sbb-negative {
+      @include block-variables--active-negative;
+    }
+
+    > sbb-icon {
+      @include block-icon-rules;
+
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  .sbb-block-link-xs {
+    @include block-size(xs);
+  }
+
+  .sbb-block-link-s {
+    @include block-size(s);
+  }
+
+  .sbb-block-link-m {
+    @include block-size(m);
+  }
 }
