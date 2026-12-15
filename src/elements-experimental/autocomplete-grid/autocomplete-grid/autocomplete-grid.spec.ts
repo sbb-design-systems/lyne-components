@@ -1127,15 +1127,17 @@ describe(`sbb-autocomplete-grid`, () => {
       // Open autocomplete
       input.click();
       expect(element.isOpen).to.be.true;
-      const offsetTopOrigin1 = element.shadowRoot!.querySelector<HTMLDivElement>(
-        '.sbb-option-panel__overlay',
-      )!.offsetTop;
+      const offsetTopOrigin1 = element
+        .shadowRoot!.querySelector<HTMLDivElement>('.sbb-option-panel__overlay')!
+        .getBoundingClientRect().top;
 
       element.origin = origin2;
       await waitForLitRender(element);
 
       expect(
-        element.shadowRoot!.querySelector<HTMLDivElement>('.sbb-option-panel__overlay')!.offsetTop,
+        element
+          .shadowRoot!.querySelector<HTMLDivElement>('.sbb-option-panel__overlay')!
+          .getBoundingClientRect().top,
       ).to.be.greaterThan(offsetTopOrigin1);
     });
 
@@ -1143,9 +1145,9 @@ describe(`sbb-autocomplete-grid`, () => {
       // Open autocomplete
       input.click();
       expect(element.isOpen).to.be.true;
-      const offsetTopOrigin1 = element.shadowRoot!.querySelector<HTMLDivElement>(
-        '.sbb-option-panel__overlay',
-      )!.offsetTop;
+      const offsetTopOrigin1 = element
+        .shadowRoot!.querySelector<HTMLDivElement>('.sbb-option-panel__overlay')!
+        .getBoundingClientRect().top;
 
       // Set origin to null and swap trigger
       element.origin = null;
@@ -1157,7 +1159,9 @@ describe(`sbb-autocomplete-grid`, () => {
       expect(element.triggerElement!.id).to.be.equal(element.originElement!.id);
 
       expect(
-        element.shadowRoot!.querySelector<HTMLDivElement>('.sbb-option-panel__overlay')!.offsetTop,
+        element
+          .shadowRoot!.querySelector<HTMLDivElement>('.sbb-option-panel__overlay')!
+          .getBoundingClientRect().top,
       ).to.be.greaterThan(offsetTopOrigin1);
     });
   });

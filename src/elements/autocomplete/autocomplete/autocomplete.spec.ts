@@ -1099,13 +1099,22 @@ describe(`sbb-autocomplete`, () => {
       input.focus();
       await openSpy.calledOnce();
       expect(input).to.have.attribute('aria-expanded', 'true');
-      const posY1 = getComputedStyle(element).getPropertyValue('--sbb-options-panel-position-y');
-      expect(Math.round(parseFloat(posY1))).to.be.equal(352);
+      const panel = element.shadowRoot!.querySelector('.sbb-option-panel__overlay')!;
+      const anchor = formField.shadowRoot!.querySelector('#overlay-anchor')!;
+      const container = element.shadowRoot!.querySelector('.sbb-option-panel__overlay-container')!;
+      const offset = parseFloat(getComputedStyle(container).paddingBlockEnd);
+      const panelRect1 = panel.getBoundingClientRect();
+      expect(element).to.match(':state(options-panel-position-above)');
+      expect(panelRect1.bottom).to.be.closeTo(anchor.getBoundingClientRect().top - offset, 1);
 
       // Simulate the options' removal and check again position
       await sendKeys({ press: 'a' });
-      const posY2 = getComputedStyle(element).getPropertyValue('--sbb-options-panel-position-y');
-      expect(Math.round(parseFloat(posY2))).to.be.equal(540);
+      await aTimeout(30);
+      const panelRect2 = panel.getBoundingClientRect();
+      expect(element).to.match(':state(options-panel-position-above)');
+      expect(panelRect2.height).to.be.lessThan(panelRect1.height);
+      expect(panelRect2.top).to.be.greaterThan(panelRect1.top);
+      expect(panelRect2.bottom).to.be.closeTo(anchor.getBoundingClientRect().top - offset, 1);
 
       // Clean up env
       element.close();
@@ -1540,15 +1549,17 @@ describe(`sbb-autocomplete`, () => {
       // Open autocomplete
       input.click();
       expect(element.isOpen).to.be.true;
-      const offsetTopOrigin1 = element.shadowRoot!.querySelector<HTMLDivElement>(
-        '.sbb-option-panel__overlay',
-      )!.offsetTop;
+      const offsetTopOrigin1 = element
+        .shadowRoot!.querySelector<HTMLDivElement>('.sbb-option-panel__overlay')!
+        .getBoundingClientRect().top;
 
       element.origin = origin2;
       await waitForLitRender(element);
 
       expect(
-        element.shadowRoot!.querySelector<HTMLDivElement>('.sbb-option-panel__overlay')!.offsetTop,
+        element
+          .shadowRoot!.querySelector<HTMLDivElement>('.sbb-option-panel__overlay')!
+          .getBoundingClientRect().top,
       ).to.be.greaterThan(offsetTopOrigin1);
     });
 
@@ -1556,9 +1567,9 @@ describe(`sbb-autocomplete`, () => {
       // Open autocomplete
       input.click();
       expect(element.isOpen).to.be.true;
-      const offsetTopOrigin1 = element.shadowRoot!.querySelector<HTMLDivElement>(
-        '.sbb-option-panel__overlay',
-      )!.offsetTop;
+      const offsetTopOrigin1 = element
+        .shadowRoot!.querySelector<HTMLDivElement>('.sbb-option-panel__overlay')!
+        .getBoundingClientRect().top;
 
       // Set origin to null and swap trigger
       element.origin = null;
@@ -1569,9 +1580,9 @@ describe(`sbb-autocomplete`, () => {
       await waitForLitRender(element);
       expect(element.trigger!.id).to.be.equal(element.originElement!.id);
 
-      const offsetTop2 = element.shadowRoot!.querySelector<HTMLDivElement>(
-        '.sbb-option-panel__overlay',
-      )!.offsetTop;
+      const offsetTop2 = element
+        .shadowRoot!.querySelector<HTMLDivElement>('.sbb-option-panel__overlay')!
+        .getBoundingClientRect().top;
       expect(Math.round(offsetTop2)).to.be.greaterThan(Math.round(offsetTopOrigin1));
     });
   });

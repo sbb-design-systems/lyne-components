@@ -622,7 +622,7 @@ export class SbbFormFieldElement extends SbbNegativeMixin(SbbElement) {
   protected override render(): TemplateResult {
     return html`
       <div class="sbb-form-field__space-wrapper">
-        ${/* Queried by id from the autocomplete/select to be used as the anchor element */ ''}
+        ${/* Queried by id from the autocomplete/select to be used as the origin element. */ ''}
         <div @click=${this._handleWrapperClick} class="sbb-form-field__wrapper" id="overlay-anchor">
           <slot name="prefix" @slotchange=${this._syncNegative}></slot>
           <div class="sbb-form-field__input-container">
@@ -641,6 +641,12 @@ export class SbbFormFieldElement extends SbbNegativeMixin(SbbElement) {
             ></sbb-icon>
           </div>
           <slot name="suffix" @slotchange=${this._syncNegative}></slot>
+          ${
+            /* Used as CSS anchor for the autocomplete/select, as the wrapper (being an ancestor
+            of the select) can't be used. The part is needed to apply the anchor-name
+            from outside the shadow tree. */ ''
+          }
+          <span class="sbb-form-field__overlay-anchor" part="overlay-anchor"></span>
         </div>
 
         <div class="sbb-form-field__hint">

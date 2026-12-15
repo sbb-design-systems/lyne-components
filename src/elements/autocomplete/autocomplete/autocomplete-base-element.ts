@@ -13,6 +13,7 @@ import { ref } from 'lit/directives/ref.js';
 
 import {
   forceType,
+  getOptionPanelAnchor,
   idReference,
   isEventOnElement,
   isZeroAnimationDuration,
@@ -21,9 +22,10 @@ import {
   SbbEscapableOverlayController,
   SbbNegativeMixin,
   SbbOpenCloseBaseElement,
+  SbbOverlayPositionController,
   SbbPropertyWatcherController,
   scrollbarStyles,
-  setOverlayPosition,
+  syncOptionPanelPosition,
 } from '../../core.ts';
 import type { SbbFormFieldElement } from '../../form-field/form-field/form-field.component.ts';
 import { optionPanelStyles, type SbbOptionBaseElement } from '../../option.pure.ts';
@@ -171,7 +173,7 @@ export abstract class SbbAutocompleteBaseElement<T = string> extends SbbNegative
         clearTimeout(timeoutId);
         timeoutId = setTimeout(() => {
           if (this.state !== 'closed') {
-            this._setOverlayPosition();
+            this._updateOverlayPosition();
           }
         }, 10);
       };
@@ -187,6 +189,12 @@ export abstract class SbbAutocompleteBaseElement<T = string> extends SbbNegative
       })
     : null;
   private _overlay!: HTMLElement;
+  private _overlayPositionController = new SbbOverlayPositionController(this, {
+    shrink: true,
+    onPositionChange: (position) =>
+      syncOptionPanelPosition(this, this._connectedOriginElement, position),
+  });
+  private _connectedOriginElement?: HTMLElement;
   private _triggerAbortController!: AbortController;
   private _openPanelEventsController!: AbortController;
   private _isPointerDownEventOnMenu: boolean = false;
@@ -255,7 +263,7 @@ export abstract class SbbAutocompleteBaseElement<T = string> extends SbbNegative
         'Cannot find the origin element. Please specify a valid element or check the usage of the "origin" property from the documentation',
       );
     }
-    this._setOverlayPosition(originElement);
+    this._updateOverlayPosition(originElement);
     this._setNextActiveOptionIfAutoActiveFirstOption();
     this._attachOpenPanelEvents();
     this._escapableOverlayController.connect();
@@ -315,6 +323,11 @@ export abstract class SbbAutocompleteBaseElement<T = string> extends SbbNegative
       this.syncNegative();
     }
 
+    if (changedProperties.has('position')) {
+      this.toggleState('forced-position-above', this.position === 'above');
+      this.toggleState('forced-position-below', this.position === 'below');
+    }
+
     if (changedProperties.has('autoActiveFirstOption') && this.isOpen) {
       this._setNextActiveOptionIfAutoActiveFirstOption();
     }
@@ -323,6 +336,14 @@ export abstract class SbbAutocompleteBaseElement<T = string> extends SbbNegative
   protected override firstUpdated(changedProperties: PropertyValues<this>): void {
     super.firstUpdated(changedProperties);
     this._componentSetup();
+  }
+
+  protected override updated(changedProperties: PropertyValues<this>): void {
+    super.updated(changedProperties);
+
+    if (changedProperties.has('position') && this.isOpen) {
+      this._updateOverlayPosition();
+    }
   }
 
   public override disconnectedCallback(): void {
@@ -345,7 +366,7 @@ export abstract class SbbAutocompleteBaseElement<T = string> extends SbbNegative
     if (!name || name === 'trigger') {
       this._configureTrigger();
     } else if ((!name || name === 'origin') && this.isOpen) {
-      this._setOverlayPosition();
+      this._updateOverlayPosition();
     }
   }
 
@@ -427,7 +448,7 @@ export abstract class SbbAutocompleteBaseElement<T = string> extends SbbNegative
      * In this case, the panel's position must be recalculated considering the new option's list.
      */
     if (this.isOpen) {
-      this._setOverlayPosition();
+      this._updateOverlayPosition();
       this._setNextActiveOptionIfAutoActiveFirstOption();
 
       // If the autocomplete is open and the option count gets to zero, we close the autocomplete.
@@ -489,7 +510,7 @@ export abstract class SbbAutocompleteBaseElement<T = string> extends SbbNegative
     // As the trigger can be the fallback of the origin, we eventually have to update the position.
     const originElement = this.originElement;
     if (this.triggerElement === originElement && this.isOpen) {
-      this._setOverlayPosition(originElement);
+      this._updateOverlayPosition(originElement);
     }
 
     this._triggerAttributeObserver?.observe(this.triggerElement!, {
@@ -621,21 +642,22 @@ export abstract class SbbAutocompleteBaseElement<T = string> extends SbbNegative
     );
   }
 
-  // Set overlay position, width and max height
-  private _setOverlayPosition(originElement = this.originElement): void {
+  /**
+   * Connects the overlay to the origin element (anchor) or updates the position,
+   * if it is already connected.
+   */
+  private _updateOverlayPosition(originElement = this.originElement): void {
     // An undefined originElement should only occur in the unlikely event
     // that the autocomplete loses its originElement and triggerElement during an open state.
     if (!originElement) {
       return;
     }
-    setOverlayPosition(
-      this._overlay,
-      originElement,
-      this._overlay,
-      this.shadowRoot!.querySelector('.sbb-option-panel__overlay-container')!,
-      this,
-      this.position,
-    );
+    if (this._connectedOriginElement !== originElement) {
+      this._connectedOriginElement = originElement;
+      this._overlayPositionController.connect(getOptionPanelAnchor(originElement));
+    } else {
+      this._overlayPositionController.updatePosition();
+    }
   }
 
   /**
@@ -663,6 +685,8 @@ export abstract class SbbAutocompleteBaseElement<T = string> extends SbbNegative
   private _handleClosing(): void {
     this.state = 'closed';
     this.hidePopover?.();
+    this._overlayPositionController.disconnect();
+    this._connectedOriginElement = undefined;
     this.triggerElement?.setAttribute('aria-expanded', 'false');
 
     this.resetActiveElement();
@@ -673,19 +697,6 @@ export abstract class SbbAutocompleteBaseElement<T = string> extends SbbNegative
 
   private _attachOpenPanelEvents(): void {
     this._openPanelEventsController = new AbortController();
-
-    // Recalculate the overlay position on scroll and window resize
-    document.addEventListener('scroll', () => this._setOverlayPosition(), {
-      passive: true,
-      signal: this._openPanelEventsController.signal,
-      // Without capture, other scroll contexts would not bubble to this event listener.
-      // Capture allows us to react to all scroll contexts in this DOM.
-      capture: true,
-    });
-    window.addEventListener('resize', () => this._setOverlayPosition(), {
-      passive: true,
-      signal: this._openPanelEventsController.signal,
-    });
 
     // Close autocomplete on backdrop click
     window.addEventListener('pointerdown', (ev) => this._pointerDownListener(ev), {

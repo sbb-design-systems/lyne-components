@@ -33,6 +33,7 @@ snapshots["sbb-select renders Shadow DOM"] =
 </div>
 <div
   class="sbb-option-panel__overlay-container sbb-popover-reset"
+  part="overlay"
   popover="manual"
 >
   <div
@@ -104,6 +105,7 @@ snapshots["sbb-select renders multiple Shadow DOM"] =
 </div>
 <div
   class="sbb-option-panel__overlay-container sbb-popover-reset"
+  part="overlay"
   popover="manual"
 >
   <div

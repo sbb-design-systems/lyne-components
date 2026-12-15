@@ -1,9 +1,25 @@
 @use '../../core/styles' as sbb;
+@use '../../option/option-panel-positioning' as option-panel;
 
 :host {
+  @include option-panel.positioning;
+
   display: none;
 }
 
 :host(:is(:state(state-opening), :state(state-opened), :state(state-closing))) {
-  display: block;
+  display: flex;
+}
+
+:host(:state(forced-position-above)) {
+  @include option-panel.position-above;
+}
+
+:host(:state(forced-position-below)) {
+  @include option-panel.position-below;
+}
+
+// The host is the positioned element, so the container must not generate a box.
+.sbb-option-panel__overlay-container {
+  display: contents;
 }
