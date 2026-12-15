@@ -1,4 +1,3 @@
-@use '../../core/styles' as sbb;
 @use '../link.global' as link;
 
 $disabled: '[disabled], :disabled, [disabled-interactive]';
@@ -14,31 +13,20 @@ $disabled: '[disabled], :disabled, [disabled-interactive]';
 }
 
 .sbb-action-base {
-  @include link.base-rules;
+  @include link.action-rules;
 
   display: flex;
-  align-items: center;
   width: 100%;
-  cursor: var(--sbb-cursor-pointer);
-  padding: var(--sbb-link-padding, 0);
-  outline: none;
 
   :host(:is(#{$disabled})) & {
-    pointer-events: none;
-    cursor: var(--sbb-cursor-default);
-
-    @media (forced-colors: active) {
-      color: GrayText;
-    }
+    @include link.disabled-rules;
   }
 
   // Handle focus on the host (button variant)
   :host(:focus-visible) &,
   // Handle focus on the action (link variant)
   &:focus-visible {
-    @include sbb.focus-outline;
-
-    border-radius: calc(var(--sbb-border-radius-4x) - var(--sbb-focus-outline-offset));
+    @include link.focus-visible-rules;
   }
 
   :host(:hover:not(#{$disabled})) & {

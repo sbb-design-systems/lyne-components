@@ -12,9 +12,11 @@ import preview from '../../docs/config/preview.ts';
 import type { SbbBlockLinkElement } from './block-link/block-link.component.ts';
 import readme from './readme.md?raw';
 
+import '../icon.ts';
 import '../link.ts';
 import '../notification.ts';
 import '../table.ts';
+import '../title.ts';
 
 const meta = preview.meta<Args>({
   decorators: [
@@ -124,11 +126,19 @@ const controlsHint = html`<sbb-notification
   Use the Storybook controls to see the different sizes and negative mode.
 </sbb-notification>`;
 
+const nativeBlockLinkContent = (iconPlacement: string | null): TemplateResult =>
+  iconPlacement === 'end'
+    ? html`Label <sbb-icon name="arrow-right-small"></sbb-icon>`
+    : html`<sbb-icon name="arrow-right-small"></sbb-icon> Label`;
+
 export const Overview = meta.story({
   argTypes: defaultArgTypes,
   args: { ...defaultArgs },
-  render: ({ size, negative, iconPlacement }: Args) => html`
-    ${html`
+  render: ({ size, negative, iconPlacement }: Args) => {
+    const inlineClass = `sbb-link${negative ? ' sbb-negative' : ''}`;
+    const blockClass = `sbb-block-link${size ? `-${size}` : ''}${negative ? ' sbb-negative' : ''}`;
+    return html`
+      <sbb-title ?negative=${negative} visual-level="5">Web component</sbb-title>
       ${tableHeader(
         negative,
         html`<tr>
@@ -163,12 +173,44 @@ export const Overview = meta.story({
             </td>
           </tr>`,
       )}
-    `}
-    <p class="sbb-text-s">
-      <sbb-link href="#">Inline links</sbb-link> adapt to the text size and color of the context.
-    </p>
-    ${controlsHint}
-  `,
+
+      <sbb-title ?negative=${negative} visual-level="5">CSS class on native elements</sbb-title>
+      ${tableHeader(
+        negative,
+        html`<tr>
+            <td>Default (link)</td>
+            <td><a href="#" class=${inlineClass}>Label</a></td>
+            <td><a href="#" class=${blockClass}>${nativeBlockLinkContent(iconPlacement)}</a></td>
+          </tr>
+          <tr>
+            <td>Default (button)</td>
+            <td><button class=${inlineClass}>Label</button></td>
+            <td><button class=${blockClass}>${nativeBlockLinkContent(iconPlacement)}</button></td>
+          </tr>
+          <tr>
+            <td>Disabled</td>
+            <td><button class=${inlineClass} disabled>Label</button></td>
+            <td>
+              <button class=${blockClass} disabled>${nativeBlockLinkContent(iconPlacement)}</button>
+            </td>
+          </tr>
+          <tr>
+            <td>Disabled interactive</td>
+            <td><button class="${inlineClass} sbb-disabled-interactive">Label</button></td>
+            <td>
+              <button class="${blockClass} sbb-disabled-interactive">
+                ${nativeBlockLinkContent(iconPlacement)}
+              </button>
+            </td>
+          </tr>`,
+      )}
+      <p class="sbb-text-s">
+        <sbb-link href="#">Native inline links</sbb-link> adapt to the text size and color of the
+        context.
+      </p>
+      ${controlsHint}
+    `;
+  },
 });
 
 export const ButtonLink = meta.story({
