@@ -12,8 +12,6 @@
 
   position-area: var(--sbb-overlay-position-area);
   position-try-fallbacks: var(--sbb-overlay-position-try-fallbacks);
-  display: none;
-  position: fixed;
   pointer-events: var(--sbb-tooltip-pointer-events, all);
   z-index: var(--sbb-tooltip-z-index, var(--sbb-overlay-default-z-index));
   animation-name: var(--sbb-tooltip-animation-name);
@@ -22,12 +20,16 @@
   font-size: var(--sbb-tooltip-font-size);
   letter-spacing: var(--sbb-letter-spacing-text);
   line-height: var(--sbb-typo-line-height-text);
+  color: var(--sbb-tooltip-color);
+  max-block-size: 100%;
+  max-inline-size: 100%;
+  overflow: visible;
 }
 
 :host(:is(:state(state-opening), :state(state-opened), :state(state-closing))) {
   --sbb-tooltip-animation-name: open;
 
-  display: block;
+  display: flex;
 }
 
 :host(:state(state-closing)) {
@@ -35,37 +37,22 @@
   --sbb-tooltip-pointer-events: none;
 }
 
-:host(:is([data-position~='block-end'], [data-position~='bottom'], [data-position^='end'])) {
-  padding-block-start: var(--sbb-tooltip-gap);
+:host(:is(:state(position-top), :state(position-bottom))) {
+  padding-block: var(--sbb-tooltip-gap);
 }
 
-:host(:is([data-position~='block-start'], [data-position~='top'], [data-position^='start'])) {
-  padding-block-end: var(--sbb-tooltip-gap);
-}
-
-:host(
-  :is(
-    [data-position~='inline-start'],
-    [data-position~='inline-end'],
-    [data-position~='left'],
-    [data-position~='right'],
-    [data-position$=' start'],
-    [data-position$=' end']
-  )
-) {
-  // Add a gap on both sides to distance the tooltip from the trigger and the edge of the viewport.
+:host(:is(:state(position-left), :state(position-right))) {
   padding-inline: var(--sbb-tooltip-gap);
 }
 
 .sbb-tooltip {
   box-shadow: var(--sbb-box-shadow-level-5-soft);
-  border: var(--sbb-border-width-1x) solid var(--sbb-tooltip-border-color);
   border-radius: var(--sbb-tooltip-border-radius);
   padding: var(--sbb-tooltip-padding);
-  color: var(--sbb-tooltip-color);
   background-color: var(--sbb-tooltip-background-color);
   min-width: var(--sbb-tooltip-min-width);
   max-width: var(--sbb-tooltip-max-width);
+  overflow: auto;
 }
 
 @keyframes open {

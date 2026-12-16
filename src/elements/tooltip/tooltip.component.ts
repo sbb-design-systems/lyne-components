@@ -28,6 +28,7 @@ import {
   SbbOpenCloseBaseElement,
   sbbOverlayOutsidePointerEventListener,
   SbbOverlayPositionController,
+  scrollbarStyles,
 } from '../core.ts';
 
 import style from './tooltip.scss?inline';
@@ -63,7 +64,11 @@ const tooltipTriggers = new WeakMap<HTMLElement, SbbTooltipElement>();
 export class SbbTooltipElement extends SbbDisabledMixin(SbbOpenCloseBaseElement) {
   public static override readonly elementName: string = 'sbb-tooltip';
   public static override readonly role = 'tooltip';
-  public static override styles: CSSResultGroup = [popoverResetStyles, unsafeCSS(style)];
+  public static override styles: CSSResultGroup = [
+    popoverResetStyles,
+    scrollbarStyles,
+    unsafeCSS(style),
+  ];
 
   private static _tooltipOutlet: Element;
 
@@ -347,7 +352,7 @@ export class SbbTooltipElement extends SbbDisabledMixin(SbbOpenCloseBaseElement)
       return;
     }
 
-    this.showPopover?.();
+    this.showPopover?.({ source: this.trigger });
     this.state = 'opening';
     this._updateOutsidePointerListener();
     this._overlayController.connect(this.trigger);
@@ -573,7 +578,7 @@ export class SbbTooltipElement extends SbbDisabledMixin(SbbOpenCloseBaseElement)
 
   protected override render(): TemplateResult {
     return html`
-      <div class="sbb-tooltip">
+      <div class="sbb-tooltip sbb-scrollbar-negative">
         <slot></slot>
       </div>
     `;

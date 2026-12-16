@@ -120,6 +120,60 @@ describe('sbb-tooltip', () => {
       expect(element).to.match(':state(state-opened)');
     });
 
+    for (const [area, side] of [
+      ['block-start', 'top'],
+      ['block-end', 'bottom'],
+      ['inline-start', 'left'],
+      ['inline-end', 'right'],
+      ['top span-right', 'top'],
+      ['right span-bottom', 'right'],
+    ] as const) {
+      it(`should set position-${side} state for position-area ${area}`, async () => {
+        // Ensure enough space around the trigger for every position.
+        trigger.style.margin = '200px';
+        element.style.setProperty('--sbb-overlay-position-area', area);
+        element.style.setProperty('--sbb-overlay-position-try-fallbacks', 'none');
+        await waitForLitRender(element);
+
+        element.open();
+        await openSpy.calledOnce();
+
+        const sides = ['top', 'bottom', 'left', 'right'];
+        expect(element).to.match(`:state(position-${side})`);
+        for (const other of sides.filter((s) => s !== side)) {
+          expect(element).not.to.match(`:state(position-${other})`);
+        }
+
+        const triggerRect = trigger.getBoundingClientRect();
+        const tooltipRect = element.getBoundingClientRect();
+        const placement = {
+          top: tooltipRect.bottom <= triggerRect.top + 1,
+          bottom: tooltipRect.top >= triggerRect.bottom - 1,
+          left: tooltipRect.right <= triggerRect.left + 1,
+          right: tooltipRect.left >= triggerRect.right - 1,
+        };
+        expect(placement[side]).to.be.true;
+      });
+    }
+
+    it('should update the position state when the placement changes', async () => {
+      element.style.setProperty('--sbb-overlay-position-area', 'block-end');
+      element.style.setProperty('--sbb-overlay-position-try-fallbacks', 'none');
+      element.open();
+      await openSpy.calledOnce();
+      expect(element).to.match(':state(position-bottom)');
+
+      element.close();
+      await closeSpy.calledOnce();
+      element.style.setProperty('--sbb-overlay-position-area', 'block-start');
+      await waitForLitRender(element);
+      element.open();
+      await openSpy.calledTimes(2);
+
+      expect(element).to.match(':state(position-top)');
+      expect(element).not.to.match(':state(position-bottom)');
+    });
+
     it('should not open when disabled', async () => {
       element.disabled = true;
       await waitForLitRender(element);

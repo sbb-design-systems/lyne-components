@@ -10,7 +10,6 @@ snapshots["sbb-tooltip DOM"] =
     Button
   </button>
   <sbb-tooltip
-    data-position="block-end"
     popover="manual"
     trigger="trigger"
   >
