@@ -2917,10 +2917,10 @@
     chrome-launcher "^0.15.0"
     puppeteer-core "^25.0.0"
 
-"@web/test-runner-commands@1.1.0", "@web/test-runner-commands@^1.0.0", "@web/test-runner-commands@^1.0.2":
-  version "1.1.0"
-  resolved "https://registry.yarnpkg.com/@web/test-runner-commands/-/test-runner-commands-1.1.0.tgz#8867329330bd78054b2fee04b4e4d3954c0a08d3"
-  integrity sha512-8Psi6Wuc3VjoAyfkzjsJtqpvVSg9JnZV5EjmecaLTJvRMt3L3sx9beNNdrPLDs+gP+kM2sScxx0yHjfKFP0czg==
+"@web/test-runner-commands@1.1.1":
+  version "1.1.1"
+  resolved "https://registry.yarnpkg.com/@web/test-runner-commands/-/test-runner-commands-1.1.1.tgz#08653a221180fe8a0dfd9b9b982e3514c645d87f"
+  integrity sha512-BDab5KIHY7Ih8y13tN8u8j7hqx8jXCXrzwOCCxZiVwsZwErXXPQM3UeTZIRh8YMWQ+ApH7sJvIhrJcXeuomnlw==
   dependencies:
     "@web/test-runner-core" "^1.0.2"
     mkdirp "^1.0.4"
@@ -2931,6 +2931,14 @@
   integrity sha512-2DcK/+7f8QTicQpGFq/TmvKHDK/6Zald6rn1zqRlmj3pcH8fX6KHNVMU60Za9QgAKdorMBPfd8dJwWba5otzdw==
   dependencies:
     "@web/test-runner-core" "^0.10.29"
+    mkdirp "^1.0.4"
+
+"@web/test-runner-commands@^1.0.0", "@web/test-runner-commands@^1.0.2":
+  version "1.1.0"
+  resolved "https://registry.yarnpkg.com/@web/test-runner-commands/-/test-runner-commands-1.1.0.tgz#8867329330bd78054b2fee04b4e4d3954c0a08d3"
+  integrity sha512-8Psi6Wuc3VjoAyfkzjsJtqpvVSg9JnZV5EjmecaLTJvRMt3L3sx9beNNdrPLDs+gP+kM2sScxx0yHjfKFP0czg==
+  dependencies:
+    "@web/test-runner-core" "^1.0.2"
     mkdirp "^1.0.4"
 
 "@web/test-runner-core@^0.10.29":
