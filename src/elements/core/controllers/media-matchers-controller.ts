@@ -137,10 +137,10 @@ export class SbbDarkModeController extends SbbMediaMatcherController {
 
   public constructor(
     private _host: ReactiveControllerHost & SbbElement,
-    onChange: SbbMediaMatcherHandler,
+    onChange?: SbbMediaMatcherHandler,
   ) {
     const onChangeWithStateUpdater: () => void = () => {
-      onChange(this.matches());
+      onChange?.(this.matches());
       this._host['toggleState']?.('dark', this.matches());
     };
     super(_host, {

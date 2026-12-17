@@ -2,7 +2,6 @@ import type { Args, ArgTypes } from '@storybook/web-components';
 import type { Decorator } from '@storybook/web-components-vite';
 import type { TemplateResult } from 'lit';
 import { html } from 'lit';
-import { styleMap } from 'lit/directives/style-map.js';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
@@ -35,7 +34,7 @@ const meta = preview.meta<Args>({
   title: 'elements/Tooltip',
 });
 
-const position: InputType = {
+const positions: InputType = {
   control: {
     type: 'select',
   },
@@ -83,7 +82,7 @@ const attributeUsageArgTypes: ArgTypes = {
 };
 
 const defaultArgTypes: ArgTypes = {
-  position,
+  positions,
   tooltipMessage,
   'open-delay': openDelay,
   'close-delay': closeDelay,
@@ -98,7 +97,7 @@ const attributeUsageArgs: Args = {
 };
 
 const defaultArgs: Args = {
-  position: position.options![0],
+  positions: positions.options![0],
   tooltipMessage: 'I am a tooltip',
   'open-delay': undefined,
   'close-delay': undefined,
@@ -111,15 +110,9 @@ const trigger = (): TemplateResult => html`
   </sbb-button>
 `;
 
-const Template = ({ position, tooltipMessage, ...args }: Args): TemplateResult => html`
+const Template = ({ tooltipMessage, ...args }: Args): TemplateResult => html`
   ${trigger()}
-  <sbb-tooltip
-    trigger="tooltip-trigger"
-    style=${styleMap({ '--sbb-overlay-position-area': `${position}` })}
-    ${sbbSpread(args)}
-  >
-    ${tooltipMessage}
-  </sbb-tooltip>
+  <sbb-tooltip trigger="tooltip-trigger" ${sbbSpread(args)}> ${tooltipMessage} </sbb-tooltip>
 `;
 
 const AttributeTemplate = (args: Args): TemplateResult => html`
@@ -150,23 +143,23 @@ export const LongContent = meta.story({
 export const Below = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
-  args: { ...defaultArgs, position: 'block-end' },
+  args: { ...defaultArgs, positions: 'block-end' },
 });
 
 export const Above = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
-  args: { ...defaultArgs, position: 'block-start' },
+  args: { ...defaultArgs, positions: 'block-start' },
 });
 
 export const OnTheLeft = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
-  args: { ...defaultArgs, position: 'inline-start' },
+  args: { ...defaultArgs, positions: 'inline-start' },
 });
 
 export const OnTheRight = meta.story({
   render: Template,
   argTypes: defaultArgTypes,
-  args: { ...defaultArgs, position: 'inline-end' },
+  args: { ...defaultArgs, positions: 'inline-end' },
 });
