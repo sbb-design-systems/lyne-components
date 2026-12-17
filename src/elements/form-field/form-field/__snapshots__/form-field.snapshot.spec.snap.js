@@ -52,6 +52,11 @@ snapshots["sbb-form-field renders input Shadow DOM"] =
     </div>
     <slot name="suffix">
     </slot>
+    <span
+      class="sbb-form-field__overlay-anchor"
+      part="overlay-anchor"
+    >
+    </span>
   </div>
   <div class="sbb-form-field__hint">
     <slot name="hint">
@@ -116,6 +121,11 @@ snapshots["sbb-form-field renders disabled input Shadow DOM"] =
     </div>
     <slot name="suffix">
     </slot>
+    <span
+      class="sbb-form-field__overlay-anchor"
+      part="overlay-anchor"
+    >
+    </span>
   </div>
   <div class="sbb-form-field__hint">
     <slot name="hint">
@@ -188,6 +198,11 @@ snapshots["sbb-form-field renders readonly input with error Shadow DOM"] =
     </div>
     <slot name="suffix">
     </slot>
+    <span
+      class="sbb-form-field__overlay-anchor"
+      part="overlay-anchor"
+    >
+    </span>
   </div>
   <div class="sbb-form-field__hint">
     <slot name="hint">
@@ -251,6 +266,11 @@ snapshots["sbb-form-field should render select without label Shadow DOM"] =
     </div>
     <slot name="suffix">
     </slot>
+    <span
+      class="sbb-form-field__overlay-anchor"
+      part="overlay-anchor"
+    >
+    </span>
   </div>
   <div class="sbb-form-field__hint">
     <slot name="hint">
@@ -321,6 +341,11 @@ snapshots["sbb-form-field renders select borderless Shadow DOM"] =
     </div>
     <slot name="suffix">
     </slot>
+    <span
+      class="sbb-form-field__overlay-anchor"
+      part="overlay-anchor"
+    >
+    </span>
   </div>
   <div class="sbb-form-field__hint">
     <slot name="hint">

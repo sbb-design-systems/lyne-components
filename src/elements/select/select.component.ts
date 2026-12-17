@@ -17,6 +17,7 @@ import {
   type FormRestoreReason,
   type FormRestoreState,
   getNextElementIndex,
+  getOptionPanelAnchor,
   getOverride,
   handleDistinctChange,
   i18nMultipleSelectionPossible,
@@ -32,13 +33,14 @@ import {
   SbbLanguageController,
   SbbNegativeMixin,
   SbbOpenCloseBaseElement,
+  SbbOverlayPositionController,
   SbbPropertyWatcherController,
   SbbReadonlyMixin,
   SbbRequiredMixin,
   SbbUpdateSchedulerMixin,
   scrollbarStyles,
   setOrRemoveAttribute,
-  setOverlayPosition,
+  syncOptionPanelPosition,
 } from '../core.ts';
 import type { SbbDividerElement } from '../divider.pure.ts';
 import type { SbbFormFieldElement } from '../form-field/form-field/form-field.component.ts';
@@ -163,7 +165,7 @@ export class SbbSelectElement<T = string> extends SbbUpdateSchedulerMixin(
         clearTimeout(timeoutId);
         timeoutId = setTimeout(() => {
           if (this.state !== 'closed') {
-            this._setOverlayPosition();
+            this._overlayPositionController.updatePosition();
           }
         }, 10);
       };
@@ -171,6 +173,12 @@ export class SbbSelectElement<T = string> extends SbbUpdateSchedulerMixin(
   });
 
   private _overlay?: HTMLElement;
+  private _overlayContainer?: HTMLElement;
+  private _overlayPositionController = new SbbOverlayPositionController(this, {
+    overlay: () => this._overlayContainer,
+    shrink: true,
+    onPositionChange: (position) => syncOptionPanelPosition(this, this._originElement, position),
+  });
   private _originElement: HTMLElement | null = null;
   private _triggerElement?: SbbSelectTriggerElement<T>;
   private _openPanelEventsController?: AbortController;
@@ -298,13 +306,15 @@ export class SbbSelectElement<T = string> extends SbbUpdateSchedulerMixin(
       return;
     }
 
-    this.shadowRoot?.querySelector<HTMLDivElement>('[popover]')?.showPopover?.();
+    this._overlayContainer?.showPopover?.();
     this.state = 'opening';
     if (this._triggerElement) {
       this._triggerElement['internals'].ariaExpanded = 'true';
     }
     this.internals.states.add('expanded');
-    this._setOverlayPosition();
+    if (this._originElement) {
+      this._overlayPositionController.connect(getOptionPanelAnchor(this._originElement));
+    }
     this._escapableOverlayController.connect();
     this._attachOpenPanelEvents();
 
@@ -605,6 +615,7 @@ export class SbbSelectElement<T = string> extends SbbUpdateSchedulerMixin(
     if (this._originElement) {
       this._resizeObserver.unobserve(this._originElement);
     }
+    const previousOriginElement = this._originElement;
     this._originElement =
       formField?.shadowRoot?.querySelector?.('#overlay-anchor') ?? this.parentElement!;
     if (this._originElement) {
@@ -612,6 +623,9 @@ export class SbbSelectElement<T = string> extends SbbUpdateSchedulerMixin(
 
       if (this.isOpen) {
         this._resizeObserver.observe(this._originElement);
+        if (previousOriginElement !== this._originElement) {
+          this._overlayPositionController.connect(getOptionPanelAnchor(this._originElement));
+        }
       }
     }
   }
@@ -625,19 +639,6 @@ export class SbbSelectElement<T = string> extends SbbUpdateSchedulerMixin(
     if (this.parentElement && this._triggerElement) {
       this.parentElement.insertBefore?.(this._triggerElement, this);
     }
-  }
-
-  private _setOverlayPosition(): void {
-    if (!this._originElement || !this._overlay) {
-      return;
-    }
-    setOverlayPosition(
-      this._overlay,
-      this._originElement,
-      this._overlay,
-      this.shadowRoot!.querySelector('.sbb-option-panel__overlay-container')!,
-      this,
-    );
   }
 
   // In rare cases it can be that the animationEnd event is triggered twice.
@@ -663,7 +664,8 @@ export class SbbSelectElement<T = string> extends SbbUpdateSchedulerMixin(
     const restoreFocus = this._restoreFocusOnClose || this._isFocusWithin();
     this._restoreFocusOnClose = false;
     this.state = 'closed';
-    this.shadowRoot?.querySelector<HTMLDivElement>('[popover]')?.hidePopover?.();
+    this._overlayContainer?.hidePopover?.();
+    this._overlayPositionController.disconnect();
     if (this._triggerElement) {
       this._triggerElement['internals'].ariaExpanded = 'false';
     }
@@ -737,19 +739,6 @@ export class SbbSelectElement<T = string> extends SbbUpdateSchedulerMixin(
 
   private _attachOpenPanelEvents(): void {
     this._openPanelEventsController = new AbortController();
-
-    // Recalculate the overlay position on scroll and window resize
-    document.addEventListener('scroll', () => this._setOverlayPosition(), {
-      passive: true,
-      signal: this._openPanelEventsController.signal,
-      // Without capture, other scroll contexts would not bubble to this event listener.
-      // Capture allows us to react to all scroll contexts in this DOM.
-      capture: true,
-    });
-    window.addEventListener('resize', () => this._setOverlayPosition(), {
-      passive: true,
-      signal: this._openPanelEventsController.signal,
-    });
 
     // Close menu on backdrop click
     window.addEventListener('pointerdown', (ev) => this._pointerDownListener(ev), {
@@ -1100,7 +1089,16 @@ export class SbbSelectElement<T = string> extends SbbUpdateSchedulerMixin(
       -->
       <div class="sbb-select__trigger" aria-hidden="true"><span>${this.placeholder}</span></div>
 
-      <div class="sbb-option-panel__overlay-container sbb-popover-reset" popover="manual">
+      ${
+        /* The part is needed to apply the position-anchor from outside the shadow tree,
+        as anchor names are tree-scoped (e.g. if the anchor is in the sbb-form-field). */ ''
+      }
+      <div
+        class="sbb-option-panel__overlay-container sbb-popover-reset"
+        part="overlay"
+        popover="manual"
+        ${ref((containerRef) => (this._overlayContainer = containerRef as HTMLElement))}
+      >
         <div
           class="sbb-option-panel__overlay ${
             this.negative ? 'sbb-scrollbar-negative' : 'sbb-scrollbar'

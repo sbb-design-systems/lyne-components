@@ -246,6 +246,12 @@
   }
 }
 
+.sbb-form-field__overlay-anchor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
 ::slotted(*[slot='prefix']) {
   color: var(--sbb-form-field-prefix-color);
 }

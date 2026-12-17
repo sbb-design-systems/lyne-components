@@ -10,6 +10,8 @@ import { getElementPosition } from './position.ts';
  * @param container The element that has the position:fixed applied.
  * @param element The reference to the component.
  * @param position The allowed position of the overlay relative to the origin.
+ * @deprecated The option panels are positioned with CSS anchor positioning by using
+ * the `SbbOverlayPositionController`. Will be removed with the next major version.
  */
 export function setOverlayPosition(
   dialog: HTMLElement,
@@ -46,4 +48,35 @@ export function setOverlayPosition(
   element['toggleState']?.('options-panel-position-above', above);
   element['toggleState']?.('options-panel-position-below', !above);
   originElement.setAttribute('data-options-panel-position', panelPosition.alignment.vertical);
+}
+
+/**
+ * Syncs the option panel position states and the `data-options-panel-position` attribute
+ * of the origin with the given overlay position.
+ * @param element The reference to the component.
+ * @param originElement The reference to the element the panel is attached to.
+ * @param position The position of the overlay (e.g. `block-end`, `block-start`).
+ * @internal
+ */
+export function syncOptionPanelPosition(
+  element: SbbElement,
+  originElement: HTMLElement | null | undefined,
+  position: string,
+): void {
+  const above = /(^|\s)(block-start|top)\b/.test(position);
+  element['toggleState']?.('options-panel-position-above', above);
+  element['toggleState']?.('options-panel-position-below', !above);
+  originElement?.setAttribute('data-options-panel-position', above ? 'above' : 'below');
+}
+
+/**
+ * Returns the element to be used as CSS anchor for the given origin element.
+ * As an ancestor of the overlay can't be used as anchor (e.g. the wrapper of the
+ * `sbb-form-field` for the `sbb-select`), a dedicated anchor element is used if present.
+ * @internal
+ */
+export function getOptionPanelAnchor(originElement: HTMLElement): HTMLElement {
+  return (
+    originElement.querySelector?.<HTMLElement>(":scope > [part~='overlay-anchor']") ?? originElement
+  );
 }

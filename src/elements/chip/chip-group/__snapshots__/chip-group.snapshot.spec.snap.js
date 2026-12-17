@@ -81,6 +81,11 @@ snapshots["sbb-chip-group renders with form-field Shadow DOM"] =
     </div>
     <slot name="suffix">
     </slot>
+    <span
+      class="sbb-form-field__overlay-anchor"
+      part="overlay-anchor"
+    >
+    </span>
   </div>
   <div class="sbb-form-field__hint">
     <slot name="hint">

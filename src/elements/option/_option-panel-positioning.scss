@@ -1,0 +1,45 @@
+// Positioning of the option panel with CSS anchor positioning (see SbbOverlayPositionController).
+// The panel is placed below the origin, if it fits. Otherwise, it is placed above, if it fits.
+// If it fits on neither side, it is placed on the side with more available space and its height is limited.
+// The used @position-try rules are defined in the option-panel-common.scss.
+
+// Must be applied to the positioned element, which needs to be in the top layer (e.g. popover).
+@mixin positioning {
+  // Used by the polyfill of the SbbOverlayPositionController
+  --sbb-overlay-position-area: block-end;
+  --sbb-overlay-position-try-fallbacks: block-start;
+  --_sbb-options-panel-position-try-fallbacks:
+    block-start, --sbb-options-panel-shrink-block-end-if-larger,
+    --sbb-options-panel-shrink-block-start;
+
+  flex-direction: column;
+  position: fixed;
+  position-area: var(--sbb-overlay-position-area);
+  position-try-fallbacks: var(--_sbb-options-panel-position-try-fallbacks);
+  inset: auto;
+  margin: 0;
+  box-sizing: border-box;
+  width: var(--sbb-overlay-controller-trigger-width);
+
+  // Only set by the polyfill
+  max-height: var(--sbb-overlay-controller-max-height, none);
+
+  // The offset is applied as padding on both sides to keep a distance
+  // to the origin and to the edge of the viewport.
+  padding-block: var(--sbb-options-panel-offset);
+  padding-inline: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+@mixin position-above {
+  --sbb-overlay-position-area: block-start;
+  --sbb-overlay-position-try-fallbacks: initial;
+  --_sbb-options-panel-position-try-fallbacks: --sbb-options-panel-shrink-block-start;
+}
+
+@mixin position-below {
+  --sbb-overlay-position-area: block-end;
+  --sbb-overlay-position-try-fallbacks: initial;
+  --_sbb-options-panel-position-try-fallbacks: --sbb-options-panel-shrink-block-end;
+}
