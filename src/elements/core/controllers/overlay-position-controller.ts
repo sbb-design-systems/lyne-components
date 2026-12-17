@@ -99,8 +99,8 @@ export class SbbOverlayPositionController implements ReactiveController {
   }
 
   public constructor(
-    // TODO(breaking-change): add `& SbbElement`
-    host: ReactiveControllerHost,
+    // TODO(breaking-change): replace HtmlElement with SbbElement`
+    host: ReactiveControllerHost & HTMLElement,
     private _usePolyfill = !cssAnchorPositionSupported,
   ) {
     host.addController(this);

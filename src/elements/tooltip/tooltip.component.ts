@@ -21,6 +21,7 @@ import {
   queueDomContentLoaded,
   readConfig,
   removeAriaElements,
+  SbbDarkModeController,
   SbbDisabledMixin,
   SbbEscapableOverlayController,
   SbbHostStylesController,
@@ -193,8 +194,8 @@ export class SbbTooltipElement extends SbbDisabledMixin(SbbOpenCloseBaseElement)
 
     // Any user interaction outside the tooltip closes it immediately
     this.addEventListener('overlayOutsidePointer', () => this.close(), { passive: true });
-
     this.addEventListener('animationend', (e) => this._onTooltipAnimationEnd(e), { passive: true });
+    this.addController(new SbbDarkModeController(this));
   }
 
   private static _initializeTooltipOutlet(): void {
