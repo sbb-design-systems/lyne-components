@@ -47,7 +47,7 @@ describe('sbb-autocomplete-grid', () => {
         Option 1
       </sbb-autocomplete-grid-option>
       <sbb-autocomplete-grid-cell>
-        <sbb-autocomplete-grid-button icon-name="pen-small"></sbb-autocomplete-grid-button>
+        <sbb-autocomplete-grid-button icon-name="train-small"></sbb-autocomplete-grid-button>
       </sbb-autocomplete-grid-cell>
     </sbb-autocomplete-grid-row>
     <sbb-autocomplete-grid-row>
@@ -60,7 +60,7 @@ describe('sbb-autocomplete-grid', () => {
       </sbb-autocomplete-grid-option>
       <sbb-autocomplete-grid-cell>
         <sbb-autocomplete-grid-button
-          icon-name="pen-small"
+          icon-name="train-small"
           ?disabled=${disableOption}
         ></sbb-autocomplete-grid-button>
       </sbb-autocomplete-grid-cell>
@@ -71,7 +71,7 @@ describe('sbb-autocomplete-grid', () => {
         with a long text which can wrap
       </sbb-autocomplete-grid-option>
       <sbb-autocomplete-grid-cell>
-        <sbb-autocomplete-grid-button icon-name="pen-small"></sbb-autocomplete-grid-button>
+        <sbb-autocomplete-grid-button icon-name="train-small"></sbb-autocomplete-grid-button>
       </sbb-autocomplete-grid-cell>
     </sbb-autocomplete-grid-row>
   `;
@@ -80,7 +80,7 @@ describe('sbb-autocomplete-grid', () => {
     <sbb-autocomplete-grid-row>
       <sbb-autocomplete-grid-option value="Option 4">Option 4</sbb-autocomplete-grid-option>
       <sbb-autocomplete-grid-cell>
-        <sbb-autocomplete-grid-button icon-name="pen-small"></sbb-autocomplete-grid-button>
+        <sbb-autocomplete-grid-button icon-name="train-small"></sbb-autocomplete-grid-button>
       </sbb-autocomplete-grid-cell>
       <sbb-autocomplete-grid-cell>
         <sbb-autocomplete-grid-button icon-name="trash-small"></sbb-autocomplete-grid-button>
@@ -89,7 +89,7 @@ describe('sbb-autocomplete-grid', () => {
     <sbb-autocomplete-grid-row>
       <sbb-autocomplete-grid-option value="Option 5">Option 5</sbb-autocomplete-grid-option>
       <sbb-autocomplete-grid-cell>
-        <sbb-autocomplete-grid-button icon-name="pen-small"></sbb-autocomplete-grid-button>
+        <sbb-autocomplete-grid-button icon-name="train-small"></sbb-autocomplete-grid-button>
       </sbb-autocomplete-grid-cell>
       <sbb-autocomplete-grid-cell>
         <sbb-autocomplete-grid-button icon-name="trash-small"></sbb-autocomplete-grid-button>
@@ -404,7 +404,7 @@ describe('sbb-autocomplete-grid', () => {
                 >
                 <sbb-autocomplete-grid-cell>
                   <sbb-autocomplete-grid-button
-                    icon-name="pen-small"
+                    icon-name="train-small"
                   ></sbb-autocomplete-grid-button>
                 </sbb-autocomplete-grid-cell>
               </sbb-autocomplete-grid-row>
@@ -414,7 +414,7 @@ describe('sbb-autocomplete-grid', () => {
                 >
                 <sbb-autocomplete-grid-cell>
                   <sbb-autocomplete-grid-button
-                    icon-name="pen-small"
+                    icon-name="train-small"
                   ></sbb-autocomplete-grid-button>
                 </sbb-autocomplete-grid-cell>
               </sbb-autocomplete-grid-row>
