@@ -50,7 +50,7 @@ The screen-reader announcement (`accessibilityLabel`) is kept in sync automatica
 
 | Name                   | Attribute              | Privacy | Type                        | Default                                 | Description                                                                                                                                                                                                                                                |
 | ---------------------- | ---------------------- | ------- | --------------------------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `accessibilityLabel`   | `accessibility-label`  | public  | `string`                    | `i18nSnakeTitle[this.language.current]` | This will be forwarded as aria-label to the relevant nested element to describe the purpose of the overlay.                                                                                                                                                |
+| `ariaLabel`            | -                      |         |                             | `i18nSnakeTitle[this.language.current]` |                                                                                                                                                                                                                                                            |
 | `backdrop`             | `backdrop`             | public  | `'opaque' \| 'translucent'` | `'opaque'`                              | Backdrop density.                                                                                                                                                                                                                                          |
 | `backdropAction`       | `backdrop-action`      | public  | `string`                    | `'none'`                                | Backdrop click action.                                                                                                                                                                                                                                     |
 | `highScore`            | -                      | public  | `number`                    | `0`                                     | The highest score reached in the current dialog session. Reset on close.                                                                                                                                                                                   |
@@ -62,12 +62,11 @@ The screen-reader announcement (`accessibilityLabel`) is kept in sync automatica
 
 #### Methods
 
-| Name             | Privacy | Description                                                                 | Parameters    | Return | Inherited From          |
-| ---------------- | ------- | --------------------------------------------------------------------------- | ------------- | ------ | ----------------------- |
-| `announceTitle`  | public  | Announce the accessibility label or dialog title for screen readers.        |               | `void` | SbbDialogElement        |
-| `close`          | public  | Closes the component.                                                       | `result: any` | `void` | SbbOpenCloseBaseElement |
-| `escapeStrategy` | public  | The method which is called on escape key press. Defaults to calling close() |               | `void` | SbbOpenCloseBaseElement |
-| `open`           | public  | Opens the component.                                                        |               | `void` | SbbOpenCloseBaseElement |
+| Name             | Privacy | Description                                                                 | Parameters                         | Return | Inherited From          |
+| ---------------- | ------- | --------------------------------------------------------------------------- | ---------------------------------- | ------ | ----------------------- |
+| `close`          | public  | Closes the component.                                                       | `result: any, target: HTMLElement` | `void` | SbbOpenCloseBaseElement |
+| `escapeStrategy` | public  | The method which is called on escape key press. Defaults to calling close() |                                    | `void` | SbbOpenCloseBaseElement |
+| `open`           | public  | Opens the component.                                                        | `source: HTMLElement`              | `void` | SbbOpenCloseBaseElement |
 
 #### Events
 
@@ -77,12 +76,6 @@ The screen-reader announcement (`accessibilityLabel`) is kept in sync automatica
 | `beforeopen`  | `Event`               | Emits whenever the component starts the opening transition. Can be canceled. | SbbOpenCloseBaseElement |
 | `close`       | `SbbDialogCloseEvent` | Emits whenever the component is closed.                                      | SbbOpenCloseBaseElement |
 | `open`        | `Event`               | Emits whenever the component is opened.                                      | SbbOpenCloseBaseElement |
-
-#### CSS Properties
-
-| Name                   | Default                              | Description                                                                                                                                                                                                   |
-| ---------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--sbb-dialog-z-index` | `var(--sbb-overlay-default-z-index)` | To specify a custom stack order, the `z-index` can be overridden by defining this CSS variable. The default `z-index` of the component is set to `var(--sbb-overlay-default-z-index)` with a value of `1000`. |
 
 #### Slots
 

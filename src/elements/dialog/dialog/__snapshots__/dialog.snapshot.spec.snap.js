@@ -20,19 +20,8 @@ snapshots["sbb-dialog renders an open dialog DOM"] =
 /* end snapshot sbb-dialog renders an open dialog DOM */
 
 snapshots["sbb-dialog renders an open dialog Shadow DOM"] = 
-`<div class="sbb-dialog__container">
-  <div class="sbb-dialog">
-    <div class="sbb-dialog__wrapper">
-      <slot>
-      </slot>
-    </div>
-  </div>
-</div>
-<span
-  aria-live="polite"
-  class="sbb-screen-reader-only"
->
-</span>
+`<slot>
+</slot>
 `;
 /* end snapshot sbb-dialog renders an open dialog Shadow DOM */
 
@@ -63,19 +52,8 @@ snapshots["sbb-dialog renders an open dialog with close button negative DOM"] =
 /* end snapshot sbb-dialog renders an open dialog with close button negative DOM */
 
 snapshots["sbb-dialog renders an open dialog with close button negative Shadow DOM"] = 
-`<div class="sbb-dialog__container">
-  <div class="sbb-dialog">
-    <div class="sbb-dialog__wrapper">
-      <slot>
-      </slot>
-    </div>
-  </div>
-</div>
-<span
-  aria-live="polite"
-  class="sbb-screen-reader-only"
->
-</span>
+`<slot>
+</slot>
 `;
 /* end snapshot sbb-dialog renders an open dialog with close button negative Shadow DOM */
 
@@ -86,8 +64,9 @@ snapshots["sbb-dialog renders an open dialog A11y tree Chrome"] =
   "name": "Fixture Container",
   "children": [
     {
-      "role": "group",
-      "name": ""
+      "role": "dialog",
+      "name": "",
+      "modal": false
     }
   ]
 }
@@ -102,8 +81,9 @@ snapshots["sbb-dialog renders an open dialog with close button negative A11y tre
   "name": "Fixture Container",
   "children": [
     {
-      "role": "group",
-      "name": ""
+      "role": "dialog",
+      "name": "",
+      "modal": false
     }
   ]
 }

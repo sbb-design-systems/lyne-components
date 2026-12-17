@@ -1,10 +1,6 @@
 @use '../core/styles' as sbb;
 
 :host {
-  --sbb-overlay-display: none;
-  --sbb-overlay-inset: 0 auto auto 0;
-  --sbb-overlay-pointer-events: none;
-  --sbb-overlay-container-display: none;
   --_sbb-overlay-padding-block: calc(
     var(--sbb-spacing-fixed-14x) + var(--sbb-spacing-responsive-l)
   );
@@ -13,19 +9,27 @@
     var(--sbb-animation-duration-6x)
   );
 
-  display: var(--sbb-overlay-display);
-  position: fixed;
-  inset: var(--sbb-overlay-inset);
-  z-index: var(--sbb-overlay-z-index, var(--sbb-overlay-default-z-index));
+  background-color: var(--sbb-overlay-background-color);
+  color: var(--sbb-overlay-color);
+  pointer-events: none;
 }
 
 :host(:is(:state(state-opening), :state(state-opened), :state(state-closing))) {
-  --sbb-overlay-display: block;
-  --sbb-overlay-container-display: flex;
+  display: block;
+
+  animation: {
+    name: open;
+    duration: var(--sbb-overlay-animation-duration);
+    timing-function: var(--sbb-overlay-animation-easing);
+  }
+}
+
+:host(:state(state-closing)) {
+  animation-name: close;
 }
 
 :host(:is(:state(state-opening), :state(state-opened))) {
-  --sbb-overlay-pointer-events: all;
+  pointer-events: all;
 }
 
 :host(:not([negative])) {
@@ -37,69 +41,6 @@
   --sbb-overlay-color: var(--sbb-color-1-negative);
   --sbb-overlay-background-color: var(--sbb-background-color-3-negative);
   --sbb-focus-outline-color: var(--sbb-focus-outline-color-dark);
-}
-
-:host(:not(:state(state-closed))) {
-  --sbb-overlay-inset: 0;
-}
-
-.sbb-overlay__container {
-  background-color: var(--sbb-overlay-background-color);
-  pointer-events: var(--sbb-overlay-pointer-events);
-  display: var(--sbb-overlay-container-display);
-  align-items: center;
-  position: fixed;
-  inset: var(--sbb-overlay-inset);
-
-  :host(:is(:state(state-opening), :state(state-opened), :state(state-closing))) & {
-    animation: {
-      name: open;
-      duration: var(--sbb-overlay-animation-duration);
-      timing-function: var(--sbb-overlay-animation-easing);
-    }
-  }
-
-  :host(:state(state-closing)) & {
-    pointer-events: none;
-    animation-name: close;
-  }
-}
-
-.sbb-overlay {
-  position: absolute;
-  inset-inline: 0;
-  margin: auto;
-  padding: 0;
-  border: none;
-  height: var(--sbb-overlay-height);
-  color: var(--sbb-overlay-color);
-
-  :host(:is(:state(state-opening), :state(state-opened), :state(state-closing))) & {
-    animation: {
-      name: open-move-in;
-      duration: var(--sbb-overlay-animation-duration);
-      timing-function: var(--sbb-overlay-animation-easing);
-    }
-  }
-
-  :host(:state(state-closing)) & {
-    animation-name: close-move-out;
-  }
-}
-
-.sbb-overlay__wrapper {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: var(--sbb-overlay-height);
-  outline: none;
-  position: fixed;
-
-  @include sbb.mq($from: large) {
-    position: sticky;
-    inset-block-start: 0;
-    height: auto;
-  }
 }
 
 .sbb-overlay__header {
@@ -139,39 +80,23 @@
 @keyframes open {
   from {
     opacity: 0;
+    translate: 0 var(--sbb-spacing-fixed-4x);
   }
 
   to {
     opacity: 1;
-  }
-}
-
-@keyframes open-move-in {
-  from {
-    transform: translateY(var(--sbb-spacing-fixed-4x));
-  }
-
-  to {
-    transform: translateY(0%);
+    translate: 0;
   }
 }
 
 @keyframes close {
   from {
     opacity: 1;
+    translate: 0;
   }
 
   to {
     opacity: 0;
-  }
-}
-
-@keyframes close-move-out {
-  from {
-    transform: translateY(0%);
-  }
-
-  to {
-    transform: translateY(var(--sbb-spacing-fixed-4x));
+    translate: 0 var(--sbb-spacing-fixed-4x);
   }
 }

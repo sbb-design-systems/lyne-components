@@ -97,6 +97,8 @@ export function a11yTreePlugin(): TestRunnerPlugin<A11yTreePayload> {
                       result.level = property.value.value;
                     } else if (property.name === 'live') {
                       result.live = property.value.value;
+                    } else if (property.name === 'modal') {
+                      result.modal = assertBoolean(property.value.value);
                     } else if (property.name === 'multiline') {
                       result.multiline = assertBoolean(property.value.value);
                     } else if (property.name === 'multiselectable') {
@@ -206,6 +208,7 @@ interface A11yNode {
   labelledby?: string;
   level?: string;
   live?: string;
+  modal?: boolean;
   multiline?: boolean;
   multiselectable?: boolean;
   orientation?: string;

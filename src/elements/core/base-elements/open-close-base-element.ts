@@ -28,6 +28,11 @@ export abstract class SbbOpenCloseBaseElement extends SbbElement {
   }
   private _state!: SbbOpenedClosedState;
 
+  /** True while reacting to a native `beforetoggle` event (e.g. `showPopover()`, `hidePopover()`, `popovertarget`). */
+  private _isNativePopoverToggle = false;
+  private _isInternalPopoverToggle = false;
+  private _lastBeforeOpenResult?: boolean;
+
   /** Whether the element is open. */
   public get isOpen(): boolean {
     return this.state === 'opened';
@@ -36,12 +41,81 @@ export abstract class SbbOpenCloseBaseElement extends SbbElement {
   public constructor() {
     super();
     this.state = 'closed';
+
+    // Handle native `beforetoggle` events, which are emitted by the native popover toggle button (e.g. `<button popovertarget>`).
+    this.addEventListener('beforetoggle', (event: ToggleEvent) => {
+      if (this._isInternalPopoverToggle) {
+        return;
+      }
+      const source = event.source as HTMLElement | undefined;
+
+      if (event.newState === 'open') {
+        this._isNativePopoverToggle = true;
+        this.open(source);
+        if (!this._lastBeforeOpenResult) {
+          event.preventDefault();
+        }
+        this._isNativePopoverToggle = false;
+      } else if (event.newState === 'closed') {
+        this._isNativePopoverToggle = true;
+        this.close(undefined, source);
+        this._isNativePopoverToggle = false;
+      }
+    });
   }
 
   /** Opens the component. */
-  public abstract open(): void;
+  public abstract open(source?: HTMLElement): void;
   /** Closes the component. */
-  public abstract close(): void;
+  public abstract close(result?: any, target?: HTMLElement): void;
+
+  /** Whether the component can currently be opened. */
+  protected requestOpen(): boolean {
+    return (this._lastBeforeOpenResult =
+      this.state !== 'opening' && this.state !== 'opened' && this.dispatchBeforeOpenEvent());
+  }
+
+  /** Whether the component can currently be closed. */
+  protected requestClose(): boolean {
+    return (
+      this.state !== 'closing' &&
+      this.state !== 'closed' &&
+      // Note: native `beforetoggle` on close is not cancelable by spec, so only abort when triggered programmatically / via command.
+      (this._isNativePopoverToggle || this.dispatchBeforeCloseEvent())
+    );
+  }
+
+  /** Shows the popover unless already triggered by a native popover toggle. */
+  protected showPopoverInternal(): void {
+    if (
+      this._isNativePopoverToggle ||
+      !this.hasAttribute('popover') ||
+      this.matches?.(':popover-open')
+    ) {
+      return;
+    }
+
+    this._isInternalPopoverToggle = true;
+    try {
+      this.showPopover?.();
+    } finally {
+      this._isInternalPopoverToggle = false;
+    }
+  }
+
+  /** Hides the popover unless already triggered by a native popover toggle. */
+  protected hidePopoverInternal(): void {
+    if (this._isNativePopoverToggle || !this.matches?.(':popover-open')) {
+      return;
+    }
+
+    this._isInternalPopoverToggle = true;
+    try {
+      this.hidePopover?.();
+    } finally {
+      this._isInternalPopoverToggle = false;
+    }
+  }
 
   /** The method which is called on escape key press. Defaults to calling close() */
   public escapeStrategy(): void {
