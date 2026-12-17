@@ -100,4 +100,7 @@
 .sbb-chip__delete-icon {
   transition: translate var(--sbb-chip-transition-duration) var(--sbb-animation-easing);
   translate: 0 var(--sbb-chip-delete-button-translate-y, 0);
+
+  // WebKit randomly loses the `:active` state when pressing on an icon.
+  pointer-events: none;
 }

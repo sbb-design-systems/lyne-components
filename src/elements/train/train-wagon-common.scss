@@ -335,3 +335,9 @@
 .sbb-train-wagon__attribute-icon-list > :is(li, span) {
   display: inline-flex;
 }
+
+// WebKit randomly loses the `:active` state when pressing on an icon.
+.sbb-train-wagon__main-icon,
+.sbb-train-wagon__occupancy {
+  pointer-events: none;
+}
