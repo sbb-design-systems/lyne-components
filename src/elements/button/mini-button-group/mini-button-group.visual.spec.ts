@@ -19,10 +19,10 @@ describe('sbb-mini-button-group', () => {
     negative?: boolean,
   ): TemplateResult => html`
     <sbb-mini-button-group size=${size || nothing} ?negative=${negative}>
-      <sbb-mini-button icon-name="pen-small"></sbb-mini-button>
-      <sbb-mini-button icon-name="pen-small"></sbb-mini-button>
+      <sbb-mini-button icon-name="train-small"></sbb-mini-button>
+      <sbb-mini-button icon-name="train-small"></sbb-mini-button>
       <sbb-divider orientation="vertical"></sbb-divider>
-      <sbb-mini-button icon-name="pen-small"></sbb-mini-button>
+      <sbb-mini-button icon-name="train-small"></sbb-mini-button>
     </sbb-mini-button-group>
   `;
 

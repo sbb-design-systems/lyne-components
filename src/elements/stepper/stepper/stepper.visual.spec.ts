@@ -37,11 +37,11 @@ describe(`sbb-stepper`, () => {
       horizontal-from=${horizontalFrom || nothing}
       size=${size || nothing}
     >
-      <sbb-step-label icon-name="pen-small">Step 1</sbb-step-label>
+      <sbb-step-label icon-name="train-small">Step 1</sbb-step-label>
       <sbb-step>
         <p>Step content 1</p>
       </sbb-step>
-      <sbb-step-label icon-name="pen-small" disabled>Step 2</sbb-step-label>
+      <sbb-step-label icon-name="train-small" disabled>Step 2</sbb-step-label>
       <sbb-step>
         <p>Step content 2</p>
       </sbb-step>
