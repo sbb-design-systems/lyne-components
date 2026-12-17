@@ -45,6 +45,10 @@ In Sass code, always use `//` style comments.
 
 In HTML code, use `<!-- ... -->` comments, which will be stripped when packaging a build.
 
+In Lit templates (except in `*.spec.ts` and `*.stories.ts` files), use TypeScript comments outside the template string or
+inside an existing `${...}` expression. HTML comments inside the string are rendered, so
+`lyne/no-lit-template-comments-rule` disallows them.
+
 #### Write clear and exhaustive documentation
 
 Every time a component is created, a `readme.md` file is generated;
