@@ -554,7 +554,6 @@ export class SbbImageElement extends SbbElement {
         }
 
         <picture>
-          <!-- render picture element sources -->
           ${pictureSizeConfigs.map((config) => {
             const imageHeight = config.image.height;
             const imageWidth = config.image.width;

@@ -20,7 +20,6 @@ export const homeTemplate = (args: Args): TemplateResult => html`
   <div>
     ${skiplinkList()}
 
-    <!-- Header section -->
     <sbb-header hide-on-scroll ?expanded=${args.expanded}>
       <sbb-header-button
         id="hamburger-menu"
@@ -60,12 +59,8 @@ export const homeTemplate = (args: Args): TemplateResult => html`
       </a>
     </sbb-header>
 
-    ${navigation()}
+    ${navigation()} ${timetableInput()}
 
-    <!-- Timetable input section -->
-    ${timetableInput()}
-
-    <!-- Alerts section-->
     <section class="alert-section sbb-grid">
       <div class="grid-reduced-width">
         <sbb-alert-group accessibility-title="Disruptions">
@@ -84,7 +79,6 @@ export const homeTemplate = (args: Args): TemplateResult => html`
       </div>
     </section>
 
-    <!-- Top products section -->
     <section class="sbb-page-spacing">
       <div class="top-products-container">
         <sbb-title level="2" ?negative=${args.negative}> Top Products. </sbb-title>
@@ -157,10 +151,6 @@ export const homeTemplate = (args: Args): TemplateResult => html`
       </div>
     </section>
 
-    <!-- Hero Teaser section-->
-    ${teaserHero()}
-
-    <!-- Footer section -->
-    ${footer(args)}
+    ${teaserHero()} ${footer(args)}
   </div>
 `;

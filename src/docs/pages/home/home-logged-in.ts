@@ -27,7 +27,6 @@ export const homeLoggedInTemplate = (args: Args): TemplateResult => html`
   <div>
     ${skiplinkList()}
 
-    <!-- Header section -->
     <sbb-header hide-on-scroll ?expanded=${args.expanded}>
       <sbb-header-button
         id="hamburger-menu"
@@ -77,12 +76,8 @@ export const homeLoggedInTemplate = (args: Args): TemplateResult => html`
       </a>
     </sbb-header>
 
-    ${navigation()}
+    ${navigation()} ${timetableInput()}
 
-    <!-- Timetable input section -->
-    ${timetableInput()}
-
-    <!-- Products — Logged in -->
     <section class="product-section-logged-in sbb-grid">
       <div class="grid-reduced-width logged-in-overview">
         <div class="welcome">
@@ -249,7 +244,6 @@ export const homeLoggedInTemplate = (args: Args): TemplateResult => html`
       </div>
     </section>
 
-    <!-- Top products section -->
     <section class="sbb-page-spacing">
       <div class="tickets-container">
         <sbb-title level="2" ?negative=${args.negative}> Your tickets & subscriptions. </sbb-title>
@@ -285,10 +279,6 @@ export const homeLoggedInTemplate = (args: Args): TemplateResult => html`
       </div>
     </section>
 
-    <!-- Hero Teaser section -->
-    ${teaserHero()}
-
-    <!-- Footer section -->
-    ${footer(args)}
+    ${teaserHero()} ${footer(args)}
   </div>
 `;
