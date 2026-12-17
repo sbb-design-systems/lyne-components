@@ -1,4 +1,4 @@
-import { html, nothing, type TemplateResult } from 'lit';
+import { type CSSResultGroup, html, nothing, type TemplateResult, unsafeCSS } from 'lit';
 import { property } from 'lit/decorators.js';
 
 import type {
@@ -9,6 +9,7 @@ import type {
 } from '../core.ts';
 import { forceType, omitEmptyConverter } from '../core.ts';
 
+import style from './icon-name-mixin.scss?inline';
 import { SbbIconElement } from './icon.component.ts';
 
 export declare class SbbIconNameMixinType {
@@ -26,6 +27,8 @@ export const SbbIconNameMixin = <T extends AbstractConstructor<SbbElement> & Sbb
 ): AbstractConstructor<SbbIconNameMixinType> & T => {
   abstract class SbbIconNameElement extends superClass implements Partial<SbbIconNameMixinType> {
     public static override elementDependencies: SbbElementType[] = [SbbIconElement];
+    public static styles: CSSResultGroup = [unsafeCSS(style)];
+
     /**
      * The icon name we want to use, choose from the small icon variants
      * from the ui-icons category from here

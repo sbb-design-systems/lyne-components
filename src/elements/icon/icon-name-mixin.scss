@@ -1,0 +1,6 @@
+// WebKit randomly loses the `:active` state of the host while the pointer is still pressed,
+// if the pressed element is an icon. As icons are decorative, the pointer passes through them.
+sbb-icon,
+::slotted([slot='icon']) {
+  pointer-events: none;
+}

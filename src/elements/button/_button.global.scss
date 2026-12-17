@@ -653,6 +653,11 @@ $loading: '[loading], .sbb-loading';
     > .sbb-button-label {
       @include sbb.ellipsis;
     }
+
+    // WebKit randomly loses the `:active` state when pressing on an icon.
+    sbb-icon {
+      pointer-events: none;
+    }
   }
 
   :is(.sbb-button-s, .sbb-secondary-button-s, .sbb-accent-button-s, .sbb-transparent-button-s) {

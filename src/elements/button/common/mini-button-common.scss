@@ -112,4 +112,9 @@ sbb-icon {
   min-height: var(--sbb-size-icon-ui-small);
   align-items: center;
   justify-content: center;
+
+  // WebKit randomly loses the `:active` state when pressing on an icon.
+  // As the mini button styles are used by multiple mini button like buttons, we have to define it here,
+  // although the iconName mixin already defines it.
+  pointer-events: none;
 }
