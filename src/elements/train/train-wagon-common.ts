@@ -23,7 +23,8 @@ import {
   type SbbElement,
   type SbbElementType,
   SbbHostStylesController,
-  SbbLanguageController,
+  SbbLanguageMixin,
+  type SbbLanguageMixinType,
   SbbNamedSlotListMixin,
   type SbbOccupancy,
   SbbPropertyWatcherController,
@@ -64,7 +65,7 @@ const shapePaths: Record<
   },
 };
 
-export declare class SbbTrainWagonMixinType extends SbbElement {
+export declare class SbbTrainWagonMixinType extends SbbLanguageMixin(SbbElement) {
   public accessor wagonType:
     | 'wagon'
     | 'wagon-end-left'
@@ -85,7 +86,9 @@ export declare class SbbTrainWagonMixinType extends SbbElement {
 }
 
 // eslint-disable-next-line @typescript-eslint/naming-convention
-export const SbbTrainWagonMixin = <T extends AbstractConstructor<SbbElement>>(
+export const SbbTrainWagonMixin = <
+  T extends AbstractConstructor<SbbElement & SbbLanguageMixinType>,
+>(
   superClass: T,
 ): AbstractConstructor<SbbTrainWagonMixinType> & T => {
   abstract class SbbTrainWagonMixinElement
@@ -144,7 +147,6 @@ export const SbbTrainWagonMixin = <T extends AbstractConstructor<SbbElement>>(
 
     @state() private accessor _view: SbbTrainFormationElement['view'] | null = null;
 
-    private _language = new SbbLanguageController(this);
     private _hostStyles = new SbbHostStylesController(this);
 
     protected constructor(...args: any[]) {
@@ -160,8 +162,19 @@ export const SbbTrainWagonMixin = <T extends AbstractConstructor<SbbElement>>(
               this.internals.states.add(`view-${this._view}`);
             }
           },
+          langOverride: (parent) => {
+            this.setInheritedLanguage(parent.langOverride);
+          },
         }),
       );
+    }
+
+    public override disconnectedCallback(): void {
+      super.disconnectedCallback();
+      // Release the formation language when moved out of the formation.
+      if (!this.closest('sbb-train-formation')) {
+        this.setInheritedLanguage(undefined);
+      }
     }
 
     private _sectorChanged(): void {
@@ -172,17 +185,17 @@ export const SbbTrainWagonMixin = <T extends AbstractConstructor<SbbElement>>(
     private _wagonTypeLabel(): string {
       switch (this.wagonType) {
         case 'closed':
-          return i18nClosedCompartmentLabel[this._language.current];
+          return i18nClosedCompartmentLabel[this.lang];
         case 'locomotive':
-          return i18nLocomotiveLabel[this._language.current];
+          return i18nLocomotiveLabel[this.lang];
         case 'couchette':
-          return i18nCouchetteWagonLabel[this._language.current];
+          return i18nCouchetteWagonLabel[this.lang];
         case 'sleeping':
-          return i18nSleepingWagonLabel[this._language.current];
+          return i18nSleepingWagonLabel[this.lang];
         case 'restaurant':
-          return i18nRestaurantWagonLabel[this._language.current];
+          return i18nRestaurantWagonLabel[this.lang];
         default:
-          return i18nWagonLabel[this._language.current];
+          return i18nWagonLabel[this.lang];
       }
     }
 
@@ -199,13 +212,13 @@ export const SbbTrainWagonMixin = <T extends AbstractConstructor<SbbElement>>(
     private _classLabel(): string {
       switch (this.wagonClass) {
         case '1':
-          return i18nClass['first'][this._language.current];
+          return i18nClass['first'][this.lang];
         case '2':
-          return i18nClass['second'][this._language.current];
+          return i18nClass['second'][this.lang];
         case '1-2':
-          return `${i18nClass['first'][this._language.current]} ${i18nAnd[this._language.current]} ${i18nClass['second'][this._language.current]}`;
+          return `${i18nClass['first'][this.lang]} ${i18nAnd[this.lang]} ${i18nClass['second'][this.lang]}`;
         case '2-1':
-          return `${i18nClass['second'][this._language.current]} ${i18nAnd[this._language.current]} ${i18nClass['first'][this._language.current]}`;
+          return `${i18nClass['second'][this.lang]} ${i18nAnd[this.lang]} ${i18nClass['first'][this.lang]}`;
         default:
           return '';
       }
@@ -230,8 +243,8 @@ export const SbbTrainWagonMixin = <T extends AbstractConstructor<SbbElement>>(
         +(!!this.occupancy && this.wagonType !== 'closed') +
         +hasBlockedPassageEntry;
 
-      const sectorString = `${i18nSector[this._language.current]}, ${this.sector}`;
-      const labelString = `${i18nWagonLabelNumber[this._language.current]}, ${this.label}`;
+      const sectorString = `${i18nSector[this.lang]}, ${this.sector}`;
+      const labelString = `${i18nWagonLabelNumber[this.lang]}, ${this.label}`;
 
       const wagonClassContent = html`<span class="sbb-screen-reader-only">
           ${this._classLabel()}
@@ -293,13 +306,14 @@ export const SbbTrainWagonMixin = <T extends AbstractConstructor<SbbElement>>(
                         class="sbb-train-wagon__occupancy"
                         role="listitem"
                         occupancy=${this.occupancy}
+                        lang=${this.lang}
                       ></sbb-timetable-occupancy-icon>`
                     : nothing
                 }
                 ${
                   hasBlockedPassageEntry
                     ? html`<li class="sbb-screen-reader-only">
-                        ${i18nBlockedPassage[blockedPassage][this._language.current]}
+                        ${i18nBlockedPassage[blockedPassage][this.lang]}
                       </li>`
                     : nothing
                 }
@@ -324,13 +338,14 @@ export const SbbTrainWagonMixin = <T extends AbstractConstructor<SbbElement>>(
                     ? html`<sbb-timetable-occupancy-icon
                         class="sbb-train-wagon__occupancy"
                         occupancy=${this.occupancy}
+                        lang=${this.lang}
                       ></sbb-timetable-occupancy-icon>`
                     : nothing
                 }
                 ${
                   hasBlockedPassageEntry
                     ? html`<span class="sbb-screen-reader-only">
-                        ${i18nBlockedPassage[blockedPassage][this._language.current]}
+                        ${i18nBlockedPassage[blockedPassage][this.lang]}
                       </span>`
                     : nothing
                 }
@@ -382,7 +397,7 @@ export const SbbTrainWagonMixin = <T extends AbstractConstructor<SbbElement>>(
             }
             ${this.renderList({
               class: 'sbb-train-wagon__attribute-icon-list',
-              ariaLabel: i18nAdditionalWagonInformationHeading[this._language.current],
+              ariaLabel: i18nAdditionalWagonInformationHeading[this.lang],
             })}
           </span>
         </div>

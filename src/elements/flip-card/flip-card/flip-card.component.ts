@@ -13,7 +13,7 @@ import {
   SbbElement,
   type SbbElementType,
   SbbHostStylesController,
-  SbbLanguageController,
+  SbbLanguageMixin,
   SbbPropertyWatcherController,
   screenReaderOnlyStyles,
   ɵstateController,
@@ -29,7 +29,7 @@ import style from './flip-card.scss?inline';
  * @slot - Use the unnamed slot to add a `sbb-flip-card-summary` and a `sbb-flip-card-details` element.
  *
  */
-export class SbbFlipCardElement extends SbbElement {
+export class SbbFlipCardElement extends SbbLanguageMixin(SbbElement) {
   public static override readonly elementName: string = 'sbb-flip-card';
   public static override elementDependencies: SbbElementType[] = [SbbSecondaryButtonStaticElement];
   public static override styles: CSSResultGroup = [
@@ -72,7 +72,6 @@ export class SbbFlipCardElement extends SbbElement {
   /** Whether the card is flipped or not. */
   @state() private accessor _flipped = false;
 
-  private _language = new SbbLanguageController(this);
   private _hostStyles = new SbbHostStylesController(this);
   private _cardDetailsResizeObserver = new ResizeController(this, {
     target: null,
@@ -133,8 +132,8 @@ export class SbbFlipCardElement extends SbbElement {
     await this.hydrationComplete;
 
     return !this._flipped
-      ? `${(this.accessibilityLabel ? this.accessibilityLabel : this.summary?.textContent?.trim()) ?? ''}, ${i18nFlipCard[this._language.current]}`
-      : i18nReverseCard[this._language.current];
+      ? `${(this.accessibilityLabel ? this.accessibilityLabel : this.summary?.textContent?.trim()) ?? ''}, ${i18nFlipCard[this.lang]}`
+      : i18nReverseCard[this.lang];
   }
 
   /** @internal */

@@ -3,7 +3,7 @@ import {
   forceType,
   SbbElement,
   type SbbElementType,
-  SbbLanguageController,
+  SbbLanguageMixin,
   screenReaderOnlyStyles,
 } from '@sbb-esta/lyne-elements/core.js';
 import {
@@ -39,7 +39,7 @@ export class SbbSelectCoachEvent extends Event {
 /**
  * This component will display the navigation coach item for Seat reservation.
  */
-export class SbbSeatReservationNavigationCoachElement extends SbbElement {
+export class SbbSeatReservationNavigationCoachElement extends SbbLanguageMixin(SbbElement) {
   public static override readonly elementName: string = 'sbb-seat-reservation-navigation-coach';
   public static override elementDependencies: SbbElementType[] = [
     SbbSeatReservationNavigationServicesElement,
@@ -96,8 +96,6 @@ export class SbbSeatReservationNavigationCoachElement extends SbbElement {
   @property({ type: Boolean })
   public accessor showTitleInfo: boolean = false;
 
-  private _language = new SbbLanguageController(this);
-
   protected override willUpdate(changedProperties: PropertyValues<this>): void {
     super.willUpdate(changedProperties);
 
@@ -146,6 +144,7 @@ export class SbbSeatReservationNavigationCoachElement extends SbbElement {
         ${
           this.coachItemDetails.propertyIds?.length
             ? html`<sbb-seat-reservation-navigation-services
+                lang=${this.lang}
                 ?vertical="${this.vertical}"
                 .propertyIds="${this.coachItemDetails.propertyIds}"
                 ?showTitleInfo="${this.showTitleInfo}"
@@ -217,41 +216,35 @@ export class SbbSeatReservationNavigationCoachElement extends SbbElement {
 
   private _getTitleDescriptionNavCoachButton(serviceClassNumber: number | null): string {
     if (this.coachItemDetails.isDriverArea && !this.coachItemDetails.isLocomotive) {
-      return getI18nSeatReservation('NAVIGATE_COACH_BLOCKED', this._language.current, [
+      return getI18nSeatReservation('NAVIGATE_COACH_BLOCKED', this.lang, [
         this.coachItemDetails.id,
       ]);
     }
 
     if (this.coachItemDetails.isLocomotive) {
-      return getI18nSeatReservation('COACH_LOCOMOTIVE', this._language.current);
+      return getI18nSeatReservation('COACH_LOCOMOTIVE', this.lang);
     }
 
-    let label = getI18nSeatReservation('NAVIGATE_TO_COACH', this._language.current, [
-      this.coachItemDetails.id,
-    ]);
+    let label = getI18nSeatReservation('NAVIGATE_TO_COACH', this.lang, [this.coachItemDetails.id]);
 
     //If service class exist, then expand label with service class translation
     if (serviceClassNumber) {
       const serviceClassTranslationKey =
         serviceClassNumber === 1 ? 'SERVICE_CLASS_FIRST' : 'SERVICE_CLASS_SECOND';
-      const serviceClassTranslation = getI18nSeatReservation(
-        serviceClassTranslationKey,
-        this._language.current,
-      );
+      const serviceClassTranslation = getI18nSeatReservation(serviceClassTranslationKey, this.lang);
       const serviceClassLabel = getI18nSeatReservation(
         'NAVIGATE_TO_COACH_SERVICE_CLASS_SUB',
-        this._language.current,
+        this.lang,
         [serviceClassTranslation],
       );
       label = label.concat(serviceClassLabel);
     }
 
     // Expands the number of available seats and bicycle spaces as info
-    const freePlacesTxt = getI18nSeatReservation(
-      'COACH_AVAILABLE_NUMBER_OF_PLACES',
-      this._language.current,
-      [this.coachItemDetails.freePlaces?.seats, this.coachItemDetails.freePlaces?.bicycles],
-    );
+    const freePlacesTxt = getI18nSeatReservation('COACH_AVAILABLE_NUMBER_OF_PLACES', this.lang, [
+      this.coachItemDetails.freePlaces?.seats,
+      this.coachItemDetails.freePlaces?.bicycles,
+    ]);
     label = label.concat('. ').concat(freePlacesTxt);
     return label;
   }
@@ -259,11 +252,10 @@ export class SbbSeatReservationNavigationCoachElement extends SbbElement {
   private _getAriaDescriptionCoachServices(): string | null {
     let ariaDescription = null;
     if (this.coachItemDetails.propertyIds?.length) {
-      ariaDescription =
-        getI18nSeatReservation('COACH_AVAILABLE_SERVICES', this._language.current) + ': ';
+      ariaDescription = getI18nSeatReservation('COACH_AVAILABLE_SERVICES', this.lang) + ': ';
       ariaDescription +=
         this.coachItemDetails.propertyIds
-          .map((propertyId) => getI18nSeatReservation(propertyId, this._language.current))
+          .map((propertyId) => getI18nSeatReservation(propertyId, this.lang))
           .join() + '.';
     }
     return ariaDescription;

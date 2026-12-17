@@ -85,6 +85,7 @@ The `<sbb-flip-card>` will switch to the flipped state after the user clicks on 
 | `accessibilityLabel` | `accessibility-label` | public  | `string`                            | `''`    | This will be forwarded as aria-label to the action in the non flipped state. If not set, the textContent of the `sbb-flip-card-summary` is taken. |
 | `details`            | -                     | public  | `SbbFlipCardDetailsElement \| null` |         | Returns the slotted sbb-flip-card-details.                                                                                                        |
 | `isFlipped`          | -                     | public  | `boolean`                           |         | Whether the flip card is flipped.                                                                                                                 |
+| `lang`               | `lang`                | public  | `'en' \| 'de' \| 'fr' \| 'it'`      |         | Component language, checked against supported languages.                                                                                          |
 | `summary`            | -                     | public  | `SbbFlipCardSummaryElement \| null` |         | Returns the slotted sbb-flip-card-summary.                                                                                                        |
 
 #### Methods

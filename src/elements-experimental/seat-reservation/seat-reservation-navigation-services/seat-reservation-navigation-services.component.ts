@@ -2,7 +2,7 @@ import {
   forceType,
   SbbElement,
   type SbbElementType,
-  SbbLanguageController,
+  SbbLanguageMixin,
   screenReaderOnlyStyles,
 } from '@sbb-esta/lyne-elements/core.js';
 import { type CSSResultGroup, html, nothing, type TemplateResult, unsafeCSS } from 'lit';
@@ -17,7 +17,7 @@ import style from './seat-reservation-navigation-services.scss?inline';
  * Component displays the available service icons of one coach.
  *
  */
-export class SbbSeatReservationNavigationServicesElement extends SbbElement {
+export class SbbSeatReservationNavigationServicesElement extends SbbLanguageMixin(SbbElement) {
   public static override readonly elementName: string = 'sbb-seat-reservation-navigation-services';
   public static override elementDependencies: SbbElementType[] = [SbbSeatReservationGraphicElement];
   public static override styles: CSSResultGroup = [screenReaderOnlyStyles, unsafeCSS(style)];
@@ -36,8 +36,6 @@ export class SbbSeatReservationNavigationServicesElement extends SbbElement {
   @property({ type: Boolean })
   public accessor showTitleInfo: boolean = false;
 
-  private _language = new SbbLanguageController(this);
-
   protected override render(): TemplateResult {
     const serviceLabelDescription = this.propertyIds?.length
       ? this._getServiceLabelDescription()
@@ -51,13 +49,10 @@ export class SbbSeatReservationNavigationServicesElement extends SbbElement {
       ${this.propertyIds?.map((signIcon: string) => {
         return html`
           <sbb-seat-reservation-graphic
+            lang=${this.lang}
             class="auto-width"
             name=${signIcon ?? nothing}
-            title=${
-              this.showTitleInfo
-                ? getI18nSeatReservation(signIcon, this._language.current)
-                : nothing
-            }
+            title=${this.showTitleInfo ? getI18nSeatReservation(signIcon, this.lang) : nothing}
             aria-hidden="true"
           ></sbb-seat-reservation-graphic>
         `;
@@ -69,12 +64,12 @@ export class SbbSeatReservationNavigationServicesElement extends SbbElement {
   private _getServiceLabelDescription(): string | null {
     let label = null;
     const translatedServiceLabels = this.propertyIds
-      .map((prop) => getI18nSeatReservation(prop, this._language.current))
+      .map((prop) => getI18nSeatReservation(prop, this.lang))
       .filter((propTranslation) => !!propTranslation)
       .join(', ');
 
     if (translatedServiceLabels) {
-      label = getI18nSeatReservation('COACH_AVAILABLE_SERVICES', this._language.current)
+      label = getI18nSeatReservation('COACH_AVAILABLE_SERVICES', this.lang)
         .concat(':')
         .concat(translatedServiceLabels);
     }

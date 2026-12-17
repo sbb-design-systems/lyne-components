@@ -1,6 +1,7 @@
 import {
   type CSSResultGroup,
   html,
+  isServer,
   type PropertyValues,
   type TemplateResult,
   unsafeCSS,
@@ -14,7 +15,7 @@ import {
   isZeroAnimationDuration,
   SbbElement,
   type SbbElementType,
-  SbbLanguageController,
+  SbbLanguageMixin,
   type SbbOpenedClosedState,
   SbbSelectionPanelMixin,
 } from '../core.ts';
@@ -28,7 +29,9 @@ import style from './selection-expansion-panel.scss?inline';
  * @slot - Use the unnamed slot to add `sbb-checkbox-panel` or `sbb-radio-button-panel` elements to the `sbb-selection-expansion-panel`.
  * @slot content - Use this slot to provide custom content for the panel (optional).
  */
-export class SbbSelectionExpansionPanelElement extends SbbSelectionPanelMixin(SbbElement) {
+export class SbbSelectionExpansionPanelElement extends SbbLanguageMixin(
+  SbbSelectionPanelMixin(SbbElement),
+) {
   public static override readonly elementName: string = 'sbb-selection-expansion-panel';
   public static override elementDependencies: SbbElementType[] = [SbbDividerElement];
   // TODO: fix inheriting from SbbOpenCloseBaseElement requires: https://github.com/open-wc/custom-elements-manifest/issues/253
@@ -61,8 +64,6 @@ export class SbbSelectionExpansionPanelElement extends SbbSelectionPanelMixin(Sb
   }
   private _stateInternal!: SbbOpenedClosedState;
 
-  private _language = new SbbLanguageController(this);
-
   /** Whether it has an expandable content */
   private get _hasContent(): boolean {
     // We cannot use the NamedSlots because it's too slow to initialize
@@ -73,6 +74,13 @@ export class SbbSelectionExpansionPanelElement extends SbbSelectionPanelMixin(Sb
     super();
 
     this._state = 'closed';
+  }
+
+  protected override languageChanged(): void {
+    // The expansion state is set on the slotted panel, which is not available during SSR.
+    if (!isServer) {
+      this._updateExpandedLabel();
+    }
   }
 
   protected override willUpdate(changedProperties: PropertyValues<this>): void {
@@ -97,7 +105,7 @@ export class SbbSelectionExpansionPanelElement extends SbbSelectionPanelMixin(Sb
     } else {
       this._close();
     }
-    this._updateExpandedLabel(this.forceOpen || this.matches(':state(checked)'));
+    this._updateExpandedLabel();
   }
 
   private _open(): void {
@@ -156,7 +164,7 @@ export class SbbSelectionExpansionPanelElement extends SbbSelectionPanelMixin(Sb
     }
   }
 
-  private async _updateExpandedLabel(open: boolean): Promise<void> {
+  private async _updateExpandedLabel(): Promise<void> {
     await this.hydrationComplete;
 
     const panelElement = this.panel;
@@ -169,9 +177,10 @@ export class SbbSelectionExpansionPanelElement extends SbbSelectionPanelMixin(Sb
       return;
     }
 
-    panelElement.expansionState = open
-      ? ', ' + i18nExpanded[this._language.current]
-      : ', ' + i18nCollapsed[this._language.current];
+    panelElement.expansionState =
+      this.forceOpen || this.matches(':state(checked)')
+        ? ', ' + i18nExpanded[this.lang]
+        : ', ' + i18nCollapsed[this.lang];
   }
 
   protected override render(): TemplateResult {

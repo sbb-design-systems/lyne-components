@@ -8,7 +8,6 @@ import {
   i18nTimeMaxLength,
   SbbElement,
   SbbFormAssociatedInputMixin,
-  SbbLanguageController,
   sbbLiveAnnouncer,
 } from '../core.ts';
 
@@ -93,13 +92,11 @@ export class SbbTimeInputElement extends SbbFormAssociatedInputMixin(SbbElement)
    */
   private _valueCache?: [string, Time | null];
 
-  private _language = new SbbLanguageController(this);
-
   public constructor() {
     super();
     this.addEventListener?.('change', () => this._updateValueDateFormat(), { capture: true });
     this.addEventListener?.('change', () =>
-      sbbLiveAnnouncer.announce(i18nTimeInputChange(this.value)[this._language.current]),
+      sbbLiveAnnouncer.announce(i18nTimeInputChange(this.value)[this.lang]),
     );
     this.addEventListener?.('keydown', (event) => this._preventCharInsert(event));
   }
@@ -195,10 +192,10 @@ export class SbbTimeInputElement extends SbbFormAssociatedInputMixin(SbbElement)
       this._removeValidityErrors();
     } else if (!this._valueAsTime) {
       this._removeValidityErrors('badInput');
-      this.setValidityFlag('badInput', i18nTimeInvalid[this.language.current]);
+      this.setValidityFlag('badInput', i18nTimeInvalid[this.lang]);
     } else if (!this._isTimeValid(this._valueAsTime)) {
       this._removeValidityErrors('rangeOverflow');
-      this.setValidityFlag('rangeOverflow', i18nTimeMax[this.language.current]);
+      this.setValidityFlag('rangeOverflow', i18nTimeMax[this.lang]);
     } else {
       this._removeValidityErrors();
     }
@@ -244,7 +241,7 @@ export class SbbTimeInputElement extends SbbFormAssociatedInputMixin(SbbElement)
 
     event.preventDefault();
     if (this.value.length >= 5) {
-      sbbLiveAnnouncer.announce(i18nTimeMaxLength[this._language.current]);
+      sbbLiveAnnouncer.announce(i18nTimeMaxLength[this.lang]);
     }
   }
 

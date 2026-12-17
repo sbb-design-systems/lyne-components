@@ -9,6 +9,9 @@ import { readConfig } from '../config/config.ts';
  * components.
  *
  * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/lang
+ *
+ * @deprecated
+ * Use `SbbLanguageMixin` instead. This controller is kept for backwards compatibility and will be removed in a future breaking change.
  */
 export class SbbLanguageController implements ReactiveController {
   private static readonly _defaultLanguage = 'en';

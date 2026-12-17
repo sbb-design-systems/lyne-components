@@ -15,7 +15,7 @@ import {
   omitEmptyConverter,
   readConfig,
   SbbElement,
-  SbbLanguageController,
+  SbbLanguageMixin,
   SbbPropertyWatcherController,
 } from '../../core.ts';
 
@@ -26,7 +26,7 @@ const fileSizeSuffixes = ['B', 'KB', 'MB', 'GB', 'TB'];
 /**
  * It displays metadata of a document; used within a `sbb-download`.
  */
-export class SbbDownloadInfoElement extends SbbElement {
+export class SbbDownloadInfoElement extends SbbLanguageMixin(SbbElement) {
   public static override readonly elementName: string = 'sbb-download-info';
   public static override styles: CSSResultGroup = [unsafeCSS(style)];
 
@@ -57,7 +57,6 @@ export class SbbDownloadInfoElement extends SbbElement {
   @property({ attribute: 'non-accessible', type: Boolean })
   public accessor nonAccessible: boolean = false;
 
-  private _language = new SbbLanguageController(this);
   private _dateAdapter: DateAdapter = readConfig().datetime?.dateAdapter ?? defaultDateAdapter;
 
   private _resolvedType: string = '';
@@ -72,12 +71,12 @@ export class SbbDownloadInfoElement extends SbbElement {
     /** @internal */
     this.internals.ariaHidden = 'true';
 
-    // The type can be derived from the parent download's `href`, so re-resolve
-    // it whenever that `href` changes.
+    // The type and language can be derived from the parent download.
     this.addController(
       new SbbPropertyWatcherController(this, () => this.closest('sbb-download'), {
         href: () => this.requestUpdate(),
         label: () => this.requestUpdate(),
+        langOverride: (download) => this.setInheritedLanguage(download.langOverride),
       }),
     );
   }
@@ -92,6 +91,14 @@ export class SbbDownloadInfoElement extends SbbElement {
     // The type is derived from the parent download, so re-resolve it whenever
     // the element is (re)connected, e.g. when moved between different downloads.
     this.requestUpdate();
+  }
+
+  public override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    // Release the download language when moved out of the download.
+    if (!this.closest('sbb-download')) {
+      this.setInheritedLanguage(undefined);
+    }
   }
 
   protected override willUpdate(changedProperties: PropertyValues<this>): void {
@@ -175,7 +182,7 @@ export class SbbDownloadInfoElement extends SbbElement {
     const items = [
       this._resolvedType,
       this._resolvedSize,
-      this.nonAccessible ? i18nNonAccessible[this._language.current] : '',
+      this.nonAccessible ? i18nNonAccessible[this.lang] : '',
       this._resolvedChanged,
     ].filter(Boolean);
 

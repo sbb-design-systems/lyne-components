@@ -7,7 +7,7 @@ import {
   isArrowKeyPressed,
   SbbElement,
   SbbHostStylesController,
-  SbbLanguageController,
+  SbbLanguageMixin,
 } from '../../core.ts';
 import {
   type SbbCarouselItemElement,
@@ -16,17 +16,18 @@ import {
 
 import style from './carousel-list.scss?inline';
 
+const generatedItemLabels = new WeakMap<SbbCarouselItemElement, string>();
+
 /**
  * It displays a list of `sbb-carousel-item` components.
  *
  * @slot - Use the unnamed slot to add `sbb-carousel-item` elements.
  */
-export class SbbCarouselListElement extends SbbElement {
+export class SbbCarouselListElement extends SbbLanguageMixin(SbbElement) {
   public static override readonly elementName: string = 'sbb-carousel-list';
   public static override styles: CSSResultGroup = [unsafeCSS(style)];
 
   private _currentIndex = 0;
-  private _language = new SbbLanguageController(this);
   private _hostStyles = new SbbHostStylesController(this);
   private _observedCarouselItems: SbbCarouselItemElement[] = [];
 
@@ -77,6 +78,10 @@ export class SbbCarouselListElement extends SbbElement {
     this.addEventListener?.('keydown', (e) => this._onKeyDown(e));
   }
 
+  protected override languageChanged(): void {
+    this._updateItemLabels();
+  }
+
   /** Gets the slotted items. */
   private _carouselItems(): SbbCarouselItemElement[] {
     return Array.from(this.querySelectorAll?.('sbb-carousel-item') ?? []);
@@ -91,15 +96,25 @@ export class SbbCarouselListElement extends SbbElement {
 
     const carouselItems = this._carouselItems();
 
-    // Set the aria-label if not provided
+    this._updateItemLabels();
     carouselItems.forEach((item, index) => {
-      item.ariaLabel ||= i18nCarouselItemAriaLabel(index + 1, carouselItems.length)[
-        this._language.current
-      ];
       item.ariaHidden = index === this._currentIndex ? null : 'true';
     });
 
     this._readDimensions();
+  }
+
+  private _updateItemLabels(): void {
+    const carouselItems = this._carouselItems();
+    carouselItems.forEach((item, index) => {
+      if (!item.ariaLabel || item.ariaLabel === generatedItemLabels.get(item)) {
+        const label = i18nCarouselItemAriaLabel(index + 1, carouselItems.length)[this.lang];
+        item.ariaLabel = label;
+        generatedItemLabels.set(item, label);
+      } else {
+        generatedItemLabels.delete(item);
+      }
+    });
   }
 
   /**

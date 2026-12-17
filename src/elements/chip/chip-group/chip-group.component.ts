@@ -21,7 +21,7 @@ import {
   SbbElement,
   type SbbElementType,
   SbbFormAssociatedMixin,
-  SbbLanguageController,
+  SbbLanguageMixin,
   SbbNegativeMixin,
   SbbPropertyWatcherController,
   SbbRequiredMixin,
@@ -72,8 +72,8 @@ export class SbbChipInputTokenEndEvent<T = string> extends Event {
  * @event {SbbChipInputTokenEndEvent<T>} chipinputtokenend - Notifies that a chip is about to be created. Can be prevented.
  * @overrideType value - (T = string[]) | null
  */
-export class SbbChipGroupElement<T = string> extends SbbRequiredMixin(
-  SbbDisabledMixin(SbbNegativeMixin(SbbFormAssociatedMixin(SbbElement))),
+export class SbbChipGroupElement<T = string> extends SbbLanguageMixin(
+  SbbRequiredMixin(SbbDisabledMixin(SbbNegativeMixin(SbbFormAssociatedMixin(SbbElement)))),
 ) {
   public static override readonly elementName: string = 'sbb-chip-group';
   public static override elementDependencies: SbbElementType[] = [SbbChipElement];
@@ -141,8 +141,8 @@ export class SbbChipGroupElement<T = string> extends SbbRequiredMixin(
 
   private _inputElement: HTMLInputElement | undefined;
   private _inputAbortController: AbortController | undefined;
-  private _language = new SbbLanguageController(this);
   private _previousSize: SbbFormFieldElement['size'] = null;
+  private _languageInheritingChips = new Set<SbbChipElement<T>>();
 
   public constructor() {
     super();
@@ -177,7 +177,8 @@ export class SbbChipGroupElement<T = string> extends SbbRequiredMixin(
     if (
       changedProperties.has('disabled') ||
       changedProperties.has('formDisabled') ||
-      changedProperties.has('negative')
+      changedProperties.has('negative') ||
+      changedProperties.has('lang')
     ) {
       this._proxyStateToChips();
     }
@@ -229,7 +230,7 @@ export class SbbChipGroupElement<T = string> extends SbbRequiredMixin(
   protected override validate(): void {
     super.validate();
     if (this.required && this.value.length === 0) {
-      this.setValidityFlag('valueMissing', i18nSelectionRequired[this._language.current]);
+      this.setValidityFlag('valueMissing', i18nSelectionRequired[this.lang]);
     } else {
       this.removeValidityFlag('valueMissing');
     }
@@ -446,10 +447,28 @@ export class SbbChipGroupElement<T = string> extends SbbRequiredMixin(
   }
 
   private _proxyStateToChips(): void {
-    this._chipElements().forEach((c) => {
+    const chips = this._chipElements();
+    // Chips moved to another group get their language from that group.
+    this._languageInheritingChips.forEach((c) => {
+      if (!chips.includes(c) && !c.closest('sbb-chip-group')) {
+        c.setInheritedLanguage?.(undefined);
+      }
+    });
+    this._languageInheritingChips = new Set(chips);
+    chips.forEach((c) => {
       c.disabled = this.disabled || this.formDisabled;
       c.readOnly = this._inputElement?.hasAttribute('readonly') ?? false;
       c.negative = this.negative;
+      if (typeof c.setInheritedLanguage === 'function') {
+        c.setInheritedLanguage(this.langOverride);
+      } else {
+        // The chip may not be upgraded yet, e.g. during hydration.
+        customElements.whenDefined(c.localName).then(() => {
+          if (c.closest('sbb-chip-group') === this) {
+            c.setInheritedLanguage?.(this.langOverride);
+          }
+        });
+      }
     });
   }
 
@@ -469,7 +488,7 @@ export class SbbChipGroupElement<T = string> extends SbbRequiredMixin(
     }
     this._inputElement.setAttribute(
       'aria-description',
-      `${i18nChipGroupInputDescription[this._language.current]} ${this.value.length}`,
+      `${i18nChipGroupInputDescription[this.lang]} ${this.value.length}`,
     );
   }
 

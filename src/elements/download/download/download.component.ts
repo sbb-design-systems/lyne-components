@@ -14,7 +14,6 @@ import {
   i18nDownload,
   omitEmptyConverter,
   type SbbElementType,
-  SbbLanguageController,
   SbbLinkBaseElement,
   screenReaderOnlyStyles,
 } from '../../core.ts';
@@ -81,8 +80,6 @@ export class SbbDownloadElement extends SbbIconNameMixin(SbbLinkBaseElement) {
 
     return fileName.includes('.') ? (fileName.split('.').at(-1)?.toLowerCase() ?? '') : '';
   }
-
-  private _languageController = new SbbLanguageController(this);
 
   /**
    * Provides a default icon based on the `href` extension, if no icon name is
@@ -156,7 +153,7 @@ export class SbbDownloadElement extends SbbIconNameMixin(SbbLinkBaseElement) {
       <span class="sbb-download__content">
         <span class="sbb-download__label">${this.label || this.fileName}</span>
         <span class="sbb-screen-reader-only">
-          ${!this._downloadInfoElements().length ? html`&nbsp;${this.fileExtension}` : nothing}&nbsp;${i18nDownload[this._languageController.current]}
+          ${!this._downloadInfoElements().length ? html`&nbsp;${this.fileExtension}` : nothing}&nbsp;${i18nDownload[this.lang]}
         </span>
         <span class="sbb-download__custom-content" aria-hidden="true">
           <slot></slot>

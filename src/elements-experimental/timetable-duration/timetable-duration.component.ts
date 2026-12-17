@@ -3,7 +3,7 @@ import {
   i18nDurationHour,
   i18nDurationMinute,
   SbbElement,
-  SbbLanguageController,
+  SbbLanguageMixin,
   screenReaderOnlyStyles,
 } from '@sbb-esta/lyne-elements/core.js';
 import { type CSSResultGroup, html, type TemplateResult, unsafeCSS } from 'lit';
@@ -14,7 +14,7 @@ import style from './timetable-duration.scss?inline';
 /**
  * Used in `sbb-timetable-row`, it displays information about the trip duration.
  */
-export class SbbTimetableDurationElement extends SbbElement {
+export class SbbTimetableDurationElement extends SbbLanguageMixin(SbbElement) {
   public static override readonly elementName: string = 'sbb-timetable-duration';
   public static override styles: CSSResultGroup = [screenReaderOnlyStyles, unsafeCSS(style)];
 
@@ -28,26 +28,24 @@ export class SbbTimetableDurationElement extends SbbElement {
   @property()
   public accessor config: string = '';
 
-  private _language = new SbbLanguageController(this);
-
   protected override render(): TemplateResult {
     const config = JSON.parse(this.config);
 
-    const hoursLabelShort = i18nDurationHour.multiple.short[this._language.current];
-    const minutesLabelShort = i18nDurationMinute.multiple.short[this._language.current];
+    const hoursLabelShort = i18nDurationHour.multiple.short[this.lang];
+    const minutesLabelShort = i18nDurationMinute.multiple.short[this.lang];
 
     let visualText = '';
     let a11yLabel = '';
 
-    let hoursLabelLong = i18nDurationHour.multiple.long[this._language.current];
-    let minutesLabelLong = i18nDurationMinute.multiple.long[this._language.current];
+    let hoursLabelLong = i18nDurationHour.multiple.long[this.lang];
+    let minutesLabelLong = i18nDurationMinute.multiple.long[this.lang];
 
     if (config.hours === 1) {
-      hoursLabelLong = i18nDurationHour.single.long[this._language.current];
+      hoursLabelLong = i18nDurationHour.single.long[this.lang];
     }
 
     if (config.minutes === 1) {
-      minutesLabelLong = i18nDurationMinute.single.long[this._language.current];
+      minutesLabelLong = i18nDurationMinute.single.long[this.lang];
     }
 
     if (config.hours !== 0) {

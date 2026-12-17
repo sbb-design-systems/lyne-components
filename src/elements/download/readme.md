@@ -90,7 +90,9 @@ skipping any value that has not been provided.
 - `size`, if it contains only digits, is interpreted as a number of bytes and shortened to the
   closest unit (e.g. `1234567` becomes `1 MB`); otherwise it is displayed as is.
 - `changed` accepts an ISO 8601 date string and is rendered as a formatted date.
-- `nonAccessible` renders a localized "not accessible" hint.
+- `nonAccessible` renders a localized "not accessible" hint. An explicit language on the parent
+  download takes precedence over the info's language; otherwise the info uses its own language,
+  then the global configuration, then the document language.
 
 ```html
 <sbb-download href="report.pdf">
@@ -122,6 +124,7 @@ skipping any value that has not been provided.
 | `href`                 | `href`                  | public  | `string`                                               | `''`      | The href value you want to link to.                                                                                              |
 | `iconName`             | `icon-name`             | public  | `string`                                               | `''`      | The icon name we want to use, choose from the small icon variants from the ui-icons category from here https://icons.app.sbb.ch. |
 | `label`                | `label`                 | public  | `string`                                               | `''`      | The label of the download. Defaults to the file name of the `href`.                                                              |
+| `lang`                 | `lang`                  | public  | `'en' \| 'de' \| 'fr' \| 'it'`                         |           | Component language, checked against supported languages.                                                                         |
 | `rel`                  | `rel`                   | public  | `string`                                               | `''`      | The relationship of the linked URL as space-separated link types.                                                                |
 | `target`               | `target`                | public  | `'_blank' \| '_self' \| '_parent' \| '_top' \| string` | `''`      | Where to display the linked URL.                                                                                                 |
 
@@ -137,9 +140,10 @@ skipping any value that has not been provided.
 
 #### Properties
 
-| Name            | Attribute        | Privacy | Type      | Default | Description                                                                                                                                                                      |
-| --------------- | ---------------- | ------- | --------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `changed`       | `changed`        | public  | `string`  | `''`    | The date of the latest change of the document, as an ISO 8601 string.                                                                                                            |
-| `nonAccessible` | `non-accessible` | public  | `boolean` | `false` | Whether the document is not accessible.                                                                                                                                          |
-| `size`          | `size`           | public  | `string`  | `''`    | The size of the document. If the value contains non-numeric characters it is rendered as is, otherwise it is interpreted as a number of bytes and shortened to the closest unit. |
-| `type`          | `type`           | public  | `string`  | `''`    | The type of the document (e.g. `PDF`). Falls back to the extension of the parent `sbb-download`.                                                                                 |
+| Name            | Attribute        | Privacy | Type                           | Default | Description                                                                                                                                                                      |
+| --------------- | ---------------- | ------- | ------------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `changed`       | `changed`        | public  | `string`                       | `''`    | The date of the latest change of the document, as an ISO 8601 string.                                                                                                            |
+| `lang`          | `lang`           | public  | `'en' \| 'de' \| 'fr' \| 'it'` |         | Component language, checked against supported languages.                                                                                                                         |
+| `nonAccessible` | `non-accessible` | public  | `boolean`                      | `false` | Whether the document is not accessible.                                                                                                                                          |
+| `size`          | `size`           | public  | `string`                       | `''`    | The size of the document. If the value contains non-numeric characters it is rendered as is, otherwise it is interpreted as a number of bytes and shortened to the closest unit. |
+| `type`          | `type`           | public  | `string`                       | `''`    | The type of the document (e.g. `PDF`). Falls back to the extension of the parent `sbb-download`.                                                                                 |

@@ -79,6 +79,78 @@ describe(`sbb-calendar`, () => {
     todayStub.restore();
   });
 
+  it('updates month names when the element language changes', async () => {
+    const element = await fixture<SbbCalendarElement>(
+      html`<sbb-calendar value="2023-01-15" lang="fr"></sbb-calendar>`,
+    );
+    const header = (): string =>
+      element.shadowRoot!.querySelector('.sbb-calendar__table-header span')!.textContent!.trim();
+
+    expect(header()).to.equal('janvier 2023');
+    element.lang = 'de';
+    await waitForLitRender(element);
+    expect(header()).to.equal('Januar 2023');
+  });
+
+  it('localizes month cells when calendar language changes', async () => {
+    const element = await fixture<SbbCalendarElement>(
+      html`<sbb-calendar value="2023-01-15" lang="fr" view="month"></sbb-calendar>`,
+    );
+    const month = (): SbbCalendarMonthElement =>
+      element.shadowRoot!.querySelector('sbb-calendar-month')!;
+    const assertMonth = (shortName: string, label: string): void => {
+      expect(month().shadowRoot!.textContent).to.equal(shortName);
+      expect(elementInternals.get(month())!.ariaLabel).to.equal(label);
+    };
+
+    assertMonth('janv.', 'janvier 2023');
+    element.lang = 'de';
+    await waitForLitRender(element);
+    assertMonth('Jan', 'Januar 2023');
+    element.lang = 'it';
+    await waitForLitRender(element);
+    assertMonth('gen', 'gennaio 2023');
+    element.removeAttribute('lang');
+    await waitForLitRender(element);
+    assertMonth('Jan', 'January 2023');
+  });
+
+  it('follows document language in month view when calendar language is unset', async () => {
+    const element = await fixture<SbbCalendarElement>(
+      html`<sbb-calendar value="2023-01-15" view="month"></sbb-calendar>`,
+    );
+    const originalLanguage = document.documentElement.lang;
+    try {
+      const changed = new Promise<void>((resolve) =>
+        element.addEventListener('languagechange', () => resolve(), { once: true }),
+      );
+      document.documentElement.lang = 'fr';
+      await changed;
+      await waitForLitRender(element);
+      const month = element.shadowRoot!.querySelector('sbb-calendar-month')!;
+      expect(month.shadowRoot!.textContent).to.equal('janv.');
+      expect(elementInternals.get(month)!.ariaLabel).to.equal('janvier 2023');
+    } finally {
+      document.documentElement.lang = originalLanguage;
+    }
+  });
+
+  it('localizes month cells when navigating from day view', async () => {
+    const element = await fixture<SbbCalendarElement>(
+      html`<sbb-calendar value="2023-01-15" lang="fr"></sbb-calendar>`,
+    );
+    element.shadowRoot!.querySelector<HTMLElement>(yearButtonSelector)!.click();
+    await waitForLitRender(element);
+    element
+      .shadowRoot!.querySelector<HTMLElement>('.sbb-calendar__year-view :state(selected)')!
+      .click();
+    await waitForLitRender(element);
+
+    const month = element.shadowRoot!.querySelector('sbb-calendar-month')!;
+    expect(month.shadowRoot!.textContent).to.equal('janv.');
+    expect(elementInternals.get(month)!.ariaLabel).to.equal('janvier 2023');
+  });
+
   ['default', 'enhanced', 'mixed'].forEach((variant) => {
     let element: SbbCalendarElement;
 

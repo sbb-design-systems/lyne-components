@@ -316,4 +316,59 @@ describe(`sbb-navigation-section`, () => {
     await waitForCondition(() => !navigationContent.inert);
     expect(navigationContent).not.to.have.attribute('inert');
   });
+
+  describe('lang propagation', () => {
+    it('restores the section language when the navigation override is removed', async () => {
+      element.lang = 'it';
+      await waitForLitRender(element);
+      root.lang = 'fr';
+      await waitForLitRender(root);
+      expect(element.lang).to.equal('fr');
+      root.removeAttribute('lang');
+      await waitForLitRender(root);
+      expect(element.lang).to.equal('it');
+    });
+
+    it('parent set, section unset', async () => {
+      root.lang = 'fr';
+      await waitForLitRender(root);
+      expect(element.lang).to.equal('fr');
+    });
+
+    it('parent unset, section set', async () => {
+      element.lang = 'it';
+      await waitForLitRender(element);
+      expect(element.lang).to.equal('it');
+    });
+
+    it('parent set, section set', async () => {
+      element.lang = 'it';
+      await waitForLitRender(element);
+      root.lang = 'de';
+      await waitForLitRender(root);
+      expect(element.lang).to.equal('de');
+    });
+
+    it('propagates an explicit parent lang even when the resolved lang stays unchanged', async () => {
+      const originalDocumentLang = document.documentElement.getAttribute('lang');
+      document.documentElement.setAttribute('lang', 'en');
+      try {
+        element.lang = 'it';
+        await waitForLitRender(element);
+
+        // root has no override, so its resolved lang already is 'en' (document fallback);
+        // explicitly setting it to the same resolved value must still propagate.
+        expect(root.lang).to.equal('en');
+        root.lang = 'en';
+        await waitForLitRender(root);
+        expect(element.lang).to.equal('en');
+      } finally {
+        if (originalDocumentLang === null) {
+          document.documentElement.removeAttribute('lang');
+        } else {
+          document.documentElement.setAttribute('lang', originalDocumentLang);
+        }
+      }
+    });
+  });
 });

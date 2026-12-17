@@ -482,4 +482,17 @@ describe(`sbb-datepicker`, () => {
       expect(element.input).to.be.equal(null);
     });
   });
+
+  describe('lang propagation', () => {
+    it('propagates lang to the shadow-rendered calendar', async () => {
+      const element = await fixture(html`<sbb-datepicker lang="fr"></sbb-datepicker>`);
+      await waitForLitRender(element);
+      const calendar = element.shadowRoot!.querySelector<SbbCalendarElement>('sbb-calendar')!;
+      expect(calendar.lang).to.equal('fr');
+
+      element.lang = 'de';
+      await waitForLitRender(element);
+      expect(calendar.lang).to.equal('de');
+    });
+  });
 });

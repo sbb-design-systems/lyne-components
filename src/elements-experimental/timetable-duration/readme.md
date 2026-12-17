@@ -9,6 +9,7 @@ here to show the various configuration options to component developers. !!
 
 #### Properties
 
-| Name     | Attribute | Privacy | Type     | Default | Description                                                                                                                               |
-| -------- | --------- | ------- | -------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `config` | `config`  | public  | `string` | `''`    | Stringified JSON which defines most of the content of the component. Please check the individual stories to get an idea of the structure. |
+| Name     | Attribute | Privacy | Type                           | Default | Description                                                                                                                               |
+| -------- | --------- | ------- | ------------------------------ | ------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `config` | `config`  | public  | `string`                       | `''`    | Stringified JSON which defines most of the content of the component. Please check the individual stories to get an idea of the structure. |
+| `lang`   | `lang`    | public  | `'en' \| 'de' \| 'fr' \| 'it'` |         | Component language, checked against supported languages.                                                                                  |

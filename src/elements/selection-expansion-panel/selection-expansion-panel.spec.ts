@@ -128,6 +128,100 @@ describe(`sbb-selection-expansion-panel`, () => {
     expect(document.activeElement!.id).to.be.equal(firstInput.id);
   };
 
+  describe('expansion announcements', () => {
+    for (const inputType of ['checkbox', 'radio-button']) {
+      it(`updates ${inputType} announcements without changing selection or expansion`, async () => {
+        const wrapper = await fixture<HTMLElement>(getPageContent(inputType));
+        const [expanded, collapsed] = wrapper.querySelectorAll('sbb-selection-expansion-panel');
+        const expandedInput = expanded.panel!;
+        const collapsedInput = collapsed.panel!;
+        if (!expandedInput.checked) {
+          expandedInput.click();
+          await waitForLitRender(wrapper);
+        }
+        await waitForCondition(() => expandedInput.expansionState === ', expanded');
+        await waitForCondition(() => collapsedInput.expansionState === ', collapsed');
+        const openSpy = new EventSpy('beforeopen', expanded);
+        const closeSpy = new EventSpy('beforeclose', collapsed);
+
+        expanded.lang = 'de';
+        collapsed.lang = 'fr';
+        await waitForLitRender(wrapper);
+        await waitForCondition(() => expandedInput.expansionState === ', erweitert');
+        await waitForCondition(() => collapsedInput.expansionState === ', condensé');
+        await waitForLitRender(wrapper);
+
+        expect(expandedInput.shadowRoot!.textContent).to.contain(', erweitert');
+        expect(collapsedInput.shadowRoot!.textContent).to.contain(', condensé');
+        expect(expandedInput.checked).to.be.true;
+        expect(collapsedInput.checked).to.be.false;
+        expect(expanded).to.match(':state(state-opened)');
+        expect(collapsed).to.match(':state(state-closed)');
+        expect(openSpy.count).to.equal(0);
+        expect(closeSpy.count).to.equal(0);
+      });
+    }
+
+    it('updates force-open announcements and leaves panels without content unlabelled', async () => {
+      const wrapper = await fixture<HTMLDivElement>(html`
+        <div>
+          <sbb-selection-expansion-panel force-open>
+            <sbb-checkbox-panel>Forced open</sbb-checkbox-panel>
+            <div slot="content">Content</div>
+          </sbb-selection-expansion-panel>
+          <sbb-selection-expansion-panel>
+            <sbb-checkbox-panel>No content</sbb-checkbox-panel>
+          </sbb-selection-expansion-panel>
+        </div>
+      `);
+      const [forced, empty] = wrapper.querySelectorAll('sbb-selection-expansion-panel');
+      await waitForCondition(() => forced.panel!.expansionState === ', expanded');
+      forced.lang = 'it';
+      empty.lang = 'it';
+      await waitForLitRender(wrapper);
+      await waitForCondition(() => forced.panel!.expansionState === ', espanso');
+      expect(forced.panel!.checked).to.be.false;
+      expect(empty.panel!.expansionState).to.equal('');
+    });
+
+    it('updates announcements when document language changes', async () => {
+      const element = await fixture<SbbSelectionExpansionPanelElement>(html`
+        <sbb-selection-expansion-panel>
+          <sbb-checkbox-panel>Value</sbb-checkbox-panel>
+          <div slot="content">Content</div>
+        </sbb-selection-expansion-panel>
+      `);
+      const originalLanguage = document.documentElement.lang;
+      try {
+        const changed = new Promise<void>((resolve) =>
+          element.addEventListener('languagechange', () => resolve(), { once: true }),
+        );
+        document.documentElement.lang = 'de';
+        await changed;
+        await waitForCondition(() => element.panel!.expansionState === ', reduziert');
+      } finally {
+        document.documentElement.lang = originalLanguage;
+      }
+    });
+
+    it('uses the latest selection and language after rapid changes', async () => {
+      const element = await fixture<SbbSelectionExpansionPanelElement>(html`
+        <sbb-selection-expansion-panel>
+          <sbb-checkbox-panel>Value</sbb-checkbox-panel>
+          <div slot="content">Content</div>
+        </sbb-selection-expansion-panel>
+      `);
+      const input = element.panel!;
+      input.checked = true;
+      element.lang = 'de';
+      input.checked = false;
+      element.lang = 'fr';
+      await waitForLitRender(element);
+      await waitForCondition(() => input.expansionState === ', condensé');
+      expect(input.checked).to.be.false;
+    });
+  });
+
   describe('with radio buttons', () => {
     let wrapper: SbbRadioButtonGroupElement;
     let firstPanel: SbbSelectionExpansionPanelElement;

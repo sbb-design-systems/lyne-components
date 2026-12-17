@@ -15,12 +15,14 @@ snapshots["sbb-seat-reservation-navigation-services renders Shadow DOM"] =
   <sbb-seat-reservation-graphic
     aria-hidden="true"
     class="auto-width"
+    lang="en"
     name="BICYCLE"
   >
   </sbb-seat-reservation-graphic>
   <sbb-seat-reservation-graphic
     aria-hidden="true"
     class="auto-width"
+    lang="en"
     name="SILENCE"
   >
   </sbb-seat-reservation-graphic>
@@ -54,7 +56,13 @@ snapshots["sbb-seat-reservation-navigation-services renders A11y tree Chrome"] =
           "children": [
             {
               "ignored": true,
-              "role": "none"
+              "role": "none",
+              "children": [
+                {
+                  "ignored": true,
+                  "role": "none"
+                }
+              ]
             }
           ]
         },
@@ -64,7 +72,13 @@ snapshots["sbb-seat-reservation-navigation-services renders A11y tree Chrome"] =
           "children": [
             {
               "ignored": true,
-              "role": "none"
+              "role": "none",
+              "children": [
+                {
+                  "ignored": true,
+                  "role": "none"
+                }
+              ]
             }
           ]
         }
