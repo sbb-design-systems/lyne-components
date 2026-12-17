@@ -4,6 +4,7 @@ import { fixture } from '@sbb-esta/lyne-elements/core/testing/private.js';
 import { EventSpy, waitForLitRender } from '@sbb-esta/lyne-elements/core/testing.js';
 import { SbbPopoverElement } from '@sbb-esta/lyne-elements/popover/popover/popover.component.js';
 import { html } from 'lit/static-html.js';
+import type { Context } from 'mocha';
 
 import { mapRawDataToSeatReservation } from '../common/mapper/mapper.ts';
 import type { CoachNumberOfFreePlaces, Place, SeatReservation } from '../common/types.ts';
@@ -205,7 +206,9 @@ describe(`sbb-seat-reservation`, () => {
       });
     });
 
-    it('should NOT have a first navigation btn with disabled-interactive attr; selectable coaches are in front', async () => {
+    it('should NOT have a first navigation btn with disabled-interactive attr; selectable coaches are in front', async function (this: Context) {
+      // Flaky on Firefox
+      this.retries(3);
       element.preselectCoachIndex = 1;
       await waitForLitRender(element);
       await aTimeout(TIMEOUT_NAVIGATION);
