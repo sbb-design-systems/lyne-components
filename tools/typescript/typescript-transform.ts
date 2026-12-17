@@ -20,6 +20,11 @@ import type { PluginOption, ResolvedConfig, Rolldown } from 'vite';
 import { parseCompilerOptions } from './parse-compiler-options.ts';
 
 const projectRoot = fileURLToPath(new URL('../../', import.meta.url));
+// Invalidates cache entries whenever this transform or the TypeScript version changes.
+const transformHash = createHash('sha256')
+  .update(ts.version)
+  .update(readFileSync(fileURLToPath(import.meta.url)))
+  .digest('hex');
 
 export function typescriptTransform(): PluginOption | TsdownPluginOption {
   const name = 'plugin-typescript-transform';
@@ -55,7 +60,7 @@ export function typescriptTransform(): PluginOption | TsdownPluginOption {
         return;
       }
 
-      const key = jsonifiedOptions + code;
+      const key = `${transformHash}${jsonifiedOptions}${code}`;
       const hash = createHash('sha256').update(key).digest('hex');
       const cacheFilePath = join(cachePath, hash);
       if (existsSync(cacheFilePath)) {
@@ -76,7 +81,11 @@ export function typescriptTransform(): PluginOption | TsdownPluginOption {
           transpileResult.sourceMapText = JSON.stringify(sourceMap);
         }
 
-        const result = { code: transpileResult.outputText, map: transpileResult.sourceMapText };
+        // TypeScript appends a `//# sourceMappingURL=<file>.js.map` comment, which does not exist.
+        // Tools reading the first source map comment (e.g. @web/test-runner for stack traces)
+        // would fail to resolve it and ignore the inline source map provided by Vite.
+        const outputCode = transpileResult.outputText.replace(/^\/\/# sourceMappingURL=.*$/m, '');
+        const result = { code: outputCode, map: transpileResult.sourceMapText };
         writeFileSync(cacheFilePath, JSON.stringify(result));
         return result;
       } catch (error) {

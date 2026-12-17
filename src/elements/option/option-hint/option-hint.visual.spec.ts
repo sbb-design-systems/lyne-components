@@ -125,7 +125,7 @@ describe('sbb-option-hint', () => {
                     <sbb-autocomplete-grid-option value="1">Option 1</sbb-autocomplete-grid-option>
                     <sbb-autocomplete-grid-cell>
                       <sbb-autocomplete-grid-button
-                        icon-name="pen-small"
+                        icon-name="train-small"
                       ></sbb-autocomplete-grid-button>
                     </sbb-autocomplete-grid-cell>
                   </sbb-autocomplete-grid-row>
@@ -133,7 +133,7 @@ describe('sbb-option-hint', () => {
                     <sbb-autocomplete-grid-option value="2">Option 2</sbb-autocomplete-grid-option>
                     <sbb-autocomplete-grid-cell>
                       <sbb-autocomplete-grid-button
-                        icon-name="pen-small"
+                        icon-name="train-small"
                       ></sbb-autocomplete-grid-button>
                     </sbb-autocomplete-grid-cell>
                   </sbb-autocomplete-grid-row>

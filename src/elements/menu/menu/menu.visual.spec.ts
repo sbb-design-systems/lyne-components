@@ -36,7 +36,7 @@ describe(`sbb-menu`, () => {
               <sbb-menu-link icon-name="link-small" href="https://www.sbb.ch/en">
                 View
               </sbb-menu-link>
-              <sbb-menu-button icon-name="pen-small" disabled>Edit</sbb-menu-button>
+              <sbb-menu-button icon-name="train-small" disabled>Edit</sbb-menu-button>
               <sbb-menu-button icon-name="swisspass-small" sbb-badge="123">
                 Details
               </sbb-menu-button>
@@ -118,7 +118,7 @@ describe(`sbb-menu`, () => {
             <sbb-button id="menu-trigger-1">Menu trigger</sbb-button>
             <sbb-menu trigger="menu-trigger-1">
               <sbb-menu-button icon-name="link-small">First level menu</sbb-menu-button>
-              <sbb-menu-button icon-name="pen-small">First level menu</sbb-menu-button>
+              <sbb-menu-button icon-name="train-small">First level menu</sbb-menu-button>
               <sbb-menu-button icon-name="swisspass-small" id="menu-trigger-2">
                 First level menu
               </sbb-menu-button>
@@ -126,7 +126,7 @@ describe(`sbb-menu`, () => {
             </sbb-menu>
             <sbb-menu trigger="menu-trigger-2">
               <sbb-menu-button icon-name="link-small">Second level menu</sbb-menu-button>
-              <sbb-menu-button icon-name="pen-small">Second level menu</sbb-menu-button>
+              <sbb-menu-button icon-name="train-small">Second level menu</sbb-menu-button>
               <sbb-menu-button icon-name="swisspass-small">Second level menu</sbb-menu-button>
               <sbb-menu-button icon-name="cross-small">Second level menu</sbb-menu-button>
             </sbb-menu>
@@ -185,7 +185,7 @@ describe(`sbb-menu`, () => {
               >
               <sbb-menu trigger="menu-trigger-1">
                 <sbb-menu-button icon-name="link-small">First level menu</sbb-menu-button>
-                <sbb-menu-button icon-name="pen-small">First level menu</sbb-menu-button>
+                <sbb-menu-button icon-name="train-small">First level menu</sbb-menu-button>
                 <sbb-menu-button icon-name="swisspass-small" id="menu-trigger-2">
                   First level menu
                 </sbb-menu-button>
@@ -193,7 +193,7 @@ describe(`sbb-menu`, () => {
               </sbb-menu>
               <sbb-menu trigger="menu-trigger-2">
                 <sbb-menu-button icon-name="link-small">Second level menu</sbb-menu-button>
-                <sbb-menu-button icon-name="pen-small">Second level menu</sbb-menu-button>
+                <sbb-menu-button icon-name="train-small">Second level menu</sbb-menu-button>
                 <sbb-menu-button icon-name="swisspass-small">Second level menu</sbb-menu-button>
                 <sbb-menu-button icon-name="cross-small">Second level menu</sbb-menu-button>
               </sbb-menu>
@@ -224,7 +224,7 @@ describe(`sbb-menu`, () => {
               <sbb-menu-link icon-name="link-small" href="https://www.sbb.ch/en">
                 View
               </sbb-menu-link>
-              <sbb-menu-button icon-name="pen-small" disabled>Edit</sbb-menu-button>
+              <sbb-menu-button icon-name="train-small" disabled>Edit</sbb-menu-button>
               <sbb-menu-button icon-name="swisspass-small" sbb-badge="123">
                 Details
               </sbb-menu-button>
@@ -254,7 +254,7 @@ describe(`sbb-menu`, () => {
             <sbb-button id="menu-trigger-1">Menu trigger</sbb-button>
             <sbb-menu trigger="menu-trigger-1">
               <sbb-menu-button icon-name="link-small">First level menu</sbb-menu-button>
-              <sbb-menu-button icon-name="pen-small">First level menu</sbb-menu-button>
+              <sbb-menu-button icon-name="train-small">First level menu</sbb-menu-button>
               <sbb-menu-button icon-name="swisspass-small" id="menu-trigger-2">
                 First level menu
               </sbb-menu-button>
@@ -262,7 +262,7 @@ describe(`sbb-menu`, () => {
             </sbb-menu>
             <sbb-menu trigger="menu-trigger-2">
               <sbb-menu-button icon-name="link-small">Second level menu</sbb-menu-button>
-              <sbb-menu-button icon-name="pen-small">Second level menu</sbb-menu-button>
+              <sbb-menu-button icon-name="train-small">Second level menu</sbb-menu-button>
               <sbb-menu-button icon-name="swisspass-small">Second level menu</sbb-menu-button>
               <sbb-menu-button icon-name="cross-small">Second level menu</sbb-menu-button>
             </sbb-menu>

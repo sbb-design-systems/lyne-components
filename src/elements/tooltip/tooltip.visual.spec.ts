@@ -50,7 +50,7 @@ describe('sbb-tooltip', () => {
         visualDiffDefault.with(async (setup) => {
           await setup.withFixture(html`
             <div style="padding-block: 6rem; padding-inline: 10rem">
-              <sbb-button icon-name="pen-small" id="trigger" size="l">Button</sbb-button>
+              <sbb-button icon-name="train-small" id="trigger" size="l">Button</sbb-button>
               <sbb-tooltip trigger="trigger" positions=${position}>
                 I am a tooltip with a message
               </sbb-tooltip>
@@ -68,7 +68,7 @@ describe('sbb-tooltip', () => {
           document.documentElement.dir = 'rtl';
           await setup.withFixture(html`
             <div style="padding-block: 6rem; padding-inline: 10rem">
-              <sbb-button icon-name="pen-small" id="trigger" size="l">Button</sbb-button>
+              <sbb-button icon-name="train-small" id="trigger" size="l">Button</sbb-button>
               <sbb-tooltip trigger="trigger" positions=${position}>
                 I am a tooltip with a message
               </sbb-tooltip>
@@ -85,7 +85,7 @@ describe('sbb-tooltip', () => {
         await setup.withFixture(
           html`
             <div style="padding-block: 5rem; padding-inline: 10rem">
-              <sbb-button icon-name="pen-small" id="trigger" size="l">Button</sbb-button>
+              <sbb-button icon-name="train-small" id="trigger" size="l">Button</sbb-button>
               <sbb-tooltip trigger="trigger">I am a tooltip with a message</sbb-tooltip>
             </div>
           `,

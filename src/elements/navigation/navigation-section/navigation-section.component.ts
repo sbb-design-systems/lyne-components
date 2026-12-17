@@ -364,7 +364,6 @@ export class SbbNavigationSectionElement extends SbbUpdateSchedulerMixin(SbbOpen
           <div class="sbb-navigation-section__wrapper sbb-scrollbar-negative">
             <div class="sbb-navigation-section__content">
               <div class="sbb-navigation-section__header">
-                <!-- Back button -->
                 <sbb-transparent-button
                   id="sbb-navigation-section-back-button"
                   class="sbb-navigation-section__back"

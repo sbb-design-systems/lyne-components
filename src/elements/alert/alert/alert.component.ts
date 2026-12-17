@@ -165,8 +165,8 @@ export class SbbAlertElement extends SbbIconNameMixin(SbbReadonlyMixin(SbbOpenCl
   }
 
   protected override render(): TemplateResult {
+    // The transition wrapper is needed to support the fade-in animation.
     return html`
-      <!-- wrapper needed to properly support fade in animation -->
       <div class="sbb-alert__transition-wrapper">
         <div class="sbb-alert">
           <span class="sbb-alert__icon"> ${this.renderIconSlot()} </span>

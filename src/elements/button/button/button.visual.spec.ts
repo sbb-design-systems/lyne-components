@@ -3,13 +3,11 @@ import { html, nothing } from 'lit';
 import {
   describeEach,
   describeViewports,
-  visualDiffActive,
   visualDiffDefault,
   visualDiffHover,
   visualDiffStandardStates,
   visualRegressionFixture,
 } from '../../core/testing/private.ts';
-import { isWebkit, ɵstateController } from '../../core.ts';
 import {
   type ButtonCssClassOptions,
   buttonCssClassTemplate,
@@ -94,14 +92,6 @@ describe(`sbb-button`, () => {
           state.name,
           state.with((setup) => {
             setup.withSnapshotElement(root);
-
-            setup.withPostSetupAction(() => {
-              // Webkit has problems to render the :active state, we help by manually set the state.
-              // TODO: re-check whether this is still needed in the future.
-              if (isWebkit && state === visualDiffActive) {
-                ɵstateController(setup.stateElement)?.add('active');
-              }
-            });
           }),
         );
       }

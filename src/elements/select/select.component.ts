@@ -1074,9 +1074,10 @@ export class SbbSelectElement<T = string> extends SbbUpdateSchedulerMixin(
     // If there are a lot of options and when pressing tab key, the scroll area on sbb-select__options gets focus.
     // As elements inside the panel should never get focus, we have to avoid that by setting tabindex=-1.
 
+    // The visually hidden trigger is moved to the light DOM so screen readers can use it.
+    // The visible trigger renders the placeholder on the server. After the first render, its span
+    // is replaced so we can update the value directly without changing Lit-controlled content.
     return html`
-      <!-- This element is visually hidden and will be appended to the light DOM to allow screen
-      readers to work properly -->
       <sbb-select-trigger
         class="sbb-screen-reader-only"
         tabindex=${this.disabled || this.formDisabled ? nothing : '0'}
@@ -1092,12 +1093,6 @@ export class SbbSelectElement<T = string> extends SbbUpdateSchedulerMixin(
         }
       </sbb-select-trigger>
 
-      <!--
-        Visually display the value.
-        The span is replaced after the first render. It is only here to avoid a Lit warning
-        about changing Lit-controlled content, because we update it directly.
-        The placeholder must be rendered here so it is transferred from server-side rendering.
-      -->
       <div class="sbb-select__trigger" aria-hidden="true"><span>${this.placeholder}</span></div>
 
       <div class="sbb-option-panel__overlay-container sbb-popover-reset" popover="manual">

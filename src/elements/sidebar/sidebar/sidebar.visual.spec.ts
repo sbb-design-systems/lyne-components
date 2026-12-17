@@ -137,8 +137,11 @@ describe('sbb-sidebar', () => {
 
         setup.withPostSetupAction(async () => {
           const sidebarElement = setup.snapshotElement.querySelector('sbb-sidebar')!;
-          if (setup.snapshotElement.offsetWidth === 320) {
+          const container = sidebarElement.closest('sbb-sidebar-container')!;
+          // The container forces the over mode if less than 320px remain beside the sidebar.
+          if (container.offsetWidth - sidebarElement.offsetWidth < 320) {
             // Some resize triggers can kick in too late. We have to wait until the small space was detected.
+            // Otherwise, the late space calculation closes the sidebar again after opening it.
             await waitForCondition(() => sidebarElement.matches(':state(mode-over-forced)'));
           }
 

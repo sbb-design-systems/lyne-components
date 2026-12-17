@@ -55,6 +55,13 @@ export default [
   eslintPluginLit.configs['flat/recommended'],
   eslintPluginLyne.configs.recommended,
   {
+    files: ['src/**/*.ts'],
+    ignores: ['**/*.spec.ts', '**/*.stories.ts'],
+    rules: {
+      'lyne/no-lit-template-comments-rule': 'error',
+    },
+  },
+  {
     files: ['src/visual-regression-app/**/*.ts'],
     rules: {
       'lyne/custom-element-class-name-rule': 'off',

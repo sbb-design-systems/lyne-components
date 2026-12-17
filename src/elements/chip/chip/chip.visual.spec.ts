@@ -8,7 +8,6 @@ import {
   visualDiffFocus,
   visualDiffHover,
 } from '../../core/testing/private.ts';
-import { isWebkit, ɵstateController } from '../../core.ts';
 
 import '../../chip.ts';
 
@@ -95,18 +94,7 @@ describe('sbb-chip', () => {
             const deleteStateElement = setup.snapshotElement
               .querySelector('sbb-chip')!
               .shadowRoot!.querySelector<HTMLElement>('.sbb-chip__delete')!;
-
             setup.withStateElement(deleteStateElement);
-            setup.withPostSetupAction(() => {
-              // We force the tab index on the delete button for test purposes
-              deleteStateElement.tabIndex = 0;
-
-              // Webkit has problems to render the :active state, we help by manually set the state.
-              // TODO: re-check whether this is still needed in the future.
-              if (isWebkit && state === visualDiffActive) {
-                ɵstateController(deleteStateElement)?.add('active');
-              }
-            });
           }),
         );
       }
