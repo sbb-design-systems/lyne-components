@@ -32,7 +32,7 @@ describe('sbb-tooltip', () => {
 
     beforeEach(async () => {
       await fixture(html`
-        <div style="padding: 2rem">
+        <div style="padding: 6rem">
           <a href="#"></a>
           <sbb-button id="test-id">Button</sbb-button>
           <sbb-tooltip trigger="test-id">Test</sbb-tooltip>
@@ -104,16 +104,25 @@ describe('sbb-tooltip', () => {
     });
 
     it('should stay open when hovering the tooltip', async () => {
-      const position = trigger.getBoundingClientRect();
-      await sendMouse({ type: 'move', position: [position.x + 10, position.y + 10] });
+      const triggerPosition = trigger.getBoundingClientRect();
+      await sendMouse({
+        type: 'move',
+        position: [
+          Math.round(triggerPosition.x + triggerPosition.width / 2),
+          Math.round(triggerPosition.y + triggerPosition.height / 2),
+        ],
+      });
 
       await openSpy.calledOnce();
       expect(element).to.match(':state(state-opened)');
 
-      // Move the mouse on the tooltip (which is below-centered)
+      // Move the mouse on the tooltip (which is top-centered)
       await sendMouse({
         type: 'move',
-        position: [position.x + Math.floor(position.width / 2), position.y + position.height + 20],
+        position: [
+          Math.round(triggerPosition.x + triggerPosition.width / 2),
+          Math.round(triggerPosition.y - 20),
+        ],
       });
       await aTimeout(200); // Wait some time to confirm it doesn't close
 

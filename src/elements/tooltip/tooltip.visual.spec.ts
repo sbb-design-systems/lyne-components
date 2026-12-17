@@ -1,7 +1,6 @@
 import { html } from 'lit';
 
 import { describeViewports, visualDiffDefault } from '../core/testing/private.ts';
-import { waitForLitRender } from '../core/testing.ts';
 
 import '../tooltip.ts';
 import '../button.ts';
@@ -57,10 +56,7 @@ describe('sbb-tooltip', () => {
               </sbb-tooltip>
             </div>
           `);
-          setup.withPostSetupAction(async () => {
-            document.querySelector('sbb-tooltip')!.open();
-            await waitForLitRender(setup.snapshotElement);
-          });
+          setup.withPostSetupAction(async () => document.querySelector('sbb-tooltip')!.open());
         }),
       );
     }
@@ -71,16 +67,14 @@ describe('sbb-tooltip', () => {
         visualDiffDefault.with(async (setup) => {
           document.documentElement.dir = 'rtl';
           await setup.withFixture(html`
-            <div style="padding-block: 5rem; padding-inline: 10rem">
+            <div style="padding-block: 6rem; padding-inline: 10rem">
               <sbb-button icon-name="pen-small" id="trigger" size="l">Button</sbb-button>
               <sbb-tooltip trigger="trigger" positions=${position}>
                 I am a tooltip with a message
               </sbb-tooltip>
             </div>
           `);
-          setup.withPostSetupAction(async () => {
-            document.querySelector('sbb-tooltip')!.open();
-          });
+          setup.withPostSetupAction(async () => document.querySelector('sbb-tooltip')!.open());
         }),
       );
     }
@@ -97,10 +91,7 @@ describe('sbb-tooltip', () => {
           `,
           { darkMode: true },
         );
-        setup.withPostSetupAction(async () => {
-          document.querySelector('sbb-tooltip')!.open();
-          await waitForLitRender(setup.snapshotElement);
-        });
+        setup.withPostSetupAction(async () => document.querySelector('sbb-tooltip')!.open());
       }),
     );
   });
@@ -140,10 +131,9 @@ describe('sbb-tooltip', () => {
               `,
               { minHeight: '100vh', darkMode },
             );
-            setup.withPostSetupAction(async () => {
-              setup.snapshotElement.querySelector('sbb-tooltip')!.open();
-              await waitForLitRender(setup.snapshotElement);
-            });
+            setup.withPostSetupAction(async () =>
+              setup.snapshotElement.querySelector('sbb-tooltip')!.open(),
+            );
           }),
         );
       });
