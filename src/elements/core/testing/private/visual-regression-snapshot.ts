@@ -1,9 +1,9 @@
-import { aTimeout } from '@open-wc/testing';
 import { resetMouse, sendMouse, setViewport } from '@web/test-runner-commands';
 import { visualDiff } from '@web/test-runner-visual-regression';
 import type { TemplateResult } from 'lit';
 
 import { sbbInputModalityDetector } from '../../a11y/input-modality-detector.ts';
+import { waitForCondition } from '../wait-for-condition.ts';
 
 import { visualRegressionFixture } from './fixture.ts';
 
@@ -94,6 +94,18 @@ const runSetupWithViewport = async (
   return builder;
 };
 
+/**
+ * Waits until the given pseudo-class matches (if it ever does, e.g. disabled elements
+ * never match `:active`). Otherwise, the screenshot might capture a stale state
+ * (e.g. hover instead of active).
+ */
+const waitForInteractionState = async (
+  element: HTMLElement,
+  pseudoClass: ':hover' | ':active' | ':focus',
+): Promise<void> => {
+  await waitForCondition(() => element.matches(pseudoClass), 2, 100).catch(() => {});
+};
+
 export interface VisualDiffState {
   name: string;
   with: (setup: (setup: VisualDiffSetupBuilder) => void | Promise<void>) => Mocha.Func;
@@ -130,7 +142,7 @@ export const visualDiffHover: VisualDiffState = {
       const builder = await runSetupWithViewport(setup, this.test?.ctx?.['requestViewport']);
       try {
         await sendMouse({ type: 'move', position: builder.stateElementCenter });
-        await aTimeout(5);
+        await waitForInteractionState(builder.stateElement, ':hover');
         await visualDiff(builder.snapshotElement, imageName(this.test!));
       } finally {
         await resetMouse();
@@ -147,7 +159,7 @@ export const visualDiffActive: VisualDiffState = {
       try {
         await sendMouse({ type: 'move', position: builder.stateElementCenter });
         await sendMouse({ type: 'down' });
-        await aTimeout(5);
+        await waitForInteractionState(builder.stateElement, ':active');
         await visualDiff(builder.snapshotElement, imageName(this.test!));
       } finally {
         await resetMouse();
