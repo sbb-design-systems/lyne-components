@@ -4,6 +4,7 @@ import {
   mkdirSync,
   readdirSync,
   readFileSync,
+  renameSync,
   rmSync,
   statSync,
   utimesSync,
@@ -13,6 +14,7 @@ import { registerHooks } from 'node:module';
 import { EOL } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { threadId } from 'node:worker_threads';
 
 import * as sass from 'sass-embedded';
 import ts from 'typescript';
@@ -22,11 +24,15 @@ const rootHref = new URL('../../', import.meta.url).href;
 const tsconfigFile = join(projectRoot, 'tsconfig.json');
 const cachePath = join(projectRoot, 'node_modules', '.cache', 'node-hook-typescript-transform');
 mkdirSync(cachePath, { recursive: true });
-// Remove stale caches (older than a week)
+// Remove stale caches (older than a week). This module is loaded by multiple SSR workers
+// in parallel, so files might be removed concurrently by another worker.
 const staleDate = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
 readdirSync(cachePath, { withFileTypes: true })
-  .filter((d) => d.isFile() && statSync(join(cachePath, d.name)).mtime < staleDate)
-  .forEach((d) => rmSync(join(cachePath, d.name)));
+  .filter((d) => {
+    const stat = d.isFile() && statSync(join(cachePath, d.name), { throwIfNoEntry: false });
+    return stat && stat.mtime < staleDate;
+  })
+  .forEach((d) => rmSync(join(cachePath, d.name), { force: true }));
 
 // TypeScript
 const result = ts.readConfigFile(tsconfigFile, ts.sys.readFile);
@@ -122,9 +128,13 @@ registerHooks({
       const hash = createHash('sha256').update(key).digest('hex');
       const cacheFilePath = join(cachePath, hash);
       if (existsSync(cacheFilePath)) {
-        utimesSync(cacheFilePath, new Date(), new Date());
-        const source = readFileSync(cacheFilePath, 'utf-8');
-        return { format: 'module', shortCircuit: true, source };
+        try {
+          utimesSync(cacheFilePath, new Date(), new Date());
+          const source = readFileSync(cacheFilePath, 'utf-8');
+          return { format: 'module', shortCircuit: true, source };
+        } catch {
+          // The cache file might have been removed concurrently. Fall through to transpiling.
+        }
       }
 
       try {
@@ -158,7 +168,10 @@ registerHooks({
           },
         });
 
-        writeFileSync(cacheFilePath, transpileResult.outputText);
+        // Write atomically, so that parallel workers never read a partially written file.
+        const tempFilePath = `${cacheFilePath}.${process.pid}.${threadId}.tmp`;
+        writeFileSync(tempFilePath, transpileResult.outputText);
+        renameSync(tempFilePath, cacheFilePath);
         return { format: 'module', shortCircuit: true, source: transpileResult.outputText };
       } catch (error) {
         throw typeof error === 'string' || error instanceof Error
