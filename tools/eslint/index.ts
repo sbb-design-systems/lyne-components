@@ -12,6 +12,7 @@ export const rules = (
       'local-name-rule',
       'missing-component-documentation-rule',
       'no-custom-element-decorator-rule',
+      'no-lit-template-comments-rule',
       'no-new-expression-without-assignment-rule',
       'prefer-array-from-iterable-map-rule',
       'needs-super-call-rule',
@@ -41,10 +42,13 @@ plugin.configs!.recommended = {
   plugins: {
     lyne: plugin,
   },
-  rules: Object.keys(rules).reduce(
-    (current, next) => Object.assign(current, { [`lyne/${next}`]: 'error' }),
-    {} as TSESLint.FlatConfig.Rules,
-  ),
+  rules: Object.keys(rules)
+    // The `no-lit-template-comments-rule` is disabled because it needs to be activated on a per-file basis and cannot be activated globally.
+    .filter((name) => name !== 'no-lit-template-comments-rule')
+    .reduce(
+      (current, next) => Object.assign(current, { [`lyne/${next}`]: 'error' }),
+      {} as TSESLint.FlatConfig.Rules,
+    ),
 };
 
 export const configs = plugin.configs as {
