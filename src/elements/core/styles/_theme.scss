@@ -373,6 +373,7 @@ $font-face: 'SBB' !default;
 @include header.rules;
 @include icon-sidebar.rules;
 @include lead-container.rules;
+@include link.rules;
 @include message.rules;
 @include option.rules;
 @include sidebar.rules;

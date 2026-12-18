@@ -20,30 +20,25 @@
 }
 
 :host([size='xs']) {
-  --sbb-block-link-font-size: var(--sbb-text-font-size-xs);
+  @include link.block-size(xs);
 }
 
 :host([size='s']) {
-  --sbb-block-link-font-size: var(--sbb-text-font-size-s);
+  @include link.block-size(s);
 }
 
 :host([size='m']) {
-  --sbb-block-link-font-size: var(--sbb-text-font-size-m);
+  @include link.block-size(m);
 }
 
 .sbb-action-base {
-  gap: var(--sbb-block-link-gap);
-  font-size: var(--sbb-block-link-font-size);
-  letter-spacing: var(--sbb-letter-spacing-text);
-  line-height: var(--sbb-typo-line-height-text);
+  @include link.block-base-rules;
 }
 
 .sbb-link__icon {
+  @include link.block-icon-rules;
+
   position: relative;
-  height: calc(var(--sbb-typo-line-height-text) * 1em);
-  width: var(--sbb-block-link-icon-size);
-  flex: 0 0 auto;
-  align-self: start;
 
   :host(:not(:state(slotted-icon), :state(has-icon-name))) & {
     display: none;

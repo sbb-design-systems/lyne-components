@@ -1,9 +1,11 @@
 @use '../../../link/link.global' as link;
 
-.sbb-link {
-  @include link.element-rules;
-}
+// TODO: Remove, `.sbb-link` is now provided by `link.rules`.
+// .sbb-link {
+//   @include link.element-rules;
+// }
 
-.sbb-link-negative {
-  @include link.element-rules-negative;
-}
+// TODO: Remove in favor of `.sbb-link.sbb-negative`.
+// .sbb-link-negative {
+//  @include link.element-rules-negative;
+// }
