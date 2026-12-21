@@ -121,16 +121,13 @@ describe('SbbOverlayPositionController polyfill', () => {
     expect(overlay.style.maxWidth).to.equal('max-content');
   });
 
-  for (const [transform, boxSizing, width, height] of [
-    ['scale(0.5)', 'content-box', '107.5px', '28.5px'],
-    ['rotate(90deg)', 'border-box', '119.5px', '40.5px'],
-  ] as const) {
-    it(`should use fractional ${boxSizing} layout dimensions with ${transform}`, () => {
+  for (const transform of ['scale(0.5)', 'rotate(90deg)']) {
+    it(`should use fractional layout dimensions with ${transform}`, () => {
       Object.assign(overlay.style, {
-        boxSizing,
-        width,
-        height,
-        minHeight: height,
+        boxSizing: 'border-box',
+        width: '119.5px',
+        height: '40.5px',
+        minHeight: '40.5px',
         padding: '5px',
         border: '1px solid',
         overflow: 'scroll',

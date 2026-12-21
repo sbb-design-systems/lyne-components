@@ -454,27 +454,13 @@ export class SbbOverlayPositionController implements ReactiveController {
   }
 
   private _measureOverlaySize(): { width: number; height: number } {
-    // Resolved CSS dimensions preserve fractional layout sizes without including transforms.
+    // The resolved width and height preserve fractional layout sizes without including transforms,
+    // unlike getBoundingClientRect(). They are the border-box dimensions only if `box-sizing` is `border-box`.
+    // Only `border-box` is supported, as all overlays of this library use it
+    // and `content-box` would require additional handling of padding, border and scrollbars
+    // (which are excluded from the resolved dimensions in Chromium).
     const style = this._overlayStyles();
-    let width = parseFloat(style.width);
-    let height = parseFloat(style.height);
-    if (style.boxSizing === 'content-box') {
-      width +=
-        parseFloat(style.paddingLeft) +
-        parseFloat(style.paddingRight) +
-        parseFloat(style.borderLeftWidth) +
-        parseFloat(style.borderRightWidth);
-      height +=
-        parseFloat(style.paddingTop) +
-        parseFloat(style.paddingBottom) +
-        parseFloat(style.borderTopWidth) +
-        parseFloat(style.borderBottomWidth);
-      // Chromium can exclude classic scrollbars from resolved content-box dimensions.
-      // Recover those pixels from the offsets without rounding away the fractional size.
-      width += Math.max(0, this._overlay.offsetWidth - Math.round(width));
-      height += Math.max(0, this._overlay.offsetHeight - Math.round(height));
-    }
-    return { width, height };
+    return { width: parseFloat(style.width), height: parseFloat(style.height) };
   }
 
   /**
