@@ -102,7 +102,7 @@ $active: ':active, :state(active)';
 }
 
 @mixin disabled-rules {
-  pointer-events: auto;
+  pointer-events: none;
   cursor: var(--sbb-cursor-default);
 
   @media (forced-colors: active) {

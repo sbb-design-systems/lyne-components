@@ -196,9 +196,13 @@ export const Overview = meta.story({
           </tr>
           <tr>
             <td>Disabled interactive</td>
-            <td><button class="${inlineClass} sbb-disabled-interactive">Label</button></td>
             <td>
-              <button class="${blockClass} sbb-disabled-interactive">
+              <button class="${inlineClass} sbb-disabled-interactive" aria-disabled="true">
+                Label
+              </button>
+            </td>
+            <td>
+              <button class="${blockClass} sbb-disabled-interactive" aria-disabled="true">
                 ${nativeBlockLinkContent(iconPlacement)}
               </button>
             </td>
