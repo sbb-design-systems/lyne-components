@@ -4,54 +4,6 @@ import type { SbbElement } from '../base-elements/element.ts';
 
 const cssAnchorPositionSupported = !isServer && CSS.supports('anchor-name', '--test');
 
-const physicalSupportedPositions = [
-  'top',
-  'bottom',
-  'left',
-  'right',
-  'top span-left',
-  'top span-right',
-  'bottom span-left',
-  'bottom span-right',
-  'left span-top',
-  'left span-bottom',
-  'right span-top',
-  'right span-bottom',
-];
-
-// Note: if you add new logical supported positions, update also the 'rtlPositionMapping'
-const logicalSupportedPositions = [
-  'block-start',
-  'block-end',
-  'inline-start',
-  'inline-end',
-  'block-start span-inline-start',
-  'block-start span-inline-end',
-  'block-end span-inline-start',
-  'block-end span-inline-end',
-  'inline-start span-block-start',
-  'inline-start span-block-end',
-  'inline-end span-block-start',
-  'inline-end span-block-end',
-];
-
-const rtlPositionMapping: { [key: string]: string } = {
-  'block-start': 'block-start',
-  'block-end': 'block-end',
-  'inline-start': 'inline-end',
-  'inline-end': 'inline-start',
-  'block-start span-inline-start': 'block-start span-inline-end',
-  'block-start span-inline-end': 'block-start span-inline-start',
-  'block-end span-inline-start': 'block-end span-inline-end',
-  'block-end span-inline-end': 'block-end span-inline-start',
-  'inline-start span-block-start': 'inline-end span-block-start',
-  'inline-start span-block-end': 'inline-end span-block-end',
-  'inline-end span-block-start': 'inline-start span-block-start',
-  'inline-end span-block-end': 'inline-start span-block-end',
-};
-
-const supportedPositions = [...physicalSupportedPositions, ...logicalSupportedPositions];
-
 /**
  * Selected track of the position-area grid in one axis.
  * The grid is formed by the viewport edges and the anchor edges (start | center | end).
@@ -74,7 +26,7 @@ const positionAreaTracks: { [key: string]: { x: SbbPositionAreaTrack; y: SbbPosi
     'right span-bottom': { x: 'end', y: 'span-end' },
   };
 
-// Maps the logical positions (in LTR) to their physical equivalent.
+// Maps the logical positions (in LTR) to their physical equivalent. In RTL, the inline axis is mirrored.
 const logicalToPhysicalPosition: { [key: string]: string } = {
   'block-start': 'top',
   'block-end': 'bottom',
@@ -90,6 +42,28 @@ const logicalToPhysicalPosition: { [key: string]: string } = {
   'inline-end span-block-end': 'right span-bottom',
 };
 
+const supportedPositions = [
+  ...Object.keys(positionAreaTracks),
+  ...Object.keys(logicalToPhysicalPosition),
+];
+
+const mirroredTrack: Record<SbbPositionAreaTrack, SbbPositionAreaTrack> = {
+  start: 'end',
+  end: 'start',
+  'span-start': 'span-end',
+  'span-end': 'span-start',
+  center: 'center',
+};
+
+const resolvePositionTracks = (
+  position: string,
+  isRtl: boolean,
+): { x: SbbPositionAreaTrack; y: SbbPositionAreaTrack } => {
+  const physicalPosition = logicalToPhysicalPosition[position];
+  const tracks = positionAreaTracks[physicalPosition ?? position] ?? positionAreaTracks['bottom'];
+  return isRtl && physicalPosition ? { ...tracks, x: mirroredTrack[tracks.x] } : tracks;
+};
+
 /**
  * The area of the overlay in one axis, how the overlay is aligned within it,
  * the available space for sizing the overlay and the limits (viewport) for shifting it.
@@ -101,6 +75,13 @@ interface SbbPositionAreaAxis {
   available: number;
   limitStart: number;
   limitEnd: number;
+}
+
+interface SbbPositionCandidate {
+  x: SbbPositionAreaAxis;
+  y: SbbPositionAreaAxis;
+  width: number;
+  height: number;
 }
 
 /**
@@ -197,7 +178,7 @@ export class SbbOverlayPositionController implements ReactiveController {
   private readonly _overlay: ReactiveControllerHost & SbbElement;
   private _abortController?: AbortController;
   private _anchor?: HTMLElement;
-  private _overlayStyles?: CSSStyleDeclaration;
+  private _computedOverlayStyles?: CSSStyleDeclaration;
   private _frame?: ReturnType<typeof requestAnimationFrame>;
   private _anchorName = `--sbb-overlay-anchor-${++nextId}`;
   private _positions: string[] = [];
@@ -213,8 +194,7 @@ export class SbbOverlayPositionController implements ReactiveController {
     if (this._usePolyfill) {
       return this._lastPosition ?? this._positions[0] ?? '';
     } else {
-      this._overlayStyles ??= getComputedStyle(this._overlay);
-      return this._overlayStyles.getPropertyValue('position-area');
+      return this._overlayStyles().getPropertyValue('position-area');
     }
   }
 
@@ -259,26 +239,23 @@ export class SbbOverlayPositionController implements ReactiveController {
     this._anchor = anchor;
 
     if (!this._usePolyfill) {
-      this._anchor.style.setProperty('anchor-name', this._anchorName!);
+      this._anchor.style.setProperty('anchor-name', this._anchorName);
     }
 
     this._readPositionsFromCss();
     this._calculatePosition();
-    this._abortController?.abort();
     this._abortController = new AbortController();
+    const listenerOptions = { passive: true, signal: this._abortController.signal };
+    const requestCalculatePosition = (): void => this._requestCalculatePosition();
 
     // We need to use capture here to react to all scroll events.
     // If capture was not used, then scroll events inside separate scroll
     // containers would not be caught.
-    document.addEventListener('scroll', () => this._requestCalculatePosition(), {
+    document.addEventListener('scroll', requestCalculatePosition, {
+      ...listenerOptions,
       capture: true,
-      passive: true,
-      signal: this._abortController.signal,
     });
-    window.addEventListener('resize', () => this._requestCalculatePosition(), {
-      passive: true,
-      signal: this._abortController.signal,
-    });
+    window.addEventListener('resize', requestCalculatePosition, listenerOptions);
     this._resizeObserver.observe(anchor, { box: 'border-box' });
     this._resizeObserver.observe(this._overlay, { box: 'border-box' });
   }
@@ -288,13 +265,22 @@ export class SbbOverlayPositionController implements ReactiveController {
     this._anchor = undefined;
     this._abortController?.abort();
     this._resizeObserver.disconnect();
+    if (this._frame !== undefined) {
+      cancelAnimationFrame(this._frame);
+      this._frame = undefined;
+    }
     this._restoreSizeLimits();
+  }
+
+  // The computed style is live, therefore it can be cached.
+  private _overlayStyles(): CSSStyleDeclaration {
+    return (this._computedOverlayStyles ??= getComputedStyle(this._overlay));
   }
 
   private _requestCalculatePosition(): void {
     this._frame ??= requestAnimationFrame(() => {
-      this._calculatePosition();
       this._frame = undefined;
+      this._calculatePosition();
     });
   }
 
@@ -387,26 +373,17 @@ export class SbbOverlayPositionController implements ReactiveController {
     overlayStyle.right = 'auto';
     overlayStyle.bottom = 'auto';
 
-    const resolveAreas = (position: string): { x: SbbPositionAreaAxis; y: SbbPositionAreaAxis } => {
-      // If rtl is enabled, we map the logical position to their RTL equivalent. (e.g. 'inline-start' -> 'inline-end')
-      const mappedPosition =
-        isRtl && logicalSupportedPositions.includes(position)
-          ? rtlPositionMapping[position]
-          : position;
-      const tracks =
-        positionAreaTracks[logicalToPhysicalPosition[mappedPosition] ?? mappedPosition] ??
-        positionAreaTracks['bottom'];
-      return {
-        x: resolvePositionAreaAxis(tracks.x, anchorRect.left, anchorRect.right, viewportWidth),
-        y: resolvePositionAreaAxis(tracks.y, anchorRect.top, anchorRect.bottom, viewportHeight),
-      };
-    };
+    const tryPosition = (position: string): SbbPositionCandidate => {
+      const tracks = resolvePositionTracks(position, isRtl);
+      const x = resolvePositionAreaAxis(tracks.x, anchorRect.left, anchorRect.right, viewportWidth);
+      const y = resolvePositionAreaAxis(
+        tracks.y,
+        anchorRect.top,
+        anchorRect.bottom,
+        viewportHeight,
+      );
 
-    const applyPosition = (
-      position: string,
-    ): { x: SbbPositionAreaAxis; y: SbbPositionAreaAxis; width: number; height: number } => {
       this._restoreSizeLimits();
-      const { x, y } = resolveAreas(position);
       // The side can change the author-defined limits as well as the size of the overlay.
       this._lastPosition = position;
       this._updateSideState();
@@ -416,10 +393,10 @@ export class SbbOverlayPositionController implements ReactiveController {
     };
 
     // Like native, a position fits if the overlay, limited to the available space, does not overflow it
-    // (e.g. due to a minimum size).
-    let result = undefined;
+    // (e.g. due to a minimum size). If no position fits, we use the first one.
+    let result: SbbPositionCandidate | undefined;
     for (const position of this._positions) {
-      const candidate = applyPosition(position);
+      const candidate = tryPosition(position);
       if (
         candidate.width <= Math.ceil(candidate.x.available) &&
         candidate.height <= Math.ceil(candidate.y.available)
@@ -428,8 +405,7 @@ export class SbbOverlayPositionController implements ReactiveController {
         break;
       }
     }
-    // If no position fits, we use the first one.
-    result ??= applyPosition(this._positions[0]);
+    result ??= tryPosition(this._positions[0]);
 
     const left = alignInPositionArea(result.x, result.width);
     const top = alignInPositionArea(result.y, result.height);
@@ -445,7 +421,7 @@ export class SbbOverlayPositionController implements ReactiveController {
 
   private _applySizeCap(property: 'max-width' | 'max-height', available: number): void {
     const style = this._overlay.style;
-    const limit = getComputedStyle(this._overlay).getPropertyValue(property);
+    const limit = this._overlayStyles().getPropertyValue(property);
     const cap = `${available}px`;
     let value = limit === 'none' ? cap : `min(${limit}, ${cap})`;
     if (!CSS.supports(property, value)) {
@@ -479,7 +455,7 @@ export class SbbOverlayPositionController implements ReactiveController {
 
   private _measureOverlaySize(): { width: number; height: number } {
     // Resolved CSS dimensions preserve fractional layout sizes without including transforms.
-    const style = getComputedStyle(this._overlay);
+    const style = this._overlayStyles();
     let width = parseFloat(style.width);
     let height = parseFloat(style.height);
     if (style.boxSizing === 'content-box') {
@@ -510,10 +486,10 @@ export class SbbOverlayPositionController implements ReactiveController {
     if (!this._usePolyfill) {
       return;
     }
-    this._overlayStyles ??= getComputedStyle(this._overlay);
+    const styles = this._overlayStyles();
     const positions = [
-      this._overlayStyles.getPropertyValue('--sbb-overlay-position-area') || 'block-end',
-      ...this._overlayStyles
+      styles.getPropertyValue('--sbb-overlay-position-area') || 'block-end',
+      ...styles
         .getPropertyValue('--sbb-overlay-position-try-fallbacks')
         .split(',')
         .map((f) => f.trim())
