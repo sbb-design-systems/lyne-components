@@ -1,5 +1,7 @@
 import { isServer, type ReactiveController, type ReactiveControllerHost } from 'lit';
 
+import type { SbbElement } from '../base-elements/element.ts';
+
 const cssAnchorPositionSupported = !isServer && CSS.supports('anchor-name', '--test');
 
 const physicalSupportedPositions = [
@@ -57,7 +59,9 @@ let nextId = 0;
  * Applies unique anchor names when using native CSS Anchor Positioning
  * or calculates and applies correct positions in polyfill mode.
  *
- * Also, the controller sets the 'data-position' attribute on the overlay element.
+ * Also, the controller sets the physical side, where the overlay is currently placed
+ * relative to the anchor, as custom state (`:state(position-top)`, `:state(position-bottom)`, `:state(position-left)`
+ * or `:state(position-right)`).
  * This can be used to apply specific styles based on the current position of the overlay.
  *
  * ### Implementation
@@ -74,7 +78,7 @@ export class SbbOverlayPositionController implements ReactiveController {
   private readonly _resizeObserver = !isServer
     ? new ResizeObserver(() => this._requestCalculatePosition())
     : null!;
-  private readonly _overlay: ReactiveControllerHost & HTMLElement;
+  private readonly _overlay: ReactiveControllerHost & SbbElement;
   private _abortController?: AbortController;
   private _anchor?: HTMLElement;
   private _overlayStyles?: CSSStyleDeclaration;
@@ -82,6 +86,7 @@ export class SbbOverlayPositionController implements ReactiveController {
   private _anchorName = `--sbb-overlay-anchor-${++nextId}`;
   private _positions: string[] = [];
   private _lastPosition?: string;
+  private _side?: 'top' | 'bottom' | 'left' | 'right';
 
   /** Get the current position. (e.g. block-end, block-start, etc.) */
   public get currentPosition(): string {
@@ -94,11 +99,12 @@ export class SbbOverlayPositionController implements ReactiveController {
   }
 
   public constructor(
+    // TODO(breaking-change): replace HtmlElement with SbbElement`
     host: ReactiveControllerHost & HTMLElement,
     private _usePolyfill = !cssAnchorPositionSupported,
   ) {
     host.addController(this);
-    this._overlay = host;
+    this._overlay = host as SbbElement;
   }
 
   public hostConnected(): void {
@@ -181,7 +187,61 @@ export class SbbOverlayPositionController implements ReactiveController {
       this._applyOverlayPosition(position.position, position.left, position.top);
     }
 
-    this._overlay.setAttribute('data-position', this.currentPosition);
+    this._updateSideState();
+  }
+
+  private _updateSideState(): void {
+    const side = this._resolvePositionSide();
+    if (side === this._side) {
+      return;
+    }
+    if (this._side) {
+      this._overlay['toggleState']?.(`position-${this._side}`, false);
+    }
+    this._side = side;
+    if (side) {
+      this._overlay['toggleState']?.(`position-${side}`, true);
+    }
+  }
+
+  /**
+   * Resolves the physical side of a position-area value (e.g. 'block-start span-inline-end' -> 'top').
+   * Handles logical, physical and shorthand ('start', 'end') keywords.
+   */
+  private _resolvePositionSide(): SbbOverlayPositionController['_side'] {
+    const isRtl = this._overlay.matches(':dir(rtl)');
+    const tokens = this.currentPosition
+      .trim()
+      .split(/\s+/)
+      .filter((t) => !!t);
+    for (let i = 0; i < tokens.length; i++) {
+      switch (tokens[i]) {
+        case 'top':
+        case 'block-start':
+        case 'y-start':
+          return 'top';
+        case 'bottom':
+        case 'block-end':
+        case 'y-end':
+          return 'bottom';
+        case 'left':
+          return 'left';
+        case 'right':
+          return 'right';
+        case 'inline-start':
+        case 'x-start':
+          return isRtl ? 'right' : 'left';
+        case 'inline-end':
+        case 'x-end':
+          return isRtl ? 'left' : 'right';
+        // In the two-value syntax, 'start' and 'end' refer to the block axis first, then the inline axis.
+        case 'start':
+          return i === 0 ? 'top' : isRtl ? 'right' : 'left';
+        case 'end':
+          return i === 0 ? 'bottom' : isRtl ? 'left' : 'right';
+      }
+    }
+    return undefined;
   }
 
   /**
