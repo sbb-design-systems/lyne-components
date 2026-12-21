@@ -21,8 +21,10 @@
   letter-spacing: var(--sbb-letter-spacing-text);
   line-height: var(--sbb-typo-line-height-text);
   color: var(--sbb-tooltip-color);
-  max-block-size: 100%;
-  max-inline-size: 100%;
+  width: fit-content;
+  height: fit-content;
+  max-width: 100%;
+  max-height: 100%;
   overflow: visible;
 }
 
