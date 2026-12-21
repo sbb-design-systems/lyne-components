@@ -68,7 +68,7 @@ jobs:
           PR_NUMBER: ${{ steps.pr-number.outputs.result }}
         with:
           script: |
-            const { readdirSync, readFileSync } = await import('fs');
+            const { readFileSync } = await import('fs');
             const diffUrl = process.env.urlTemplate.replace('{}', process.env.PR_NUMBER);
             const diffInfo = JSON.parse(readFileSync('dist/visual-regression-app/diff.json', 'utf8'));
             const createCheck = async (success) => {
@@ -102,8 +102,7 @@ jobs:
               });
             };
 
-            // If we have no screenshots, we do not need to create a check.
-            if (readdirSync('dist/screenshots').length <= 1) {
+            if (diffInfo.changedAmount + diffInfo.newAmount === 0) {
               await createCheck(true);
               return 'empty';
             }
