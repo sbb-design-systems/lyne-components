@@ -13,7 +13,7 @@ $disabled: '[disabled], :disabled, [disabled-interactive]';
 }
 
 .sbb-action-base {
-  @include link.action-rules;
+  @include link.base-rules;
 
   display: flex;
   width: 100%;

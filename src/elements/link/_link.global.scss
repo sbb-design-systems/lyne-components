@@ -62,7 +62,7 @@ $active: ':active, :state(active)';
   }
 }
 
-@mixin action-rules {
+@mixin base-rules {
   color: var(--sbb-link-color-normal);
   text-decoration-line: var(--sbb-link-text-decoration-line, underline);
   text-decoration-thickness: #{sbb.px-to-rem-build(1)};
@@ -77,8 +77,16 @@ $active: ':active, :state(active)';
   }
 }
 
-@mixin block-size($size) {
-  --sbb-block-link-font-size: var(--sbb-text-font-size-#{$size});
+@mixin block-size-xs {
+  --sbb-block-link-font-size: var(--sbb-text-font-size-xs);
+}
+
+@mixin block-size-s {
+  --sbb-block-link-font-size: var(--sbb-text-font-size-s);
+}
+
+@mixin block-size-m {
+  --sbb-block-link-font-size: var(--sbb-text-font-size-m);
 }
 
 @mixin block-base-rules {
@@ -123,10 +131,41 @@ $active: ':active, :state(active)';
   color: var(--sbb-link-color-active);
 }
 
-// Kept as backwards compatibility for now. Used by some projects before the `sbb-link` class was introduced. Can be removed in the future.
+// @deprecated
+@mixin focus-visible {
+  &:focus-visible {
+    @include focus-visible-rules;
+  }
+}
+
+// @deprecated
+@mixin hover {
+  &:hover {
+    @include hover-rules;
+  }
+}
+
+// @deprecated
+@mixin active {
+  &:active {
+    @include active-rules;
+  }
+}
+
+// @deprecated
+@mixin consolidation {
+  @include base-rules;
+  @include focus-visible;
+  @include hover;
+
+  // Active definitions have to be after :hover definitions
+  @include active;
+}
+
+// Used by some projects that needs to style anchor tags directly.
 @mixin element-rules {
   @include variables;
-  @include action-rules;
+  @include base-rules;
 
   &:hover {
     @include hover-rules;
@@ -140,6 +179,12 @@ $active: ':active, :state(active)';
   &:focus-visible {
     @include focus-visible-rules;
   }
+}
+
+// Used by some projects that needs to style anchor tags directly.
+@mixin element-rules-negative {
+  @include element-rules;
+  @include variables--negative;
 }
 
 @mixin base {
@@ -157,7 +202,7 @@ $active: ':active, :state(active)';
 @mixin rules {
   :is(.sbb-link, .sbb-block-link, .sbb-block-link-xs, .sbb-block-link-s, .sbb-block-link-m) {
     @include sbb.button-reset;
-    @include action-rules;
+    @include base-rules;
 
     // Native buttons don't inherit font by default
     font: inherit;
@@ -185,10 +230,12 @@ $active: ':active, :state(active)';
     }
   }
 
-  :is(.sbb-link) {
+  .sbb-link {
     @include variables;
 
-    &:is(.sbb-negative) {
+    display: inline-block;
+
+    &.sbb-negative {
       @include variables--negative;
     }
   }
@@ -221,14 +268,14 @@ $active: ':active, :state(active)';
   }
 
   .sbb-block-link-xs {
-    @include block-size(xs);
+    @include block-size-xs;
   }
 
   .sbb-block-link-s {
-    @include block-size(s);
+    @include block-size-s;
   }
 
   .sbb-block-link-m {
-    @include block-size(m);
+    @include block-size-m;
   }
 }
