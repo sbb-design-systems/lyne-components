@@ -408,8 +408,26 @@ export class SbbOverlayPositionController implements ReactiveController {
       // The side can influence the size of the overlay (e.g. by a gap towards the anchor).
       this._lastPosition = position;
       this._updateSideState();
-      // Transforms (e.g. by animations) don't influence the size, but we need sub-pixel precision.
-      const { width, height } = this._overlay.getBoundingClientRect();
+      // Resolved CSS dimensions preserve fractional layout sizes without including transforms.
+      const style = getComputedStyle(this._overlay);
+      let width = parseFloat(style.width);
+      let height = parseFloat(style.height);
+      if (style.boxSizing === 'content-box') {
+        width +=
+          parseFloat(style.paddingLeft) +
+          parseFloat(style.paddingRight) +
+          parseFloat(style.borderLeftWidth) +
+          parseFloat(style.borderRightWidth);
+        height +=
+          parseFloat(style.paddingTop) +
+          parseFloat(style.paddingBottom) +
+          parseFloat(style.borderTopWidth) +
+          parseFloat(style.borderBottomWidth);
+        // Chromium can exclude classic scrollbars from resolved content-box dimensions.
+        // Recover those pixels from the offsets without rounding away the fractional size.
+        width += Math.max(0, this._overlay.offsetWidth - Math.round(width));
+        height += Math.max(0, this._overlay.offsetHeight - Math.round(height));
+      }
       return { x, y, width, height };
     };
 

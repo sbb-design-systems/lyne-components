@@ -70,6 +70,35 @@ describe('SbbOverlayPositionController polyfill', () => {
     });
   });
 
+  for (const [transform, boxSizing, width, height] of [
+    ['scale(0.5)', 'content-box', '107.5px', '28.5px'],
+    ['rotate(90deg)', 'border-box', '119.5px', '40.5px'],
+  ] as const) {
+    it(`should use fractional ${boxSizing} layout dimensions with ${transform}`, () => {
+      Object.assign(overlay.style, {
+        boxSizing,
+        width,
+        height,
+        minHeight: height,
+        padding: '5px',
+        border: '1px solid',
+        overflow: 'scroll',
+        transform,
+      });
+
+      overlay.positionController.connect(anchor);
+
+      expect(overlay.positionController.currentPosition).to.equal('block-end');
+      overlay.style.removeProperty('transform');
+      expect(overlay.getBoundingClientRect()).to.include({
+        left: 120.25,
+        top: 44,
+        width: 119.5,
+        height: 40.5,
+      });
+    });
+  }
+
   it('should use the first fallback that fits after applying each candidate side state', () => {
     overlay.classList.add('minimum-height-on-top');
     overlay.style.setProperty('--sbb-overlay-position-try-fallbacks', 'inline-start, block-end');
