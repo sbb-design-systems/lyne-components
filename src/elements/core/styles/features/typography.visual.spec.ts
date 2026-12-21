@@ -56,39 +56,33 @@ describe(`typography`, () => {
       }),
     );
 
-    for (const negative of [false, true]) {
-      describe(`link${negative ? ' negative' : ''}`, () => {
-        let root: HTMLElement;
+    describe(`link`, () => {
+      let root: HTMLElement;
 
-        beforeEach(async () => {
-          root = await visualRegressionFixture(
-            html`<style>
-                ${style}
-              </style>
-              <p class="sbb-text-m">
-                A text with a negative link inside<br />
-                <!-- We need the link on a separate line so that the center for
-                interactive tests can be determined correctly. -->
-                <a href="#" class="sbb-link ${negative ? 'sbb-negative' : ''}"> the text </a>.<br />
-                It should adapt to the text but have an underline and hover colors.
-              </p> `,
-            {
-              backgroundColor: negative ? 'var(--sbb-background-color-1-negative)' : undefined,
-              color: negative ? 'var(--sbb-color-1-negative)' : '',
-            },
-          );
-        });
-
-        for (const state of visualDiffStandardStates) {
-          it(
-            state.name,
-            state.with((setup) => {
-              setup.withSnapshotElement(root);
-              setup.withStateElement(root.querySelector('a')!);
-            }),
-          );
-        }
+      beforeEach(async () => {
+        root = await visualRegressionFixture(
+          html`<style>
+              ${style}
+            </style>
+            <p class="sbb-text-m">
+              A text with a negative link inside<br />
+              <!-- We need the link on a separate line so that the center for
+              interactive tests can be determined correctly. -->
+              <a href="#" class="sbb-custom-link"> the text </a>.<br />
+              It should adapt to the text but have an underline and hover colors.
+            </p> `,
+        );
       });
-    }
+
+      for (const state of visualDiffStandardStates) {
+        it(
+          state.name,
+          state.with((setup) => {
+            setup.withSnapshotElement(root);
+            setup.withStateElement(root.querySelector('a')!);
+          }),
+        );
+      }
+    });
   });
 });

@@ -1,11 +1,6 @@
 @use '../../../link/link.global' as link;
 
-// TODO: Remove, `.sbb-link` is now provided by `link.rules`.
-// .sbb-link {
-//   @include link.element-rules;
-// }
-
-// TODO: Remove in favor of `.sbb-link.sbb-negative`.
-// .sbb-link-negative {
-//  @include link.element-rules-negative;
-// }
+// We want to test the use of mixin directly because some projects used it before the introduction of the `sbb-link` classes.
+.sbb-custom-link {
+  @include link.element-rules;
+}
