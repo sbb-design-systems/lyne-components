@@ -75,7 +75,7 @@
     "@custom-elements-manifest/to-markdown": "0.1.0",
     "@eslint/eslintrc": "3.3.7",
     "@eslint/js": "10.0.1",
-    "@eslint/markdown": "9.0.0",
+    "@eslint/markdown": "9.1.0",
     "@inquirer/checkbox": "7.0.1",
     "@lit-labs/router": "0.1.4",
     "@lit-labs/testing": "0.2.8",
