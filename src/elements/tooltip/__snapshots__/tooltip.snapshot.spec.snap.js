@@ -10,7 +10,6 @@ snapshots["sbb-tooltip DOM"] =
     Button
   </button>
   <sbb-tooltip
-    data-position="block-end"
     popover="manual"
     trigger="trigger"
   >
@@ -21,7 +20,7 @@ snapshots["sbb-tooltip DOM"] =
 /* end snapshot sbb-tooltip DOM */
 
 snapshots["sbb-tooltip Shadow DOM"] = 
-`<div class="sbb-tooltip">
+`<div class="sbb-scrollbar-negative sbb-tooltip">
   <slot>
   </slot>
 </div>
