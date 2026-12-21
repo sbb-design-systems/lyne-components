@@ -177,9 +177,8 @@ let nextId = 0;
  * or `:state(position-right)`).
  * This can be used to apply specific styles based on the current position of the overlay.
  *
- * In polyfill mode, the size of the overlay is limited to the available space of the position area
- * by inline `max-width` and `max-height` styles (like `max-width: 100%` and `max-height: 100%` would
- * do with native CSS anchor positioning), so that the overlay never exceeds the viewport.
+ * In polyfill mode, the available space of the position area caps the overlay's existing
+ * `max-width` and `max-height`. The controller restores author-defined inline limits on disconnect.
  *
  * ### Implementation
  * Define and apply the following CSS variables on the overlay element:
@@ -204,6 +203,10 @@ export class SbbOverlayPositionController implements ReactiveController {
   private _positions: string[] = [];
   private _lastPosition?: string;
   private _side?: 'top' | 'bottom' | 'left' | 'right';
+  private readonly _sizeCaps = new Map<
+    'max-width' | 'max-height',
+    { original: string; priority: string; applied: string }
+  >();
 
   /** Get the current position. (e.g. block-end, block-start, etc.) */
   public get currentPosition(): string {
@@ -285,6 +288,7 @@ export class SbbOverlayPositionController implements ReactiveController {
     this._anchor = undefined;
     this._abortController?.abort();
     this._resizeObserver.disconnect();
+    this._restoreSizeLimits();
   }
 
   private _requestCalculatePosition(): void {
@@ -363,8 +367,7 @@ export class SbbOverlayPositionController implements ReactiveController {
   /**
    * Emulates the native CSS anchor positioning:
    * - The first position, where the overlay fits into its area, is used. If none fits, the first one is used.
-   * - The size of the overlay is limited to the available space of its area (like `max-width: 100%` and
-   *   `max-height: 100%` would do with native CSS anchor positioning), so it never exceeds the viewport.
+   * - The available space of the area caps any existing max-width and max-height.
    * - If the overlay overflows its area, it is shifted to stay within the viewport.
    */
   private _calculatePolyfillPosition(): void {
@@ -402,33 +405,14 @@ export class SbbOverlayPositionController implements ReactiveController {
     const applyPosition = (
       position: string,
     ): { x: SbbPositionAreaAxis; y: SbbPositionAreaAxis; width: number; height: number } => {
+      this._restoreSizeLimits();
       const { x, y } = resolveAreas(position);
-      overlayStyle.maxWidth = `${x.available}px`;
-      overlayStyle.maxHeight = `${y.available}px`;
-      // The side can influence the size of the overlay (e.g. by a gap towards the anchor).
+      // The side can change the author-defined limits as well as the size of the overlay.
       this._lastPosition = position;
       this._updateSideState();
-      // Resolved CSS dimensions preserve fractional layout sizes without including transforms.
-      const style = getComputedStyle(this._overlay);
-      let width = parseFloat(style.width);
-      let height = parseFloat(style.height);
-      if (style.boxSizing === 'content-box') {
-        width +=
-          parseFloat(style.paddingLeft) +
-          parseFloat(style.paddingRight) +
-          parseFloat(style.borderLeftWidth) +
-          parseFloat(style.borderRightWidth);
-        height +=
-          parseFloat(style.paddingTop) +
-          parseFloat(style.paddingBottom) +
-          parseFloat(style.borderTopWidth) +
-          parseFloat(style.borderBottomWidth);
-        // Chromium can exclude classic scrollbars from resolved content-box dimensions.
-        // Recover those pixels from the offsets without rounding away the fractional size.
-        width += Math.max(0, this._overlay.offsetWidth - Math.round(width));
-        height += Math.max(0, this._overlay.offsetHeight - Math.round(height));
-      }
-      return { x, y, width, height };
+      this._applySizeCap('max-width', x.available);
+      this._applySizeCap('max-height', y.available);
+      return { x, y, ...this._measureOverlaySize() };
     };
 
     // Like native, a position fits if the overlay, limited to the available space, does not overflow it
@@ -457,6 +441,64 @@ export class SbbOverlayPositionController implements ReactiveController {
     const bottom = viewportHeight - top - result.height;
     overlayStyle.right = right < 0 ? `${right}px` : 'auto';
     overlayStyle.bottom = bottom < 0 ? `${bottom}px` : 'auto';
+  }
+
+  private _applySizeCap(property: 'max-width' | 'max-height', available: number): void {
+    const style = this._overlay.style;
+    const limit = getComputedStyle(this._overlay).getPropertyValue(property);
+    const cap = `${available}px`;
+    let value = limit === 'none' ? cap : `min(${limit}, ${cap})`;
+    if (!CSS.supports(property, value)) {
+      // Intrinsic sizing keywords cannot be used in min(). Keep the limit if the box already fits.
+      const { width, height } = this._measureOverlaySize();
+      if ((property === 'max-width' ? width : height) <= available) {
+        return;
+      }
+      value = cap;
+    }
+
+    const original = style.getPropertyValue(property);
+    const priority = style.getPropertyPriority(property);
+    // The combined limit must take precedence over author !important rules too.
+    style.setProperty(property, value, 'important');
+    this._sizeCaps.set(property, { original, priority, applied: style.getPropertyValue(property) });
+  }
+
+  private _restoreSizeLimits(): void {
+    const style = this._overlay.style;
+    for (const [property, { original, priority, applied }] of this._sizeCaps) {
+      if (
+        style.getPropertyValue(property) === applied &&
+        style.getPropertyPriority(property) === 'important'
+      ) {
+        style.setProperty(property, original, priority);
+      }
+    }
+    this._sizeCaps.clear();
+  }
+
+  private _measureOverlaySize(): { width: number; height: number } {
+    // Resolved CSS dimensions preserve fractional layout sizes without including transforms.
+    const style = getComputedStyle(this._overlay);
+    let width = parseFloat(style.width);
+    let height = parseFloat(style.height);
+    if (style.boxSizing === 'content-box') {
+      width +=
+        parseFloat(style.paddingLeft) +
+        parseFloat(style.paddingRight) +
+        parseFloat(style.borderLeftWidth) +
+        parseFloat(style.borderRightWidth);
+      height +=
+        parseFloat(style.paddingTop) +
+        parseFloat(style.paddingBottom) +
+        parseFloat(style.borderTopWidth) +
+        parseFloat(style.borderBottomWidth);
+      // Chromium can exclude classic scrollbars from resolved content-box dimensions.
+      // Recover those pixels from the offsets without rounding away the fractional size.
+      width += Math.max(0, this._overlay.offsetWidth - Math.round(width));
+      height += Math.max(0, this._overlay.offsetHeight - Math.round(height));
+    }
+    return { width, height };
   }
 
   /**

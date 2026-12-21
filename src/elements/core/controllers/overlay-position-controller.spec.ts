@@ -1,4 +1,4 @@
-import { expect } from '@open-wc/testing';
+import { expect, nextFrame } from '@open-wc/testing';
 import { setViewport } from '@web/test-runner-commands';
 import { css, html, type TemplateResult } from 'lit';
 import { customElement } from 'lit/decorators.js';
@@ -25,6 +25,10 @@ class SbbOverlayPositionTestElement extends SbbElement {
 
     :host(.minimum-height-on-top:state(position-top)) {
       min-height: 48px;
+    }
+
+    :host(.author-size-limit) {
+      max-width: 15%;
     }
   `;
 
@@ -68,6 +72,53 @@ describe('SbbOverlayPositionController polyfill', () => {
       width: 119.5,
       height: 24,
     });
+  });
+
+  it('should cap author-defined limits without retaining the previous cap', async () => {
+    overlay.classList.add('author-size-limit');
+    overlay.style.setProperty('max-height', '50px', 'important');
+    overlay.style.setProperty('--sbb-overlay-position-area', 'inline-start span-block-end');
+    anchor.style.top = '240px';
+
+    overlay.positionController.connect(anchor);
+    expect(overlay.getBoundingClientRect()).to.include({ width: 60, height: 50 });
+
+    anchor.style.left = '35px';
+    anchor.style.top = '270px';
+    window.dispatchEvent(new Event('resize'));
+    await nextFrame();
+    expect(overlay.getBoundingClientRect()).to.include({ width: 35, height: 30 });
+
+    anchor.style.left = '160px';
+    anchor.style.top = '240px';
+    window.dispatchEvent(new Event('resize'));
+    await nextFrame();
+    expect(overlay.getBoundingClientRect()).to.include({ width: 60, height: 50 });
+
+    overlay.positionController.disconnect();
+    expect(overlay.style.maxWidth).to.equal('');
+    expect(overlay.style.maxHeight).to.equal('50px');
+    expect(overlay.style.getPropertyPriority('max-height')).to.equal('important');
+  });
+
+  it('should cap an intrinsic max-width only when the overlay does not fit', async () => {
+    const content = document.createElement('div');
+    content.style.width = '70px';
+    overlay.append(content);
+    overlay.style.maxWidth = 'max-content';
+    overlay.style.setProperty('--sbb-overlay-position-area', 'inline-start');
+
+    overlay.positionController.connect(anchor);
+    expect(overlay.getBoundingClientRect().width).to.equal(70);
+    expect(overlay.style.maxWidth).to.equal('max-content');
+
+    anchor.style.left = '35px';
+    window.dispatchEvent(new Event('resize'));
+    await nextFrame();
+    expect(overlay.getBoundingClientRect().width).to.equal(35);
+
+    overlay.positionController.disconnect();
+    expect(overlay.style.maxWidth).to.equal('max-content');
   });
 
   for (const [transform, boxSizing, width, height] of [
