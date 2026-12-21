@@ -119,13 +119,6 @@ export class SbbEasterEggElement extends SbbDialogElement {
     this.backdropAction = 'none';
   }
 
-  protected override languageChanged(): void {
-    // Only replace the generated label, not one provided by the consumer.
-    if (!this.accessibilityLabel || this.accessibilityLabel === this._generatedAccessibilityLabel) {
-      this.accessibilityLabel = this._generatedAccessibilityLabel = i18nSnakeTitle[this.lang];
-    }
-  }
-
   public override disconnectedCallback(): void {
     super.disconnectedCallback();
     this._stopGame();
@@ -151,6 +144,13 @@ export class SbbEasterEggElement extends SbbDialogElement {
     this._resetGame(true);
     this._openAbortController?.abort();
     this._openAbortController = null;
+  }
+
+  protected override languageChanged(): void {
+    // Only replace the generated label, not one provided by the consumer.
+    if (!this.accessibilityLabel || this.accessibilityLabel === this._generatedAccessibilityLabel) {
+      this.accessibilityLabel = this._generatedAccessibilityLabel = i18nSnakeTitle[this.lang];
+    }
   }
 
   private async _initGame(): Promise<void> {

@@ -142,7 +142,6 @@ export class SbbChipGroupElement<T = string> extends SbbLanguageMixin(
   private _inputElement: HTMLInputElement | undefined;
   private _inputAbortController: AbortController | undefined;
   private _previousSize: SbbFormFieldElement['size'] = null;
-  private _languageInheritingChips = new Set<SbbChipElement<T>>();
 
   public constructor() {
     super();
@@ -448,27 +447,13 @@ export class SbbChipGroupElement<T = string> extends SbbLanguageMixin(
 
   private _proxyStateToChips(): void {
     const chips = this._chipElements();
-    // Chips moved to another group get their language from that group.
-    this._languageInheritingChips.forEach((c) => {
-      if (!chips.includes(c) && !c.closest('sbb-chip-group')) {
-        c.setInheritedLanguage?.(undefined);
-      }
-    });
-    this._languageInheritingChips = new Set(chips);
     chips.forEach((c) => {
       c.disabled = this.disabled || this.formDisabled;
       c.readOnly = this._inputElement?.hasAttribute('readonly') ?? false;
       c.negative = this.negative;
-      if (typeof c.setInheritedLanguage === 'function') {
-        c.setInheritedLanguage(this.langOverride);
-      } else {
-        // The chip may not be upgraded yet, e.g. during hydration.
-        customElements.whenDefined(c.localName).then(() => {
-          if (c.closest('sbb-chip-group') === this) {
-            c.setInheritedLanguage?.(this.langOverride);
-          }
-        });
-      }
+      customElements.whenDefined(c.localName).then(() => {
+        c.setInheritedLanguage?.(this.langOverride);
+      });
     });
   }
 

@@ -61,3 +61,12 @@ the client, before hydration, to avoid a mismatch/flash of the default language)
 recommend setting the `lang` attribute on the `<html>` tag for the rendered document, both for
 accessibility/SEO reasons and so that the client picks up the correct language once `mergeConfig`
 is no longer set (e.g. in a different request/page).
+
+## Component-specific language overrides
+
+In addition to the global language setting, some components allow overriding the language on a
+per-component basis via a `lang` attribute. This is useful if you want to render a component in a different language than the rest of the page.
+
+```html
+<sbb-button lang="it">Clicca qui</sbb-button> <sbb-button lang="fr">Cliquez ici</sbb-button>
+```
