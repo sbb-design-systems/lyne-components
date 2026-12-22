@@ -97,6 +97,7 @@ export abstract class SbbOpenCloseBaseElement extends SbbElement {
 
     this._isInternalPopoverToggle = true;
     this.showPopover?.(options);
+    this._isInternalPopoverToggle = false;
   }
 
   /** Hides the popover unless already triggered by a native popover toggle. */
@@ -107,6 +108,7 @@ export abstract class SbbOpenCloseBaseElement extends SbbElement {
 
     this._isInternalPopoverToggle = true;
     this.hidePopover?.();
+    this._isInternalPopoverToggle = false;
   }
 
   /** The method which is called on escape key press. Defaults to calling close() */

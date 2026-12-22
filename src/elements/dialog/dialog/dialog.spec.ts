@@ -9,6 +9,7 @@ import type { SbbButtonElement } from '../../button.ts';
 import { sbbBreakpointLargeMinPx, tabKey } from '../../core/testing/private.ts';
 import { EventSpy, waitForCondition, waitForLitRender } from '../../core/testing.ts';
 import { i18nDialog, pageScrollDisabled, sbbLiveAnnouncer } from '../../core.ts';
+import type { SbbDialogCloseButtonElement } from '../../dialog.pure.ts';
 import { SbbMenuElement } from '../../menu.ts';
 import { SbbStepElement } from '../../stepper/step/step.component.ts';
 
@@ -590,6 +591,83 @@ describe('sbb-dialog', () => {
       expect(element.isOpen).to.be.false;
       expect(document.activeElement).not.to.be.equal(trigger);
     });
+  });
+
+  describe('with commandfor', () => {
+    let dialog: SbbDialogElement;
+    let openButton: HTMLButtonElement,
+      closeButton: HTMLButtonElement,
+      sbbDialogCloseButton: SbbDialogCloseButtonElement;
+
+    beforeEach(async function (this: Context) {
+      const root = await fixture(html`
+        <div>
+          <button type="button" commandfor="commandfor-dialog" command="show-popover">
+            Open dialog
+          </button>
+          <sbb-dialog id="commandfor-dialog">
+            <sbb-dialog-title>Title</sbb-dialog-title>
+            <sbb-dialog-close-button></sbb-dialog-close-button>
+            <sbb-dialog-content>Dialog content</sbb-dialog-content>
+            <sbb-dialog-actions>
+              <button type="button" commandfor="commandfor-dialog" command="hide-popover">
+                Close
+              </button>
+            </sbb-dialog-actions>
+          </sbb-dialog>
+        </div>
+      `);
+      dialog = root.querySelector('sbb-dialog')!;
+      openButton = root.querySelector<HTMLButtonElement>('[command="show-popover"]')!;
+      closeButton = dialog.querySelector<HTMLButtonElement>('[command="hide-popover"]')!;
+      sbbDialogCloseButton = dialog.querySelector('sbb-dialog-close-button')!;
+    });
+
+    for (const cycles of [1, 2]) {
+      it(`opens and closes using native commands${cycles > 1 ? ' repeatedly' : ''}`, async () => {
+        const openSpy = new EventSpy(SbbDialogElement.events.open, dialog);
+        const closeSpy = new EventSpy(SbbDialogElement.events.close, dialog);
+        expect(dialog).to.match(':state(state-closed)');
+        expect(dialog).not.to.match(':popover-open');
+
+        for (let cycle = 1; cycle <= cycles; cycle++) {
+          openButton.click();
+          await openSpy.calledTimes(cycle);
+          expect(dialog).to.match(':state(state-opened)');
+          expect(dialog).to.match(':popover-open');
+
+          closeButton.click();
+          await closeSpy.calledTimes(cycle);
+          expect(dialog).to.match(':state(state-closed)');
+          expect(dialog).not.to.match(':popover-open');
+        }
+
+        expect(openSpy.count).to.equal(cycles);
+        expect(closeSpy.count).to.equal(cycles);
+      });
+
+      it(`opens and closes using native and Lyne commands mixed ${cycles > 1 ? ' repeatedly' : ''}`, async () => {
+        const openSpy = new EventSpy(SbbDialogElement.events.open, dialog);
+        const closeSpy = new EventSpy(SbbDialogElement.events.close, dialog);
+        expect(dialog).to.match(':state(state-closed)');
+        expect(dialog).not.to.match(':popover-open');
+
+        for (let cycle = 1; cycle <= cycles; cycle++) {
+          openButton.click();
+          await openSpy.calledTimes(cycle);
+          expect(dialog).to.match(':state(state-opened)');
+          expect(dialog).to.match(':popover-open');
+
+          sbbDialogCloseButton.click();
+          await closeSpy.calledTimes(cycle);
+          expect(dialog).to.match(':state(state-closed)');
+          expect(dialog).not.to.match(':popover-open');
+        }
+
+        expect(openSpy.count).to.equal(cycles);
+        expect(closeSpy.count).to.equal(cycles);
+      });
+    }
   });
 
   describe('title-dependent layout', () => {
