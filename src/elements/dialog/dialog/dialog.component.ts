@@ -89,7 +89,7 @@ export class SbbDialogElement extends SbbOverlayBaseElement {
 
   /** Announce the accessibility label or dialog title for screen readers. */
   public override announceTitle(
-    label = this.querySelector('sbb-dialog-title')?.textContent.trim(),
+    label = this._findElement('sbb-dialog-title')?.textContent.trim(),
   ): void {
     super.announceTitle(label);
   }
@@ -176,6 +176,9 @@ export class SbbDialogElement extends SbbOverlayBaseElement {
   protected override firstUpdated(changedProperties: PropertyValues<this>): void {
     super.firstUpdated(changedProperties);
 
+    // Subclasses can render dialog parts into the shadow root on the first update.
+    this._syncLayout();
+
     // If the component is already open on firstUpdate, announce the title
     if (this.isOpen) {
       this.announceTitle();
@@ -215,9 +218,12 @@ export class SbbDialogElement extends SbbOverlayBaseElement {
         ':scope > :is(sbb-dialog-title, sbb-dialog-close-button, sbb-dialog-content, sbb-dialog-actions)',
       ) === null;
     const wrapper = hasIntermediateElement ? this.firstElementChild : null;
-    this._title = (wrapper ?? this).querySelector<SbbDialogTitleElement>(
-      ':scope > sbb-dialog-title',
-    );
+
+    // As the easter-egg has the elements in the shadow DOM, we need to check for the shadowRoot as well.
+    this._title =
+      (wrapper ?? this).querySelector<SbbDialogTitleElement>(':scope > sbb-dialog-title') ??
+      this.shadowRoot?.querySelector<SbbDialogTitleElement>('sbb-dialog-title') ??
+      null;
     this.toggleState('has-intermediate-element', hasIntermediateElement);
     this.toggleState('has-title', !!this._title);
     if (!this._title) {
@@ -250,7 +256,13 @@ export class SbbDialogElement extends SbbOverlayBaseElement {
   }
 
   private _contentElement(): SbbDialogContentElement | null {
-    return this.querySelector('sbb-dialog-content');
+    return this._findElement('sbb-dialog-content');
+  }
+
+  private _findElement<K extends keyof HTMLElementTagNameMap>(
+    tagName: K,
+  ): HTMLElementTagNameMap[K] | null {
+    return this.querySelector?.(tagName) ?? this.shadowRoot?.querySelector?.(tagName) ?? null;
   }
 
   protected override dispatchBeforeCloseEvent(): boolean {
