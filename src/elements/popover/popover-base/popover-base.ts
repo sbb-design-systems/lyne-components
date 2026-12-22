@@ -145,6 +145,10 @@ export abstract class SbbPopoverBaseElement extends SbbOpenCloseBaseElement {
     return isZeroAnimationDuration(this, '--sbb-popover-animation-duration');
   }
 
+  protected override closeFromNativePopover(source?: HTMLElement): void {
+    this.close(source);
+  }
+
   private _handleClosing(): void {
     this.state = 'closed';
     this.hidePopoverInternal();

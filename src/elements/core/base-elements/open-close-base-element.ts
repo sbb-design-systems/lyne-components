@@ -59,7 +59,7 @@ export abstract class SbbOpenCloseBaseElement extends SbbElement {
         this._isNativePopoverToggle = false;
       } else if (event.newState === 'closed') {
         this._isNativePopoverToggle = true;
-        this.close(undefined, source);
+        this.closeFromNativePopover(source);
         this._isNativePopoverToggle = false;
       }
     });
@@ -69,6 +69,11 @@ export abstract class SbbOpenCloseBaseElement extends SbbElement {
   public abstract open(source?: HTMLElement): void;
   /** Closes the component. */
   public abstract close(result?: any, target?: HTMLElement): void;
+
+  /** Routes the native popover close source to the component's close method. */
+  protected closeFromNativePopover(source?: HTMLElement): void {
+    this.close(undefined, source);
+  }
 
   /** Whether the component can currently be opened. */
   protected requestOpen(): boolean {
