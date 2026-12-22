@@ -51,6 +51,7 @@ export abstract class SbbOpenCloseBaseElement extends SbbElement {
 
       if (event.newState === 'open') {
         this._isNativePopoverToggle = true;
+        this._lastBeforeOpenResult = false;
         this.open(source);
         if (!this._lastBeforeOpenResult) {
           event.preventDefault();

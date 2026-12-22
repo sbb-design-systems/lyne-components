@@ -1016,6 +1016,25 @@ describe('sbb-dialog', () => {
       expect(nestedDialog, 'nested dialog').to.match(':state(state-closed)');
       expect(dialog, 'outer dialog').to.match(':state(state-closed)');
     });
+
+    it('rejects a native reopen of a nested dialog after its parent has closed', async () => {
+      openButton.click();
+      await openSpy.calledOnce();
+
+      nestedDialog.showPopover();
+      await nestedOpenSpy.calledOnce();
+      expect(nestedDialog).to.match(':popover-open');
+
+      nestedCloseButton.click();
+      await nestedCloseSpy.calledOnce();
+      closeButton.click();
+      await closeSpy.calledOnce();
+
+      nestedDialog.showPopover();
+
+      expect(nestedDialog).to.match(':state(state-closed)');
+      expect(nestedDialog).not.to.match(':popover-open');
+    });
   });
 
   describe('with menu', () => {
