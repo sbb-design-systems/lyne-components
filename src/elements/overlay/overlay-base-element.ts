@@ -122,7 +122,7 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
   protected abstract handleClosing(): void;
   protected abstract isZeroAnimationDuration(): boolean;
 
-  /** Opens the component. */
+  /** Opens the component. Focus returns to the source, or to the trigger if omitted. */
   public override open(source?: HTMLElement): void {
     if (!this.requestOpen()) {
       return;

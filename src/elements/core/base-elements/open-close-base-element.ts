@@ -64,7 +64,7 @@ export abstract class SbbOpenCloseBaseElement extends SbbElement {
     });
   }
 
-  /** Opens the component. */
+  /** Opens the component. Focus returns to the source, or to the trigger if omitted. */
   public abstract open(source?: HTMLElement): void;
   /** Closes the component. */
   public abstract close(result?: any, target?: HTMLElement): void;
@@ -76,12 +76,12 @@ export abstract class SbbOpenCloseBaseElement extends SbbElement {
   }
 
   /** Whether the component can currently be closed. */
-  protected requestClose(): boolean {
+  protected requestClose(beforeClose = (): boolean => this.dispatchBeforeCloseEvent()): boolean {
     return (
       this.state !== 'closing' &&
       this.state !== 'closed' &&
-      // Note: native `beforetoggle` on close is not cancelable by spec, so only abort when triggered programmatically / via command.
-      (this._isNativePopoverToggle || this.dispatchBeforeCloseEvent())
+      // A native close cannot be canceled from beforetoggle.
+      (this._isNativePopoverToggle || beforeClose())
     );
   }
 

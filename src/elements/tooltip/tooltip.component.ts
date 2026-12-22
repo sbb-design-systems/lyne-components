@@ -342,6 +342,7 @@ export class SbbTooltipElement extends SbbDisabledMixin(SbbOpenCloseBaseElement)
     this._attach(this.trigger);
   }
 
+  /** Opens the tooltip. */
   public open(): void {
     this._resetOpenCloseTimeout();
     if (
