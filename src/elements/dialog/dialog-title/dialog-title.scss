@@ -5,6 +5,11 @@
   padding-inline: var(--sbb-dialog-padding-inline);
   hyphens: auto;
   grid-area: title;
+
+  // Due to the scroll shadow, the header spans both columns for the shadow; only the text uses the title column.
+  grid-column-end: close-button-end;
+  display: grid;
+  grid-template-columns: subgrid;
   position: relative;
 }
 
@@ -20,9 +25,7 @@
 
   // We need to use pointer-events: none here to ensure that the title remains selectable.
   pointer-events: none;
-
-  // We have to be wider than the title to also cover a possible close button. 10 rem should be enough.
-  inset: 0 -10rem 0 0;
+  inset: 0;
   transition: box-shadow var(--sbb-animation-easing) var(--sbb-dialog-shadow-animation-duration);
   box-shadow: var(--sbb-dialog-block-start-box-shadow, none);
 
