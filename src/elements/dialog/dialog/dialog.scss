@@ -19,6 +19,13 @@
   color: var(--_sbb-dialog-color);
   background-color: var(--sbb-dialog-background-color);
   padding-block-end: env(safe-area-inset-bottom, 0);
+  grid-template:
+    'title close-button' auto
+    'content content' 1fr
+    'actions actions' auto / 1fr auto;
+  gap: 0;
+  max-width: var(--_sbb-dialog-max-width);
+  max-height: var(--_sbb-dialog-max-height);
 
   // Keeps the dialog (and its ::backdrop) in the top layer during the close animation
   // when it is hidden natively (e.g. via `command="toggle-popover"` or `hidePopover()`).
@@ -34,6 +41,14 @@
     margin: auto;
     width: var(--sbb-dialog-width, fit-content);
     height: var(--sbb-dialog-height, fit-content);
+
+    // --sbb-dialog-max-width can be set by consumer or is used in lyne-angular
+    // @protected --sbb-dialog-max-width
+    max-width: var(--sbb-dialog-max-width, var(--_sbb-dialog-max-width));
+
+    // --sbb-dialog-max-height can be set by consumer or is used in lyne-angular
+    // @protected --sbb-dialog-max-height
+    max-height: var(--sbb-dialog-max-height, var(--_sbb-dialog-max-height));
   }
 }
 
@@ -41,8 +56,7 @@
   --sbb-dialog-block-start-box-shadow: var(--_sbb-dialog-block-shadow);
 }
 
-:host(:is(:state(state-opening), :state(state-opened), :state(state-closing))),
-:host(:state(has-intermediate-element)) ::slotted(:first-child) {
+:host(:is(:state(state-opening), :state(state-opened), :state(state-closing))) {
   display: grid;
 }
 
@@ -100,25 +114,14 @@
   }
 }
 
-:host(:not(:state(has-intermediate-element))),
 :host(:state(has-intermediate-element)) ::slotted(:first-child) {
-  grid-template:
-    'title close-button' auto
-    'content content' 1fr
-    'actions actions' auto / 1fr auto;
-  gap: 0;
-  max-width: var(--_sbb-dialog-max-width);
-  max-height: var(--_sbb-dialog-max-height);
+  display: grid;
 
-  @include sbb.mq($from: small) {
-    // --sbb-dialog-max-width can be set by consumer or is used in lyne-angular
-    // @protected --sbb-dialog-max-width
-    max-width: var(--sbb-dialog-max-width, var(--_sbb-dialog-max-width));
+  // Inherit grid
+  grid-template: subgrid / subgrid;
 
-    // --sbb-dialog-max-height can be set by consumer or is used in lyne-angular
-    // @protected --sbb-dialog-max-height
-    max-height: var(--sbb-dialog-max-height, var(--_sbb-dialog-max-height));
-  }
+  // Span the entire grid to allow intermediate elements to share the same grid.
+  grid-area: 1 / 1 / -1 / -1;
 }
 
 // It is necessary to use animations with keyframes instead of transitions in order not to alter

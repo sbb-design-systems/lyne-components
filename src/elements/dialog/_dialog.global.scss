@@ -36,7 +36,6 @@ $theme: 'standard' !default;
     sbb-dialog:not(:has(> sbb-dialog-title)) > &,
     sbb-dialog:state(has-intermediate-element):not(:has(> * > sbb-dialog-title)) > * > & {
       position: absolute;
-      z-index: 1;
     }
 
     // The close button positioning needs the current dialog title size
