@@ -101,6 +101,7 @@ export class SbbMenuElement extends SbbOpenCloseBaseElement {
 
   private _menu!: HTMLDivElement;
   private _triggerElement: HTMLElement | null = null;
+  private _openSource?: HTMLElement;
   private _triggerAbortController!: AbortController;
   private _isPointerDownEventOnMenu: boolean = false;
   private _windowEventsController!: AbortController;
@@ -138,16 +139,9 @@ export class SbbMenuElement extends SbbOpenCloseBaseElement {
     this.closeAll();
   }
 
-  /**
-   * Opens the menu on trigger click.
-   */
-  public open(): void {
-    if (
-      this.state === 'closing' ||
-      this.state === 'opened' ||
-      !this._menu ||
-      !this.dispatchBeforeOpenEvent()
-    ) {
+  /** Opens the menu. Focus returns to the source, or to the trigger if omitted. */
+  public override open(source?: HTMLElement): void {
+    if (this.state === 'closing' || !this._menu || !this.requestOpen()) {
       return;
     }
 
@@ -163,7 +157,8 @@ export class SbbMenuElement extends SbbOpenCloseBaseElement {
       parentMenu._nestedMenu = this;
     }
 
-    this.showPopoverInternal();
+    this._openSource = source;
+    this.showPopoverInternal({ source: source ?? this._triggerElement ?? undefined });
     this.state = 'opening';
     this._setMenuPosition();
 
@@ -195,7 +190,11 @@ export class SbbMenuElement extends SbbOpenCloseBaseElement {
 
   /** @param [closeAll='false'] - If true, it ensures animations are correct by toggling some states when closing all related menus at once. */
   private _close(closeAll = false): void {
-    if ((this.state === 'opening' && !this._isNested()) || !this.dispatchBeforeCloseEvent()) {
+    if (
+      !this.requestClose(
+        () => (this.state !== 'opening' || this._isNested()) && this.dispatchBeforeCloseEvent(),
+      )
+    ) {
       return;
     }
 
@@ -259,11 +258,11 @@ export class SbbMenuElement extends SbbOpenCloseBaseElement {
       this._updateNestedInert();
     }
     // Manually focus last focused element
-    this._triggerElement?.focus({
+    const focusTarget = this._openSource ?? this._triggerElement;
+    this._openSource = undefined;
+    focusTarget?.focus({
       // When inside the sbb-header, we prevent the scroll to avoid the snapping to the top of the page
-      preventScroll: ['sbb-header-button', 'sbb-header-link'].includes(
-        this._triggerElement.localName,
-      ),
+      preventScroll: ['sbb-header-button', 'sbb-header-link'].includes(focusTarget.localName),
     });
     this._escapableOverlayController.disconnect();
     this.dispatchCloseEvent();
@@ -347,6 +346,7 @@ export class SbbMenuElement extends SbbOpenCloseBaseElement {
   public override disconnectedCallback(): void {
     super.disconnectedCallback();
     this._triggerElement = null;
+    this._openSource = undefined;
     this._triggerAbortController?.abort();
     this._windowEventsController?.abort();
     this._scrollHandler.enableScroll();
@@ -533,14 +533,15 @@ export class SbbMenuElement extends SbbOpenCloseBaseElement {
   // Set menu position and max height if the breakpoint is large-ultra.
   private _setMenuPosition(): void {
     // Starting from breakpoint large
-    if (this._isMobile() || !this._menu || !this._triggerElement || this.state === 'closing') {
+    const anchor = this._triggerElement ?? this._openSource;
+    if (this._isMobile() || !this._menu || !anchor || this.state === 'closing') {
       return;
     }
 
     const menuPosition = !this._isNested()
       ? getElementPosition(
           this.shadowRoot!.querySelector('.sbb-menu__content')!,
-          this._triggerElement,
+          anchor,
           this.shadowRoot!.querySelector('.sbb-menu__container')!,
           {
             verticalOffset: MENU_OFFSET,
@@ -548,7 +549,7 @@ export class SbbMenuElement extends SbbOpenCloseBaseElement {
         )
       : getElementPositionHorizontal(
           this.shadowRoot!.querySelector('.sbb-menu__content')!,
-          this._triggerElement,
+          anchor,
           this.shadowRoot!.querySelector('.sbb-menu__container')!,
           {
             horizontalOffset: MENU_OFFSET,
