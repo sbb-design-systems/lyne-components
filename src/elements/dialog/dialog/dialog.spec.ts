@@ -592,6 +592,42 @@ describe('sbb-dialog', () => {
     });
   });
 
+  describe('title-dependent layout', () => {
+    for (const wrapped of [false, true]) {
+      it(`updates the layout states when the title changes${wrapped ? ' in a wrapper' : ''}`, async () => {
+        const content = html`<sbb-dialog-content>Content</sbb-dialog-content>`;
+        const dialog = await fixture<SbbDialogElement>(html`
+          <sbb-dialog>${wrapped ? html`<div>${content}</div>` : content}</sbb-dialog>
+        `);
+        const layout = wrapped ? dialog.firstElementChild! : dialog;
+
+        expect(dialog.matches(':state(has-intermediate-element)')).to.equal(wrapped);
+        expect(dialog).not.to.match(':state(has-title)');
+
+        const title = document.createElement('sbb-dialog-title');
+        title.textContent = 'Title';
+        title.visualLevel = '3';
+        layout.prepend(title);
+        await waitForLitRender(title);
+
+        expect(dialog).to.match(':state(has-title)');
+        expect(dialog).to.match(':state(title-level-3)');
+        expect(dialog).not.to.match(':state(title-level-5)');
+
+        title.visualLevel = '5';
+        await waitForLitRender(title);
+        expect(dialog).not.to.match(':state(title-level-3)');
+        expect(dialog).to.match(':state(title-level-5)');
+
+        title.remove();
+        await waitForLitRender(dialog);
+        expect(dialog).not.to.match(':state(has-title)');
+        expect(dialog).not.to.match(':state(title-level-3)');
+        expect(dialog).not.to.match(':state(title-level-5)');
+      });
+    }
+  });
+
   describe('with long content', () => {
     let element: SbbDialogElement;
 

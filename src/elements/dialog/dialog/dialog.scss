@@ -11,6 +11,11 @@
     var(--sbb-animation-duration-4x)
   );
 
+  // Reset the layout variables so nested dialogs do not inherit their parent's title settings.
+  --_sbb-dialog-close-button-position: absolute;
+  --_sbb-dialog-content-padding-block-start: initial;
+  --_sbb-dialog-title-size: initial;
+
   z-index: var(--sbb-dialog-z-index, var(--sbb-overlay-default-z-index));
   pointer-events: all;
   inset-inline: 0;
@@ -50,6 +55,19 @@
     // @protected --sbb-dialog-max-height
     max-height: var(--sbb-dialog-max-height, var(--_sbb-dialog-max-height));
   }
+}
+
+:host(:state(has-title)) {
+  --_sbb-dialog-close-button-position: static;
+  --_sbb-dialog-content-padding-block-start: var(--sbb-spacing-fixed-1x);
+}
+
+:host(:state(title-level-3)) {
+  --_sbb-dialog-title-size: var(--sbb-heading-font-size-3);
+}
+
+:host(:state(title-level-5)) {
+  --_sbb-dialog-title-size: var(--sbb-heading-font-size-5);
 }
 
 :host(:state(top-shadow)) {

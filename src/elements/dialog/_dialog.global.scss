@@ -30,36 +30,7 @@ $theme: 'standard' !default;
   --_sbb-dialog-max-width: 90vw;
 }
 
+// TODO(breaking-change): Remove mixin
 @mixin rules {
-  sbb-dialog-close-button {
-    // If there is no dialog title, the close button should be positioned absolute
-    sbb-dialog:not(:has(> sbb-dialog-title)) > &,
-    sbb-dialog:state(has-intermediate-element):not(:has(> * > sbb-dialog-title)) > * > & {
-      position: absolute;
-    }
-
-    // The close button positioning needs the current dialog title size
-    sbb-dialog:has(> sbb-dialog-title[visual-level='3']) > &,
-    sbb-dialog:state(has-intermediate-element):has(> * > sbb-dialog-title[visual-level='3'])
-      > *
-      > & {
-      --_sbb-dialog-title-size: var(--sbb-heading-font-size-3);
-    }
-
-    // The close button positioning needs the current dialog title size
-    sbb-dialog:has(> sbb-dialog-title[visual-level='5']) > &,
-    sbb-dialog:state(has-intermediate-element):has(> * > sbb-dialog-title[visual-level='5'])
-      > *
-      > & {
-      --_sbb-dialog-title-size: var(--sbb-heading-font-size-5);
-    }
-  }
-
-  sbb-dialog-content {
-    // If there is a title, reduce the top spacing for the content
-    sbb-dialog:has(> sbb-dialog-title) > &,
-    sbb-dialog:state(has-intermediate-element):has(> * > sbb-dialog-title) > * > & {
-      padding-block-start: var(--sbb-spacing-fixed-1x);
-    }
-  }
+  //  Kept for Sass API compatibility. Dialog layout is now styled by the components.
 }

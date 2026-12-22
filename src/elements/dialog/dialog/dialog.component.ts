@@ -1,15 +1,22 @@
 import { ResizeController } from '@lit-labs/observers/resize-controller.js';
-import { type CSSResultGroup, type PropertyValues, type TemplateResult, unsafeCSS } from 'lit';
+import {
+  type CSSResultGroup,
+  isServer,
+  type PropertyValues,
+  type TemplateResult,
+  unsafeCSS,
+} from 'lit';
 import { property } from 'lit/decorators.js';
 import { html } from 'lit/static-html.js';
 
-import { isZeroAnimationDuration } from '../../core.ts';
+import { isZeroAnimationDuration, SbbPropertyWatcherController } from '../../core.ts';
 import {
   overlayRefs,
   SbbOverlayBaseElement,
   SbbOverlayCloseEvent as SbbDialogCloseEvent,
 } from '../../overlay.pure.ts';
 import type { SbbDialogContentElement } from '../dialog-content/dialog-content.component.ts';
+import type { SbbDialogTitleElement } from '../dialog-title/dialog-title.component.ts';
 
 import style from './dialog.scss?inline';
 
@@ -48,6 +55,14 @@ export class SbbDialogElement extends SbbOverlayBaseElement {
     callback: () => setTimeout(() => this._updateOverflowState()),
   });
 
+  private readonly _layoutObserver = isServer
+    ? undefined
+    : new MutationObserver(() => this._syncLayout());
+  private _title: SbbDialogTitleElement | null = null;
+  private readonly _titleLevelWatcher = new SbbPropertyWatcherController(this, () => this._title, {
+    visualLevel: (title) => this._syncTitleLevel(title.visualLevel),
+  });
+
   // Inside SbbDialogElement (or SbbOverlayBaseElement)
   private _isPointerDownOutsideDialog = false;
   protected closeAttribute: string = 'sbb-dialog-close';
@@ -60,6 +75,16 @@ export class SbbDialogElement extends SbbOverlayBaseElement {
       passive: true,
       capture: true,
     });
+  }
+
+  public override connectedCallback(): void {
+    super.connectedCallback();
+    this._syncLayout();
+  }
+
+  public override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this._layoutObserver?.disconnect();
   }
 
   /** Announce the accessibility label or dialog title for screen readers. */
@@ -167,11 +192,6 @@ export class SbbDialogElement extends SbbOverlayBaseElement {
     }
   }
 
-  private _handleSlotChange(): void {
-    this._syncTitleNegative();
-    this._detectIntermediateElement();
-  }
-
   private _syncTitleNegative(): void {
     const dialogTitle = this.querySelector?.('sbb-dialog-title');
     const closeButton = this.querySelector?.('sbb-dialog-close-button');
@@ -185,13 +205,38 @@ export class SbbDialogElement extends SbbOverlayBaseElement {
     }
   }
 
-  private _detectIntermediateElement(): void {
-    const hasNoExpectedDirectChildren =
+  private _syncLayout(): void {
+    if (!this._layoutObserver) {
+      return;
+    }
+
+    const hasIntermediateElement =
       this.querySelector(
         ':scope > :is(sbb-dialog-title, sbb-dialog-close-button, sbb-dialog-content, sbb-dialog-actions)',
       ) === null;
+    const wrapper = hasIntermediateElement ? this.firstElementChild : null;
+    this._title = (wrapper ?? this).querySelector<SbbDialogTitleElement>(
+      ':scope > sbb-dialog-title',
+    );
+    this.toggleState('has-intermediate-element', hasIntermediateElement);
+    this.toggleState('has-title', !!this._title);
+    if (!this._title) {
+      this._syncTitleLevel(null);
+    }
+    // Watches the new title (or releases the previous one) and syncs its current level.
+    this._titleLevelWatcher.connect();
 
-    this.toggleState('has-intermediate-element', hasNoExpectedDirectChildren);
+    // Observe only layout inputs, not the entire dialog content subtree.
+    this._layoutObserver.disconnect();
+    this._layoutObserver.observe(this, { childList: true });
+    if (wrapper) {
+      this._layoutObserver.observe(wrapper, { childList: true });
+    }
+  }
+
+  private _syncTitleLevel(visualLevel: SbbDialogTitleElement['visualLevel'] | null): void {
+    this.toggleState('title-level-3', visualLevel === '3');
+    this.toggleState('title-level-5', visualLevel === '5');
   }
 
   private _updateOverflowState(): void {
@@ -232,7 +277,7 @@ export class SbbDialogElement extends SbbOverlayBaseElement {
   }
 
   protected override render(): TemplateResult {
-    return html`<slot @slotchange=${() => this._handleSlotChange()}></slot>`;
+    return html`<slot @slotchange=${() => this._syncTitleNegative()}></slot>`;
   }
 }
 
