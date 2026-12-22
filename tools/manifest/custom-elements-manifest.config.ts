@@ -21,6 +21,7 @@ import {
 import type {
   ClassDeclaration,
   ClassField,
+  ClassMethod,
   CustomElement,
   Declaration,
   MixinDeclaration,
@@ -366,7 +367,15 @@ export function createManifestConfig(library = '', externalManifestFolderName?: 
                                     ...(newItem.type && !existing.type
                                       ? { type: newItem.type }
                                       : {}),
-                                    ...(newItem.privacy ? { privacy: newItem.privacy } : {}),
+                                    // An override has its own visibility; no modifier means public.
+                                    ...(newItem.privacy
+                                      ? { privacy: existing.privacy ?? 'public' }
+                                      : {}),
+                                    // The parameters of an overriding method take precedence,
+                                    // even if it declares none.
+                                    ...('kind' in existing && existing.kind === 'method'
+                                      ? { parameters: (existing as ClassMethod).parameters }
+                                      : {}),
                                   },
                                 } satisfies Item)
                               : item,

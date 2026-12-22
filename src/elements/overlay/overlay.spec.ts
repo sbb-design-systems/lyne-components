@@ -2,11 +2,12 @@ import { assert, aTimeout, expect, fixture } from '@open-wc/testing';
 import { sendKeys, setViewport } from '@web/test-runner-commands';
 import { html } from 'lit/static-html.js';
 import type { Context } from 'mocha';
+import { type SinonSpy, type SinonStub, spy, stub } from 'sinon';
 
 import type { SbbButtonElement } from '../button.ts';
 import { sbbBreakpointLargeMinPx, tabKey } from '../core/testing/private.ts';
 import { EventSpy, waitForCondition, waitForLitRender } from '../core/testing.ts';
-import { i18nDialog } from '../core.ts';
+import { i18nDialog, sbbLiveAnnouncer } from '../core.ts';
 
 import { assignOverlayResult, SbbOverlayCloseEvent } from './overlay-base-element.ts';
 import { SbbOverlayElement } from './overlay.component.ts';
@@ -33,9 +34,11 @@ async function openOverlay(element: SbbOverlayElement): Promise<void> {
 
 describe('sbb-overlay', () => {
   describe('basic', () => {
-    let element: SbbOverlayElement, ariaLiveRef: HTMLElement;
+    let element: SbbOverlayElement, announceStub: SinonStub, announceClearSpy: SinonSpy;
 
     beforeEach(async () => {
+      announceStub = stub(sbbLiveAnnouncer, 'announce').returns(Promise.resolve());
+      announceClearSpy = spy(sbbLiveAnnouncer, 'clear');
       await setViewport({ width: sbbBreakpointLargeMinPx, height: 600 });
       element = await fixture(html`
         <sbb-overlay accessibility-label="Label">
@@ -45,7 +48,11 @@ describe('sbb-overlay', () => {
           <p>Overlay content</p>
         </sbb-overlay>
       `);
-      ariaLiveRef = element.shadowRoot!.querySelector('.sbb-screen-reader-only')!;
+    });
+
+    afterEach(() => {
+      announceStub?.restore();
+      announceClearSpy?.restore();
     });
 
     it('renders', () => {
@@ -78,8 +85,9 @@ describe('sbb-overlay', () => {
       const closeSpy = new EventSpy(SbbOverlayElement.events.close, element);
 
       await openOverlay(element);
+      await waitForCondition(() => announceStub.called);
 
-      await waitForCondition(() => ariaLiveRef.textContent!.trim() === `${i18nDialog.en}, Label`);
+      expect(announceStub).to.have.been.calledWith(`${i18nDialog.en}, Label`);
 
       element.close();
       await waitForLitRender(element);
@@ -91,7 +99,7 @@ describe('sbb-overlay', () => {
       expect(closeSpy.count).to.be.equal(1);
       expect(element).to.match(':state(state-closed)');
       expect(element).not.to.match(':popover-open');
-      expect(ariaLiveRef.textContent).to.be.equal('');
+      expect(announceClearSpy).to.have.been.calledOnce;
     });
 
     it('opens and closes the overlay with non-zero animation duration', async () => {
@@ -233,38 +241,37 @@ describe('sbb-overlay', () => {
       expect(element).to.match(':state(state-closed)');
     });
 
-    it('should remove ariaLiveRef content on any keyboard interaction', async () => {
+    it('should clear the announcement on keyboard interaction', async () => {
       await openOverlay(element);
 
-      await waitForCondition(() => ariaLiveRef.textContent!.trim() === `${i18nDialog.en}, Label`);
+      await waitForCondition(() => announceStub.called);
+      expect(announceStub).to.have.been.calledWith(`${i18nDialog.en}, Label`);
 
       await sendKeys({ press: tabKey });
       await waitForLitRender(element);
 
-      expect(ariaLiveRef.textContent!.trim()).to.be.equal('');
+      expect(announceClearSpy).to.have.been.calledOnce;
     });
 
-    it('should remove ariaLiveRef content on any click interaction', async () => {
+    it('should clear the announcement on click interaction', async () => {
       await openOverlay(element);
 
-      await waitForCondition(() => ariaLiveRef.textContent!.trim() === `${i18nDialog.en}, Label`);
+      await waitForCondition(() => announceStub.called);
+      expect(announceStub).to.have.been.calledWith(`${i18nDialog.en}, Label`);
 
       element.click();
       await waitForLitRender(element);
 
-      expect(ariaLiveRef.textContent).to.be.equal('');
+      expect(announceClearSpy).to.have.been.calledOnce;
     });
 
-    it('should announce accessibility label in ariaLiveRef if explicitly set', async () => {
+    it('should announce accessibility label if explicitly set', async () => {
       element.accessibilityLabel = 'Special Overlay';
 
       await openOverlay(element);
+      await waitForCondition(() => announceStub.called);
 
-      await waitForCondition(
-        () => ariaLiveRef.textContent!.trim() === `${i18nDialog.en}, Special Overlay`,
-      );
-
-      expect(ariaLiveRef.textContent!.trim()).to.be.equal(`${i18nDialog.en}, Special Overlay`);
+      expect(announceStub).to.have.been.calledWith(`${i18nDialog.en}, Special Overlay`);
     });
 
     it('does forward scroll event to document', async () => {

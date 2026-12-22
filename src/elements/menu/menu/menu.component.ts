@@ -163,7 +163,7 @@ export class SbbMenuElement extends SbbOpenCloseBaseElement {
       parentMenu._nestedMenu = this;
     }
 
-    this.showPopover?.();
+    this.showPopoverInternal();
     this.state = 'opening';
     this._setMenuPosition();
 
@@ -250,7 +250,7 @@ export class SbbMenuElement extends SbbOpenCloseBaseElement {
     this.state = 'closed';
     this.internals.states.delete('skip-animation');
     this.internals.states.delete('close-all');
-    this.hidePopover?.();
+    this.hidePopoverInternal();
 
     this._menu?.firstElementChild?.scrollTo(0, 0);
     if (!this._isNested()) {

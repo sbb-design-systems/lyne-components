@@ -1,10 +1,9 @@
 import { ResizeController } from '@lit-labs/observers/resize-controller.js';
 import { type CSSResultGroup, type PropertyValues, type TemplateResult, unsafeCSS } from 'lit';
 import { property } from 'lit/decorators.js';
-import { ref } from 'lit/directives/ref.js';
 import { html } from 'lit/static-html.js';
 
-import { isZeroAnimationDuration, screenReaderOnlyStyles } from '../../core.ts';
+import { isZeroAnimationDuration } from '../../core.ts';
 import {
   overlayRefs,
   SbbOverlayBaseElement,
@@ -29,7 +28,7 @@ export {
  */
 export class SbbDialogElement extends SbbOverlayBaseElement {
   public static override readonly elementName: string = 'sbb-dialog';
-  public static override styles: CSSResultGroup = [screenReaderOnlyStyles, unsafeCSS(style)];
+  public static override styles: CSSResultGroup = [unsafeCSS(style)];
 
   /** Backdrop click action. */
   @property({ attribute: 'backdrop-action' }) public accessor backdropAction: 'close' | 'none' =
@@ -49,16 +48,14 @@ export class SbbDialogElement extends SbbOverlayBaseElement {
     callback: () => setTimeout(() => this._updateOverflowState()),
   });
 
-  private _dialogElement?: HTMLElement;
-  private _isPointerDownEventOnDialog: boolean = false;
+  // Inside SbbDialogElement (or SbbOverlayBaseElement)
+  private _isPointerDownOutsideDialog = false;
   protected closeAttribute: string = 'sbb-dialog-close';
   protected override closeTag: string = 'sbb-dialog-close-button';
 
   public constructor() {
     super();
     // Close dialog on backdrop click
-    this.addEventListener?.('pointerdown', this._pointerDownListener);
-    this.addEventListener?.('pointerup', this._closeOnBackdropClick);
     this.addEventListener('scroll', () => this._updateOverflowState(), {
       passive: true,
       capture: true,
@@ -66,9 +63,43 @@ export class SbbDialogElement extends SbbOverlayBaseElement {
   }
 
   /** Announce the accessibility label or dialog title for screen readers. */
-  public announceTitle(): void {
-    this.setAriaLiveRefContent(
-      this.accessibilityLabel || this.querySelector('sbb-dialog-title')?.textContent.trim(),
+  public override announceTitle(
+    label = this.querySelector('sbb-dialog-title')?.textContent.trim(),
+  ): void {
+    super.announceTitle(label);
+  }
+
+  protected override attachOpenOverlayEvents(): void {
+    super.attachOpenOverlayEvents();
+
+    window.addEventListener(
+      'pointerdown',
+      (event: PointerEvent) => {
+        // Only track if this is the topmost open overlay and backdropAction is 'close'.
+        // True when clicking on ::backdrop (which passes through to underlying elements).
+        this._isPointerDownOutsideDialog =
+          this.backdropAction === 'close' &&
+          overlayRefs[overlayRefs.length - 1] === this &&
+          !event.composedPath().includes(this);
+      },
+      { signal: this.openOverlayController!.signal, capture: true },
+    );
+
+    window.addEventListener(
+      'pointerup',
+      (event: PointerEvent) => {
+        if (
+          this.backdropAction === 'close' &&
+          this._isPointerDownOutsideDialog &&
+          overlayRefs[overlayRefs.length - 1] === this &&
+          !event.composedPath().includes(this)
+        ) {
+          this.close();
+        }
+
+        this._isPointerDownOutsideDialog = false;
+      },
+      { signal: this.openOverlayController!.signal, capture: true },
     );
   }
 
@@ -81,7 +112,7 @@ export class SbbDialogElement extends SbbOverlayBaseElement {
 
     contentElement?.scrollTo(0, 0);
     this.state = 'closed';
-    this.hidePopover?.();
+    this.hidePopoverInternal();
 
     this.inertController.deactivate();
     if (!this.skipFocusRestoration) {
@@ -163,28 +194,6 @@ export class SbbDialogElement extends SbbOverlayBaseElement {
     this.toggleState('has-intermediate-element', hasNoExpectedDirectChildren);
   }
 
-  /** Check if the pointerdown event target is triggered on the dialog. */
-  private _pointerDownListener = (event: PointerEvent): void => {
-    if (this.backdropAction !== 'close') {
-      return;
-    }
-
-    this._isPointerDownEventOnDialog =
-      !!this._dialogElement && event.composedPath().includes(this._dialogElement);
-  };
-
-  /** Close dialog on backdrop click. */
-  private _closeOnBackdropClick = (event: PointerEvent): void => {
-    if (
-      this.backdropAction === 'close' &&
-      !this._isPointerDownEventOnDialog &&
-      this._dialogElement &&
-      !event.composedPath().includes(this._dialogElement)
-    ) {
-      this.close();
-    }
-  };
-
   private _updateOverflowState(): void {
     const contentElement = this._contentElement();
     this.toggleState('top-shadow', (contentElement?.scrollTop ?? 0) > 0);
@@ -223,23 +232,7 @@ export class SbbDialogElement extends SbbOverlayBaseElement {
   }
 
   protected override render(): TemplateResult {
-    return html`
-      <div class="sbb-dialog__container">
-        <div
-          @animationend=${this.onOverlayAnimationEnd}
-          class="sbb-dialog"
-          ${ref((el?: Element) => (this._dialogElement = el as HTMLDivElement))}
-        >
-          <div
-            @click=${(event: Event) => this.closeOnSbbOverlayCloseClick(event)}
-            class="sbb-dialog__wrapper"
-          >
-            <slot @slotchange=${() => this._handleSlotChange()}></slot>
-          </div>
-        </div>
-      </div>
-      <span class="sbb-screen-reader-only" aria-live="polite"></span>
-    `;
+    return html`<slot @slotchange=${() => this._handleSlotChange()}></slot>`;
   }
 }
 

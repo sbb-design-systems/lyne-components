@@ -246,7 +246,7 @@ export abstract class SbbAutocompleteBaseElement<T = string> extends SbbNegative
       return;
     }
 
-    this.showPopover?.();
+    this.showPopoverInternal();
     this.state = 'opening';
     this.triggerElement?.toggleAttribute('data-expanded', true);
     const originElement = this.originElement;
@@ -662,7 +662,7 @@ export abstract class SbbAutocompleteBaseElement<T = string> extends SbbNegative
 
   private _handleClosing(): void {
     this.state = 'closed';
-    this.hidePopover?.();
+    this.hidePopoverInternal();
     this.triggerElement?.setAttribute('aria-expanded', 'false');
 
     this.resetActiveElement();

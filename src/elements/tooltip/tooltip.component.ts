@@ -401,7 +401,7 @@ export class SbbTooltipElement extends SbbDisabledMixin(SbbOpenCloseBaseElement)
   private _handleClosing(): void {
     this.state = 'closed';
     this._updateOutsidePointerListener();
-    this.hidePopover?.();
+    this.hidePopoverInternal();
     this._overlayController.disconnect();
 
     this._escapableOverlayController.disconnect();

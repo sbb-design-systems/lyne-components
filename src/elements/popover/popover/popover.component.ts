@@ -152,8 +152,8 @@ export class SbbPopoverElement extends SbbNegativeMixin(SbbPopoverBaseElement) {
     }
   }
 
-  public override close(): void {
-    super.close();
+  public override close(target?: HTMLElement): void {
+    super.close(target);
 
     ɵstateController(this.trigger)?.delete('force-hover');
   }

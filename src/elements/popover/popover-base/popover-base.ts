@@ -104,7 +104,7 @@ export abstract class SbbPopoverBaseElement extends SbbOpenCloseBaseElement {
       }
     }
 
-    this.showPopover?.();
+    this.showPopoverInternal();
     this.state = 'opening';
     this.inert = true;
     this._setPopoverPosition();
@@ -153,7 +153,7 @@ export abstract class SbbPopoverBaseElement extends SbbOpenCloseBaseElement {
 
   private _handleClosing(): void {
     this.state = 'closed';
-    this.hidePopover?.();
+    this.hidePopoverInternal();
     if (this.overlay) {
       this._resizeController.unobserve(this.overlay);
       this.overlay.firstElementChild?.scrollTo(0, 0);

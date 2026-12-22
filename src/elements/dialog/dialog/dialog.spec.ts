@@ -1,13 +1,14 @@
 import { assert, aTimeout, expect, fixture } from '@open-wc/testing';
-import { sendKeys, setViewport } from '@web/test-runner-commands';
+import { sendKeys, sendMouse, setViewport } from '@web/test-runner-commands';
 import { html } from 'lit/static-html.js';
 import type { Context } from 'mocha';
+import { type SinonSpy, type SinonStub, spy, stub } from 'sinon';
 
 import type { SbbAutocompleteElement } from '../../autocomplete.pure.ts';
 import type { SbbButtonElement } from '../../button.ts';
 import { sbbBreakpointLargeMinPx, tabKey } from '../../core/testing/private.ts';
 import { EventSpy, waitForCondition, waitForLitRender } from '../../core/testing.ts';
-import { i18nDialog, pageScrollDisabled } from '../../core.ts';
+import { i18nDialog, pageScrollDisabled, sbbLiveAnnouncer } from '../../core.ts';
 import { SbbMenuElement } from '../../menu.ts';
 import { SbbStepElement } from '../../stepper/step/step.component.ts';
 
@@ -42,9 +43,11 @@ async function openDialog(element: SbbDialogElement): Promise<void> {
 
 describe('sbb-dialog', () => {
   describe('basic', () => {
-    let element: SbbDialogElement, ariaLiveRef: HTMLElement;
+    let element: SbbDialogElement, announceStub: SinonStub, announceClearSpy: SinonSpy;
 
     beforeEach(async () => {
+      announceStub = stub(sbbLiveAnnouncer, 'announce').returns(Promise.resolve());
+      announceClearSpy = spy(sbbLiveAnnouncer, 'clear');
       await setViewport({ width: sbbBreakpointLargeMinPx, height: 600 });
       element = await fixture(html`
         <sbb-dialog>
@@ -55,7 +58,11 @@ describe('sbb-dialog', () => {
           </sbb-dialog-actions>
         </sbb-dialog>
       `);
-      ariaLiveRef = element.shadowRoot!.querySelector('.sbb-screen-reader-only')!;
+    });
+
+    afterEach(() => {
+      announceStub?.restore();
+      announceClearSpy?.restore();
     });
 
     it('renders', () => {
@@ -88,8 +95,9 @@ describe('sbb-dialog', () => {
       const closeSpy = new EventSpy(SbbDialogElement.events.close, element);
 
       await openDialog(element);
+      await waitForCondition(() => announceStub.called);
 
-      await waitForCondition(() => ariaLiveRef.textContent!.trim() === `${i18nDialog.en}, Title`);
+      expect(announceStub).to.have.been.calledWith(`${i18nDialog.en}, Title`);
 
       element.close();
       await waitForLitRender(element);
@@ -104,7 +112,7 @@ describe('sbb-dialog', () => {
 
       expect(element).to.match(':state(state-closed)');
       expect(element).not.to.match(':popover-open');
-      expect(ariaLiveRef.textContent).to.be.equal('');
+      expect(announceClearSpy).to.have.been.calledOnce;
     });
 
     it('does not close the dialog if prevented', async () => {
@@ -133,8 +141,7 @@ describe('sbb-dialog', () => {
       await openDialog(element);
 
       // Simulate backdrop click
-      element.dispatchEvent(new PointerEvent('pointerdown'));
-      element.dispatchEvent(new PointerEvent('pointerup'));
+      await sendMouse({ type: 'click', position: [25, 25] });
       await waitForLitRender(element);
 
       await beforeCloseSpy.calledOnce();
@@ -162,8 +169,7 @@ describe('sbb-dialog', () => {
       await openDialog(element);
 
       // Simulate backdrop click
-      element.dispatchEvent(new PointerEvent('pointerdown'));
-      element.dispatchEvent(new PointerEvent('pointerup'));
+      await sendMouse({ type: 'click', position: [25, 25] });
       await waitForLitRender(element);
 
       expect(beforeCloseSpy.count).to.be.equal(0);
@@ -182,9 +188,7 @@ describe('sbb-dialog', () => {
       await openDialog(element);
 
       // Simulate backdrop click
-      element
-        .shadowRoot!.querySelector('.sbb-dialog')!
-        .dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, composed: true }));
+      element.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, composed: true }));
       element.dispatchEvent(new PointerEvent('pointerup'));
       await waitForLitRender(element);
 
@@ -205,9 +209,7 @@ describe('sbb-dialog', () => {
 
       // Simulate backdrop click
       element.dispatchEvent(new PointerEvent('pointerdown'));
-      element
-        .shadowRoot!.querySelector('.sbb-dialog')!
-        .dispatchEvent(new PointerEvent('pointerup', { bubbles: true, composed: true }));
+      element.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, composed: true }));
       await waitForLitRender(element);
 
       expect(beforeCloseSpy.count).to.be.equal(0);
@@ -406,8 +408,7 @@ describe('sbb-dialog', () => {
       expect(innerElement).to.match(':state(state-opened)');
 
       // Simulate a click on the inner dialog's backdrop
-      innerElement.dispatchEvent(new PointerEvent('pointerdown'));
-      innerElement.dispatchEvent(new PointerEvent('pointerup'));
+      await sendMouse({ type: 'click', position: [25, 25] });
       await waitForLitRender(element);
 
       await beforeCloseSpy.calledOnce();
@@ -422,49 +423,64 @@ describe('sbb-dialog', () => {
       expect(element).to.match(':state(state-opened)');
     });
 
-    it('should remove ariaLiveRef content on any keyboard interaction', async () => {
+    it('should clear the announcement on keyboard interaction', async () => {
       await openDialog(element);
 
-      await waitForCondition(() => ariaLiveRef.textContent!.trim() === `${i18nDialog.en}, Title`);
+      await waitForCondition(() => announceStub.called);
+      expect(announceStub).to.have.been.calledWith(`${i18nDialog.en}, Title`);
 
       await sendKeys({ press: tabKey });
-      await waitForLitRender(element);
 
-      expect(ariaLiveRef.textContent!.trim()).to.be.equal('');
+      expect(announceClearSpy).to.have.been.calledOnce;
     });
 
-    it('should remove ariaLiveRef content on any click interaction', async () => {
+    it('should clear the announcement on click interaction', async () => {
       await openDialog(element);
 
-      await waitForCondition(() => ariaLiveRef.textContent!.trim() === `${i18nDialog.en}, Title`);
+      await waitForCondition(() => announceStub.called);
+      expect(announceStub).to.have.been.calledWith(`${i18nDialog.en}, Title`);
 
       element.click();
-      await waitForLitRender(element);
 
-      expect(ariaLiveRef.textContent).to.be.equal('');
+      expect(announceClearSpy).to.have.been.calledOnce;
     });
 
-    it('should announce accessibility label in ariaLiveRef if explicitly set', async () => {
+    it('should announce accessibility label if explicitly set', async () => {
       element.accessibilityLabel = 'Special Dialog';
 
       await openDialog(element);
+      await waitForCondition(() => announceStub.called);
 
-      await waitForCondition(
-        () => ariaLiveRef.textContent!.trim() === `${i18nDialog.en}, Special Dialog`,
-      );
-
-      expect(ariaLiveRef.textContent!.trim()).to.be.equal(`${i18nDialog.en}, Special Dialog`);
+      expect(announceStub).to.have.been.calledWith(`${i18nDialog.en}, Special Dialog`);
     });
 
     it('should announce accessibility label by calling announceTitle()', async () => {
       await openDialog(element);
+      await waitForCondition(() => announceStub.called);
 
-      await waitForCondition(() => ariaLiveRef.textContent!.trim() === `${i18nDialog.en}, Title`);
+      expect(announceStub).to.have.been.calledWith(`${i18nDialog.en}, Title`);
+      announceStub.restore();
+      announceStub = stub(sbbLiveAnnouncer, 'announce').returns(Promise.resolve());
 
       element.accessibilityLabel = 'Special Dialog';
       element.announceTitle();
+      await waitForCondition(() => announceStub.called);
 
-      expect(ariaLiveRef.textContent!.trim()).to.be.equal(`${i18nDialog.en}, Special Dialog`);
+      expect(announceStub).to.have.been.calledWith(`${i18nDialog.en}, Special Dialog`);
+    });
+
+    it('should announce the label passed to announceTitle()', async () => {
+      await openDialog(element);
+      await waitForCondition(() => announceStub.called);
+
+      expect(announceStub).to.have.been.calledWith(`${i18nDialog.en}, Title`);
+      announceStub.restore();
+      announceStub = stub(sbbLiveAnnouncer, 'announce').returns(Promise.resolve());
+
+      element.announceTitle('Special Dialog');
+      await waitForCondition(() => announceStub.called);
+
+      expect(announceStub).to.have.been.calledWith(`${i18nDialog.en}, Special Dialog`);
     });
   });
 
@@ -947,21 +963,24 @@ describe('sbb-dialog', () => {
     content.appendChild(button);
     const element = document.createElement('sbb-dialog');
     element.appendChild(content);
-    document.body.appendChild(element);
 
-    element.open();
+    const announceStub = stub(sbbLiveAnnouncer, 'announce').returns(Promise.resolve());
+    try {
+      document.body.appendChild(element);
+      element.open();
 
-    await waitForLitRender(element);
-    expect(element.shadowRoot?.querySelector('.sbb-screen-reader-only')).to.have.trimmed.text(
-      'Dialog',
-    );
+      await waitForLitRender(element);
+      await waitForCondition(() => announceStub.called);
+      expect(announceStub).to.have.been.calledWith(`${i18nDialog.en}`);
 
-    // Wait until setTimeout of overlay base kicks in.
-    await aTimeout(0);
+      // Wait until setTimeout of overlay base kicks in.
+      await aTimeout(0);
 
-    expect(document.activeElement).to.be.equal(button);
-
-    element.remove();
+      expect(document.activeElement).to.be.equal(button);
+    } finally {
+      announceStub.restore();
+      element.remove();
+    }
   });
 
   describe('assignDialogResult and SbbDialogCloseEvent', () => {
