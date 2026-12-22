@@ -353,7 +353,7 @@ export class SbbTooltipElement extends SbbDisabledMixin(SbbOpenCloseBaseElement)
       return;
     }
 
-    this.showPopover?.({ source: this.trigger });
+    this.showPopoverInternal({ source: this.trigger });
     this.state = 'opening';
     this._updateOutsidePointerListener();
     this._overlayController.connect(this.trigger);
