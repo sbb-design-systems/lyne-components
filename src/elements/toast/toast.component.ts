@@ -113,7 +113,7 @@ export class SbbToastElement extends SbbIconNameMixin(SbbReadonlyMixin(SbbOpenCl
    * If there are other opened toasts in the page, close them first.
    */
   public open(): void {
-    if (this.state === 'opened' || this.state === 'opening' || !this.dispatchBeforeOpenEvent()) {
+    if (!this.requestOpen()) {
       return;
     }
 

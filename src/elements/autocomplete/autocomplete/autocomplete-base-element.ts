@@ -235,14 +235,7 @@ export abstract class SbbAutocompleteBaseElement<T = string> extends SbbNegative
 
   /** Opens the autocomplete. */
   public open(): void {
-    if (
-      this.state === 'opening' ||
-      this.state === 'opened' ||
-      !this._overlay ||
-      this.options.length === 0 ||
-      this._readonly() ||
-      !this.dispatchBeforeOpenEvent()
-    ) {
+    if (!this._overlay || this.options.length === 0 || this._readonly() || !this.requestOpen()) {
       return;
     }
 
