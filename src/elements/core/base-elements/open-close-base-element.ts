@@ -86,7 +86,7 @@ export abstract class SbbOpenCloseBaseElement extends SbbElement {
   }
 
   /** Shows the popover unless already triggered by a native popover toggle. */
-  protected showPopoverInternal(options: ShowPopoverOptions): void {
+  protected showPopoverInternal(options?: ShowPopoverOptions): void {
     if (
       this._isNativePopoverToggle ||
       !this.hasAttribute('popover') ||
