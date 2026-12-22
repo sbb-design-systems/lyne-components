@@ -130,7 +130,7 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
 
     this.lastFocusedElement = (source ?? (document.activeElement as HTMLElement)) || undefined;
 
-    this.showPopoverInternal();
+    this.showPopoverInternal({ source: this.lastFocusedElement });
     this.state = 'opening';
 
     if (this._triggerElement) {
