@@ -9,7 +9,7 @@
   // Due to the scroll shadow, the header spans both columns for the shadow; only the text uses the title column.
   grid-column-end: close-button-end;
   display: grid;
-  grid-template-columns: subgrid;
+  grid-template: subgrid / subgrid;
   position: relative;
 }
 
