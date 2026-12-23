@@ -299,37 +299,35 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
     );
 
     this._announcedAbortController?.abort();
-    this._announcedAbortController = new AbortController();
+    const announcedAbortController = (this._announcedAbortController = new AbortController());
 
     insertedInDom.then(() => {
+      if (this._announcedAbortController !== announcedAbortController) {
+        return;
+      }
+
       this._announced = true;
 
-      if (
-        !this.openOverlayController ||
-        this.openOverlayController.signal.aborted ||
-        !this._announcedAbortController ||
-        this._announcedAbortController?.signal.aborted
-      ) {
+      if (!this.openOverlayController || this.openOverlayController.signal.aborted) {
         this._clearTitle();
         return;
       }
+
       // Remove overlay label as soon as it is not needed anymore to prevent accessing it with browse mode.
-      // Ensure it's called only once
-      const options = {
-        signal: AbortSignal.any([
-          this.openOverlayController.signal,
-          this._announcedAbortController.signal,
-        ]),
-      };
+      // Ensure it's called only once.
+      const signal = AbortSignal.any([
+        this.openOverlayController.signal,
+        announcedAbortController.signal,
+      ]);
+
       const listener = (): void => {
         this._clearTitle();
-        this._announcedAbortController?.abort();
+        announcedAbortController.abort();
       };
-      window.addEventListener('keydown', listener, options);
-      window.addEventListener('click', listener, options);
-      this.openOverlayController.signal.addEventListener('abort', () => this._clearTitle(), {
-        once: true,
-      });
+
+      signal.addEventListener('abort', listener, { once: true });
+      window.addEventListener('keydown', listener, { signal });
+      window.addEventListener('click', listener, { signal });
     });
   }
 
