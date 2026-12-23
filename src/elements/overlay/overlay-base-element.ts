@@ -105,6 +105,9 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
   private _triggerElement: HTMLElement | null = null;
   private _triggerAbortController?: AbortController;
 
+  /** Whether the title was announced. Helps to avoid clearing too many times. */
+  private _announced = false;
+  private _announcedAbortController?: AbortController;
   protected abstract closeAttribute: string;
   protected closeTag?: string;
 
@@ -167,7 +170,6 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
     if (this._triggerElement) {
       this._triggerElement.ariaExpanded = 'false';
     }
-    this._clearTitle();
 
     // If the animation duration is zero, the animationend event is not always fired reliably.
     // In this case we directly set the `closed` state.
@@ -259,15 +261,6 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
 
   protected attachOpenOverlayEvents(): void {
     this.openOverlayController = new AbortController();
-
-    // Remove overlay label as soon as it is not needed any more to prevent accessing it with browse mode.
-    const options = {
-      once: true,
-      signal: this.openOverlayController.signal,
-    };
-    const listener = (): void => this._clearTitle();
-    window.addEventListener('keydown', listener, options);
-    window.addEventListener('click', listener, options);
   }
 
   protected removeInstanceFromGlobalCollection(): void {
@@ -299,16 +292,52 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
     }
   }
 
-  /* t */
   protected announceTitle(label?: string): void {
     const resolvedLabel = this.accessibilityLabel || label;
-    sbbLiveAnnouncer.announce(
+    const insertedInDom = sbbLiveAnnouncer.announce(
       `${i18nDialog[this.language.current]}${resolvedLabel ? `, ${resolvedLabel}` : ''}`,
     );
+
+    this._announcedAbortController?.abort();
+    this._announcedAbortController = new AbortController();
+
+    insertedInDom.then(() => {
+      this._announced = true;
+
+      if (
+        !this.openOverlayController ||
+        this.openOverlayController.signal.aborted ||
+        !this._announcedAbortController ||
+        this._announcedAbortController?.signal.aborted
+      ) {
+        this._clearTitle();
+        return;
+      }
+      // Remove overlay label as soon as it is not needed anymore to prevent accessing it with browse mode.
+      // Ensure it's called only once
+      const options = {
+        signal: AbortSignal.any([
+          this.openOverlayController.signal,
+          this._announcedAbortController.signal,
+        ]),
+      };
+      const listener = (): void => {
+        this._clearTitle();
+        this._announcedAbortController?.abort();
+      };
+      window.addEventListener('keydown', listener, options);
+      window.addEventListener('click', listener, options);
+      this.openOverlayController.signal.addEventListener('abort', () => this._clearTitle(), {
+        once: true,
+      });
+    });
   }
 
   private _clearTitle(): void {
-    sbbLiveAnnouncer.clear();
+    if (this._announced) {
+      sbbLiveAnnouncer.clear();
+    }
+    this._announced = false;
   }
 
   /** @deprecated will be removed with next major version. */

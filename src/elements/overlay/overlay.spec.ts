@@ -300,6 +300,32 @@ describe('sbb-overlay', () => {
       expect(announceStub).to.have.been.calledWith(`${i18nDialog.en}, Special Overlay`);
     });
 
+    it(`does not announce the title after close during the announcement delay`, async () => {
+      const liveRegion = document.querySelector('.sbb-live-announcer-element')!;
+      element.open();
+      await waitForCondition(() => announceStub.called);
+      expect(liveRegion.textContent).to.equal('');
+
+      element.close();
+
+      // Wait for the announcement delay to pass
+      await aTimeout(101);
+      expect(liveRegion.textContent).to.equal('');
+    });
+
+    it(`it clears announced text on close`, async () => {
+      const liveRegion = document.querySelector('.sbb-live-announcer-element')!;
+      element.open();
+      await waitForCondition(() => announceStub.called);
+      expect(liveRegion.textContent).to.equal('');
+
+      // Wait for the announcement delay to pass
+      await aTimeout(101);
+      element.close();
+
+      expect(liveRegion.textContent).to.equal('');
+    });
+
     it('does forward scroll event to document', async () => {
       const openSpy = new EventSpy(SbbOverlayElement.events.open, element);
 
