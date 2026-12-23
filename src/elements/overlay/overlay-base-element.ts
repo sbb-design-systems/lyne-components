@@ -114,7 +114,11 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
   public constructor() {
     super();
 
-    this.addEventListener('animationend', (e) => this.onOverlayAnimationEnd(e));
+    this.addEventListener('animationend', (e) => {
+      if (e.target === this) {
+        this.onOverlayAnimationEnd(e);
+      }
+    });
     this.addEventListener('click', (event: Event) => this.closeOnSbbOverlayCloseClick(event));
   }
 

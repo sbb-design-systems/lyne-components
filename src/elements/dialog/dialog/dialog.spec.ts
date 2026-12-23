@@ -1096,6 +1096,37 @@ describe('sbb-dialog', () => {
       expect(nestedDialog).to.match(':state(state-closed)');
       expect(nestedDialog).not.to.match(':popover-open');
     });
+
+    it('should not finish closing parent dialog on nested animationend', async () => {
+      (globalThis as { disableAnimation?: boolean }).disableAnimation = false;
+
+      dialog.style.setProperty('--sbb-dialog-animation-duration', '10ms');
+      nestedDialog.style.setProperty('--sbb-dialog-animation-duration', '10ms');
+
+      await aTimeout(0);
+
+      await openDialog(dialog);
+      await openDialog(nestedDialog);
+
+      // Start closing both overlays.
+      dialog.close();
+      nestedDialog.close();
+
+      expect(dialog).to.match(':state(state-closing)');
+      expect(nestedDialog).to.match(':state(state-closing)');
+
+      // Simulate the nested dialog's animation ending.
+      nestedDialog.dispatchEvent(
+        new AnimationEvent('animationend', {
+          bubbles: true,
+          animationName: 'close',
+        }),
+      );
+
+      // The parent must not finish closing because of the child's animation.
+      expect(dialog).to.match(':state(state-closing)');
+      expect(nestedDialog).to.match(':state(state-closed)');
+    });
   });
 
   describe('with menu', () => {

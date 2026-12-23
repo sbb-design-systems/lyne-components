@@ -563,6 +563,37 @@ describe('sbb-overlay', () => {
       expect(nestedOverlay, 'nested overlay').to.match(':state(state-closed)');
       expect(overlay, 'outer overlay').to.match(':state(state-closed)');
     });
+
+    it('should not finish closing parent overlay on nested animationend', async () => {
+      (globalThis as { disableAnimation?: boolean }).disableAnimation = false;
+
+      overlay.style.setProperty('--sbb-overlay-animation-duration', '10ms');
+      nestedOverlay.style.setProperty('--sbb-overlay-animation-duration', '10ms');
+
+      await aTimeout(0);
+
+      await openOverlay(overlay);
+      await openOverlay(nestedOverlay);
+
+      // Start closing both overlays.
+      overlay.close();
+      nestedOverlay.close();
+
+      expect(overlay).to.match(':state(state-closing)');
+      expect(nestedOverlay).to.match(':state(state-closing)');
+
+      // Simulate the nested overlay's animation ending.
+      nestedOverlay.dispatchEvent(
+        new AnimationEvent('animationend', {
+          bubbles: true,
+          animationName: 'close',
+        }),
+      );
+
+      // The parent must not finish closing because of the child's animation.
+      expect(overlay).to.match(':state(state-closing)');
+      expect(nestedOverlay).to.match(':state(state-closed)');
+    });
   });
 
   describe('assignOverlayResult and SbbOverlayCloseEvent', () => {
