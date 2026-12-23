@@ -442,4 +442,22 @@ describe('sbb-paginator', () => {
     await aTimeout(30);
     expect(pageEventSpy).to.not.have.been.called;
   });
+
+  describe('lang propagation', () => {
+    let select: SbbSelectElement;
+
+    beforeEach(async () => {
+      element.pageSizeOptions = [5, 10, 20];
+      await waitForLitRender(element);
+      select = element.shadowRoot!.querySelector<SbbSelectElement>('sbb-select')!;
+    });
+
+    it('propagates lang to the shadow-rendered select', async () => {
+      expect(select.lang).not.to.equal('fr');
+
+      element.lang = 'fr';
+      await waitForLitRender(element);
+      expect(select.lang).to.equal('fr');
+    });
+  });
 });

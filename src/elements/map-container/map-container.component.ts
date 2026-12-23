@@ -16,7 +16,7 @@ import {
   i18nMapContainerButtonLabel,
   SbbElement,
   type SbbElementType,
-  SbbLanguageController,
+  SbbLanguageMixin,
   scrollbarStyles,
 } from '../core.ts';
 
@@ -37,7 +37,7 @@ import style from './map-container.scss?inline';
  * this offset from the document's top. Only applied on mobile views.
  * Most commonly it can be set to `var(--sbb-header-vertical-spacing)`.
  */
-export class SbbMapContainerElement extends SbbElement {
+export class SbbMapContainerElement extends SbbLanguageMixin(SbbElement) {
   public static override readonly elementName: string = 'sbb-map-container';
   public static override elementDependencies: SbbElementType[] = [SbbAccentButtonElement];
   public static override styles: CSSResultGroup = [scrollbarStyles, unsafeCSS(style)];
@@ -49,7 +49,6 @@ export class SbbMapContainerElement extends SbbElement {
 
   @state() private accessor _scrollUpButtonVisible = false;
 
-  private _language = new SbbLanguageController(this);
   private _observer = new IntersectionController(this, {
     target: null,
     callback: (entries) => this._toggleButtonVisibilityOnIntersect(entries),
@@ -120,7 +119,7 @@ export class SbbMapContainerElement extends SbbElement {
                 @click=${() => this._onScrollButtonClick()}
                 ?inert=${!this._scrollUpButtonVisible}
               >
-                ${i18nMapContainerButtonLabel[this._language.current]}
+                ${i18nMapContainerButtonLabel[this.lang]}
               </sbb-accent-button>`
             : nothing
         }

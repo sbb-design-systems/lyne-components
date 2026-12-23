@@ -64,18 +64,26 @@ export abstract class DateAdapter<T = any> {
 
   /**
    * Get a list of all the months in a given style.
-   * @param style
+   * @param style the name style
+   * @param language the language to use
    */
-  public abstract getMonthNames(style: 'long' | 'short' | 'narrow'): string[];
+  public abstract getMonthNames(style: 'long' | 'short' | 'narrow', language?: string): string[];
 
-  /** Get a string array with length = 31, filled with the days in a month, starting from 1. */
-  public abstract getDateNames(): string[];
+  /**
+   * Get a string array with length = 31, filled with the days in a month, starting from 1.
+   * @param language the language to use
+   */
+  public abstract getDateNames(language?: string): string[];
 
   /**
    * Get a list of all the week days in a given style.
-   * @param style
+   * @param style the name style
+   * @param language the language to use
    */
-  public abstract getDayOfWeekNames(style: 'long' | 'short' | 'narrow'): string[];
+  public abstract getDayOfWeekNames(
+    style: 'long' | 'short' | 'narrow',
+    language?: string,
+  ): string[];
 
   /** Creates today's date. */
   public abstract today(): T;
@@ -144,9 +152,10 @@ export abstract class DateAdapter<T = any> {
   /**
    * Get the date in the local format.
    * @param date The date to format
+   * @param language The language to use
    * @returns The `date` in the local format as string.
    */
-  public abstract getAccessibilityFormatDate(date: T | string): string;
+  public abstract getAccessibilityFormatDate(date: T | string, language?: string): string;
 
   /**
    * Get the given string as Date.
@@ -200,11 +209,11 @@ export abstract class DateAdapter<T = any> {
   /**
    * Format the given date as string.
    * @param date The date to format.
-   * @param options options object with weekdayStyle as property
+   * @param options Weekday style and optional language.
    */
   public format(
     date: T | null | undefined,
-    options?: { weekdayStyle?: 'long' | 'short' | 'narrow' | 'none' },
+    options?: { weekdayStyle?: 'long' | 'short' | 'narrow' | 'none'; language?: string },
   ): string {
     if (!this.isValid(date)) {
       return '';
@@ -222,7 +231,7 @@ export abstract class DateAdapter<T = any> {
     }
 
     const weekdayStyle = options?.weekdayStyle ?? 'short';
-    let weekday = this.getDayOfWeekNames(weekdayStyle)[this.getDayOfWeek(date!)];
+    let weekday = this.getDayOfWeekNames(weekdayStyle, options?.language)[this.getDayOfWeek(date!)];
     weekday = weekday.charAt(0).toUpperCase() + weekday.substring(1);
     // We have the special requirement for date formats at SBB, where the short form
     // for weekdays should be two characters in length.

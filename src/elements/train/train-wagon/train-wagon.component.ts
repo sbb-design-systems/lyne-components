@@ -1,6 +1,6 @@
 import type { TemplateResult } from 'lit';
 
-import { SbbElement } from '../../core.ts';
+import { SbbElement, SbbLanguageMixin } from '../../core.ts';
 import { SbbTrainWagonMixin } from '../train-wagon-common.ts';
 
 /**
@@ -8,7 +8,7 @@ import { SbbTrainWagonMixin } from '../train-wagon-common.ts';
  *
  * @slot - Use the unnamed slot to add one or more `sbb-icon` for meta-information of the wagon.
  */
-export class SbbTrainWagonElement extends SbbTrainWagonMixin(SbbElement) {
+export class SbbTrainWagonElement extends SbbTrainWagonMixin(SbbLanguageMixin(SbbElement)) {
   public static override readonly elementName: string = 'sbb-train-wagon';
 
   public override render(): TemplateResult {

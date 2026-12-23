@@ -250,4 +250,15 @@ describe('sbb-seat-reservation-place-control', () => {
     );
     await expect(element.state).to.equal('SELECTED');
   });
+
+  describe('lang propagation', () => {
+    it('propagates lang to the shadow-rendered graphic', async () => {
+      const graphic = element.shadowRoot!.querySelector('sbb-seat-reservation-graphic')!;
+      expect(graphic.lang).not.to.equal('fr');
+
+      element.lang = 'fr';
+      await waitForLitRender(element);
+      expect(graphic.lang).to.equal('fr');
+    });
+  });
 });

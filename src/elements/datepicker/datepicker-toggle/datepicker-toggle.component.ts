@@ -33,7 +33,7 @@ export class SbbDatepickerToggleElement<T = Date> extends SbbDatepickerButtonBas
 
   public override connectedCallback(): void {
     super.connectedCallback();
-    this.internals.ariaLabel = i18nShowCalendar[this.language.current];
+    this.internals.ariaLabel = i18nShowCalendar[this.lang];
     const formField = this.closest?.('sbb-form-field');
     if (formField && !this.hasAttribute('datepicker')) {
       this.datepicker ??= formField.querySelector<SbbDatepickerElement<T>>('sbb-datepicker');
@@ -49,7 +49,7 @@ export class SbbDatepickerToggleElement<T = Date> extends SbbDatepickerButtonBas
     if (name === 'datepicker' && this.datepicker && this.datepicker.trigger !== this) {
       this.datepicker.trigger = this;
     } else if (!name && this.hasUpdated) {
-      this.internals.ariaLabel = i18nShowCalendar[this.language.current];
+      this.internals.ariaLabel = i18nShowCalendar[this.lang];
     }
   }
 }

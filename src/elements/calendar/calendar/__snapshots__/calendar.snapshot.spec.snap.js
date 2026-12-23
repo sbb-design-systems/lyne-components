@@ -117,6 +117,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-01">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-01"
                 tabindex="-1"
               >
@@ -128,6 +129,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-02">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-02"
                 tabindex="-1"
               >
@@ -137,6 +139,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-03">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-03"
                 tabindex="-1"
               >
@@ -146,6 +149,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-04">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-04"
                 tabindex="-1"
               >
@@ -155,6 +159,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-05">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-05"
                 tabindex="-1"
               >
@@ -164,6 +169,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-06">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-06"
                 tabindex="-1"
               >
@@ -173,6 +179,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-07">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-07"
                 tabindex="-1"
               >
@@ -182,6 +189,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-08">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-08"
                 tabindex="-1"
               >
@@ -193,6 +201,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-09">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-09"
                 tabindex="-1"
               >
@@ -202,6 +211,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-10">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-10"
                 tabindex="-1"
               >
@@ -211,6 +221,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-11">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-11"
                 tabindex="-1"
               >
@@ -220,6 +231,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-12">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-12"
                 tabindex="-1"
               >
@@ -229,6 +241,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-13">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-13"
                 tabindex="-1"
               >
@@ -238,6 +251,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-14">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-14"
                 tabindex="-1"
               >
@@ -247,6 +261,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-15">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-15"
                 tabindex="-1"
               >
@@ -258,6 +273,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-16">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-16"
                 tabindex="-1"
               >
@@ -267,6 +283,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-17">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-17"
                 tabindex="-1"
               >
@@ -276,6 +293,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-18">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-18"
                 tabindex="-1"
               >
@@ -285,6 +303,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-19">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-19"
                 tabindex="-1"
               >
@@ -294,6 +313,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-20">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-20"
                 tabindex="0"
               >
@@ -303,6 +323,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-21">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-21"
                 tabindex="-1"
               >
@@ -312,6 +333,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-22">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-22"
                 tabindex="-1"
               >
@@ -323,6 +345,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-23">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-23"
                 tabindex="-1"
               >
@@ -332,6 +355,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-24">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-24"
                 tabindex="-1"
               >
@@ -341,6 +365,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-25">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-25"
                 tabindex="-1"
               >
@@ -350,6 +375,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-26">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-26"
                 tabindex="-1"
               >
@@ -359,6 +385,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-27">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-27"
                 tabindex="-1"
               >
@@ -368,6 +395,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-28">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-28"
                 tabindex="-1"
               >
@@ -377,6 +405,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-29">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-29"
                 tabindex="-1"
               >
@@ -388,6 +417,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-30">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-30"
                 tabindex="-1"
               >
@@ -397,6 +427,7 @@ snapshots["sbb-calendar default renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-31">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-31"
                 tabindex="-1"
               >
@@ -482,6 +513,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-02">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-02"
                 tabindex="-1"
               >
@@ -491,6 +523,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-09">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-09"
                 tabindex="-1"
               >
@@ -500,6 +533,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-16">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-16"
                 tabindex="-1"
               >
@@ -509,6 +543,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-23">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-23"
                 tabindex="-1"
               >
@@ -518,6 +553,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-30">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-30"
                 tabindex="-1"
               >
@@ -539,6 +575,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-03">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-03"
                 tabindex="-1"
               >
@@ -548,6 +585,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-10">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-10"
                 tabindex="-1"
               >
@@ -557,6 +595,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-17">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-17"
                 tabindex="-1"
               >
@@ -566,6 +605,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-24">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-24"
                 tabindex="-1"
               >
@@ -575,6 +615,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-31">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-31"
                 tabindex="-1"
               >
@@ -596,6 +637,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-04">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-04"
                 tabindex="-1"
               >
@@ -605,6 +647,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-11">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-11"
                 tabindex="-1"
               >
@@ -614,6 +657,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-18">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-18"
                 tabindex="-1"
               >
@@ -623,6 +667,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-25">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-25"
                 tabindex="-1"
               >
@@ -644,6 +689,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-05">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-05"
                 tabindex="-1"
               >
@@ -653,6 +699,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-12">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-12"
                 tabindex="-1"
               >
@@ -662,6 +709,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-19">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-19"
                 tabindex="-1"
               >
@@ -671,6 +719,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-26">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-26"
                 tabindex="-1"
               >
@@ -692,6 +741,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-06">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-06"
                 tabindex="-1"
               >
@@ -701,6 +751,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-13">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-13"
                 tabindex="-1"
               >
@@ -710,6 +761,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-20">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-20"
                 tabindex="0"
               >
@@ -719,6 +771,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-27">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-27"
                 tabindex="-1"
               >
@@ -740,6 +793,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-07">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-07"
                 tabindex="-1"
               >
@@ -749,6 +803,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-14">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-14"
                 tabindex="-1"
               >
@@ -758,6 +813,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-21">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-21"
                 tabindex="-1"
               >
@@ -767,6 +823,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-28">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-28"
                 tabindex="-1"
               >
@@ -786,6 +843,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-01">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-01"
                 tabindex="-1"
               >
@@ -795,6 +853,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-08">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-08"
                 tabindex="-1"
               >
@@ -804,6 +863,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-15">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-15"
                 tabindex="-1"
               >
@@ -813,6 +873,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-22">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-22"
                 tabindex="-1"
               >
@@ -822,6 +883,7 @@ snapshots["sbb-calendar default renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-29">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-29"
                 tabindex="-1"
               >
@@ -953,6 +1015,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-01">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-01"
                 tabindex="-1"
               >
@@ -964,6 +1027,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-02">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-02"
                 tabindex="-1"
               >
@@ -973,6 +1037,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-03">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-03"
                 tabindex="-1"
               >
@@ -982,6 +1047,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-04">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-04"
                 tabindex="-1"
               >
@@ -991,6 +1057,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-05">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-05"
                 tabindex="-1"
               >
@@ -1000,6 +1067,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-06">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-06"
                 tabindex="-1"
               >
@@ -1009,6 +1077,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-07">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-07"
                 tabindex="-1"
               >
@@ -1018,6 +1087,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-08">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-08"
                 tabindex="-1"
               >
@@ -1029,6 +1099,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-09">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-09"
                 tabindex="-1"
               >
@@ -1038,6 +1109,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-10">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-10"
                 tabindex="-1"
               >
@@ -1047,6 +1119,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-11">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-11"
                 tabindex="-1"
               >
@@ -1056,6 +1129,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-12">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-12"
                 tabindex="-1"
               >
@@ -1065,6 +1139,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-13">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-13"
                 tabindex="-1"
               >
@@ -1074,6 +1149,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-14">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-14"
                 tabindex="-1"
               >
@@ -1083,6 +1159,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-15">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-15"
                 tabindex="-1"
               >
@@ -1094,6 +1171,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-16">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-16"
                 tabindex="-1"
               >
@@ -1103,6 +1181,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-17">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-17"
                 tabindex="-1"
               >
@@ -1112,6 +1191,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-18">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-18"
                 tabindex="-1"
               >
@@ -1121,6 +1201,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-19">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-19"
                 tabindex="-1"
               >
@@ -1130,6 +1211,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-20">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-20"
                 tabindex="-1"
               >
@@ -1139,6 +1221,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-21">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-21"
                 tabindex="-1"
               >
@@ -1148,6 +1231,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-22">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-22"
                 tabindex="-1"
               >
@@ -1159,6 +1243,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-23">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-23"
                 tabindex="-1"
               >
@@ -1168,6 +1253,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-24">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-24"
                 tabindex="-1"
               >
@@ -1177,6 +1263,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-25">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-25"
                 tabindex="-1"
               >
@@ -1186,6 +1273,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-26">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-26"
                 tabindex="-1"
               >
@@ -1195,6 +1283,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-27">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-27"
                 tabindex="-1"
               >
@@ -1204,6 +1293,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-28">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-28"
                 tabindex="-1"
               >
@@ -1213,6 +1303,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-29">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-29"
                 tabindex="-1"
               >
@@ -1224,6 +1315,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-30">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-30"
                 tabindex="-1"
               >
@@ -1233,6 +1325,7 @@ snapshots["sbb-calendar default renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-31">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-31"
                 tabindex="-1"
               >
@@ -1510,6 +1603,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-01">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-01"
                 tabindex="-1"
               >
@@ -1521,6 +1615,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-02">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-02"
                 tabindex="-1"
               >
@@ -1530,6 +1625,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-03">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-03"
                 tabindex="-1"
               >
@@ -1539,6 +1635,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-04">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-04"
                 tabindex="-1"
               >
@@ -1548,6 +1645,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-05">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-05"
                 tabindex="-1"
               >
@@ -1557,6 +1655,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-06">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-06"
                 tabindex="-1"
               >
@@ -1566,6 +1665,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-07">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-07"
                 tabindex="-1"
               >
@@ -1575,6 +1675,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-08">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-08"
                 tabindex="-1"
               >
@@ -1586,6 +1687,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-09">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-09"
                 tabindex="-1"
               >
@@ -1595,6 +1697,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-10">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-10"
                 tabindex="-1"
               >
@@ -1604,6 +1707,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-11">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-11"
                 tabindex="-1"
               >
@@ -1613,6 +1717,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-12">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-12"
                 tabindex="-1"
               >
@@ -1622,6 +1727,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-13">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-13"
                 tabindex="-1"
               >
@@ -1631,6 +1737,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-14">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-14"
                 tabindex="-1"
               >
@@ -1640,6 +1747,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-15">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-15"
                 tabindex="-1"
               >
@@ -1651,6 +1759,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-16">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-16"
                 tabindex="-1"
               >
@@ -1660,6 +1769,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-17">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-17"
                 tabindex="-1"
               >
@@ -1669,6 +1779,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-18">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-18"
                 tabindex="-1"
               >
@@ -1678,6 +1789,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-19">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-19"
                 tabindex="-1"
               >
@@ -1687,6 +1799,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-20">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-20"
                 tabindex="-1"
               >
@@ -1696,6 +1809,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-21">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-21"
                 tabindex="-1"
               >
@@ -1705,6 +1819,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-22">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-22"
                 tabindex="-1"
               >
@@ -1716,6 +1831,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-23">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-23"
                 tabindex="-1"
               >
@@ -1725,6 +1841,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-24">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-24"
                 tabindex="-1"
               >
@@ -1734,6 +1851,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-25">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-25"
                 tabindex="-1"
               >
@@ -1743,6 +1861,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-26">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-26"
                 tabindex="-1"
               >
@@ -1752,6 +1871,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-27">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-27"
                 tabindex="-1"
               >
@@ -1761,6 +1881,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-28">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-28"
                 tabindex="-1"
               >
@@ -1770,6 +1891,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-29">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-29"
                 tabindex="-1"
               >
@@ -1781,6 +1903,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-30">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-30"
                 tabindex="-1"
               >
@@ -1790,6 +1913,7 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-31">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-31"
                 tabindex="-1"
               >
@@ -1837,55 +1961,91 @@ snapshots["sbb-calendar default renders in month view Shadow DOM"] =
       <tbody>
         <tr>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="0">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="0"
+            >
             </sbb-calendar-month>
           </td>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
             </sbb-calendar-month>
           </td>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
             </sbb-calendar-month>
           </td>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
-            </sbb-calendar-month>
-          </td>
-        </tr>
-        <tr>
-          <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
-            </sbb-calendar-month>
-          </td>
-          <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
-            </sbb-calendar-month>
-          </td>
-          <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
-            </sbb-calendar-month>
-          </td>
-          <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
             </sbb-calendar-month>
           </td>
         </tr>
         <tr>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
             </sbb-calendar-month>
           </td>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
             </sbb-calendar-month>
           </td>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
             </sbb-calendar-month>
           </td>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
+            </sbb-calendar-month>
+          </td>
+        </tr>
+        <tr>
+          <td class="sbb-calendar__table-data">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
+            </sbb-calendar-month>
+          </td>
+          <td class="sbb-calendar__table-data">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
+            </sbb-calendar-month>
+          </td>
+          <td class="sbb-calendar__table-data">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
+            </sbb-calendar-month>
+          </td>
+          <td class="sbb-calendar__table-data">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
             </sbb-calendar-month>
           </td>
         </tr>
@@ -2006,6 +2166,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-01">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-01"
                 tabindex="-1"
               >
@@ -2017,6 +2178,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-02">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-02"
                 tabindex="-1"
               >
@@ -2026,6 +2188,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-03">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-03"
                 tabindex="-1"
               >
@@ -2035,6 +2198,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-04">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-04"
                 tabindex="-1"
               >
@@ -2044,6 +2208,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-05">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-05"
                 tabindex="-1"
               >
@@ -2053,6 +2218,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-06">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-06"
                 tabindex="-1"
               >
@@ -2062,6 +2228,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-07">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-07"
                 tabindex="-1"
               >
@@ -2071,6 +2238,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-08">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-08"
                 tabindex="-1"
               >
@@ -2082,6 +2250,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-09">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-09"
                 tabindex="-1"
               >
@@ -2091,6 +2260,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-10">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-10"
                 tabindex="-1"
               >
@@ -2100,6 +2270,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-11">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-11"
                 tabindex="-1"
               >
@@ -2109,6 +2280,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-12">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-12"
                 tabindex="-1"
               >
@@ -2118,6 +2290,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-13">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-13"
                 tabindex="-1"
               >
@@ -2127,6 +2300,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-14">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-14"
                 tabindex="-1"
               >
@@ -2136,6 +2310,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-15">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-15"
                 tabindex="-1"
               >
@@ -2147,6 +2322,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-16">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-16"
                 tabindex="-1"
               >
@@ -2156,6 +2332,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-17">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-17"
                 tabindex="-1"
               >
@@ -2165,6 +2342,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-18">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-18"
                 tabindex="-1"
               >
@@ -2174,6 +2352,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-19">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-19"
                 tabindex="-1"
               >
@@ -2183,6 +2362,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-20">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-20"
                 tabindex="0"
               >
@@ -2192,6 +2372,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-21">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-21"
                 tabindex="-1"
               >
@@ -2201,6 +2382,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-22">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-22"
                 tabindex="-1"
               >
@@ -2212,6 +2394,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-23">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-23"
                 tabindex="-1"
               >
@@ -2221,6 +2404,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-24">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-24"
                 tabindex="-1"
               >
@@ -2230,6 +2414,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-25">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-25"
                 tabindex="-1"
               >
@@ -2239,6 +2424,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-26">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-26"
                 tabindex="-1"
               >
@@ -2248,6 +2434,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-27">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-27"
                 tabindex="-1"
               >
@@ -2257,6 +2444,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-28">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-28"
                 tabindex="-1"
               >
@@ -2266,6 +2454,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-29">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-29"
                 tabindex="-1"
               >
@@ -2277,6 +2466,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-30">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-30"
                 tabindex="-1"
               >
@@ -2286,6 +2476,7 @@ snapshots["sbb-calendar default renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-31">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-31"
                 tabindex="-1"
               >
@@ -2435,6 +2626,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-01">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-01"
                 tabindex="-1"
               >
@@ -2454,6 +2646,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-02">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-02"
                 tabindex="-1"
               >
@@ -2463,6 +2656,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-03">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-03"
                 tabindex="-1"
               >
@@ -2472,6 +2666,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-04">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-04"
                 tabindex="-1"
               >
@@ -2481,6 +2676,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-05">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-05"
                 tabindex="-1"
               >
@@ -2490,6 +2686,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-06">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-06"
                 tabindex="-1"
               >
@@ -2499,6 +2696,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-07">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-07"
                 tabindex="-1"
               >
@@ -2508,6 +2706,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-08">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-08"
                 tabindex="-1"
               >
@@ -2527,6 +2726,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-09">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-09"
                 tabindex="-1"
               >
@@ -2536,6 +2736,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-10">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-10"
                 tabindex="-1"
               >
@@ -2545,6 +2746,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-11">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-11"
                 tabindex="-1"
               >
@@ -2554,6 +2756,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-12">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-12"
                 tabindex="-1"
               >
@@ -2563,6 +2766,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-13">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-13"
                 tabindex="-1"
               >
@@ -2572,6 +2776,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-14">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-14"
                 tabindex="-1"
               >
@@ -2581,6 +2786,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-15">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-15"
                 tabindex="-1"
               >
@@ -2600,6 +2806,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-16">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-16"
                 tabindex="-1"
               >
@@ -2609,6 +2816,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-17">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-17"
                 tabindex="-1"
               >
@@ -2618,6 +2826,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-18">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-18"
                 tabindex="-1"
               >
@@ -2627,6 +2836,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-19">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-19"
                 tabindex="-1"
               >
@@ -2636,6 +2846,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-20">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-20"
                 tabindex="0"
               >
@@ -2645,6 +2856,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-21">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-21"
                 tabindex="-1"
               >
@@ -2654,6 +2866,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-22">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-22"
                 tabindex="-1"
               >
@@ -2673,6 +2886,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-23">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-23"
                 tabindex="-1"
               >
@@ -2682,6 +2896,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-24">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-24"
                 tabindex="-1"
               >
@@ -2691,6 +2906,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-25">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-25"
                 tabindex="-1"
               >
@@ -2700,6 +2916,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-26">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-26"
                 tabindex="-1"
               >
@@ -2709,6 +2926,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-27">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-27"
                 tabindex="-1"
               >
@@ -2718,6 +2936,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-28">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-28"
                 tabindex="-1"
               >
@@ -2727,6 +2946,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-29">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-29"
                 tabindex="-1"
               >
@@ -2746,6 +2966,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-30">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-30"
                 tabindex="-1"
               >
@@ -2755,6 +2976,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-31">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-31"
                 tabindex="-1"
               >
@@ -2851,6 +3073,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-01">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-01"
                 tabindex="-1"
               >
@@ -2860,6 +3083,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-02">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-02"
                 tabindex="-1"
               >
@@ -2869,6 +3093,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-03">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-03"
                 tabindex="-1"
               >
@@ -2878,6 +3103,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-04">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-04"
                 tabindex="-1"
               >
@@ -2887,6 +3113,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-05">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-05"
                 tabindex="-1"
               >
@@ -2906,6 +3133,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-06">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-06"
                 tabindex="-1"
               >
@@ -2915,6 +3143,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-07">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-07"
                 tabindex="-1"
               >
@@ -2924,6 +3153,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-08">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-08"
                 tabindex="-1"
               >
@@ -2933,6 +3163,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-09">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-09"
                 tabindex="-1"
               >
@@ -2942,6 +3173,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-10">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-10"
                 tabindex="-1"
               >
@@ -2951,6 +3183,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-11">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-11"
                 tabindex="-1"
               >
@@ -2960,6 +3193,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-12">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-12"
                 tabindex="-1"
               >
@@ -2979,6 +3213,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-13">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-13"
                 tabindex="-1"
               >
@@ -2988,6 +3223,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-14">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-14"
                 tabindex="-1"
               >
@@ -2997,6 +3233,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-15">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-15"
                 tabindex="-1"
               >
@@ -3006,6 +3243,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-16">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-16"
                 tabindex="-1"
               >
@@ -3015,6 +3253,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-17">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-17"
                 tabindex="-1"
               >
@@ -3024,6 +3263,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-18">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-18"
                 tabindex="-1"
               >
@@ -3033,6 +3273,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-19">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-19"
                 tabindex="-1"
               >
@@ -3052,6 +3293,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-20">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-20"
                 tabindex="-1"
               >
@@ -3061,6 +3303,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-21">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-21"
                 tabindex="-1"
               >
@@ -3070,6 +3313,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-22">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-22"
                 tabindex="-1"
               >
@@ -3079,6 +3323,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-23">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-23"
                 tabindex="-1"
               >
@@ -3088,6 +3333,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-24">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-24"
                 tabindex="-1"
               >
@@ -3097,6 +3343,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-25">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-25"
                 tabindex="-1"
               >
@@ -3106,6 +3353,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-26">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-26"
                 tabindex="-1"
               >
@@ -3125,6 +3373,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-27">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-27"
                 tabindex="-1"
               >
@@ -3134,6 +3383,7 @@ snapshots["sbb-calendar default renders horizontal wide with week numbers Shadow
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-28">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-28"
                 tabindex="-1"
               >
@@ -3258,6 +3508,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-02">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-02"
                 tabindex="-1"
               >
@@ -3267,6 +3518,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-09">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-09"
                 tabindex="-1"
               >
@@ -3276,6 +3528,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-16">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-16"
                 tabindex="-1"
               >
@@ -3285,6 +3538,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-23">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-23"
                 tabindex="-1"
               >
@@ -3294,6 +3548,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-30">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-30"
                 tabindex="-1"
               >
@@ -3315,6 +3570,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-03">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-03"
                 tabindex="-1"
               >
@@ -3324,6 +3580,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-10">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-10"
                 tabindex="-1"
               >
@@ -3333,6 +3590,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-17">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-17"
                 tabindex="-1"
               >
@@ -3342,6 +3600,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-24">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-24"
                 tabindex="-1"
               >
@@ -3351,6 +3610,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-31">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-31"
                 tabindex="-1"
               >
@@ -3372,6 +3632,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-04">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-04"
                 tabindex="-1"
               >
@@ -3381,6 +3642,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-11">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-11"
                 tabindex="-1"
               >
@@ -3390,6 +3652,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-18">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-18"
                 tabindex="-1"
               >
@@ -3399,6 +3662,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-25">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-25"
                 tabindex="-1"
               >
@@ -3420,6 +3684,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-05">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-05"
                 tabindex="-1"
               >
@@ -3429,6 +3694,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-12">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-12"
                 tabindex="-1"
               >
@@ -3438,6 +3704,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-19">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-19"
                 tabindex="-1"
               >
@@ -3447,6 +3714,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-26">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-26"
                 tabindex="-1"
               >
@@ -3468,6 +3736,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-06">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-06"
                 tabindex="-1"
               >
@@ -3477,6 +3746,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-13">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-13"
                 tabindex="-1"
               >
@@ -3486,6 +3756,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-20">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-20"
                 tabindex="0"
               >
@@ -3495,6 +3766,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-27">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-27"
                 tabindex="-1"
               >
@@ -3516,6 +3788,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-07">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-07"
                 tabindex="-1"
               >
@@ -3525,6 +3798,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-14">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-14"
                 tabindex="-1"
               >
@@ -3534,6 +3808,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-21">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-21"
                 tabindex="-1"
               >
@@ -3543,6 +3818,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-28">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-28"
                 tabindex="-1"
               >
@@ -3562,6 +3838,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-01">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-01"
                 tabindex="-1"
               >
@@ -3571,6 +3848,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-08">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-08"
                 tabindex="-1"
               >
@@ -3580,6 +3858,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-15">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-15"
                 tabindex="-1"
               >
@@ -3589,6 +3868,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-22">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-22"
                 tabindex="-1"
               >
@@ -3598,6 +3878,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-29">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-29"
                 tabindex="-1"
               >
@@ -3676,6 +3957,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-06">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-06"
                 tabindex="-1"
               >
@@ -3685,6 +3967,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-13">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-13"
                 tabindex="-1"
               >
@@ -3694,6 +3977,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-20">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-20"
                 tabindex="-1"
               >
@@ -3703,6 +3987,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-27">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-27"
                 tabindex="-1"
               >
@@ -3724,6 +4009,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-07">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-07"
                 tabindex="-1"
               >
@@ -3733,6 +4019,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-14">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-14"
                 tabindex="-1"
               >
@@ -3742,6 +4029,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-21">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-21"
                 tabindex="-1"
               >
@@ -3751,6 +4039,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-28">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-28"
                 tabindex="-1"
               >
@@ -3770,6 +4059,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-01">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-01"
                 tabindex="-1"
               >
@@ -3779,6 +4069,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-08">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-08"
                 tabindex="-1"
               >
@@ -3788,6 +4079,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-15">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-15"
                 tabindex="-1"
               >
@@ -3797,6 +4089,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-22">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-22"
                 tabindex="-1"
               >
@@ -3816,6 +4109,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-02">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-02"
                 tabindex="-1"
               >
@@ -3825,6 +4119,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-09">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-09"
                 tabindex="-1"
               >
@@ -3834,6 +4129,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-16">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-16"
                 tabindex="-1"
               >
@@ -3843,6 +4139,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-23">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-23"
                 tabindex="-1"
               >
@@ -3862,6 +4159,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-03">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-03"
                 tabindex="-1"
               >
@@ -3871,6 +4169,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-10">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-10"
                 tabindex="-1"
               >
@@ -3880,6 +4179,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-17">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-17"
                 tabindex="-1"
               >
@@ -3889,6 +4189,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-24">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-24"
                 tabindex="-1"
               >
@@ -3908,6 +4209,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-04">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-04"
                 tabindex="-1"
               >
@@ -3917,6 +4219,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-11">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-11"
                 tabindex="-1"
               >
@@ -3926,6 +4229,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-18">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-18"
                 tabindex="-1"
               >
@@ -3935,6 +4239,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-25">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-25"
                 tabindex="-1"
               >
@@ -3954,6 +4259,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-05">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-05"
                 tabindex="-1"
               >
@@ -3963,6 +4269,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-12">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-12"
                 tabindex="-1"
               >
@@ -3972,6 +4279,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-19">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-19"
                 tabindex="-1"
               >
@@ -3981,6 +4289,7 @@ snapshots["sbb-calendar default renders vertical wide with week numbers Shadow D
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-26">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-26"
                 tabindex="-1"
               >
@@ -4266,6 +4575,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-01">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-01"
                 tabindex="-1"
               >
@@ -4277,6 +4587,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-02">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-02"
                 tabindex="-1"
               >
@@ -4286,6 +4597,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-03">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-03"
                 tabindex="-1"
               >
@@ -4295,6 +4607,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-04">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-04"
                 tabindex="-1"
               >
@@ -4304,6 +4617,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-05">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-05"
                 tabindex="-1"
               >
@@ -4313,6 +4627,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-06">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-06"
                 tabindex="-1"
               >
@@ -4322,6 +4637,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-07">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-07"
                 tabindex="-1"
               >
@@ -4331,6 +4647,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-08">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-08"
                 tabindex="-1"
               >
@@ -4342,6 +4659,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-09">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-09"
                 tabindex="-1"
               >
@@ -4351,6 +4669,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-10">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-10"
                 tabindex="-1"
               >
@@ -4360,6 +4679,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-11">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-11"
                 tabindex="-1"
               >
@@ -4369,6 +4689,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-12">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-12"
                 tabindex="-1"
               >
@@ -4378,6 +4699,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-13">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-13"
                 tabindex="-1"
               >
@@ -4387,6 +4709,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-14">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-14"
                 tabindex="-1"
               >
@@ -4396,6 +4719,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-15">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-15"
                 tabindex="-1"
               >
@@ -4407,6 +4731,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-16">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-16"
                 tabindex="-1"
               >
@@ -4416,6 +4741,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-17">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-17"
                 tabindex="-1"
               >
@@ -4425,6 +4751,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-18">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-18"
                 tabindex="-1"
               >
@@ -4434,6 +4761,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-19">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-19"
                 tabindex="-1"
               >
@@ -4443,6 +4771,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-20">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-20"
                 tabindex="-1"
               >
@@ -4452,6 +4781,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-21">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-21"
                 tabindex="-1"
               >
@@ -4461,6 +4791,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-22">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-22"
                 tabindex="-1"
               >
@@ -4472,6 +4803,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-23">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-23"
                 tabindex="-1"
               >
@@ -4481,6 +4813,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-24">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-24"
                 tabindex="-1"
               >
@@ -4490,6 +4823,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-25">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-25"
                 tabindex="-1"
               >
@@ -4499,6 +4833,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-26">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-26"
                 tabindex="-1"
               >
@@ -4508,6 +4843,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-27">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-27"
                 tabindex="-1"
               >
@@ -4517,6 +4853,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-28">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-28"
                 tabindex="-1"
               >
@@ -4526,6 +4863,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-29">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-29"
                 tabindex="-1"
               >
@@ -4537,6 +4875,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-30">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-30"
                 tabindex="-1"
               >
@@ -4546,6 +4885,7 @@ snapshots["sbb-calendar enhanced renders Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-31">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-31"
                 tabindex="-1"
               >
@@ -4786,6 +5126,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-02">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-02"
                 tabindex="-1"
               >
@@ -4795,6 +5136,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-09">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-09"
                 tabindex="-1"
               >
@@ -4804,6 +5146,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-16">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-16"
                 tabindex="-1"
               >
@@ -4813,6 +5156,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-23">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-23"
                 tabindex="-1"
               >
@@ -4822,6 +5166,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-30">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-30"
                 tabindex="-1"
               >
@@ -4843,6 +5188,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-03">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-03"
                 tabindex="-1"
               >
@@ -4852,6 +5198,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-10">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-10"
                 tabindex="-1"
               >
@@ -4861,6 +5208,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-17">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-17"
                 tabindex="-1"
               >
@@ -4870,6 +5218,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-24">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-24"
                 tabindex="-1"
               >
@@ -4879,6 +5228,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-31">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-31"
                 tabindex="-1"
               >
@@ -4900,6 +5250,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-04">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-04"
                 tabindex="-1"
               >
@@ -4909,6 +5260,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-11">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-11"
                 tabindex="-1"
               >
@@ -4918,6 +5270,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-18">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-18"
                 tabindex="-1"
               >
@@ -4927,6 +5280,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-25">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-25"
                 tabindex="-1"
               >
@@ -4948,6 +5302,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-05">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-05"
                 tabindex="-1"
               >
@@ -4957,6 +5312,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-12">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-12"
                 tabindex="-1"
               >
@@ -4966,6 +5322,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-19">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-19"
                 tabindex="-1"
               >
@@ -4975,6 +5332,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-26">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-26"
                 tabindex="-1"
               >
@@ -4996,6 +5354,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-06">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-06"
                 tabindex="-1"
               >
@@ -5005,6 +5364,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-13">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-13"
                 tabindex="-1"
               >
@@ -5014,6 +5374,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-20">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-20"
                 tabindex="-1"
               >
@@ -5023,6 +5384,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-27">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-27"
                 tabindex="-1"
               >
@@ -5044,6 +5406,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-07">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-07"
                 tabindex="-1"
               >
@@ -5053,6 +5416,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-14">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-14"
                 tabindex="-1"
               >
@@ -5062,6 +5426,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-21">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-21"
                 tabindex="-1"
               >
@@ -5071,6 +5436,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-28">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-28"
                 tabindex="-1"
               >
@@ -5090,6 +5456,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-01">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-01"
                 tabindex="-1"
               >
@@ -5099,6 +5466,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-08">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-08"
                 tabindex="-1"
               >
@@ -5108,6 +5476,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-15">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-15"
                 tabindex="-1"
               >
@@ -5117,6 +5486,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-22">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-22"
                 tabindex="-1"
               >
@@ -5126,6 +5496,7 @@ snapshots["sbb-calendar enhanced renders vertical Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-29">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-29"
                 tabindex="-1"
               >
@@ -5412,6 +5783,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-01">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-01"
                 tabindex="-1"
               >
@@ -5423,6 +5795,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-02">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-02"
                 tabindex="-1"
               >
@@ -5432,6 +5805,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-03">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-03"
                 tabindex="-1"
               >
@@ -5441,6 +5815,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-04">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-04"
                 tabindex="-1"
               >
@@ -5450,6 +5825,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-05">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-05"
                 tabindex="-1"
               >
@@ -5459,6 +5835,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-06">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-06"
                 tabindex="-1"
               >
@@ -5468,6 +5845,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-07">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-07"
                 tabindex="-1"
               >
@@ -5477,6 +5855,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-08">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-08"
                 tabindex="-1"
               >
@@ -5488,6 +5867,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-09">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-09"
                 tabindex="-1"
               >
@@ -5497,6 +5877,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-10">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-10"
                 tabindex="-1"
               >
@@ -5506,6 +5887,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-11">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-11"
                 tabindex="-1"
               >
@@ -5515,6 +5897,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-12">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-12"
                 tabindex="-1"
               >
@@ -5524,6 +5907,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-13">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-13"
                 tabindex="-1"
               >
@@ -5533,6 +5917,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-14">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-14"
                 tabindex="-1"
               >
@@ -5542,6 +5927,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-15">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-15"
                 tabindex="-1"
               >
@@ -5553,6 +5939,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-16">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-16"
                 tabindex="-1"
               >
@@ -5562,6 +5949,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-17">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-17"
                 tabindex="-1"
               >
@@ -5571,6 +5959,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-18">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-18"
                 tabindex="-1"
               >
@@ -5580,6 +5969,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-19">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-19"
                 tabindex="-1"
               >
@@ -5589,6 +5979,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-20">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-20"
                 tabindex="-1"
               >
@@ -5598,6 +5989,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-21">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-21"
                 tabindex="-1"
               >
@@ -5607,6 +5999,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-22">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-22"
                 tabindex="-1"
               >
@@ -5618,6 +6011,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-23">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-23"
                 tabindex="-1"
               >
@@ -5627,6 +6021,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-24">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-24"
                 tabindex="-1"
               >
@@ -5636,6 +6031,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-25">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-25"
                 tabindex="-1"
               >
@@ -5645,6 +6041,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-26">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-26"
                 tabindex="-1"
               >
@@ -5654,6 +6051,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-27">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-27"
                 tabindex="-1"
               >
@@ -5663,6 +6061,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-28">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-28"
                 tabindex="-1"
               >
@@ -5672,6 +6071,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-29">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-29"
                 tabindex="-1"
               >
@@ -5683,6 +6083,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-30">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-30"
                 tabindex="-1"
               >
@@ -5692,6 +6093,7 @@ snapshots["sbb-calendar enhanced renders in year view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-31">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-31"
                 tabindex="-1"
               >
@@ -6124,6 +6526,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-01">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-01"
                 tabindex="-1"
               >
@@ -6135,6 +6538,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-02">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-02"
                 tabindex="-1"
               >
@@ -6144,6 +6548,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-03">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-03"
                 tabindex="-1"
               >
@@ -6153,6 +6558,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-04">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-04"
                 tabindex="-1"
               >
@@ -6162,6 +6568,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-05">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-05"
                 tabindex="-1"
               >
@@ -6171,6 +6578,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-06">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-06"
                 tabindex="-1"
               >
@@ -6180,6 +6588,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-07">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-07"
                 tabindex="-1"
               >
@@ -6189,6 +6598,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-08">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-08"
                 tabindex="-1"
               >
@@ -6200,6 +6610,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-09">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-09"
                 tabindex="-1"
               >
@@ -6209,6 +6620,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-10">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-10"
                 tabindex="-1"
               >
@@ -6218,6 +6630,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-11">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-11"
                 tabindex="-1"
               >
@@ -6227,6 +6640,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-12">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-12"
                 tabindex="-1"
               >
@@ -6236,6 +6650,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-13">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-13"
                 tabindex="-1"
               >
@@ -6245,6 +6660,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-14">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-14"
                 tabindex="-1"
               >
@@ -6254,6 +6670,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-15">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-15"
                 tabindex="-1"
               >
@@ -6265,6 +6682,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-16">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-16"
                 tabindex="-1"
               >
@@ -6274,6 +6692,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-17">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-17"
                 tabindex="-1"
               >
@@ -6283,6 +6702,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-18">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-18"
                 tabindex="-1"
               >
@@ -6292,6 +6712,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-19">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-19"
                 tabindex="-1"
               >
@@ -6301,6 +6722,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-20">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-20"
                 tabindex="-1"
               >
@@ -6310,6 +6732,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-21">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-21"
                 tabindex="-1"
               >
@@ -6319,6 +6742,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-22">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-22"
                 tabindex="-1"
               >
@@ -6330,6 +6754,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-23">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-23"
                 tabindex="-1"
               >
@@ -6339,6 +6764,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-24">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-24"
                 tabindex="-1"
               >
@@ -6348,6 +6774,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-25">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-25"
                 tabindex="-1"
               >
@@ -6357,6 +6784,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-26">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-26"
                 tabindex="-1"
               >
@@ -6366,6 +6794,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-27">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-27"
                 tabindex="-1"
               >
@@ -6375,6 +6804,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-28">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-28"
                 tabindex="-1"
               >
@@ -6384,6 +6814,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-29">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-29"
                 tabindex="-1"
               >
@@ -6395,6 +6826,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-30">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-30"
                 tabindex="-1"
               >
@@ -6404,6 +6836,7 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-31">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-31"
                 tabindex="-1"
               >
@@ -6451,55 +6884,91 @@ snapshots["sbb-calendar enhanced renders in month view Shadow DOM"] =
       <tbody>
         <tr>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="0">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="0"
+            >
             </sbb-calendar-month>
           </td>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
             </sbb-calendar-month>
           </td>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
             </sbb-calendar-month>
           </td>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
-            </sbb-calendar-month>
-          </td>
-        </tr>
-        <tr>
-          <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
-            </sbb-calendar-month>
-          </td>
-          <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
-            </sbb-calendar-month>
-          </td>
-          <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
-            </sbb-calendar-month>
-          </td>
-          <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
             </sbb-calendar-month>
           </td>
         </tr>
         <tr>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
             </sbb-calendar-month>
           </td>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
             </sbb-calendar-month>
           </td>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
             </sbb-calendar-month>
           </td>
           <td class="sbb-calendar__table-data">
-            <sbb-calendar-month tabindex="-1">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
+            </sbb-calendar-month>
+          </td>
+        </tr>
+        <tr>
+          <td class="sbb-calendar__table-data">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
+            </sbb-calendar-month>
+          </td>
+          <td class="sbb-calendar__table-data">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
+            </sbb-calendar-month>
+          </td>
+          <td class="sbb-calendar__table-data">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
+            </sbb-calendar-month>
+          </td>
+          <td class="sbb-calendar__table-data">
+            <sbb-calendar-month
+              lang="en"
+              tabindex="-1"
+            >
             </sbb-calendar-month>
           </td>
         </tr>
@@ -6775,6 +7244,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-01">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-01"
                 tabindex="-1"
               >
@@ -6786,6 +7256,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-02">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-02"
                 tabindex="-1"
               >
@@ -6795,6 +7266,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-03">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-03"
                 tabindex="-1"
               >
@@ -6804,6 +7276,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-04">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-04"
                 tabindex="-1"
               >
@@ -6813,6 +7286,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-05">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-05"
                 tabindex="-1"
               >
@@ -6822,6 +7296,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-06">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-06"
                 tabindex="-1"
               >
@@ -6831,6 +7306,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-07">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-07"
                 tabindex="-1"
               >
@@ -6840,6 +7316,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-08">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-08"
                 tabindex="-1"
               >
@@ -6851,6 +7328,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-09">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-09"
                 tabindex="-1"
               >
@@ -6860,6 +7338,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-10">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-10"
                 tabindex="-1"
               >
@@ -6869,6 +7348,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-11">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-11"
                 tabindex="-1"
               >
@@ -6878,6 +7358,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-12">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-12"
                 tabindex="-1"
               >
@@ -6887,6 +7368,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-13">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-13"
                 tabindex="-1"
               >
@@ -6896,6 +7378,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-14">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-14"
                 tabindex="-1"
               >
@@ -6905,6 +7388,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-15">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-15"
                 tabindex="-1"
               >
@@ -6916,6 +7400,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-16">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-16"
                 tabindex="-1"
               >
@@ -6925,6 +7410,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-17">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-17"
                 tabindex="-1"
               >
@@ -6934,6 +7420,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-18">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-18"
                 tabindex="-1"
               >
@@ -6943,6 +7430,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-19">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-19"
                 tabindex="-1"
               >
@@ -6952,6 +7440,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-20">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-20"
                 tabindex="-1"
               >
@@ -6961,6 +7450,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-21">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-21"
                 tabindex="-1"
               >
@@ -6970,6 +7460,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-22">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-22"
                 tabindex="-1"
               >
@@ -6981,6 +7472,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-23">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-23"
                 tabindex="-1"
               >
@@ -6990,6 +7482,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-24">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-24"
                 tabindex="-1"
               >
@@ -6999,6 +7492,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-25">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-25"
                 tabindex="-1"
               >
@@ -7008,6 +7502,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-26">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-26"
                 tabindex="-1"
               >
@@ -7017,6 +7512,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-27">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-27"
                 tabindex="-1"
               >
@@ -7026,6 +7522,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-28">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-28"
                 tabindex="-1"
               >
@@ -7035,6 +7532,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-29">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-29"
                 tabindex="-1"
               >
@@ -7046,6 +7544,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-30">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-30"
                 tabindex="-1"
               >
@@ -7055,6 +7554,7 @@ snapshots["sbb-calendar enhanced renders multiple Shadow DOM"] =
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-31">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-31"
                 tabindex="-1"
               >
@@ -7359,6 +7859,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-01">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-01"
                 tabindex="-1"
               >
@@ -7378,6 +7879,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-02">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-02"
                 tabindex="-1"
               >
@@ -7387,6 +7889,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-03">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-03"
                 tabindex="-1"
               >
@@ -7396,6 +7899,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-04">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-04"
                 tabindex="-1"
               >
@@ -7405,6 +7909,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-05">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-05"
                 tabindex="-1"
               >
@@ -7414,6 +7919,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-06">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-06"
                 tabindex="-1"
               >
@@ -7423,6 +7929,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-07">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-07"
                 tabindex="-1"
               >
@@ -7432,6 +7939,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-08">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-08"
                 tabindex="-1"
               >
@@ -7451,6 +7959,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-09">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-09"
                 tabindex="-1"
               >
@@ -7460,6 +7969,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-10">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-10"
                 tabindex="-1"
               >
@@ -7469,6 +7979,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-11">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-11"
                 tabindex="-1"
               >
@@ -7478,6 +7989,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-12">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-12"
                 tabindex="-1"
               >
@@ -7487,6 +7999,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-13">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-13"
                 tabindex="-1"
               >
@@ -7496,6 +8009,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-14">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-14"
                 tabindex="-1"
               >
@@ -7505,6 +8019,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-15">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-15"
                 tabindex="-1"
               >
@@ -7524,6 +8039,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-16">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-16"
                 tabindex="-1"
               >
@@ -7533,6 +8049,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-17">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-17"
                 tabindex="-1"
               >
@@ -7542,6 +8059,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-18">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-18"
                 tabindex="-1"
               >
@@ -7551,6 +8069,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-19">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-19"
                 tabindex="-1"
               >
@@ -7560,6 +8079,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-20">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-20"
                 tabindex="-1"
               >
@@ -7569,6 +8089,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-21">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-21"
                 tabindex="-1"
               >
@@ -7578,6 +8099,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-22">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-22"
                 tabindex="-1"
               >
@@ -7597,6 +8119,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-23">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-23"
                 tabindex="-1"
               >
@@ -7606,6 +8129,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-24">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-24"
                 tabindex="-1"
               >
@@ -7615,6 +8139,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-25">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-25"
                 tabindex="-1"
               >
@@ -7624,6 +8149,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-26">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-26"
                 tabindex="-1"
               >
@@ -7633,6 +8159,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-27">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-27"
                 tabindex="-1"
               >
@@ -7642,6 +8169,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-28">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-28"
                 tabindex="-1"
               >
@@ -7651,6 +8179,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-29">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-29"
                 tabindex="-1"
               >
@@ -7670,6 +8199,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-30">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-30"
                 tabindex="-1"
               >
@@ -7679,6 +8209,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-31">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-31"
                 tabindex="-1"
               >
@@ -7775,6 +8306,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-01">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-01"
                 tabindex="-1"
               >
@@ -7784,6 +8316,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-02">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-02"
                 tabindex="-1"
               >
@@ -7793,6 +8326,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-03">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-03"
                 tabindex="-1"
               >
@@ -7802,6 +8336,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-04">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-04"
                 tabindex="-1"
               >
@@ -7811,6 +8346,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-05">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-05"
                 tabindex="-1"
               >
@@ -7830,6 +8366,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-06">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-06"
                 tabindex="-1"
               >
@@ -7839,6 +8376,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-07">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-07"
                 tabindex="-1"
               >
@@ -7848,6 +8386,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-08">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-08"
                 tabindex="-1"
               >
@@ -7857,6 +8396,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-09">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-09"
                 tabindex="-1"
               >
@@ -7866,6 +8406,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-10">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-10"
                 tabindex="-1"
               >
@@ -7875,6 +8416,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-11">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-11"
                 tabindex="-1"
               >
@@ -7884,6 +8426,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-12">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-12"
                 tabindex="-1"
               >
@@ -7903,6 +8446,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-13">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-13"
                 tabindex="-1"
               >
@@ -7912,6 +8456,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-14">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-14"
                 tabindex="-1"
               >
@@ -7921,6 +8466,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-15">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-15"
                 tabindex="-1"
               >
@@ -7930,6 +8476,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-16">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-16"
                 tabindex="-1"
               >
@@ -7939,6 +8486,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-17">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-17"
                 tabindex="-1"
               >
@@ -7948,6 +8496,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-18">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-18"
                 tabindex="-1"
               >
@@ -7957,6 +8506,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-19">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-19"
                 tabindex="-1"
               >
@@ -7976,6 +8526,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-20">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-20"
                 tabindex="-1"
               >
@@ -7985,6 +8536,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-21">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-21"
                 tabindex="-1"
               >
@@ -7994,6 +8546,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-22">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-22"
                 tabindex="-1"
               >
@@ -8003,6 +8556,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-23">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-23"
                 tabindex="-1"
               >
@@ -8012,6 +8566,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-24">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-24"
                 tabindex="-1"
               >
@@ -8021,6 +8576,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-25">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-25"
                 tabindex="-1"
               >
@@ -8030,6 +8586,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-26">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-26"
                 tabindex="-1"
               >
@@ -8049,6 +8606,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-27">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-27"
                 tabindex="-1"
               >
@@ -8058,6 +8616,7 @@ snapshots["sbb-calendar enhanced renders horizontal wide with week numbers Shado
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-28">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-28"
                 tabindex="-1"
               >
@@ -8337,6 +8896,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-02">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-02"
                 tabindex="-1"
               >
@@ -8346,6 +8906,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-09">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-09"
                 tabindex="-1"
               >
@@ -8355,6 +8916,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-16">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-16"
                 tabindex="-1"
               >
@@ -8364,6 +8926,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-23">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-23"
                 tabindex="-1"
               >
@@ -8373,6 +8936,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-30">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-30"
                 tabindex="-1"
               >
@@ -8394,6 +8958,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-03">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-03"
                 tabindex="-1"
               >
@@ -8403,6 +8968,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-10">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-10"
                 tabindex="-1"
               >
@@ -8412,6 +8978,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-17">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-17"
                 tabindex="-1"
               >
@@ -8421,6 +8988,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-24">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-24"
                 tabindex="-1"
               >
@@ -8430,6 +8998,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-31">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-31"
                 tabindex="-1"
               >
@@ -8451,6 +9020,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-04">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-04"
                 tabindex="-1"
               >
@@ -8460,6 +9030,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-11">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-11"
                 tabindex="-1"
               >
@@ -8469,6 +9040,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-18">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-18"
                 tabindex="-1"
               >
@@ -8478,6 +9050,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-25">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-25"
                 tabindex="-1"
               >
@@ -8499,6 +9072,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-05">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-05"
                 tabindex="-1"
               >
@@ -8508,6 +9082,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-12">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-12"
                 tabindex="-1"
               >
@@ -8517,6 +9092,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-19">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-19"
                 tabindex="-1"
               >
@@ -8526,6 +9102,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-26">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-26"
                 tabindex="-1"
               >
@@ -8547,6 +9124,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-06">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-06"
                 tabindex="-1"
               >
@@ -8556,6 +9134,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-13">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-13"
                 tabindex="-1"
               >
@@ -8565,6 +9144,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-20">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-20"
                 tabindex="-1"
               >
@@ -8574,6 +9154,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-27">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-27"
                 tabindex="-1"
               >
@@ -8595,6 +9176,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-07">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-07"
                 tabindex="-1"
               >
@@ -8604,6 +9186,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-14">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-14"
                 tabindex="-1"
               >
@@ -8613,6 +9196,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-21">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-21"
                 tabindex="-1"
               >
@@ -8622,6 +9206,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-28">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-28"
                 tabindex="-1"
               >
@@ -8641,6 +9226,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-01">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-01"
                 tabindex="-1"
               >
@@ -8650,6 +9236,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-08">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-08"
                 tabindex="-1"
               >
@@ -8659,6 +9246,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-15">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-15"
                 tabindex="-1"
               >
@@ -8668,6 +9256,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-22">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-22"
                 tabindex="-1"
               >
@@ -8677,6 +9266,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-01-29">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-01-29"
                 tabindex="-1"
               >
@@ -8755,6 +9345,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-06">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-06"
                 tabindex="-1"
               >
@@ -8764,6 +9355,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-13">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-13"
                 tabindex="-1"
               >
@@ -8773,6 +9365,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-20">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-20"
                 tabindex="-1"
               >
@@ -8782,6 +9375,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-27">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-27"
                 tabindex="-1"
               >
@@ -8803,6 +9397,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-07">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-07"
                 tabindex="-1"
               >
@@ -8812,6 +9407,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-14">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-14"
                 tabindex="-1"
               >
@@ -8821,6 +9417,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-21">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-21"
                 tabindex="-1"
               >
@@ -8830,6 +9427,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-28">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-28"
                 tabindex="-1"
               >
@@ -8849,6 +9447,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-01">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-01"
                 tabindex="-1"
               >
@@ -8858,6 +9457,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-08">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-08"
                 tabindex="-1"
               >
@@ -8867,6 +9467,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-15">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-15"
                 tabindex="-1"
               >
@@ -8876,6 +9477,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-22">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-22"
                 tabindex="-1"
               >
@@ -8895,6 +9497,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-02">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-02"
                 tabindex="-1"
               >
@@ -8904,6 +9507,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-09">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-09"
                 tabindex="-1"
               >
@@ -8913,6 +9517,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-16">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-16"
                 tabindex="-1"
               >
@@ -8922,6 +9527,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-23">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-23"
                 tabindex="-1"
               >
@@ -8941,6 +9547,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-03">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-03"
                 tabindex="-1"
               >
@@ -8950,6 +9557,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-10">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-10"
                 tabindex="-1"
               >
@@ -8959,6 +9567,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-17">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-17"
                 tabindex="-1"
               >
@@ -8968,6 +9577,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-24">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-24"
                 tabindex="-1"
               >
@@ -8987,6 +9597,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-04">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-04"
                 tabindex="-1"
               >
@@ -8996,6 +9607,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-11">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-11"
                 tabindex="-1"
               >
@@ -9005,6 +9617,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-18">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-18"
                 tabindex="-1"
               >
@@ -9014,6 +9627,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-25">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-25"
                 tabindex="-1"
               >
@@ -9033,6 +9647,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-05">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-05"
                 tabindex="-1"
               >
@@ -9042,6 +9657,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-12">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-12"
                 tabindex="-1"
               >
@@ -9051,6 +9667,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-19">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-19"
                 tabindex="-1"
               >
@@ -9060,6 +9677,7 @@ snapshots["sbb-calendar enhanced renders vertical wide with week numbers Shadow 
           <td class="sbb-calendar__day-cell sbb-calendar__table-data">
             <slot name="2023-02-26">
               <sbb-calendar-day
+                lang="en"
                 slot="2023-02-26"
                 tabindex="-1"
               >

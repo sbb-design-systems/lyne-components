@@ -1,7 +1,11 @@
 import { assert, expect } from '@open-wc/testing';
 import { html } from 'lit';
 
-import { elementInternalsSpy, ssrHydratedFixture } from '../../core/testing/private.ts';
+import {
+  elementInternalsSpy,
+  ssrHydratedFixture,
+  ssrNonHydratedFixture,
+} from '../../core/testing/private.ts';
 
 import { SbbCalendarElement } from './calendar.component.ts';
 
@@ -19,6 +23,22 @@ describe(`sbb-calendar ssr`, () => {
       modules: ['../../calendar.ts'],
     });
     assert.instanceOf(root, SbbCalendarElement);
+  });
+
+  it('renders localized names on the server', async function () {
+    // This test seems flaky for unknown reason, so we extend the timeout for this specific test.
+    this.timeout(20000);
+
+    root = await ssrNonHydratedFixture(
+      html`<sbb-calendar lang="fr" value="2023-01-20T00:00:00"></sbb-calendar>`,
+      {
+        modules: ['../../calendar.ts'],
+      },
+    );
+    const shadowContent = root.shadowRoot!.innerHTML;
+    expect(shadowContent).to.contain('lundi');
+    expect(shadowContent).to.contain('janvier');
+    expect(shadowContent).not.to.contain('Monday');
   });
 
   it('renders with value', async function () {

@@ -1,7 +1,7 @@
 import { assert, expect } from '@open-wc/testing';
 import { html } from 'lit/static-html.js';
 
-import { fixture } from '../../core/testing/private.ts';
+import { elementInternalsSpy, fixture } from '../../core/testing/private.ts';
 import { waitForLitRender } from '../../core/testing.ts';
 import { defaultDateAdapter } from '../../core.ts';
 import { SbbCalendarElement } from '../calendar/calendar.component.ts';
@@ -11,6 +11,7 @@ import { SbbCalendarMonthElement } from './calendar-month.component.ts';
 import '../../calendar.ts';
 
 describe('sbb-calendar-month', () => {
+  const elementInternals = elementInternalsSpy();
   let root: SbbCalendarElement;
   const today = new Date();
   const year = String(defaultDateAdapter.getYear(today));
@@ -22,6 +23,20 @@ describe('sbb-calendar-month', () => {
 
   it('renders', async () => {
     assert.instanceOf(root, SbbCalendarElement);
+  });
+
+  it('updates standalone month labels when its language or value changes', async () => {
+    const month = await fixture<SbbCalendarMonthElement>(
+      html`<sbb-calendar-month lang="fr" .value=${'2025-01'}></sbb-calendar-month>`,
+    );
+    expect(month.shadowRoot!.textContent).to.equal('janv.');
+    expect(elementInternals.get(month)!.ariaLabel).to.equal('janvier 2025');
+
+    month.lang = 'de';
+    month.value = '2025-02';
+    await waitForLitRender(month);
+    expect(month.shadowRoot!.textContent).to.equal('Feb');
+    expect(elementInternals.get(month)!.ariaLabel).to.equal('Februar 2025');
   });
 
   it('should have the correct states on the calendar', async () => {

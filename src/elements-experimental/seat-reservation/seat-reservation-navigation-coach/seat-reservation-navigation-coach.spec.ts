@@ -305,4 +305,17 @@ describe('sbb-seat-reservation-navigation-coach', () => {
     expect(btn.getAttribute('title')).to.include('Navigate to coach coach-id');
     expect(screenReaderOnlyElement?.innerHTML).to.not.include('Navigate to coach coach-id');
   });
+
+  describe('lang propagation', () => {
+    it('propagates lang to the shadow-rendered navigation-services', async () => {
+      const services = element.shadowRoot!.querySelector(
+        'sbb-seat-reservation-navigation-services',
+      )!;
+      expect(services.lang).not.to.equal('fr');
+
+      element.lang = 'fr';
+      await waitForLitRender(element);
+      expect(services.lang).to.equal('fr');
+    });
+  });
 });

@@ -14,6 +14,7 @@ import {
   setOrRemoveAttribute,
 } from '../../core.ts';
 import type { SbbIconElement } from '../../icon.pure.ts';
+import type { SbbTrainFormationElement } from '../train-formation/train-formation.component.ts';
 
 import { SbbTrainWagonElement } from './train-wagon.component.ts';
 
@@ -229,5 +230,74 @@ describe(`sbb-train-wagon`, () => {
         sector: 'A',
       }),
     ).to.be.eql([i18nWagonLabel.en, 'Sector, A', i18nBlockedPassage.both.en]);
+  });
+
+  describe('lang propagation', () => {
+    it('parent set, wagon unset', async () => {
+      const root = await fixture(html`
+        <sbb-train-formation lang="fr"><sbb-train-wagon></sbb-train-wagon></sbb-train-formation>
+      `);
+      const wagon = root.querySelector<SbbTrainWagonElement>('sbb-train-wagon')!;
+      expect(wagon.lang).to.equal('fr');
+    });
+
+    it('parent unset, wagon set', async () => {
+      const root = await fixture(html`
+        <sbb-train-formation><sbb-train-wagon lang="it"></sbb-train-wagon></sbb-train-formation>
+      `);
+      const wagon = root.querySelector<SbbTrainWagonElement>('sbb-train-wagon')!;
+      await waitForLitRender(root);
+      expect(wagon.lang).to.equal('it');
+    });
+
+    it('parent set, wagon set', async () => {
+      const root = await fixture(html`
+        <sbb-train-formation lang="de"
+          ><sbb-train-wagon lang="it"></sbb-train-wagon
+        ></sbb-train-formation>
+      `);
+      const wagon = root.querySelector<SbbTrainWagonElement>('sbb-train-wagon')!;
+      expect(wagon.lang).to.equal('de');
+    });
+
+    it('restores the wagon language when the formation override is removed', async () => {
+      const root: SbbTrainFormationElement = await fixture(html`
+        <sbb-train-formation>
+          <sbb-train-wagon lang="it"></sbb-train-wagon>
+        </sbb-train-formation>
+      `);
+      const wagon = root.querySelector<SbbTrainWagonElement>('sbb-train-wagon')!;
+      root.lang = 'fr';
+      await waitForLitRender(root);
+      expect(wagon.lang).to.equal('fr');
+      root.removeAttribute('lang');
+      await waitForLitRender(root);
+      expect(wagon.lang).to.equal('it');
+    });
+
+    it('propagates an explicit parent lang even when the resolved lang stays unchanged', async () => {
+      const originalDocumentLang = document.documentElement.getAttribute('lang');
+      document.documentElement.setAttribute('lang', 'en');
+      try {
+        const root: SbbTrainFormationElement = await fixture(html`
+          <sbb-train-formation><sbb-train-wagon lang="it"></sbb-train-wagon></sbb-train-formation>
+        `);
+        const wagon = root.querySelector<SbbTrainWagonElement>('sbb-train-wagon')!;
+        await waitForLitRender(root);
+
+        // root has no override, so its resolved lang already is 'en' (document fallback);
+        // explicitly setting it to the same resolved value must still propagate.
+        expect(root.lang).to.equal('en');
+        root.lang = 'en';
+        await waitForLitRender(root);
+        expect(wagon.lang).to.equal('en');
+      } finally {
+        if (originalDocumentLang === null) {
+          document.documentElement.removeAttribute('lang');
+        } else {
+          document.documentElement.setAttribute('lang', originalDocumentLang);
+        }
+      }
+    });
   });
 });

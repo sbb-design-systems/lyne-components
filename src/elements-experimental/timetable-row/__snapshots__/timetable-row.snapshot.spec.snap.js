@@ -45,7 +45,10 @@ snapshots["sbb-timetable-row renders defaultTrip Shadow DOM"] =
         Direction Basel SBB
       </p>
     </div>
-    <sbb-pearl-chain-time role="gridcell">
+    <sbb-pearl-chain-time
+      lang="en"
+      role="gridcell"
+    >
     </sbb-pearl-chain-time>
     <div
       class="sbb-timetable__row-footer"
@@ -109,7 +112,10 @@ snapshots["sbb-timetable-row renders platform Shadow DOM"] =
         Direction Chur
       </p>
     </div>
-    <sbb-pearl-chain-time role="gridcell">
+    <sbb-pearl-chain-time
+      lang="en"
+      role="gridcell"
+    >
     </sbb-pearl-chain-time>
     <div
       class="sbb-timetable__row-footer"
@@ -132,7 +138,7 @@ snapshots["sbb-timetable-row renders platform Shadow DOM"] =
         </span>
         4
       </span>
-      <sbb-timetable-occupancy>
+      <sbb-timetable-occupancy lang="en">
       </sbb-timetable-occupancy>
       <time>
         <span class="sbb-screen-reader-only">
@@ -189,7 +195,10 @@ snapshots["sbb-timetable-row renders bus strip Shadow DOM"] =
         Direction Spiegel, Blinzern
       </p>
     </div>
-    <sbb-pearl-chain-time role="gridcell">
+    <sbb-pearl-chain-time
+      lang="en"
+      role="gridcell"
+    >
     </sbb-pearl-chain-time>
     <div
       class="sbb-timetable__row-footer"
@@ -212,7 +221,7 @@ snapshots["sbb-timetable-row renders bus strip Shadow DOM"] =
         </span>
         4
       </span>
-      <sbb-timetable-occupancy>
+      <sbb-timetable-occupancy lang="en">
       </sbb-timetable-occupancy>
       <time>
         <span class="sbb-screen-reader-only">
@@ -314,7 +323,10 @@ snapshots["sbb-timetable-row renders trip with access leg Shadow DOM"] =
         Direction Spiegel, Blinzern
       </p>
     </div>
-    <sbb-pearl-chain-time role="gridcell">
+    <sbb-pearl-chain-time
+      lang="en"
+      role="gridcell"
+    >
     </sbb-pearl-chain-time>
     <div
       class="sbb-timetable__row-footer"
@@ -337,7 +349,7 @@ snapshots["sbb-timetable-row renders trip with access leg Shadow DOM"] =
         </span>
         4
       </span>
-      <sbb-timetable-occupancy>
+      <sbb-timetable-occupancy lang="en">
       </sbb-timetable-occupancy>
       <time>
         <span class="sbb-screen-reader-only">

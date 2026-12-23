@@ -532,8 +532,12 @@ describe('sbb-chip-group', () => {
         document.documentElement.setAttribute('lang', 'de');
         await waitForLitRender(element);
 
-        expect(element.validationMessage.length).to.be.greaterThan(0);
-        expect(element.validationMessage).not.to.equal(original);
+        try {
+          expect(element.validationMessage.length).to.be.greaterThan(0);
+          expect(element.validationMessage).not.to.equal(original);
+        } finally {
+          document.documentElement.removeAttribute('lang');
+        }
       });
     });
   });
@@ -852,6 +856,64 @@ describe('sbb-chip-group', () => {
       expect(chips.length).to.be.equal(2);
       expect(chips[0].value).to.be.equal('chip 1');
       expect(chips[1].value).to.be.equal('chip 2');
+    });
+  });
+
+  describe('lang propagation', () => {
+    let group: SbbChipGroupElement;
+    let chip: SbbChipElement;
+
+    beforeEach(async () => {
+      group = await fixture(html`
+        <sbb-chip-group>
+          <sbb-chip value="chip 1"></sbb-chip>
+        </sbb-chip-group>
+      `);
+      chip = group.querySelector('sbb-chip')!;
+    });
+
+    it('parent set, chip unset', async () => {
+      group.lang = 'fr';
+      await waitForLitRender(group);
+      expect(chip.lang).to.equal('fr');
+    });
+
+    it('parent unset, chip set', async () => {
+      chip.lang = 'it';
+      await waitForLitRender(chip);
+      // Trigger a parent re-render unrelated to lang
+      group.negative = true;
+      await waitForLitRender(group);
+      expect(chip.lang).to.equal('it');
+    });
+
+    it('parent set, chip set', async () => {
+      chip.lang = 'it';
+      await waitForLitRender(chip);
+      group.lang = 'de';
+      await waitForLitRender(group);
+      expect(chip.lang).to.equal('de');
+    });
+
+    it('restores chip language when the group override is removed', async () => {
+      chip.lang = 'it';
+      await waitForLitRender(chip);
+      group.lang = 'fr';
+      await waitForLitRender(group);
+      expect(chip.lang).to.equal('fr');
+      group.removeAttribute('lang');
+      await waitForLitRender(group);
+      expect(chip.lang).to.equal('it');
+    });
+
+    it('releases the group language for a chip without its own override', async () => {
+      const fallbackLanguage = chip.lang;
+      group.lang = 'fr';
+      await waitForLitRender(group);
+      group.removeAttribute('lang');
+      await waitForLitRender(group);
+      expect(chip.lang).to.equal(fallbackLanguage);
+      expect(chip.hasAttribute('lang')).to.be.false;
     });
   });
 });

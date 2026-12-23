@@ -2,7 +2,7 @@ import {
   forceType,
   SbbElement,
   type SbbElementType,
-  SbbLanguageController,
+  SbbLanguageMixin,
 } from '@sbb-esta/lyne-elements/core.js';
 import { SbbIconElement } from '@sbb-esta/lyne-elements/icon.pure.js';
 import { type CSSResultGroup, html, isServer, type TemplateResult, unsafeCSS } from 'lit';
@@ -17,7 +17,7 @@ import style from './seat-reservation-graphic.scss?inline';
 /**
  * Output one of the SVG graphics based on its code.
  */
-export class SbbSeatReservationGraphicElement extends SbbElement {
+export class SbbSeatReservationGraphicElement extends SbbLanguageMixin(SbbElement) {
   public static override readonly elementName: string = 'sbb-seat-reservation-graphic';
   public static override elementDependencies: SbbElementType[] = [SbbIconElement];
   public static override styles: CSSResultGroup = [unsafeCSS(style)];
@@ -31,8 +31,6 @@ export class SbbSeatReservationGraphicElement extends SbbElement {
   @forceType()
   @property({ attribute: 'stretch', type: Boolean })
   public accessor stretch: boolean = false;
-
-  private _language = new SbbLanguageController(this);
 
   protected override render(): TemplateResult | null {
     const svgObj = mapIconToSvg[this.name];
@@ -52,7 +50,7 @@ export class SbbSeatReservationGraphicElement extends SbbElement {
           ? html` <sbb-icon
               name="${svgObj.svgName || ''}"
               aria-hidden="false"
-              aria-label="${getI18nSeatReservation(svgObj.svgName, this._language.current)}"
+              aria-label="${getI18nSeatReservation(svgObj.svgName, this.lang)}"
             ></sbb-icon>`
           : html`${this._getSvgElement(svgObj.svg!)}`
       }

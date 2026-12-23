@@ -8,6 +8,8 @@ clicking on the content area does not toggle anything.
 The selection panel can also be used inside a [sbb-radio-button-group](/docs/elements-radio-button-group--docs)
 or a [sbb-checkbox-group](/docs/elements-checkbox-group--docs).
 
+The expanded or collapsed announcement follows the selection expansion panel's language.
+
 ### With `<sbb-radio-button-group>`
 
 ```html
@@ -60,11 +62,12 @@ The component inherits its style from the slotted panel component (`<sbb-checkbo
 
 #### Properties
 
-| Name        | Attribute    | Privacy | Type                                                            | Default | Description                                    |
-| ----------- | ------------ | ------- | --------------------------------------------------------------- | ------- | ---------------------------------------------- |
-| `forceOpen` | `force-open` | public  | `boolean`                                                       | `false` | Whether the content section is always visible. |
-| `group`     | -            | public  | `SbbRadioButtonGroupElement \| SbbCheckboxGroupElement \| null` |         | Group element if present                       |
-| `panel`     | -            | public  | `SbbCheckboxPanelElement \| SbbRadioButtonPanelElement \| null` |         | Input panel element                            |
+| Name        | Attribute    | Privacy | Type                                                            | Default | Description                                              |
+| ----------- | ------------ | ------- | --------------------------------------------------------------- | ------- | -------------------------------------------------------- |
+| `forceOpen` | `force-open` | public  | `boolean`                                                       | `false` | Whether the content section is always visible.           |
+| `group`     | -            | public  | `SbbRadioButtonGroupElement \| SbbCheckboxGroupElement \| null` |         | Group element if present                                 |
+| `lang`      | `lang`       | public  | `'en' \| 'de' \| 'fr' \| 'it'`                                  |         | Component language, checked against supported languages. |
+| `panel`     | -            | public  | `SbbCheckboxPanelElement \| SbbRadioButtonPanelElement \| null` |         | Input panel element                                      |
 
 #### Events
 

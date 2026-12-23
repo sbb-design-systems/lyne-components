@@ -1,4 +1,4 @@
-import { SbbButtonBaseElement } from '../../core.ts';
+import { SbbButtonBaseElement, SbbLanguageMixin } from '../../core.ts';
 import { SbbTrainWagonMixin } from '../train-wagon-common.ts';
 
 /**
@@ -7,7 +7,9 @@ import { SbbTrainWagonMixin } from '../train-wagon-common.ts';
  *
  * @slot - Use the unnamed slot to add one or more `sbb-icon` for meta-information of the wagon.
  */
-export class SbbTrainWagonButtonElement extends SbbTrainWagonMixin(SbbButtonBaseElement) {
+export class SbbTrainWagonButtonElement extends SbbTrainWagonMixin(
+  SbbLanguageMixin(SbbButtonBaseElement),
+) {
   public static override readonly elementName: string = 'sbb-train-wagon-button';
 }
 

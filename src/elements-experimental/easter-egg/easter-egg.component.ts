@@ -112,15 +112,11 @@ export class SbbEasterEggElement extends SbbDialogElement {
   private _prevTailCell: Cell | null = null;
   private _ateFoodThisFrame: boolean = false;
   private _needsFullRedraw: boolean = true;
+  private _generatedAccessibilityLabel?: string;
 
   public constructor() {
     super();
     this.backdropAction = 'none';
-    // Seed a11y label and keep it in sync with the UI language.
-    this.accessibilityLabel = i18nSnakeTitle[this.language.current];
-    this.language.withHandler(() => {
-      this.accessibilityLabel = i18nSnakeTitle[this.language.current];
-    });
   }
 
   public override disconnectedCallback(): void {
@@ -148,6 +144,13 @@ export class SbbEasterEggElement extends SbbDialogElement {
     this._resetGame(true);
     this._openAbortController?.abort();
     this._openAbortController = null;
+  }
+
+  protected override languageChanged(): void {
+    // Only replace the generated label, not one provided by the consumer.
+    if (!this.accessibilityLabel || this.accessibilityLabel === this._generatedAccessibilityLabel) {
+      this.accessibilityLabel = this._generatedAccessibilityLabel = i18nSnakeTitle[this.lang];
+    }
   }
 
   private async _initGame(): Promise<void> {
@@ -606,7 +609,7 @@ export class SbbEasterEggElement extends SbbDialogElement {
   }
 
   protected override render(): TemplateResult {
-    const lang = this.language.current;
+    const lang = this.lang;
     const showOverlay = !this._started || this._gameOver;
     const buttonLabel = this._gameOver ? i18nSnakeRestart[lang] : i18nSnakeStart[lang];
 

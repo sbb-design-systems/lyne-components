@@ -79,6 +79,71 @@ describe('sbb-carousel-list', () => {
       expect(third.ariaLabel).to.be.equal('3 of 3');
     });
 
+    it('updates generated labels when the language changes and preserves custom labels', async () => {
+      second.ariaLabel = 'Custom label';
+      element.lang = 'de';
+      await waitForLitRender(element);
+
+      expect(first.ariaLabel).to.equal('1 von 3');
+      expect(second.ariaLabel).to.equal('Custom label');
+      expect(third.ariaLabel).to.equal('3 von 3');
+
+      first.ariaLabel = 'Changed label';
+      second.ariaLabel = null;
+      element.lang = 'fr';
+      await waitForLitRender(element);
+
+      expect(first.ariaLabel).to.equal('Changed label');
+      expect(second.ariaLabel).to.equal('2 sur 3');
+      expect(third.ariaLabel).to.equal('3 sur 3');
+    });
+
+    it('updates generated labels when items are added, reordered, and removed', async () => {
+      second.ariaLabel = 'Custom label';
+      const slot = element.shadowRoot!.querySelector('slot')!;
+      const slotChanged = (): Promise<void> =>
+        new Promise((resolve) =>
+          slot.addEventListener('slotchange', () => resolve(), { once: true }),
+        );
+
+      const fourth = document.createElement('sbb-carousel-item');
+      let changed = slotChanged();
+      element.prepend(fourth);
+      await changed;
+      expect(fourth.ariaLabel).to.equal('1 of 4');
+      expect(first.ariaLabel).to.equal('2 of 4');
+      expect(second.ariaLabel).to.equal('Custom label');
+      expect(third.ariaLabel).to.equal('4 of 4');
+
+      changed = slotChanged();
+      element.append(first);
+      await changed;
+      expect(first.ariaLabel).to.equal('4 of 4');
+      expect(third.ariaLabel).to.equal('3 of 4');
+
+      changed = slotChanged();
+      fourth.remove();
+      await changed;
+      expect(first.ariaLabel).to.equal('3 of 3');
+      expect(second.ariaLabel).to.equal('Custom label');
+      expect(third.ariaLabel).to.equal('2 of 3');
+    });
+
+    it('updates generated labels when the document language changes', async () => {
+      const originalLanguage = document.documentElement.lang;
+      try {
+        const languageChanged = new Promise<void>((resolve) =>
+          element.addEventListener('languagechange', () => resolve(), { once: true }),
+        );
+        document.documentElement.lang = 'it';
+        await languageChanged;
+        expect(first.ariaLabel).to.equal('1 di 3');
+        expect(third.ariaLabel).to.equal('3 di 3');
+      } finally {
+        document.documentElement.lang = originalLanguage;
+      }
+    });
+
     it('scroll events', async () => {
       await beforeShowSpy.calledTimes(1);
       expect(beforeShowSpy.count).to.be.equal(1);
@@ -105,6 +170,32 @@ describe('sbb-carousel-list', () => {
       expect(beforeShowSpy.count).to.be.equal(4);
       await showSpy.calledTimes(4);
       expect(showSpy.count).to.be.equal(4);
+    });
+
+    it('preserves initial custom labels and updates generated labels moved between lists', async () => {
+      const root = await fixture<HTMLDivElement>(html`
+        <div>
+          <sbb-carousel-list>
+            <sbb-carousel-item aria-label="Custom label"></sbb-carousel-item>
+            <sbb-carousel-item></sbb-carousel-item>
+          </sbb-carousel-list>
+          <sbb-carousel-list lang="de"></sbb-carousel-list>
+        </div>
+      `);
+      const [source, destination] = root.querySelectorAll('sbb-carousel-list');
+      const [custom, generated] = source.querySelectorAll('sbb-carousel-item');
+      const slot = destination.shadowRoot!.querySelector('slot')!;
+      const slotChanged = new Promise<void>((resolve) =>
+        slot.addEventListener('slotchange', () => resolve(), { once: true }),
+      );
+
+      expect(custom.ariaLabel).to.equal('Custom label');
+      expect(generated.ariaLabel).to.equal('2 of 2');
+      destination.append(generated);
+      await slotChanged;
+
+      expect(generated.ariaLabel).to.equal('1 von 1');
+      expect(custom.ariaLabel).to.equal('Custom label');
     });
 
     it('should handle disconnection', async function (this: Context) {

@@ -23,7 +23,7 @@ import {
   type SbbElementType,
   SbbFormAssociatedMixin,
   sbbInputModalityDetector,
-  SbbLanguageController,
+  SbbLanguageMixin,
   screenReaderOnlyStyles,
   ɵstateController,
 } from '../../core.ts';
@@ -43,8 +43,8 @@ export class SbbFileChangeEvent extends Event {
   }
 }
 
-export declare abstract class SbbFileSelectorCommonElementMixinType extends SbbDisabledMixin(
-  SbbFormAssociatedMixin(SbbElement),
+export declare abstract class SbbFileSelectorCommonElementMixinType extends SbbLanguageMixin(
+  SbbDisabledMixin(SbbFormAssociatedMixin(SbbElement)),
 ) {
   public accessor size: 's' | 'm' | null;
   public accessor multiple: boolean;
@@ -55,7 +55,6 @@ export declare abstract class SbbFileSelectorCommonElementMixinType extends SbbD
   public override get value(): string | null;
   public override set value(value: string | null);
   protected loadButton: SbbSecondaryButtonStaticElement;
-  protected language: SbbLanguageController;
   protected abstract renderTemplate(input: TemplateResult): TemplateResult;
   protected createFileList(files: FileList): void;
   protected getButtonLabel(): string;
@@ -70,7 +69,7 @@ export const SbbFileSelectorCommonElementMixin = <
   superclass: T,
 ): AbstractConstructor<SbbFileSelectorCommonElementMixinType> & T => {
   abstract class SbbFileSelectorCommonElement
-    extends SbbDisabledMixin(SbbFormAssociatedMixin(superclass))
+    extends SbbLanguageMixin(SbbDisabledMixin(SbbFormAssociatedMixin(superclass)))
     implements Partial<SbbFileSelectorCommonElementMixinType>
   {
     public static override elementDependencies: SbbElementType[] = [SbbSecondaryButtonElement];
@@ -145,7 +144,6 @@ export const SbbFileSelectorCommonElementMixin = <
     private _suffixes: string[] = ['B', 'kB', 'MB', 'GB', 'TB'];
     private _liveRegion!: HTMLParagraphElement;
     protected loadButton!: SbbSecondaryButtonStaticElement;
-    protected language = new SbbLanguageController(this);
 
     // Safari has a peculiar behavior when dragging files on the inner button in 'dropzone' variant;
     // this will require a counter to correctly handle the dragEnter/dragLeave.
@@ -242,8 +240,8 @@ export const SbbFileSelectorCommonElementMixin = <
 
     protected getButtonLabel(): string {
       return this.multiple
-        ? i18nFileSelectorButtonLabelMultiple[this.language.current]
-        : i18nFileSelectorButtonLabel[this.language.current];
+        ? i18nFileSelectorButtonLabelMultiple[this.lang]
+        : i18nFileSelectorButtonLabel[this.lang];
     }
 
     private _removeFile(file: Readonly<File>): void {
@@ -292,7 +290,7 @@ export const SbbFileSelectorCommonElementMixin = <
 
     private _updateA11yLiveRegion(): void {
       this._liveRegion.innerText = i18nFileSelectorCurrentlySelected(this.files.map((e) => e.name))[
-        this.language.current
+        this.lang
       ];
     }
 
@@ -316,7 +314,7 @@ export const SbbFileSelectorCommonElementMixin = <
                 size=${this.size || nothing}
                 icon-name="trash-small"
                 @click=${() => this._removeFile(file)}
-                aria-label=${`${i18nFileSelectorDeleteFile[this.language.current]} - ${file.name}`}
+                aria-label=${`${i18nFileSelectorDeleteFile[this.lang]} - ${file.name}`}
               ></sbb-secondary-button>
             </${unsafeStatic(TAG_NAME.ELEMENT)}>`,
         )}

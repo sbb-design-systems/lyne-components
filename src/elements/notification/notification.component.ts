@@ -16,7 +16,7 @@ import {
   SbbElement,
   type SbbElementType,
   SbbHostStylesController,
-  SbbLanguageController,
+  SbbLanguageMixin,
   type SbbOpenedClosedState,
   SbbReadonlyMixin,
 } from '../core.ts';
@@ -44,7 +44,9 @@ const DEBOUNCE_TIME = 150;
  * @cssprop [--sbb-notification-margin=0] - Can be used to modify the margin in order to get a smoother animation.
  * See style section for more information.
  */
-export class SbbNotificationElement extends SbbIconNameMixin(SbbReadonlyMixin(SbbElement)) {
+export class SbbNotificationElement extends SbbLanguageMixin(
+  SbbIconNameMixin(SbbReadonlyMixin(SbbElement)),
+) {
   public static override readonly elementName: string = 'sbb-notification';
   public static override elementDependencies: SbbElementType[] = [
     SbbSecondaryButtonElement,
@@ -87,7 +89,6 @@ export class SbbNotificationElement extends SbbIconNameMixin(SbbReadonlyMixin(Sb
 
   private _notificationElement!: HTMLElement;
   private _resizeObserverTimeout: ReturnType<typeof setTimeout> | null = null;
-  private _language = new SbbLanguageController(this);
   private _hostStyles = new SbbHostStylesController(this);
   private _notificationResizeObserver = new ResizeController(this, {
     target: null,
@@ -236,7 +237,7 @@ export class SbbNotificationElement extends SbbIconNameMixin(SbbReadonlyMixin(Sb
                     size=${this.size || nothing}
                     icon-name="cross-small"
                     @click=${() => this.close()}
-                    aria-label=${i18nCloseNotification[this._language.current]}
+                    aria-label=${i18nCloseNotification[this.lang]}
                     class="sbb-notification__close"
                   ></sbb-secondary-button>
                 `

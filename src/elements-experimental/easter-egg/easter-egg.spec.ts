@@ -197,6 +197,17 @@ describe('sbb-easter-egg', () => {
     expect(element.accessibilityLabel).to.be.equal(i18nSnakeTitle.it);
   });
 
+  it('keeps a consumer provided accessibilityLabel on language change', async () => {
+    element = await fixture(
+      html`<sbb-easter-egg accessibility-label="Custom label"></sbb-easter-egg>`,
+    );
+    expect(element.accessibilityLabel).to.be.equal('Custom label');
+
+    document.documentElement.setAttribute('lang', 'fr');
+    await waitForLitRender(element);
+    expect(element.accessibilityLabel).to.be.equal('Custom label');
+  });
+
   it('shows a restart button with the localized label on game over', async () => {
     document.documentElement.setAttribute('lang', 'de');
     (element as unknown as Record<string, unknown>)['_gameOver'] = true;

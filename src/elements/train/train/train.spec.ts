@@ -2,6 +2,7 @@ import { assert, expect, fixture } from '@open-wc/testing';
 import { html } from 'lit/static-html.js';
 
 import { EventSpy, waitForLitRender } from '../../core/testing.ts';
+import type { SbbTrainFormationElement } from '../train-formation/train-formation.component.ts';
 
 import { SbbTrainElement } from './train.component.ts';
 
@@ -86,6 +87,97 @@ describe(`sbb-train`, () => {
       expect(
         element.shadowRoot!.querySelector('.sbb-screen-reader-only')!.textContent!.trim(),
       ).to.be.equal('Train, Direction of Travel Bern, Additional label.');
+    });
+  });
+
+  describe('lang propagation', () => {
+    it('parent set, train unset', async () => {
+      const root = await fixture(html`
+        <sbb-train-formation lang="fr"><sbb-train></sbb-train></sbb-train-formation>
+      `);
+      const train = root.querySelector<SbbTrainElement>('sbb-train')!;
+      expect(train.lang).to.equal('fr');
+    });
+
+    it('parent unset, train set', async () => {
+      const root: SbbTrainFormationElement = await fixture(html`
+        <sbb-train-formation><sbb-train lang="it"></sbb-train></sbb-train-formation>
+      `);
+      const train = root.querySelector<SbbTrainElement>('sbb-train')!;
+      await waitForLitRender(root);
+      expect(train.lang).to.equal('it');
+    });
+
+    it('parent set, train set', async () => {
+      const root = await fixture(html`
+        <sbb-train-formation lang="de"><sbb-train lang="it"></sbb-train></sbb-train-formation>
+      `);
+      const train = root.querySelector<SbbTrainElement>('sbb-train')!;
+      expect(train.lang).to.equal('de');
+    });
+
+    it('releases the parent language when moved out of the formation', async () => {
+      const root: SbbTrainFormationElement = await fixture(html`
+        <sbb-train-formation lang="fr"><sbb-train lang="it"></sbb-train></sbb-train-formation>
+      `);
+      const train = root.querySelector<SbbTrainElement>('sbb-train')!;
+      expect(train.lang).to.equal('fr');
+
+      root.remove();
+      document.body.append(root);
+      expect(train.lang).to.equal('fr');
+
+      document.body.append(train);
+      await waitForLitRender(train);
+      expect(train.lang).to.equal('it');
+      train.remove();
+      root.remove();
+    });
+
+    it('releases the parent language and restores each train language', async () => {
+      const root: SbbTrainFormationElement = await fixture(html`
+        <sbb-train-formation>
+          <sbb-train lang="it"></sbb-train>
+          <sbb-train></sbb-train>
+        </sbb-train-formation>
+      `);
+      const [explicit, fallback] = root.querySelectorAll<SbbTrainElement>('sbb-train');
+      const fallbackLanguage = fallback.lang;
+      root.lang = 'fr';
+      await waitForLitRender(root);
+      expect(explicit.lang).to.equal('fr');
+      expect(fallback.lang).to.equal('fr');
+
+      root.removeAttribute('lang');
+      await waitForLitRender(root);
+      expect(explicit.lang).to.equal('it');
+      expect(fallback.lang).to.equal(fallbackLanguage);
+      expect(fallback.langOverride).to.be.undefined;
+    });
+
+    it('propagates an explicit parent lang even when the resolved lang stays unchanged', async () => {
+      const originalDocumentLang = document.documentElement.getAttribute('lang');
+      document.documentElement.setAttribute('lang', 'en');
+      try {
+        const root: SbbTrainFormationElement = await fixture(html`
+          <sbb-train-formation><sbb-train lang="it"></sbb-train></sbb-train-formation>
+        `);
+        const train = root.querySelector<SbbTrainElement>('sbb-train')!;
+        await waitForLitRender(root);
+
+        // root has no override, so its resolved lang already is 'en' (document fallback);
+        // explicitly setting it to the same resolved value must still propagate.
+        expect(root.lang).to.equal('en');
+        root.lang = 'en';
+        await waitForLitRender(root);
+        expect(train.lang).to.equal('en');
+      } finally {
+        if (originalDocumentLang === null) {
+          document.documentElement.removeAttribute('lang');
+        } else {
+          document.documentElement.setAttribute('lang', originalDocumentLang);
+        }
+      }
     });
   });
 });

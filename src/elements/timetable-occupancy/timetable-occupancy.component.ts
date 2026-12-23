@@ -6,7 +6,7 @@ import {
   listResetStyles,
   SbbElement,
   type SbbElementType,
-  SbbLanguageController,
+  SbbLanguageMixin,
   SbbNegativeMixin,
   type SbbOccupancy,
   screenReaderOnlyStyles,
@@ -18,7 +18,7 @@ import style from './timetable-occupancy.scss?inline';
 /**
  * Used in `sbb-timetable-row`, it displays information about wagon occupancy.
  */
-export class SbbTimetableOccupancyElement extends SbbNegativeMixin(SbbElement) {
+export class SbbTimetableOccupancyElement extends SbbLanguageMixin(SbbNegativeMixin(SbbElement)) {
   public static override readonly elementName: string = 'sbb-timetable-occupancy';
   public static override elementDependencies: SbbElementType[] = [SbbTimetableOccupancyIconElement];
   public static override styles: CSSResultGroup = [
@@ -34,8 +34,6 @@ export class SbbTimetableOccupancyElement extends SbbNegativeMixin(SbbElement) {
   /** Occupancy for second class wagons. */
   @property({ attribute: 'second-class-occupancy' })
   public accessor secondClassOccupancy: SbbOccupancy | null = null;
-
-  private _language = new SbbLanguageController(this);
 
   protected override render(): TemplateResult {
     return html` ${
@@ -56,12 +54,13 @@ export class SbbTimetableOccupancyElement extends SbbNegativeMixin(SbbElement) {
                   <span class="sbb-screen-reader-only">
                     ${`${
                       i18nClass[this.firstClassOccupancy && index === 0 ? 'first' : 'second'][
-                        this._language.current
+                        this.lang
                       ]
                     }.`}
                   </span>
                   <sbb-timetable-occupancy-icon
                     class="sbb-timetable-occupancy__list-item-icon"
+                    lang=${this.lang}
                     ?negative=${this.negative}
                     .occupancy=${occupancy}
                   >
