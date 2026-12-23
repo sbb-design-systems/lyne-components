@@ -11,7 +11,7 @@ const exemptedElements = new Set<HTMLElement>();
 const inertOverlays = new Set<HTMLElement>();
 
 export class SbbInertController implements ReactiveController {
-  // TODO: Convert parameters to just a second options parameter object with optional parameters.
+  // TODO(breaking-change): Convert parameters to just a second options parameter object with optional parameters.
   public constructor(
     private _host: ReactiveControllerHost & SbbOpenCloseBaseElement,
     private _inertElements = inertElements,

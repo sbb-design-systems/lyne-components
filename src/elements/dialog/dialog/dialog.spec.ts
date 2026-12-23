@@ -12,16 +12,18 @@ import { i18nDialog, pageScrollDisabled, sbbLiveAnnouncer } from '../../core.ts'
 import type { SbbDialogCloseButtonElement } from '../../dialog.pure.ts';
 import { SbbMenuElement } from '../../menu.ts';
 import { SbbStepElement } from '../../stepper/step/step.component.ts';
+import type { SbbToastElement } from '../../toast/toast.component.ts';
 
 import { assignDialogResult, SbbDialogCloseEvent, SbbDialogElement } from './dialog.component.ts';
 
 import '../../autocomplete.ts';
 import '../../button.ts';
+import '../../dialog.ts';
 import '../../form-field.ts';
 import '../../icon.ts';
 import '../../option.ts';
 import '../../stepper.ts';
-import '../../dialog.ts';
+import '../../toast.ts';
 
 async function openDialog(element: SbbDialogElement): Promise<void> {
   const beforeOpenSpy = new EventSpy(SbbDialogElement.events.beforeopen, element);
@@ -1127,6 +1129,27 @@ describe('sbb-dialog', () => {
       expect(dialog).to.match(':state(state-closing)');
       expect(nestedDialog).to.match(':state(state-closed)');
     });
+
+    it('should close nested dialog when clicking its backdrop over the parent dialog', async () => {
+      await setViewport({ width: sbbBreakpointLargeMinPx, height: 600 });
+
+      await openDialog(dialog);
+      await openDialog(nestedDialog);
+
+      // Click inside outerDialog's bounds (top-left corner + 10px), which is outside innerDialog
+      // so outerDialog (:popover-open) is in event.composedPath() and outerDialog.contains(innerDialog) is true.
+      const outerRect = dialog.getBoundingClientRect();
+      await sendMouse({
+        type: 'click',
+        position: [Math.round(outerRect.left + 10), Math.round(outerRect.top + 10)],
+      });
+      await nestedCloseSpy.calledOnce();
+
+      expect(nestedDialog).to.match(':state(state-closed)');
+      expect(nestedDialog).not.to.match(':popover-open');
+      expect(dialog).to.match(':state(state-opened)');
+      expect(dialog).to.match(':popover-open');
+    });
   });
 
   describe('with menu', () => {
@@ -1350,6 +1373,69 @@ describe('sbb-dialog', () => {
       const event = closeSpy.lastEvent as SbbDialogCloseEvent;
       expect(event).to.be.instanceOf(SbbDialogCloseEvent);
       expect(event.result).to.deep.equal({ custom: 'result' });
+    });
+  });
+
+  describe('with toast', () => {
+    let element: SbbDialogElement;
+    let toast: SbbToastElement;
+
+    beforeEach(async () => {
+      await setViewport({ width: sbbBreakpointLargeMinPx, height: 600 });
+      const root = await fixture(html`
+        <div>
+          <sbb-dialog>
+            <sbb-dialog-title>Dialog title</sbb-dialog-title>
+            <sbb-dialog-content>Dialog content</sbb-dialog-content>
+          </sbb-dialog>
+          <sbb-toast>Toast content</sbb-toast>
+        </div>
+      `);
+
+      element = root.querySelector('sbb-dialog')!;
+      toast = root.querySelector('sbb-toast')!;
+
+      await openDialog(element);
+      toast.open();
+      await waitForLitRender(toast);
+    });
+
+    it('should not close when interacting with a toast outside the dialog', async () => {
+      const toastPosition = toast.shadowRoot!.querySelector('.sbb-toast')!.getBoundingClientRect();
+      await sendMouse({
+        type: 'click',
+        position: [Math.floor(toastPosition.x + 10), Math.floor(toastPosition.y + 10)],
+      });
+
+      expect(element).to.match(':state(state-opened)');
+      expect(element).to.match(':popover-open');
+      expect(toast).to.match(':popover-open');
+    });
+
+    it('should close when clicking on the backdrop while a toast is open', async () => {
+      const closeSpy = new EventSpy(SbbDialogElement.events.close, element);
+
+      // Backdrop click outside dialog and toast
+      await sendMouse({ type: 'click', position: [10, 10] });
+      await closeSpy.calledOnce();
+
+      expect(element).to.match(':state(state-closed)');
+      expect(element).not.to.match(':popover-open');
+      expect(toast).to.match(':popover-open');
+    });
+
+    it('should not close when dragging from inside the toast onto the backdrop', async () => {
+      const toastPosition = toast.shadowRoot!.querySelector('.sbb-toast')!.getBoundingClientRect();
+      await sendMouse({
+        type: 'move',
+        position: [Math.floor(toastPosition.x + 10), Math.floor(toastPosition.y + 10)],
+      });
+      await sendMouse({ type: 'down' });
+      await sendMouse({ type: 'move', position: [10, 10] });
+      await sendMouse({ type: 'up' });
+
+      expect(element).to.match(':state(state-opened)');
+      expect(element).to.match(':popover-open');
     });
   });
 });

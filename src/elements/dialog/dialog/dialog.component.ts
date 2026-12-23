@@ -103,9 +103,7 @@ export class SbbDialogElement extends SbbOverlayBaseElement {
         // Only track if this is the topmost open overlay and backdropAction is 'close'.
         // True when clicking on ::backdrop (which passes through to underlying elements).
         this._isPointerDownOutsideDialog =
-          this.backdropAction === 'close' &&
-          overlayRefs[overlayRefs.length - 1] === this &&
-          !event.composedPath().includes(this);
+          this.backdropAction === 'close' && this._isBackdropClick(event);
       },
       { signal: this.openOverlayController!.signal, capture: true },
     );
@@ -116,8 +114,7 @@ export class SbbDialogElement extends SbbOverlayBaseElement {
         if (
           this.backdropAction === 'close' &&
           this._isPointerDownOutsideDialog &&
-          overlayRefs[overlayRefs.length - 1] === this &&
-          !event.composedPath().includes(this)
+          this._isBackdropClick(event)
         ) {
           this.close();
         }
@@ -125,6 +122,28 @@ export class SbbDialogElement extends SbbOverlayBaseElement {
         this._isPointerDownOutsideDialog = false;
       },
       { signal: this.openOverlayController!.signal, capture: true },
+    );
+  }
+
+  /**
+   * Determines whether a pointer event qualifies as a valid backdrop click for this dialog.
+   *
+   * Returns `true` only when:
+   * - This dialog is the topmost entry in `overlayRefs`.
+   * - The event's `composedPath()` does not include this dialog (since clicks on native `::backdrop`
+   *   pass through to underlying elements outside the dialog).
+   * - The event did not originate inside another open top-layer popover (e.g. `sbb-toast`) stacked
+   *   above the dialog. Ancestor popovers (`el.contains(this)`) are excluded so clicking the
+   *   backdrop of a nested dialog over its parent dialog still dismisses the inner dialog.
+   */
+  private _isBackdropClick(event: PointerEvent): boolean {
+    const path = event.composedPath();
+    return (
+      overlayRefs[overlayRefs.length - 1] === this &&
+      !path.includes(this) &&
+      !path.some(
+        (el) => el instanceof HTMLElement && el.matches(':popover-open') && !el.contains(this),
+      )
     );
   }
 
