@@ -535,6 +535,15 @@ describe('sbb-dialog', () => {
 
       expect(liveRegion.textContent).to.equal('');
     });
+
+    it('should abort native opening when synchronously closed', () => {
+      element.addEventListener('open', () => element.close(), { once: true });
+
+      element.showPopover();
+
+      expect(element).to.match(':state(state-closed)');
+      expect(element).not.to.match(':popover-open');
+    });
   });
 
   describe('with trigger', () => {

@@ -343,6 +343,15 @@ describe('sbb-overlay', () => {
       await scrollSpy.calledOnce();
       expect(scrollSpy.count).to.be.equal(1);
     });
+
+    it('should abort native opening when synchronously closed', () => {
+      element.addEventListener('open', () => element.close(), { once: true });
+
+      element.showPopover();
+
+      expect(element).to.match(':state(state-closed)');
+      expect(element).not.to.match(':popover-open');
+    });
   });
 
   describe('with trigger', () => {

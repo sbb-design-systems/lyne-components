@@ -53,7 +53,9 @@ export abstract class SbbOpenCloseBaseElement extends SbbElement {
         this._isNativePopoverToggle = true;
         this._lastBeforeOpenResult = false;
         this.open(source);
-        if (!this._lastBeforeOpenResult) {
+
+        // With zero-duration animations, open() emits open synchronously, so a listener can call close() before the native opening finishes.
+        if (!this._lastBeforeOpenResult || (this.state !== 'opening' && this.state !== 'opened')) {
           event.preventDefault();
         }
         this._isNativePopoverToggle = false;
