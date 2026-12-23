@@ -118,6 +118,32 @@ describe('sbb-overlay', () => {
       expect(element).to.match(':state(state-closed)');
     });
 
+    it('preserves the first close result and target during the closing animation', async () => {
+      const beforeCloseSpy = new EventSpy<SbbOverlayCloseEvent>(
+        SbbOverlayElement.events.beforeclose,
+        element,
+      );
+      const closeSpy = new EventSpy<SbbOverlayCloseEvent>(SbbOverlayElement.events.close, element);
+      const closeButton = document.createElement('button');
+      element.append(closeButton);
+      await openOverlay(element);
+
+      (globalThis as { disableAnimation?: boolean }).disableAnimation = false;
+      element.style.setProperty('--sbb-overlay-animation-duration', '100ms');
+
+      element.close('saved', closeButton);
+      expect(element).to.match(':state(state-closing)');
+      element.close();
+
+      const beforeCloseEvent = await beforeCloseSpy.calledOnce();
+      expect(beforeCloseEvent.result).to.equal('saved');
+      expect(beforeCloseEvent.closeTarget).to.equal(closeButton);
+
+      const closeEvent = await closeSpy.calledOnce();
+      expect(closeEvent.result).to.equal('saved');
+      expect(closeEvent.closeTarget).to.equal(closeButton);
+    });
+
     it('does not close the overlay if prevented', async () => {
       const beforeCloseSpy = new EventSpy(SbbOverlayElement.events.beforeclose, element);
       const closeSpy = new EventSpy(SbbOverlayElement.events.close, element);

@@ -153,6 +153,9 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
 
   /** Closes the component. */
   public override close(result?: any, target?: HTMLElement): void {
+    if (this.state === 'closing' || this.state === 'closed') {
+      return;
+    }
     this.lastResult = result ?? null;
     this.lastClosedTarget = target;
 

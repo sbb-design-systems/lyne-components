@@ -370,6 +370,32 @@ describe('sbb-dialog', () => {
       expect(element).to.match(':state(state-closed)');
     });
 
+    it('preserves the first close result and target during the closing animation', async () => {
+      const beforeCloseSpy = new EventSpy<SbbDialogCloseEvent>(
+        SbbDialogElement.events.beforeclose,
+        element,
+      );
+      const closeSpy = new EventSpy<SbbDialogCloseEvent>(SbbDialogElement.events.close, element);
+      const closeButton = document.createElement('button');
+      element.append(closeButton);
+      await openDialog(element);
+
+      (globalThis as { disableAnimation?: boolean }).disableAnimation = false;
+      element.style.setProperty('--sbb-dialog-animation-duration', '100ms');
+
+      element.close('saved', closeButton);
+      expect(element).to.match(':state(state-closing)');
+      element.close();
+
+      const beforeCloseEvent = await beforeCloseSpy.calledOnce();
+      expect(beforeCloseEvent.result).to.equal('saved');
+      expect(beforeCloseEvent.closeTarget).to.equal(closeButton);
+
+      const closeEvent = await closeSpy.calledOnce();
+      expect(closeEvent.result).to.equal('saved');
+      expect(closeEvent.closeTarget).to.equal(closeButton);
+    });
+
     it('does not close the dialog on other overlay click', async () => {
       await setViewport({ width: sbbBreakpointLargeMinPx, height: 600 });
       element = await fixture(html`
