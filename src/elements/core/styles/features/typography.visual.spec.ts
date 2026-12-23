@@ -57,7 +57,7 @@ describe(`typography`, () => {
     );
 
     for (const negative of [false, true]) {
-      describe.only(`link${negative ? ' negative' : ''}`, () => {
+      describe(`link${negative ? ' negative' : ''}`, () => {
         let root: HTMLElement;
 
         beforeEach(async () => {
