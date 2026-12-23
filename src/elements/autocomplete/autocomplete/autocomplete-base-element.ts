@@ -262,7 +262,7 @@ export abstract class SbbAutocompleteBaseElement<T = string> extends SbbNegative
 
   /** Closes the autocomplete. */
   public close(): void {
-    if (this.state === 'closing' || this.state === 'closed' || !this.dispatchBeforeCloseEvent()) {
+    if (!this.requestClose()) {
       return;
     }
 

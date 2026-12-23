@@ -132,7 +132,7 @@ export class SbbToastElement extends SbbIconNameMixin(SbbReadonlyMixin(SbbOpenCl
    * Close the toast.
    */
   public close(): void {
-    if (this.state === 'closed' || this.state === 'closing' || !this.dispatchBeforeCloseEvent()) {
+    if (!this.requestClose()) {
       return;
     }
 
