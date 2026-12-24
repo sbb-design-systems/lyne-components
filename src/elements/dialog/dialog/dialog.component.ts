@@ -151,58 +151,30 @@ export class SbbDialogElement extends SbbOverlayBaseElement {
     return isZeroAnimationDuration(this, '--sbb-dialog-animation-duration');
   }
 
-  protected handleClosing(): void {
-    const contentElement = this._contentElement();
-
-    contentElement?.scrollTo(0, 0);
-    this.state = 'closed';
-    this.hidePopoverInternal();
-
-    this.inertController.deactivate();
-    if (!this.skipFocusRestoration) {
-      // Manually focus last focused element
-      this.lastFocusedElement?.focus();
-    }
-    this.openOverlayController?.abort();
-    this.focusTrapController.enabled = false;
-    if (contentElement) {
-      this._dialogContentResizeObserver.hostDisconnected();
-    }
-    this.removeInstanceFromGlobalCollection();
-    // Enable scrolling for content below the dialog if no dialog is open
-    if (!overlayRefs.length) {
-      this.scrollHandler.enableScroll();
-    }
-    this.escapableOverlayController.disconnect();
-    this.dispatchCloseEvent();
-  }
-
-  protected handleOpening(): void {
-    this.state = 'opened';
-    this.inertController.activate();
-    this.focusTrapController.focusInitialElement();
-    this.focusTrapController.enabled = true;
-    // Use timeout to read label after focused element
-    setTimeout(() => this.announceTitle());
+  protected override handleOpening(): void {
+    super.handleOpening();
 
     const contentElement = this._contentElement();
     if (contentElement) {
       this._dialogContentResizeObserver.observe(contentElement);
     }
-    this.dispatchOpenEvent();
+  }
+
+  protected override handleClosing(): void {
+    const contentElement = this._contentElement();
+    if (contentElement) {
+      this._dialogContentResizeObserver.hostDisconnected();
+    }
+    contentElement?.scrollTo(0, 0);
+
+    super.handleClosing();
   }
 
   protected override firstUpdated(changedProperties: PropertyValues<this>): void {
     super.firstUpdated(changedProperties);
 
-    // Subclasses can render dialog parts into the shadow root on the first update.
+    // Subclasses can render dialog elements into the shadow root on the first update.
     this._syncLayout();
-
-    // If the component is already open on firstUpdate, announce the title
-    if (this.isOpen) {
-      this.announceTitle();
-    }
-
     this._syncTitleNegative();
   }
 

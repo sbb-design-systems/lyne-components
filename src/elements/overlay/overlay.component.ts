@@ -1,4 +1,4 @@
-import { type CSSResultGroup, type PropertyValues, type TemplateResult, unsafeCSS } from 'lit';
+import { type CSSResultGroup, type TemplateResult, unsafeCSS } from 'lit';
 import { property } from 'lit/decorators.js';
 import { ref } from 'lit/directives/ref.js';
 import { html } from 'lit/static-html.js';
@@ -14,11 +14,7 @@ import {
   scrollbarStyles,
 } from '../core.ts';
 
-import {
-  overlayRefs,
-  SbbOverlayBaseElement,
-  SbbOverlayCloseEvent,
-} from './overlay-base-element.ts';
+import { SbbOverlayBaseElement, SbbOverlayCloseEvent } from './overlay-base-element.ts';
 import style from './overlay.scss?inline';
 
 /**
@@ -61,47 +57,13 @@ export class SbbOverlayElement extends SbbOverlayBaseElement {
   protected closeAttribute: string = 'sbb-overlay-close';
   private _overlayContentElement: HTMLElement | null = null;
 
-  protected override firstUpdated(changedProperties: PropertyValues<this>): void {
-    super.firstUpdated(changedProperties);
-
-    // If the component is already open on firstUpdate, announce the title
-    if (this.isOpen) {
-      this.announceTitle();
-    }
-  }
-
   protected isZeroAnimationDuration(): boolean {
     return isZeroAnimationDuration(this, '--sbb-overlay-animation-duration');
   }
 
-  protected handleOpening(): void {
-    this.state = 'opened';
-    this.inertController.activate();
-    this.focusTrapController.focusInitialElement();
-    // Use timeout to read label after focused element
-    setTimeout(() => this.announceTitle());
-    this.focusTrapController.enabled = true;
-    this.dispatchOpenEvent();
-  }
-
   protected override handleClosing(): void {
     this._overlayContentElement?.scrollTo(0, 0);
-    this.state = 'closed';
-    this.hidePopoverInternal();
-    this.inertController.deactivate();
-    if (!this.skipFocusRestoration) {
-      // Manually focus last focused element
-      this.lastFocusedElement?.focus();
-    }
-    this.openOverlayController?.abort();
-    this.focusTrapController.enabled = false;
-    this.removeInstanceFromGlobalCollection();
-    // Enable scrolling for content below the overlay if no overlay is open
-    if (!overlayRefs.length) {
-      this.scrollHandler.enableScroll();
-    }
-    this.escapableOverlayController.disconnect();
-    this.dispatchCloseEvent();
+    super.handleClosing();
   }
 
   protected override dispatchBeforeCloseEvent(): boolean {

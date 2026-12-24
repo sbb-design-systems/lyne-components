@@ -125,8 +125,7 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
   protected override requestOpen(): boolean {
     return !this._hasClosedParent() && super.requestOpen();
   }
-  protected abstract handleOpening(): void;
-  protected abstract handleClosing(): void;
+
   protected abstract isZeroAnimationDuration(): boolean;
 
   /** Opens the component. Focus returns to the source, or to the trigger if omitted. */
@@ -149,6 +148,9 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
 
     this.scrollHandler.disableScroll();
     this.escapableOverlayController.connect();
+    this.inertController.activate();
+    this.focusTrapController.focusInitialElement();
+    this.focusTrapController.enabled = true;
     this.attachOpenOverlayEvents();
 
     // If the animation duration is zero, the animationend event is not always fired reliably.
@@ -156,6 +158,15 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
     if (this.isZeroAnimationDuration()) {
       this.handleOpening();
     }
+  }
+
+  protected handleOpening(): void {
+    this.state = 'opened';
+
+    // Use timeout to read label after focused element
+    setTimeout(() => this.announceTitle());
+
+    this.dispatchOpenEvent();
   }
 
   /** Closes the component. */
@@ -180,6 +191,30 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
     if (this.isZeroAnimationDuration()) {
       this.handleClosing();
     }
+  }
+
+  protected handleClosing(): void {
+    this.state = 'closed';
+    this.hidePopoverInternal();
+
+    this.openOverlayController?.abort();
+    this.focusTrapController.enabled = false;
+    this.inertController.deactivate();
+    this.escapableOverlayController.disconnect();
+
+    this.removeInstanceFromGlobalCollection();
+
+    // Enable scrolling for content below the dialog if no dialog is open
+    if (!overlayRefs.length) {
+      this.scrollHandler.enableScroll();
+    }
+
+    if (!this.skipFocusRestoration) {
+      // Manually focus last focused element
+      this.lastFocusedElement?.focus();
+    }
+
+    this.dispatchCloseEvent();
   }
 
   /**
@@ -234,6 +269,8 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
 
     // If the component is already open on firstUpdate, fix the focus
     if (this.isOpen) {
+      this.announceTitle();
+
       // TODO: find better solution
       // Problem: content's shadow DOM not yet ready, so focusing is impossible.
       setTimeout(() => {
