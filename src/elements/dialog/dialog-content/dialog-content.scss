@@ -2,7 +2,8 @@
 
 :host {
   display: block;
-  padding-block: var(--sbb-dialog-padding-block);
+  padding-block: var(--_sbb-dialog-content-padding-block-start, var(--sbb-dialog-padding-block))
+    var(--sbb-dialog-padding-block);
   padding-inline: var(--sbb-dialog-padding-inline);
   grid-area: content;
   overflow: auto;

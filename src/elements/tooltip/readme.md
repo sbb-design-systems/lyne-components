@@ -160,7 +160,7 @@ Always ensure that keyboard users can perform the same set of actions available 
 | ---------------- | ------- | --------------------------------------------------------------------------- | ---------- | ------ | ----------------------- |
 | `close`          | public  | Closes the component.                                                       |            | `void` | SbbOpenCloseBaseElement |
 | `escapeStrategy` | public  | The method which is called on escape key press. Defaults to calling close() |            | `void` | SbbOpenCloseBaseElement |
-| `open`           | public  | Opens the component.                                                        |            | `void` | SbbOpenCloseBaseElement |
+| `open`           | public  | Opens the tooltip.                                                          |            | `void` | SbbOpenCloseBaseElement |
 
 #### Events
 

@@ -74,6 +74,7 @@ export abstract class SbbPopoverBaseElement extends SbbOpenCloseBaseElement {
   private _popoverCloseElement?: HTMLElement;
   private _isPointerDownEventOnPopover?: boolean;
   private _triggerElement?: HTMLElement | null;
+  private _openSource?: HTMLElement;
   private _triggerAbortController?: AbortController;
   private _openStateController?: AbortController;
   private _hostStyles = new SbbHostStylesController(this);
@@ -87,13 +88,9 @@ export abstract class SbbPopoverBaseElement extends SbbOpenCloseBaseElement {
   protected closeTimeout?: ReturnType<typeof setTimeout>;
   protected overlay?: HTMLDivElement;
 
-  /** Opens the popover on trigger click. */
-  public open(): void {
-    if (
-      (this.state !== 'closed' && this.state !== 'closing') ||
-      !this.overlay ||
-      !this.dispatchBeforeOpenEvent()
-    ) {
+  /** Opens the popover. Focus returns to the source, or to the trigger if omitted. */
+  public override open(source?: HTMLElement): void {
+    if (!this.overlay || !this.requestOpen()) {
       return;
     }
 
@@ -104,7 +101,8 @@ export abstract class SbbPopoverBaseElement extends SbbOpenCloseBaseElement {
       }
     }
 
-    this.showPopover?.();
+    this._openSource = source;
+    this.showPopoverInternal({ source: source ?? this._triggerElement ?? undefined });
     this.state = 'opening';
     this.inert = true;
     this._setPopoverPosition();
@@ -125,14 +123,10 @@ export abstract class SbbPopoverBaseElement extends SbbOpenCloseBaseElement {
 
   /** Closes the popover. */
   public close(target?: HTMLElement): void {
-    if (this.state !== 'opened' && this.state !== 'opening') {
+    if (!this.requestClose(() => this.dispatchBeforeCloseEvent({ closeTarget: target ?? null }))) {
       return;
     }
-
     this._popoverCloseElement = target;
-    if (!this.dispatchBeforeCloseEvent({ closeTarget: target ?? null })) {
-      return;
-    }
 
     this.state = 'closing';
     this.inert = true;
@@ -151,9 +145,13 @@ export abstract class SbbPopoverBaseElement extends SbbOpenCloseBaseElement {
     return isZeroAnimationDuration(this, '--sbb-popover-animation-duration');
   }
 
+  protected override closeFromNativePopover(source?: HTMLElement): void {
+    this.close(source);
+  }
+
   private _handleClosing(): void {
     this.state = 'closed';
-    this.hidePopover?.();
+    this.hidePopoverInternal();
     if (this.overlay) {
       this._resizeController.unobserve(this.overlay);
       this.overlay.firstElementChild?.scrollTo(0, 0);
@@ -161,9 +159,9 @@ export abstract class SbbPopoverBaseElement extends SbbOpenCloseBaseElement {
 
     this.removeAttribute('tabindex');
 
+    const elementToFocus = this._nextFocusedElement ?? this._openSource ?? this._triggerElement;
+    this._openSource = undefined;
     if (!this._skipCloseFocus) {
-      const elementToFocus = this._nextFocusedElement || this._triggerElement;
-
       // To enable focusing other element than the trigger, we need to call focus() a second time.
       elementToFocus?.focus();
     }
@@ -217,6 +215,7 @@ export abstract class SbbPopoverBaseElement extends SbbOpenCloseBaseElement {
   public override disconnectedCallback(): void {
     super.disconnectedCallback();
     this._triggerElement = null;
+    this._openSource = undefined;
     this._triggerAbortController?.abort();
     this._openStateController?.abort();
     popoversRef.delete(this);
@@ -307,6 +306,7 @@ export abstract class SbbPopoverBaseElement extends SbbOpenCloseBaseElement {
     if (
       !this._isPointerDownEventOnPopover &&
       !isEventOnElement(this.overlay!, event) &&
+      (!this._openSource || !composedPath.includes(this._openSource)) &&
       (!this.trigger || !composedPath.includes(this.trigger))
     ) {
       this._nextFocusedElement = composedPath
@@ -356,7 +356,11 @@ export abstract class SbbPopoverBaseElement extends SbbOpenCloseBaseElement {
               // In Safari on iOS it can occur, that a blur event triggers on the popover
               // although the focus remains inside the popover.
               // Therefore, we need to stop the closing if the relatedTarget is contained in the popover or it is the trigger.
-              if (this.contains(e.relatedTarget as Node) || e.relatedTarget === this.trigger) {
+              if (
+                this.contains(e.relatedTarget as Node) ||
+                e.relatedTarget === this._openSource ||
+                e.relatedTarget === this.trigger
+              ) {
                 return;
               }
 
@@ -375,13 +379,14 @@ export abstract class SbbPopoverBaseElement extends SbbOpenCloseBaseElement {
   }
 
   private _setPopoverPosition(): void {
-    if (!this.overlay || !this._triggerElement) {
+    const anchor = this._triggerElement ?? this._openSource;
+    if (!this.overlay || !anchor) {
       return;
     }
 
     const popoverPosition = getElementPosition(
       this.overlay,
-      this._triggerElement,
+      anchor,
       this.shadowRoot!.querySelector('.sbb-popover__container')!,
       {
         verticalOffset: VERTICAL_OFFSET,
@@ -403,7 +408,7 @@ export abstract class SbbPopoverBaseElement extends SbbOpenCloseBaseElement {
       Math.min(popoverPosition.left, viewportWidth - popoverWidth - VIEWPORT_MARGIN),
     );
 
-    const triggerRect = this._triggerElement.getBoundingClientRect();
+    const triggerRect = anchor.getBoundingClientRect();
 
     // Read the actual computed border-radius in px so the arrow never overlaps a rounded corner.
     const borderRadius = parseFloat(getComputedStyle(this.overlay).borderTopLeftRadius) || 0;

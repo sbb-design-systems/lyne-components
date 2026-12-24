@@ -62,12 +62,12 @@ The screen-reader announcement (`accessibilityLabel`) is kept in sync automatica
 
 #### Methods
 
-| Name             | Privacy | Description                                                                 | Parameters    | Return | Inherited From          |
-| ---------------- | ------- | --------------------------------------------------------------------------- | ------------- | ------ | ----------------------- |
-| `announceTitle`  | public  | Announce the accessibility label or dialog title for screen readers.        |               | `void` | SbbDialogElement        |
-| `close`          | public  | Closes the component.                                                       | `result: any` | `void` | SbbOpenCloseBaseElement |
-| `escapeStrategy` | public  | The method which is called on escape key press. Defaults to calling close() |               | `void` | SbbOpenCloseBaseElement |
-| `open`           | public  | Opens the component.                                                        |               | `void` | SbbOpenCloseBaseElement |
+| Name             | Privacy | Description                                                                     | Parameters                         | Return | Inherited From          |
+| ---------------- | ------- | ------------------------------------------------------------------------------- | ---------------------------------- | ------ | ----------------------- |
+| `announceTitle`  | public  | Announce the accessibility label or dialog title for screen readers.            | `label`                            | `void` | SbbOverlayBaseElement   |
+| `close`          | public  | Closes the component.                                                           | `result: any, target: HTMLElement` | `void` | SbbOpenCloseBaseElement |
+| `escapeStrategy` | public  | The method which is called on escape key press. Defaults to calling close()     |                                    | `void` | SbbOpenCloseBaseElement |
+| `open`           | public  | Opens the component. Focus returns to the source, or to the trigger if omitted. | `source: HTMLElement`              | `void` | SbbOpenCloseBaseElement |
 
 #### Events
 

@@ -4,8 +4,10 @@
   display: block;
   height: fit-content;
   grid-area: close-button;
+  position: var(--_sbb-dialog-close-button-position, static);
   margin-inline: var(--sbb-dialog-close-button-margin-inline);
   inset-inline-end: var(--sbb-dialog-close-button-inset-inline-end);
+  z-index: 1;
 
   // We have to center the button vertically to the title text.
   margin-block-start: calc(

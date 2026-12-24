@@ -342,18 +342,14 @@ export class SbbTooltipElement extends SbbDisabledMixin(SbbOpenCloseBaseElement)
     this._attach(this.trigger);
   }
 
+  /** Opens the tooltip. */
   public open(): void {
     this._resetOpenCloseTimeout();
-    if (
-      (this.state !== 'closed' && this.state !== 'closing') ||
-      this.disabled ||
-      !this.trigger ||
-      !this.dispatchBeforeOpenEvent()
-    ) {
+    if (this.disabled || !this.trigger || !this.requestOpen()) {
       return;
     }
 
-    this.showPopover?.({ source: this.trigger });
+    this.showPopoverInternal({ source: this.trigger });
     this.state = 'opening';
     this._updateOutsidePointerListener();
     this._overlayController.connect(this.trigger);
@@ -401,7 +397,7 @@ export class SbbTooltipElement extends SbbDisabledMixin(SbbOpenCloseBaseElement)
   private _handleClosing(): void {
     this.state = 'closed';
     this._updateOutsidePointerListener();
-    this.hidePopover?.();
+    this.hidePopoverInternal();
     this._overlayController.disconnect();
 
     this._escapableOverlayController.disconnect();

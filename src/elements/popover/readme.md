@@ -44,6 +44,9 @@ mergeConfig({
 The `<sbb-popover>` can be dismissed by clicking on an interactive element within its content,
 by clicking on the close button or by performing another action on the page.
 
+A native button with `command="hide-popover"` and `commandfor` pointing to the popover also dismisses it.
+The popover's `close` event reports that button as `closeTarget`, just as `close(target)` reports the supplied target.
+
 You can also indicate that an element within the popover content should close the `<sbb-popover>` when clicked
 by marking it with the `sbb-popover-close` attribute.
 To display a close button, place the `<sbb-popover-close-button>` inside the popover.
@@ -167,11 +170,11 @@ If the attribute is not used, the first focusable element receives focus (recomm
 
 #### Methods
 
-| Name             | Privacy | Description                                                                 | Parameters            | Return | Inherited From          |
-| ---------------- | ------- | --------------------------------------------------------------------------- | --------------------- | ------ | ----------------------- |
-| `close`          | public  | Closes the popover.                                                         | `target: HTMLElement` | `void` | SbbOpenCloseBaseElement |
-| `escapeStrategy` | public  | The method which is called on escape key press. Defaults to calling close() |                       | `void` | SbbOpenCloseBaseElement |
-| `open`           | public  | Opens the popover on trigger click.                                         |                       | `void` | SbbOpenCloseBaseElement |
+| Name             | Privacy | Description                                                                   | Parameters            | Return | Inherited From          |
+| ---------------- | ------- | ----------------------------------------------------------------------------- | --------------------- | ------ | ----------------------- |
+| `close`          | public  | Closes the popover.                                                           | `target: HTMLElement` | `void` | SbbOpenCloseBaseElement |
+| `escapeStrategy` | public  | The method which is called on escape key press. Defaults to calling close()   |                       | `void` | SbbOpenCloseBaseElement |
+| `open`           | public  | Opens the popover. Focus returns to the source, or to the trigger if omitted. | `source: HTMLElement` | `void` | SbbOpenCloseBaseElement |
 
 #### Events
 

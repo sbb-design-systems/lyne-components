@@ -144,16 +144,16 @@ export class SbbPopoverElement extends SbbNegativeMixin(SbbPopoverBaseElement) {
     this._registerOverlayListeners();
   }
 
-  public override open(): void {
-    super.open();
+  public override open(source?: HTMLElement): void {
+    super.open(source);
 
     if (this.hoverTrigger && this.trigger) {
       ɵstateController(this.trigger).add('force-hover');
     }
   }
 
-  public override close(): void {
-    super.close();
+  public override close(target?: HTMLElement): void {
+    super.close(target);
 
     ɵstateController(this.trigger)?.delete('force-hover');
   }

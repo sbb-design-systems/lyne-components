@@ -8,6 +8,7 @@ import { fixture, sbbBreakpointLargeMinPx, tabKey } from '../../core/testing/pri
 import { EventSpy, waitForCondition, waitForLitRender } from '../../core/testing.ts';
 import { mergeConfig } from '../../core.ts';
 import type { SbbLinkElement } from '../../link.ts';
+import type { SbbPopoverCloseEvent } from '../../popover.pure.ts';
 
 import { SbbPopoverElement } from './popover.component.ts';
 
@@ -19,7 +20,7 @@ describe(`sbb-popover`, () => {
   let element: SbbPopoverElement,
     trigger: SbbButtonElement,
     openSpy: EventSpy<Event>,
-    closeSpy: EventSpy<Event>;
+    closeSpy: EventSpy<SbbPopoverCloseEvent>;
 
   it('should inherit the delays from global configuration', async () => {
     element = document.createElement('sbb-popover');
@@ -99,6 +100,37 @@ describe(`sbb-popover`, () => {
 
       expect(element).to.match(':state(state-opened)');
     });
+
+    for (const native of [false, true]) {
+      it(`restores focus to the ${native ? 'command button' : 'explicit opening source'}`, async () => {
+        const source = await fixture<HTMLButtonElement>(html`<button>Open popover</button>`);
+        const closeTarget = await fixture<HTMLButtonElement>(html`<button>Close popover</button>`);
+        trigger.focus();
+        if (native) {
+          element.id = 'command-popover';
+          source.setAttribute('commandfor', element.id);
+          source.setAttribute('command', 'show-popover');
+          source.click();
+        } else {
+          element.open(source);
+        }
+        await openSpy.calledOnce();
+        expect(element).to.match(':popover-open');
+        expect(document.activeElement).not.to.equal(source);
+
+        if (native) {
+          closeTarget.setAttribute('commandfor', element.id);
+          closeTarget.setAttribute('command', 'hide-popover');
+          closeTarget.click();
+        } else {
+          element.close(closeTarget);
+        }
+        const closeEvent = await closeSpy.calledOnce();
+        expect(closeEvent.closeTarget).to.equal(closeTarget);
+        expect(element).not.to.match(':popover-open');
+        expect(document.activeElement).to.equal(source);
+      });
+    }
 
     it('does not close on trigger click when hover-trigger is active and popover is open', async () => {
       element.hoverTrigger = true;

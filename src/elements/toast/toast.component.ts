@@ -113,12 +113,12 @@ export class SbbToastElement extends SbbIconNameMixin(SbbReadonlyMixin(SbbOpenCl
    * If there are other opened toasts in the page, close them first.
    */
   public open(): void {
-    if (this.state === 'opened' || this.state === 'opening' || !this.dispatchBeforeOpenEvent()) {
+    if (!this.requestOpen()) {
       return;
     }
 
     this._closeOtherToasts();
-    this.showPopover?.();
+    this.showPopoverInternal();
     this.state = 'opening';
 
     // If the animation duration is zero, the animationend event is not always fired reliably.
@@ -132,7 +132,7 @@ export class SbbToastElement extends SbbIconNameMixin(SbbReadonlyMixin(SbbOpenCl
    * Close the toast.
    */
   public close(): void {
-    if (this.state === 'closed' || this.state === 'closing' || !this.dispatchBeforeCloseEvent()) {
+    if (!this.requestClose()) {
       return;
     }
 
@@ -148,7 +148,7 @@ export class SbbToastElement extends SbbIconNameMixin(SbbReadonlyMixin(SbbOpenCl
 
   private _handleClosing(): void {
     this.state = 'closed';
-    this.hidePopover?.();
+    this.hidePopoverInternal();
     this.dispatchCloseEvent();
   }
 

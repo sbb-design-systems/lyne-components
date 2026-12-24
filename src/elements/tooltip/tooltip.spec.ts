@@ -51,6 +51,14 @@ describe('sbb-tooltip', () => {
       expect(trigger.ariaDescribedByElements).contains(element);
     });
 
+    it('opens as a native popover via showPopover()', async () => {
+      element.showPopover();
+
+      await openSpy.calledOnce();
+      expect(element).to.match(':state(state-opened)');
+      expect(element).to.match(':popover-open');
+    });
+
     it('should open on hover', async () => {
       const beforeOpenSpy = new EventSpy(SbbTooltipElement.events.beforeopen, element);
       const position = trigger.getBoundingClientRect();

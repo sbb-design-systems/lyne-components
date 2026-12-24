@@ -28,6 +28,16 @@ describe(`sbb-toast`, () => {
     expect(elementInternals.get(element)!.ariaLive).to.equal(element.politeness);
   });
 
+  it('opens as a native popover via showPopover()', async () => {
+    const openSpy = new EventSpy(SbbToastElement.events.open, element);
+
+    element.showPopover();
+
+    await openSpy.calledOnce();
+    expect(element).to.match(':state(state-opened)');
+    expect(element).to.match(':popover-open');
+  });
+
   it('opens and closes after timeout', async function (this: Context) {
     // Flaky on WebKit
     this.retries(3);
