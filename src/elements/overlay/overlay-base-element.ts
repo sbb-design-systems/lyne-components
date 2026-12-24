@@ -149,6 +149,9 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
     this.scrollHandler.disableScroll();
     this.escapableOverlayController.connect();
     this.inertController.activate();
+
+    // Focus the initial element as a first attempt to avoid that focus lands on body when the overlay is opened. This is especially important for screen readers.
+    // In handleOpening() we will retry focusing the initial element in case it was not focusable on the first attempt (like for late rendering).
     this.focusTrapController.focusInitialElement();
     this.focusTrapController.enabled = true;
     this.attachOpenOverlayEvents();
@@ -162,6 +165,9 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
 
   protected handleOpening(): void {
     this.state = 'opened';
+
+    // Retry focusing the initial element in case it was not focusable on the first attempt.
+    this.focusTrapController.focusInitialElement();
 
     // Use timeout to read label after focused element
     setTimeout(() => this.announceTitle());
