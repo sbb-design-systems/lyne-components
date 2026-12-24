@@ -9433,10 +9433,10 @@ tsconfig-paths@^4.2.0:
     minimist "^1.2.6"
     strip-bom "^3.0.0"
 
-tsdown@0.23.11:
-  version "0.23.11"
-  resolved "https://registry.yarnpkg.com/tsdown/-/tsdown-0.23.11.tgz#c9bb6c954c7e95a946a6614f89936c007fd7c23d"
-  integrity sha512-xxQ5u3Lnn0l32cQ34RvQOeY6TBpkTnNkYWaSE72tM8GsiO9I2qILBqanHJauJpTe9H5jzcLfAED0HSVoifRDXw==
+tsdown@0.23.12:
+  version "0.23.12"
+  resolved "https://registry.yarnpkg.com/tsdown/-/tsdown-0.23.12.tgz#0bfaf7b2091eecb4a884de0309ba2cfa1d338e28"
+  integrity sha512-WTzOcIIaQJtrJEgclNUz9pIzBrUZOtb5qjX+0cK+WibMETdwd5GybihvTJkWpqRwtRYB1E6vBs8jCCowKCMCIQ==
   dependencies:
     cac "^7.1.1"
     defu "^6.1.7"
@@ -9445,7 +9445,7 @@ tsdown@0.23.11:
     import-without-cache "^0.4.1"
     obug "^3.0.0"
     picomatch "^4.0.7"
-    rolldown "~1.5.1"
+    rolldown "~1.6.0"
     rolldown-plugin-dts "^0.31.3"
     tinyexec "^1.5.1"
     tinyglobby "^0.2.17"
