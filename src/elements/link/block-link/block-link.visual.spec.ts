@@ -5,7 +5,6 @@ import {
   describeViewports,
   visualDiffDefault,
   visualDiffStandardStates,
-  visualRegressionFixture,
 } from '../../core/testing/private.ts';
 import type { SbbBlockLinkElement } from '../../link.ts';
 
@@ -39,35 +38,58 @@ describe(`sbb-block-link`, () => {
           );
         }),
       );
+
+      it(
+        `CSS class size=${size} ${visualDiffDefault.name}`,
+        visualDiffDefault.with(async (setup) => {
+          await setup.withFixture(
+            html`<a href="#" class=${size ? `sbb-block-link-${size}` : 'sbb-block-link'}>
+              Travelcards & tickets
+            </a>`,
+          );
+        }),
+      );
     }
   });
 
   describeViewports({ viewports: ['zero'] }, () => {
     describeEach(cases, ({ negative, active, emulateMedia: { darkMode, forcedColors } }) => {
-      let root: HTMLElement;
-
-      beforeEach(async function () {
-        root = await visualRegressionFixture(
-          html`<sbb-block-link
-            href="#"
-            ?negative=${negative}
-            class=${active ? 'sbb-active' : nothing}
-          >
-            Travelcards & tickets
-          </sbb-block-link>`,
-          {
-            backgroundColor: negative ? 'var(--sbb-background-color-1-negative)' : undefined,
-            forcedColors,
-            darkMode,
-          },
-        );
-      });
+      const wrapperStyles = {
+        backgroundColor: negative ? 'var(--sbb-background-color-1-negative)' : undefined,
+        forcedColors,
+        darkMode,
+      };
 
       for (const state of visualDiffStandardStates) {
         it(
           state.name,
-          state.with((setup) => {
-            setup.withSnapshotElement(root);
+          state.with(async (setup) => {
+            await setup.withFixture(
+              html`<sbb-block-link
+                href="#"
+                ?negative=${negative}
+                class=${active ? 'sbb-active' : nothing}
+              >
+                Travelcards & tickets
+              </sbb-block-link>`,
+              wrapperStyles,
+            );
+          }),
+        );
+
+        it(
+          `CSS class ${state.name}`,
+          state.with(async (setup) => {
+            await setup.withFixture(
+              html`<a
+                href="#"
+                class="sbb-block-link ${negative ? 'sbb-negative' : ''} ${active ? 'sbb-active' : ''}"
+              >
+                Travelcards & tickets
+              </a>`,
+              wrapperStyles,
+            );
+            setup.withStateElement(setup.snapshotElement.querySelector('a')!);
           }),
         );
       }
@@ -95,6 +117,21 @@ describe(`sbb-block-link`, () => {
       );
     });
 
+    for (const iconPlacement of ['start', 'end']) {
+      it(
+        `CSS class iconPlacement=${iconPlacement} ${visualDiffDefault.name}`,
+        visualDiffDefault.with(async (setup) => {
+          const icon = html`<sbb-icon name="chevron-small-right-small"></sbb-icon>`;
+          await setup.withFixture(
+            html`<a href="#" class="sbb-block-link">
+              ${iconPlacement === 'start' ? icon : nothing} Travelcards & tickets
+              ${iconPlacement === 'end' ? icon : nothing}
+            </a>`,
+          );
+        }),
+      );
+    }
+
     it(
       `width=fixed ${visualDiffDefault.name}`,
       visualDiffDefault.with(async (setup) => {
@@ -102,6 +139,18 @@ describe(`sbb-block-link`, () => {
           html`<sbb-block-link href="#" icon-name="chevron-small-right-small" style="width: 200px;">
             A lot of link text to show what happens if there is not enough space.
           </sbb-block-link>`,
+        );
+      }),
+    );
+
+    it(
+      `CSS class width=fixed ${visualDiffDefault.name}`,
+      visualDiffDefault.with(async (setup) => {
+        await setup.withFixture(
+          html`<a href="#" class="sbb-block-link" style="width: 200px;">
+            A lot of link text to show what happens if there is not enough space.
+            <sbb-icon name="chevron-small-right-small"></sbb-icon>
+          </a>`,
         );
       }),
     );

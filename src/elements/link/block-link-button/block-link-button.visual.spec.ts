@@ -5,7 +5,6 @@ import {
   describeViewports,
   visualDiffDefault,
   visualDiffStandardStates,
-  visualRegressionFixture,
 } from '../../core/testing/private.ts';
 import type { SbbBlockLinkButtonElement } from '../../link.ts';
 
@@ -39,34 +38,56 @@ describe(`sbb-block-link-button`, () => {
           );
         }),
       );
+
+      it(
+        `CSS class size=${size} ${visualDiffDefault.name}`,
+        visualDiffDefault.with(async (setup) => {
+          await setup.withFixture(
+            html`<button class=${size ? `sbb-block-link-${size}` : 'sbb-block-link'}>
+              Travelcards & tickets
+            </button>`,
+          );
+        }),
+      );
     }
   });
 
   describeViewports({ viewports: ['zero'] }, () => {
     describeEach(cases, ({ negative, active, emulateMedia: { darkMode, forcedColors } }) => {
-      let root: HTMLElement;
-
-      beforeEach(async function () {
-        root = await visualRegressionFixture(
-          html`<sbb-block-link-button
-            ?negative=${negative}
-            class=${active ? 'sbb-active' : nothing}
-          >
-            Travelcards & tickets
-          </sbb-block-link-button>`,
-          {
-            backgroundColor: negative ? 'var(--sbb-background-color-1-negative)' : undefined,
-            forcedColors,
-            darkMode,
-          },
-        );
-      });
+      const wrapperStyles = {
+        backgroundColor: negative ? 'var(--sbb-background-color-1-negative)' : undefined,
+        forcedColors,
+        darkMode,
+      };
 
       for (const state of visualDiffStandardStates) {
         it(
           state.name,
-          state.with((setup) => {
-            setup.withSnapshotElement(root);
+          state.with(async (setup) => {
+            await setup.withFixture(
+              html`<sbb-block-link-button
+                ?negative=${negative}
+                class=${active ? 'sbb-active' : nothing}
+              >
+                Travelcards & tickets
+              </sbb-block-link-button>`,
+              wrapperStyles,
+            );
+          }),
+        );
+
+        it(
+          `CSS class ${state.name}`,
+          state.with(async (setup) => {
+            await setup.withFixture(
+              html`<button
+                class="sbb-block-link ${negative ? 'sbb-negative' : ''} ${active ? 'sbb-active' : ''}"
+              >
+                Travelcards & tickets
+              </button>`,
+              wrapperStyles,
+            );
+            setup.withStateElement(setup.snapshotElement.querySelector('button')!);
           }),
         );
       }
@@ -93,6 +114,21 @@ describe(`sbb-block-link-button`, () => {
       );
     });
 
+    for (const iconPlacement of ['start', 'end']) {
+      it(
+        `iconPlacement=${iconPlacement} CSS class ${visualDiffDefault.name}`,
+        visualDiffDefault.with(async (setup) => {
+          const icon = html`<sbb-icon name="chevron-small-right-small"></sbb-icon>`;
+          await setup.withFixture(
+            html`<button class="sbb-block-link">
+              ${iconPlacement === 'start' ? icon : nothing} Travelcards & tickets
+              ${iconPlacement === 'end' ? icon : nothing}
+            </button>`,
+          );
+        }),
+      );
+    }
+
     it(
       `width=fixed ${visualDiffDefault.name}`,
       visualDiffDefault.with(async (setup) => {
@@ -100,6 +136,30 @@ describe(`sbb-block-link-button`, () => {
           html`<sbb-block-link-button icon-name="chevron-small-right-small" style="width: 200px;">
             A lot of link text to show what happens if there is not enough space.
           </sbb-block-link-button>`,
+        );
+      }),
+    );
+
+    it(
+      `CSS class disabled`,
+      visualDiffDefault.with(async (setup) => {
+        await setup.withFixture(
+          html`<button class="sbb-block-link" disabled>
+            Travelcards & tickets
+            <sbb-icon name="chevron-small-right-small"></sbb-icon>
+          </button>`,
+        );
+      }),
+    );
+
+    it(
+      `CSS class disabledInteractive`,
+      visualDiffDefault.with(async (setup) => {
+        await setup.withFixture(
+          html`<button class="sbb-block-link sbb-disabled-interactive">
+            Travelcards & tickets
+            <sbb-icon name="chevron-small-right-small"></sbb-icon>
+          </button>`,
         );
       }),
     );

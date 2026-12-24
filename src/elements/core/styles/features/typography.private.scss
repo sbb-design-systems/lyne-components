@@ -1,9 +1,11 @@
 @use '../../../link/link.global' as link;
 
-.sbb-link {
+// We want to test the use of mixin directly because some projects used it before the introduction of the `sbb-link` classes.
+.sbb-custom-link {
   @include link.element-rules;
 }
 
-.sbb-link-negative {
+// We want to test the use of mixin directly because some projects used it before the introduction of the `sbb-link` classes.
+.sbb-custom-link-negative {
   @include link.element-rules-negative;
 }

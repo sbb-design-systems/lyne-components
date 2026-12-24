@@ -300,6 +300,7 @@ export const Overview = meta.story({
           <td>
             <button
               class="sbb-button${size ? `-${size}` : ''} ${negative ? 'sbb-negative' : ''} sbb-disabled-interactive"
+              aria-disabled="true"
             >
               Label
             </button>
@@ -307,6 +308,7 @@ export const Overview = meta.story({
           <td>
             <button
               class="sbb-secondary-button${size ? `-${size}` : ''} ${negative ? 'sbb-negative' : ''} sbb-disabled-interactive"
+              aria-disabled="true"
             >
               Label
             </button>
@@ -314,6 +316,7 @@ export const Overview = meta.story({
           <td>
             <button
               class="sbb-accent-button${size ? `-${size}` : ''} ${negative ? 'sbb-negative' : ''} sbb-disabled-interactive"
+              aria-disabled="true"
             >
               Label
             </button>
@@ -321,6 +324,7 @@ export const Overview = meta.story({
           <td>
             <button
               class="sbb-transparent-button${size ? `-${size}` : ''} ${negative ? 'sbb-negative' : ''} sbb-disabled-interactive"
+              aria-disabled="true"
             >
               Label
             </button>
