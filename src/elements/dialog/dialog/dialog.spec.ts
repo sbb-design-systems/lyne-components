@@ -2,7 +2,7 @@ import { assert, aTimeout, expect, fixture } from '@open-wc/testing';
 import { sendKeys, sendMouse, setViewport } from '@web/test-runner-commands';
 import { html } from 'lit/static-html.js';
 import type { Context } from 'mocha';
-import { type SinonSpy, type SinonStub, spy, stub } from 'sinon';
+import { type SinonSpy, spy } from 'sinon';
 
 import type { SbbAutocompleteElement } from '../../autocomplete.pure.ts';
 import type { SbbButtonElement } from '../../button.ts';
@@ -45,12 +45,22 @@ async function openDialog(element: SbbDialogElement): Promise<void> {
 }
 
 describe('sbb-dialog', () => {
+  let announceSpy: SinonSpy, announceClearSpy: SinonSpy;
+
+  beforeEach(() => {
+    announceSpy = spy(sbbLiveAnnouncer, 'announce');
+    announceClearSpy = spy(sbbLiveAnnouncer, 'clear');
+  });
+
+  afterEach(() => {
+    announceSpy?.restore();
+    announceClearSpy?.restore();
+  });
+
   describe('basic', () => {
-    let element: SbbDialogElement, announceStub: SinonStub, announceClearSpy: SinonSpy;
+    let element: SbbDialogElement;
 
     beforeEach(async () => {
-      announceStub = stub(sbbLiveAnnouncer, 'announce').returns(Promise.resolve());
-      announceClearSpy = spy(sbbLiveAnnouncer, 'clear');
       await setViewport({ width: sbbBreakpointLargeMinPx, height: 600 });
       element = await fixture(html`
         <sbb-dialog>
@@ -61,11 +71,6 @@ describe('sbb-dialog', () => {
           </sbb-dialog-actions>
         </sbb-dialog>
       `);
-    });
-
-    afterEach(() => {
-      announceStub?.restore();
-      announceClearSpy?.restore();
     });
 
     it('renders', () => {
@@ -98,9 +103,9 @@ describe('sbb-dialog', () => {
       const closeSpy = new EventSpy(SbbDialogElement.events.close, element);
 
       await openDialog(element);
-      await waitForCondition(() => announceStub.called);
+      await waitForCondition(() => announceSpy.called);
 
-      expect(announceStub).to.have.been.calledWith(`${i18nDialog.en}, Title`);
+      expect(announceSpy).to.have.been.calledWith(`${i18nDialog.en}, Title`);
 
       element.close();
       await waitForLitRender(element);
@@ -455,8 +460,8 @@ describe('sbb-dialog', () => {
     it('should clear the announcement on keyboard interaction', async () => {
       await openDialog(element);
 
-      await waitForCondition(() => announceStub.called);
-      expect(announceStub).to.have.been.calledWith(`${i18nDialog.en}, Title`);
+      await waitForCondition(() => announceSpy.called);
+      expect(announceSpy).to.have.been.calledWith(`${i18nDialog.en}, Title`);
 
       await sendKeys({ press: tabKey });
 
@@ -466,8 +471,8 @@ describe('sbb-dialog', () => {
     it('should clear the announcement on click interaction', async () => {
       await openDialog(element);
 
-      await waitForCondition(() => announceStub.called);
-      expect(announceStub).to.have.been.calledWith(`${i18nDialog.en}, Title`);
+      await waitForCondition(() => announceSpy.called);
+      expect(announceSpy).to.have.been.calledWith(`${i18nDialog.en}, Title`);
 
       element.click();
 
@@ -478,44 +483,40 @@ describe('sbb-dialog', () => {
       element.accessibilityLabel = 'Special Dialog';
 
       await openDialog(element);
-      await waitForCondition(() => announceStub.called);
+      await waitForCondition(() => announceSpy.called);
 
-      expect(announceStub).to.have.been.calledWith(`${i18nDialog.en}, Special Dialog`);
+      expect(announceSpy).to.have.been.calledWith(`${i18nDialog.en}, Special Dialog`);
     });
 
     it('should announce accessibility label by calling announceTitle()', async () => {
       await openDialog(element);
-      await waitForCondition(() => announceStub.called);
+      await waitForCondition(() => announceSpy.called);
 
-      expect(announceStub).to.have.been.calledWith(`${i18nDialog.en}, Title`);
-      announceStub.restore();
-      announceStub = stub(sbbLiveAnnouncer, 'announce').returns(Promise.resolve());
+      expect(announceSpy).to.have.been.calledWith(`${i18nDialog.en}, Title`);
 
       element.accessibilityLabel = 'Special Dialog';
       element.announceTitle();
-      await waitForCondition(() => announceStub.called);
+      await waitForCondition(() => announceSpy.calledTwice);
 
-      expect(announceStub).to.have.been.calledWith(`${i18nDialog.en}, Special Dialog`);
+      expect(announceSpy).to.have.been.calledWith(`${i18nDialog.en}, Special Dialog`);
     });
 
     it('should announce the label passed to announceTitle()', async () => {
       await openDialog(element);
-      await waitForCondition(() => announceStub.called);
+      await waitForCondition(() => announceSpy.called);
 
-      expect(announceStub).to.have.been.calledWith(`${i18nDialog.en}, Title`);
-      announceStub.restore();
-      announceStub = stub(sbbLiveAnnouncer, 'announce').returns(Promise.resolve());
+      expect(announceSpy).to.have.been.calledWith(`${i18nDialog.en}, Title`);
 
       element.announceTitle('Special Dialog');
-      await waitForCondition(() => announceStub.called);
+      await waitForCondition(() => announceSpy.calledTwice);
 
-      expect(announceStub).to.have.been.calledWith(`${i18nDialog.en}, Special Dialog`);
+      expect(announceSpy).to.have.been.calledWith(`${i18nDialog.en}, Special Dialog`);
     });
 
     it(`does not announce the title after close during the announcement delay`, async () => {
       const liveRegion = document.querySelector('.sbb-live-announcer-element')!;
       element.open();
-      await waitForCondition(() => announceStub.called);
+      await waitForCondition(() => announceSpy.called);
       expect(liveRegion.textContent).to.equal('');
 
       element.close();
@@ -528,7 +529,7 @@ describe('sbb-dialog', () => {
     it(`it clears announced text on close`, async () => {
       const liveRegion = document.querySelector('.sbb-live-announcer-element')!;
       element.open();
-      await waitForCondition(() => announceStub.called);
+      await waitForCondition(() => announceSpy.called);
       expect(liveRegion.textContent).to.equal('');
 
       // Wait for the announcement delay to pass
@@ -1212,23 +1213,18 @@ describe('sbb-dialog', () => {
     const element = document.createElement('sbb-dialog');
     element.appendChild(content);
 
-    const announceStub = stub(sbbLiveAnnouncer, 'announce').returns(Promise.resolve());
-    try {
-      document.body.appendChild(element);
-      element.open();
+    document.body.appendChild(element);
+    element.open();
 
-      await waitForLitRender(element);
-      await waitForCondition(() => announceStub.called);
-      expect(announceStub).to.have.been.calledWith(`${i18nDialog.en}`);
+    await waitForLitRender(element);
+    await waitForCondition(() => announceSpy.called);
+    expect(announceSpy).to.have.been.calledWith(`${i18nDialog.en}`);
 
-      // Wait until setTimeout of overlay base kicks in.
-      await aTimeout(0);
+    // Wait until setTimeout of overlay base kicks in.
+    await aTimeout(0);
 
-      expect(document.activeElement).to.be.equal(button);
-    } finally {
-      announceStub.restore();
-      element.remove();
-    }
+    expect(document.activeElement).to.be.equal(button);
+    element.remove();
   });
 
   describe('assignDialogResult and SbbDialogCloseEvent', () => {
