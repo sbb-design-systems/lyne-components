@@ -9281,7 +9281,7 @@ test-exclude@^8.0.0:
     glob "^13.0.6"
     minimatch "^10.2.2"
 
-tinyexec@^1.0.0, tinyexec@^1.4.0, tinyexec@^1.5.1:
+tinyexec@^1.0.0, tinyexec@^1.4.0, tinyexec@^1.6.0:
   version "1.6.0"
   resolved "https://registry.yarnpkg.com/tinyexec/-/tinyexec-1.6.0.tgz#aad3cc5d35fd1e02730d4d4f85452122dba22984"
   integrity sha512-0NVlXz0MHQ2c6UkCEgasj3w0M8hMj3KBF1Gy35yH0yJtOowfcoRj3pei9jZYJz5a4Z4MMLL/S7/5d2Tg0fX4Cw==
@@ -9375,10 +9375,10 @@ tsconfig-paths@^4.2.0:
     minimist "^1.2.6"
     strip-bom "^3.0.0"
 
-tsdown@0.23.12:
-  version "0.23.12"
-  resolved "https://registry.yarnpkg.com/tsdown/-/tsdown-0.23.12.tgz#0bfaf7b2091eecb4a884de0309ba2cfa1d338e28"
-  integrity sha512-WTzOcIIaQJtrJEgclNUz9pIzBrUZOtb5qjX+0cK+WibMETdwd5GybihvTJkWpqRwtRYB1E6vBs8jCCowKCMCIQ==
+tsdown@0.23.13:
+  version "0.23.13"
+  resolved "https://registry.yarnpkg.com/tsdown/-/tsdown-0.23.13.tgz#1f7c25019123dd490cea1465762f91ef757999b7"
+  integrity sha512-7xwZtXbEtvHYRJw72asmg1y3Z4Yv+4g6j6ASt4lfudkyHYOBAXno7AgXxVZZtDV1VP2AesKEKpBsi3UE3rUgrg==
   dependencies:
     cac "^7.1.1"
     defu "^6.1.7"
@@ -9389,7 +9389,7 @@ tsdown@0.23.12:
     picomatch "^4.0.7"
     rolldown "~1.6.0"
     rolldown-plugin-dts "^0.31.3"
-    tinyexec "^1.5.1"
+    tinyexec "^1.6.0"
     tinyglobby "^0.2.17"
     tinyps "^0.5.2"
     unconfig-core "^7.5.0"
