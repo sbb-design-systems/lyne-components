@@ -1993,10 +1993,10 @@
     "@ts-graphviz/ast" "^2.0.7"
     "@ts-graphviz/common" "^2.1.5"
 
-"@tsdown/css@0.23.12":
-  version "0.23.12"
-  resolved "https://registry.yarnpkg.com/@tsdown/css/-/css-0.23.12.tgz#92958d3ae34543dad12e94ebb2383e6f9ddd0017"
-  integrity sha512-QKJ5Ij9kEZba0gSweknpEAxMnUFF+oChlOwe5dWk4Wpa8VPeJttHyDY4wk0IhIsZLzUJLHDLdBcfURBwAiiSmQ==
+"@tsdown/css@0.23.13":
+  version "0.23.13"
+  resolved "https://registry.yarnpkg.com/@tsdown/css/-/css-0.23.13.tgz#054c7701894f35888411e6be852a19523ad3a412"
+  integrity sha512-yB4ltuCyx+ULK6vlgHsR8+6e4h8HSR5m7nAl31PnRuLxD+rCkbAOHzmWGseuq5iI1tEF8DoaCCOn9UBz+6Cs6Q==
   dependencies:
     lightningcss "^1.33.0"
     postcss-load-config "^6.0.1"
