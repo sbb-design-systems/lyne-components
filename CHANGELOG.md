@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [5.16.2](https://github.com/sbb-design-systems/lyne-components/compare/v5.16.1...v5.16.2) (2026-12-26)
+
+
+### Bug Fixes
+
+* prevent rare flaky hover states on action element icons in Safari ([#5495](https://github.com/sbb-design-systems/lyne-components/issues/5495)) ([be716b0](https://github.com/sbb-design-systems/lyne-components/commit/be716b0f463ed5e854e4ad3170a551fa1b19d332))
+* remove HTML comments from production code ([#5496](https://github.com/sbb-design-systems/lyne-components/issues/5496)) ([905df92](https://github.com/sbb-design-systems/lyne-components/commit/905df9230739ca1a8af436b86e2e487341e46cbf))
+
+
+### Code Refactoring
+
+* **sbb-chip:** remove mini-button usage ([#5452](https://github.com/sbb-design-systems/lyne-components/issues/5452)) ([47a1214](https://github.com/sbb-design-systems/lyne-components/commit/47a1214bc5df6d2ffae4bfda8075dc442994bd8b))
+
+
+### Styles
+
+* **tooltip:** improve styling ([#5491](https://github.com/sbb-design-systems/lyne-components/issues/5491)) ([4137015](https://github.com/sbb-design-systems/lyne-components/commit/4137015041cedefa529b7a7bc239e20782a86816))
+
 ## [5.16.1](https://github.com/sbb-design-systems/lyne-components/compare/v5.16.0...v5.16.1) (2026-12-15)
 
 
