@@ -9154,10 +9154,10 @@ stylelint-config-standard@^41.0.0:
   dependencies:
     stylelint-config-recommended "^19.0.0"
 
-stylelint-scss@7.6.0:
-  version "7.6.0"
-  resolved "https://registry.yarnpkg.com/stylelint-scss/-/stylelint-scss-7.6.0.tgz#672715a184abd3f5f46866c2ac35ff8c3487be4f"
-  integrity sha512-vrJPi/Jh3cpaGyOqc0zxdcGx0kzXzQVJI89rgLsTdgSPpN4wUL8lIHLOsvPJIKGNR+Lj2X2uoz98iRzHtjtAsQ==
+stylelint-scss@7.6.1:
+  version "7.6.1"
+  resolved "https://registry.yarnpkg.com/stylelint-scss/-/stylelint-scss-7.6.1.tgz#9f14875a3c0ffc3464f12aa349a688015cb68d40"
+  integrity sha512-UfBVsV1/ZlkNN6aIVI57CdYwGJdLV6YKW3Yh5vaWzeB4p+fJADvjWeNQaN/p5dvRC/ofaf0u3Icz/C1ldH2prA==
   dependencies:
     "@csstools/css-calc" "^3.4.3"
     "@csstools/css-parser-algorithms" "^4.0.0"
