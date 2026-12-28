@@ -21,12 +21,9 @@
   @include link.base-rules;
 
   display: flex;
-  cursor: var(--sbb-cursor-pointer);
   gap: var(--sbb-breadcrumb-gap);
   color: var(--sbb-breadcrumb-color);
-  align-items: center;
   overflow: hidden;
-  outline: none;
   font-size: var(--sbb-breadcrumb-font-size);
   letter-spacing: var(--sbb-letter-spacing-text);
 

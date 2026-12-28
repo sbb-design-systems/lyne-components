@@ -63,6 +63,73 @@ One possible use case would be to use it within the `<sbb-sidebar>`.
 <sbb-block-link class="sbb-active" accessibility-current="page">Refunds</sbb-block-link>
 ```
 
+## CSS classes
+
+As an alternative to the custom elements, the link design can be applied to a native
+`<a>` or `<button>` element by using CSS classes. This can be useful whenever the
+markup has to stay a native element.
+
+The classes are part of the global styles, so they are available as soon as the theme
+is imported.
+
+```html
+<p>Read our <a class="sbb-link" href="https://www.sbb.ch">terms and conditions</a>.</p>
+<a class="sbb-block-link" href="https://www.sbb.ch">Link text</a>
+<button class="sbb-block-link-m">Button text</button>
+```
+
+### Variants and sizes
+
+The block link is available as a base class, which uses the size defined by the theme
+(`s` in the standard theme, `xs` in the lean theme), and with an explicit size suffix.
+
+| Variant     | Theme default    | Size `xs`           | Size `s`           | Size `m`           |
+| ----------- | ---------------- | ------------------- | ------------------ | ------------------ |
+| Inline link | `sbb-link`       | –                   | –                  | –                  |
+| Block link  | `sbb-block-link` | `sbb-block-link-xs` | `sbb-block-link-s` | `sbb-block-link-m` |
+
+### Modifiers
+
+| Class                      | Equivalent property   | Description                                                                   |
+| -------------------------- | --------------------- | ----------------------------------------------------------------------------- |
+| `sbb-negative`             | `negative`            | Negative variant.                                                             |
+| `sbb-active`               | –                     | Active state of a block link, see [Active state](#active-state).              |
+| `sbb-disabled-interactive` | `disabledInteractive` | Disabled appearance, while the element stays focusable and dispatches events. |
+| `sbb-hover`                | –                     | Forces the hover appearance, e.g. for documentation or testing purposes.      |
+
+The disabled state is read from the native `disabled` attribute, so no extra class is needed.
+As an alternative to the class, the `disabled-interactive` attribute can be used as well.
+
+```html
+<a class="sbb-block-link-m sbb-negative" href="https://www.sbb.ch">Link text</a>
+
+<button class="sbb-link" disabled>Button text</button>
+
+<a class="sbb-block-link sbb-active" href="https://www.sbb.ch" aria-current="page">Refunds</a>
+```
+
+Unlike the components, the icon of a block link is not resolved from a property. Place an
+`<sbb-icon>` directly inside the element; its position is given by the DOM order and the
+spacing between icon and text is applied automatically.
+
+```html
+<a class="sbb-block-link" href="https://www.sbb.ch">
+  Help
+  <sbb-icon name="chevron-small-right-small"></sbb-icon>
+</a>
+```
+
+### Limitations
+
+Compared to the components, the CSS classes only provide the styling. Keep the following
+differences in mind:
+
+- **Anchors cannot be disabled.** The `disabled` attribute only changes the appearance of an `<a>`,
+  it remains clickable. Use a `<button>` or remove the `href` attribute instead.
+- **Accessibility attributes are not managed.** `aria-disabled` has to be set manually for the
+  disabled interactive state, as well as `aria-current` for the active state.
+- **No icon property.** Icons have to be placed as child elements.
+
 <!-- Auto Generated Below -->
 
 ## API Documentation

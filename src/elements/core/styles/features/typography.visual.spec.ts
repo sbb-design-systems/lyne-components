@@ -69,7 +69,8 @@ describe(`typography`, () => {
                 A text with a negative link inside<br />
                 <!-- We need the link on a separate line so that the center for
                 interactive tests can be determined correctly. -->
-                <a href="#" class="sbb-link${negative ? '-negative' : ''}"> the text </a>.<br />
+                <a href="#" class="sbb-custom-link${negative ? '-negative' : ''}"> the text </a
+                >.<br />
                 It should adapt to the text but have an underline and hover colors.
               </p> `,
             {

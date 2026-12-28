@@ -36,6 +36,13 @@ describe(`sbb-link-button`, () => {
     };
 
     describeEach(cases, ({ emulateMedia: { darkMode, forcedColors }, negative }) => {
+      const wrapperStyle = () => ({
+        backgroundColor: negative ? 'var(--sbb-background-color-1-negative)' : undefined,
+        color: negative ? 'var(--sbb-color-aluminium)' : undefined,
+        darkMode,
+        forcedColors,
+      });
+
       for (const state of visualDiffStandardStates) {
         it(
           state.name,
@@ -46,13 +53,23 @@ describe(`sbb-link-button`, () => {
                 tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.
                 <sbb-link-button ?negative=${negative}>Show more.</sbb-link-button>
               </p>`,
-              {
-                backgroundColor: negative ? 'var(--sbb-background-color-1-negative)' : undefined,
-                color: negative ? 'var(--sbb-color-aluminium)' : undefined,
-                darkMode,
-                forcedColors,
-              },
+              wrapperStyle(),
             );
+          }),
+        );
+
+        it(
+          `CSS class ${state.name}`,
+          state.with(async (setup) => {
+            await setup.withFixture(
+              html`<p class="sbb-text-m">
+                Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod
+                tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.
+                <button class=${negative ? 'sbb-link sbb-negative' : 'sbb-link'}>Show more.</button>
+              </p>`,
+              wrapperStyle(),
+            );
+            setup.withStateElement(setup.snapshotElement.querySelector('button')!);
           }),
         );
       }
@@ -63,6 +80,22 @@ describe(`sbb-link-button`, () => {
       visualDiffDefault.with(async (setup) => {
         await setup.withFixture(
           html`<sbb-link-button disabled-interactive>Show more.</sbb-link-button>`,
+        );
+      }),
+    );
+
+    it(
+      `CSS class disabled`,
+      visualDiffDefault.with(async (setup) => {
+        await setup.withFixture(html`<button class="sbb-link" disabled>Show more.</button>`);
+      }),
+    );
+
+    it(
+      `CSS class disabledInteractive`,
+      visualDiffDefault.with(async (setup) => {
+        await setup.withFixture(
+          html`<button class="sbb-link sbb-disabled-interactive">Show more.</button>`,
         );
       }),
     );

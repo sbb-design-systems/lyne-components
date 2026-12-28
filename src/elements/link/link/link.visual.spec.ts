@@ -36,6 +36,13 @@ describe(`sbb-link`, () => {
         negative: [false, true],
       },
       ({ emulateMedia: { darkMode, forcedColors }, negative }) => {
+        const wrapperStyle = () => ({
+          backgroundColor: negative ? 'var(--sbb-background-color-1-negative)' : undefined,
+          color: negative ? 'var(--sbb-color-aluminium)' : undefined,
+          darkMode,
+          forcedColors,
+        });
+
         for (const state of visualDiffStandardStates) {
           it(
             state.name,
@@ -46,13 +53,25 @@ describe(`sbb-link`, () => {
                   tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.
                   <sbb-link href="#" ?negative=${negative}>Show more.</sbb-link>
                 </p>`,
-                {
-                  backgroundColor: negative ? 'var(--sbb-background-color-1-negative)' : undefined,
-                  color: negative ? 'var(--sbb-color-aluminium)' : undefined,
-                  darkMode,
-                  forcedColors,
-                },
+                wrapperStyle(),
               );
+            }),
+          );
+
+          it(
+            `CSS class ${state.name}`,
+            state.with(async (setup) => {
+              await setup.withFixture(
+                html`<p class="sbb-text-m">
+                  Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod
+                  tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.
+                  <a href="#" class=${negative ? 'sbb-link sbb-negative' : 'sbb-link'}>
+                    Show more.
+                  </a>
+                </p>`,
+                wrapperStyle(),
+              );
+              setup.withStateElement(setup.snapshotElement.querySelector('a')!);
             }),
           );
         }
