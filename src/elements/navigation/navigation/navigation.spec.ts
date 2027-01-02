@@ -62,6 +62,35 @@ describe(`sbb-navigation`, () => {
     expect(element).to.match(':popover-open');
   });
 
+  for (const native of [false, true]) {
+    it(`restores focus to the ${native ? 'command button' : 'explicit opening source'}`, async () => {
+      const source = await fixture<HTMLButtonElement>(html`<button>Open navigation</button>`);
+      const openSpy = new EventSpy(SbbNavigationElement.events.open, element);
+      const closeSpy = new EventSpy(SbbNavigationElement.events.close, element);
+      trigger.focus();
+      if (native) {
+        element.id = 'command-navigation';
+        source.setAttribute('commandfor', element.id);
+        source.setAttribute('command', 'show-popover');
+        source.click();
+      } else {
+        element.open(source);
+      }
+      await openSpy.calledOnce();
+      expect(element).to.match(':popover-open');
+      expect(document.activeElement).not.to.equal(source);
+
+      if (native) {
+        element.hidePopover();
+      } else {
+        element.close();
+      }
+      await closeSpy.calledOnce();
+      expect(element).not.to.match(':popover-open');
+      expect(document.activeElement).to.equal(source);
+    });
+  }
+
   it('focuses the element with sbb-focus-initial', async () => {
     const openSpy = new EventSpy(SbbNavigationElement.events.open, element);
 

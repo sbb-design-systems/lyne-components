@@ -1,6 +1,5 @@
 import type { Args, ArgTypes, Decorator } from '@storybook/web-components-vite';
-import type { TemplateResult } from 'lit';
-import { html } from 'lit';
+import { html, type TemplateResult } from 'lit';
 import { withActions } from 'storybook/actions/decorator';
 import type { InputType } from 'storybook/internal/types';
 
@@ -141,10 +140,38 @@ const NestedTemplate = ({ negative, ...args }: Args): TemplateResult => html`
   </sbb-overlay>
 `;
 
+const CommandForTemplate = (args: Args): TemplateResult => html`
+  <button class="sbb-button" commandfor="commandfor-overlay" command="show-popover">
+    Open overlay
+  </button>
+  <sbb-overlay ${sbbSpread(args)} id="commandfor-overlay">
+    <div>
+      <sbb-title visual-level="2" ?negative=${args.negative} style="margin-block-start: 0">
+        Many Meetings
+      </sbb-title>
+      Frodo halted for a moment, looking back. Elrond was in his chair and the fire was on his face
+      like summer-light upon the trees. Near him sat the Lady Arwen. To his surprise Frodo saw that
+      Aragorn stood beside her; his dark cloak was thrown back, and he seemed to be clad in
+      elven-mail, and a star shone on his breast. They spoke together, and then suddenly it seemed
+      to Frodo that Arwen turned towards him, and the light of her eyes fell on him from afar and
+      pierced his heart.
+      <sbb-image
+        style="margin-block: 1rem"
+        image-src=${sampleImages[1]}
+        alt="Natural landscape"
+      ></sbb-image>
+      He stood still enchanted, while the sweet syllables of the elvish song fell like clear jewels
+      of blended word and melody. 'It is a song to Elbereth,'' said Bilbo. 'They will sing that, and
+      other songs of the Blessed Realm, many times tonight. Come on!’ —J.R.R. Tolkien, The Lord of
+      the Rings: The Fellowship of the Ring, “Many Meetings” ${textBlock()}
+    </div>
+  </sbb-overlay>
+`;
+
 export const Default = meta.story({
   render: DefaultTemplate,
   argTypes: basicArgTypes,
-  args: { ...basicArgs },
+  args: basicArgs,
 });
 
 export const Negative = meta.story({
@@ -168,5 +195,11 @@ export const Expanded = meta.story({
 export const Nested = meta.story({
   render: NestedTemplate,
   argTypes: basicArgTypes,
-  args: { ...basicArgs },
+  args: basicArgs,
+});
+
+export const CommandFor = meta.story({
+  render: CommandForTemplate,
+  argTypes: basicArgTypes,
+  args: basicArgs,
 });

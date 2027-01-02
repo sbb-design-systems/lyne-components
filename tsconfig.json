@@ -54,6 +54,8 @@
         },
         "globalAttributes": [
           "aria-description",
+          "command",
+          "commandfor",
           "inert",
           "popover",
           "sbb-badge",

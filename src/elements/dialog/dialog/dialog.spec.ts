@@ -1,25 +1,29 @@
 import { assert, aTimeout, expect, fixture } from '@open-wc/testing';
-import { sendKeys, setViewport } from '@web/test-runner-commands';
+import { sendKeys, sendMouse, setViewport } from '@web/test-runner-commands';
 import { html } from 'lit/static-html.js';
 import type { Context } from 'mocha';
+import { type SinonSpy, spy } from 'sinon';
 
 import type { SbbAutocompleteElement } from '../../autocomplete.pure.ts';
 import type { SbbButtonElement } from '../../button.ts';
 import { sbbBreakpointLargeMinPx, tabKey } from '../../core/testing/private.ts';
 import { EventSpy, waitForCondition, waitForLitRender } from '../../core/testing.ts';
-import { i18nDialog, pageScrollDisabled } from '../../core.ts';
+import { i18nDialog, pageScrollDisabled, sbbLiveAnnouncer } from '../../core.ts';
+import type { SbbDialogCloseButtonElement } from '../../dialog.pure.ts';
 import { SbbMenuElement } from '../../menu.ts';
 import { SbbStepElement } from '../../stepper/step/step.component.ts';
+import type { SbbToastElement } from '../../toast/toast.component.ts';
 
 import { assignDialogResult, SbbDialogCloseEvent, SbbDialogElement } from './dialog.component.ts';
 
 import '../../autocomplete.ts';
 import '../../button.ts';
+import '../../dialog.ts';
 import '../../form-field.ts';
 import '../../icon.ts';
 import '../../option.ts';
 import '../../stepper.ts';
-import '../../dialog.ts';
+import '../../toast.ts';
 
 async function openDialog(element: SbbDialogElement): Promise<void> {
   const beforeOpenSpy = new EventSpy(SbbDialogElement.events.beforeopen, element);
@@ -41,8 +45,20 @@ async function openDialog(element: SbbDialogElement): Promise<void> {
 }
 
 describe('sbb-dialog', () => {
+  let announceSpy: SinonSpy, announceClearSpy: SinonSpy;
+
+  beforeEach(() => {
+    announceSpy = spy(sbbLiveAnnouncer, 'announce');
+    announceClearSpy = spy(sbbLiveAnnouncer, 'clear');
+  });
+
+  afterEach(() => {
+    announceSpy?.restore();
+    announceClearSpy?.restore();
+  });
+
   describe('basic', () => {
-    let element: SbbDialogElement, ariaLiveRef: HTMLElement;
+    let element: SbbDialogElement;
 
     beforeEach(async () => {
       await setViewport({ width: sbbBreakpointLargeMinPx, height: 600 });
@@ -55,7 +71,6 @@ describe('sbb-dialog', () => {
           </sbb-dialog-actions>
         </sbb-dialog>
       `);
-      ariaLiveRef = element.shadowRoot!.querySelector('.sbb-screen-reader-only')!;
     });
 
     it('renders', () => {
@@ -88,8 +103,9 @@ describe('sbb-dialog', () => {
       const closeSpy = new EventSpy(SbbDialogElement.events.close, element);
 
       await openDialog(element);
+      await waitForCondition(() => announceSpy.called);
 
-      await waitForCondition(() => ariaLiveRef.textContent!.trim() === `${i18nDialog.en}, Title`);
+      expect(announceSpy).to.have.been.calledWith(`${i18nDialog.en}, Title`);
 
       element.close();
       await waitForLitRender(element);
@@ -104,7 +120,7 @@ describe('sbb-dialog', () => {
 
       expect(element).to.match(':state(state-closed)');
       expect(element).not.to.match(':popover-open');
-      expect(ariaLiveRef.textContent).to.be.equal('');
+      expect(announceClearSpy).to.have.been.calledOnce;
     });
 
     it('does not close the dialog if prevented', async () => {
@@ -133,8 +149,7 @@ describe('sbb-dialog', () => {
       await openDialog(element);
 
       // Simulate backdrop click
-      element.dispatchEvent(new PointerEvent('pointerdown'));
-      element.dispatchEvent(new PointerEvent('pointerup'));
+      await sendMouse({ type: 'click', position: [25, 25] });
       await waitForLitRender(element);
 
       await beforeCloseSpy.calledOnce();
@@ -162,8 +177,7 @@ describe('sbb-dialog', () => {
       await openDialog(element);
 
       // Simulate backdrop click
-      element.dispatchEvent(new PointerEvent('pointerdown'));
-      element.dispatchEvent(new PointerEvent('pointerup'));
+      await sendMouse({ type: 'click', position: [25, 25] });
       await waitForLitRender(element);
 
       expect(beforeCloseSpy.count).to.be.equal(0);
@@ -182,9 +196,7 @@ describe('sbb-dialog', () => {
       await openDialog(element);
 
       // Simulate backdrop click
-      element
-        .shadowRoot!.querySelector('.sbb-dialog')!
-        .dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, composed: true }));
+      element.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, composed: true }));
       element.dispatchEvent(new PointerEvent('pointerup'));
       await waitForLitRender(element);
 
@@ -205,9 +217,7 @@ describe('sbb-dialog', () => {
 
       // Simulate backdrop click
       element.dispatchEvent(new PointerEvent('pointerdown'));
-      element
-        .shadowRoot!.querySelector('.sbb-dialog')!
-        .dispatchEvent(new PointerEvent('pointerup', { bubbles: true, composed: true }));
+      element.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, composed: true }));
       await waitForLitRender(element);
 
       expect(beforeCloseSpy.count).to.be.equal(0);
@@ -367,6 +377,32 @@ describe('sbb-dialog', () => {
       expect(element).to.match(':state(state-closed)');
     });
 
+    it('preserves the first close result and target during the closing animation', async () => {
+      const beforeCloseSpy = new EventSpy<SbbDialogCloseEvent>(
+        SbbDialogElement.events.beforeclose,
+        element,
+      );
+      const closeSpy = new EventSpy<SbbDialogCloseEvent>(SbbDialogElement.events.close, element);
+      const closeButton = document.createElement('button');
+      element.append(closeButton);
+      await openDialog(element);
+
+      (globalThis as { disableAnimation?: boolean }).disableAnimation = false;
+      element.style.setProperty('--sbb-dialog-animation-duration', '100ms');
+
+      element.close('saved', closeButton);
+      expect(element).to.match(':state(state-closing)');
+      element.close();
+
+      const beforeCloseEvent = await beforeCloseSpy.calledOnce();
+      expect(beforeCloseEvent.result).to.equal('saved');
+      expect(beforeCloseEvent.closeTarget).to.equal(closeButton);
+
+      const closeEvent = await closeSpy.calledOnce();
+      expect(closeEvent.result).to.equal('saved');
+      expect(closeEvent.closeTarget).to.equal(closeButton);
+    });
+
     it('does not close the dialog on other overlay click', async () => {
       await setViewport({ width: sbbBreakpointLargeMinPx, height: 600 });
       element = await fixture(html`
@@ -406,8 +442,7 @@ describe('sbb-dialog', () => {
       expect(innerElement).to.match(':state(state-opened)');
 
       // Simulate a click on the inner dialog's backdrop
-      innerElement.dispatchEvent(new PointerEvent('pointerdown'));
-      innerElement.dispatchEvent(new PointerEvent('pointerup'));
+      await sendMouse({ type: 'click', position: [25, 25] });
       await waitForLitRender(element);
 
       await beforeCloseSpy.calledOnce();
@@ -422,49 +457,95 @@ describe('sbb-dialog', () => {
       expect(element).to.match(':state(state-opened)');
     });
 
-    it('should remove ariaLiveRef content on any keyboard interaction', async () => {
+    it('should clear the announcement on keyboard interaction', async () => {
       await openDialog(element);
 
-      await waitForCondition(() => ariaLiveRef.textContent!.trim() === `${i18nDialog.en}, Title`);
+      await waitForCondition(() => announceSpy.called);
+      expect(announceSpy).to.have.been.calledWith(`${i18nDialog.en}, Title`);
 
       await sendKeys({ press: tabKey });
-      await waitForLitRender(element);
 
-      expect(ariaLiveRef.textContent!.trim()).to.be.equal('');
+      expect(announceClearSpy).to.have.been.calledOnce;
     });
 
-    it('should remove ariaLiveRef content on any click interaction', async () => {
+    it('should clear the announcement on click interaction', async () => {
       await openDialog(element);
 
-      await waitForCondition(() => ariaLiveRef.textContent!.trim() === `${i18nDialog.en}, Title`);
+      await waitForCondition(() => announceSpy.called);
+      expect(announceSpy).to.have.been.calledWith(`${i18nDialog.en}, Title`);
 
       element.click();
-      await waitForLitRender(element);
 
-      expect(ariaLiveRef.textContent).to.be.equal('');
+      expect(announceClearSpy).to.have.been.calledOnce;
     });
 
-    it('should announce accessibility label in ariaLiveRef if explicitly set', async () => {
+    it('should announce accessibility label if explicitly set', async () => {
       element.accessibilityLabel = 'Special Dialog';
 
       await openDialog(element);
+      await waitForCondition(() => announceSpy.called);
 
-      await waitForCondition(
-        () => ariaLiveRef.textContent!.trim() === `${i18nDialog.en}, Special Dialog`,
-      );
-
-      expect(ariaLiveRef.textContent!.trim()).to.be.equal(`${i18nDialog.en}, Special Dialog`);
+      expect(announceSpy).to.have.been.calledWith(`${i18nDialog.en}, Special Dialog`);
     });
 
     it('should announce accessibility label by calling announceTitle()', async () => {
       await openDialog(element);
+      await waitForCondition(() => announceSpy.called);
 
-      await waitForCondition(() => ariaLiveRef.textContent!.trim() === `${i18nDialog.en}, Title`);
+      expect(announceSpy).to.have.been.calledWith(`${i18nDialog.en}, Title`);
 
       element.accessibilityLabel = 'Special Dialog';
       element.announceTitle();
+      await waitForCondition(() => announceSpy.calledTwice);
 
-      expect(ariaLiveRef.textContent!.trim()).to.be.equal(`${i18nDialog.en}, Special Dialog`);
+      expect(announceSpy).to.have.been.calledWith(`${i18nDialog.en}, Special Dialog`);
+    });
+
+    it('should announce the label passed to announceTitle()', async () => {
+      await openDialog(element);
+      await waitForCondition(() => announceSpy.called);
+
+      expect(announceSpy).to.have.been.calledWith(`${i18nDialog.en}, Title`);
+
+      element.announceTitle('Special Dialog');
+      await waitForCondition(() => announceSpy.calledTwice);
+
+      expect(announceSpy).to.have.been.calledWith(`${i18nDialog.en}, Special Dialog`);
+    });
+
+    it(`does not announce the title after close during the announcement delay`, async () => {
+      const liveRegion = document.querySelector('.sbb-live-announcer-element')!;
+      element.open();
+      await waitForCondition(() => announceSpy.called);
+      expect(liveRegion.textContent).to.equal('');
+
+      element.close();
+
+      // Wait for the announcement delay to pass
+      await aTimeout(101);
+      expect(liveRegion.textContent).to.equal('');
+    });
+
+    it(`it clears announced text on close`, async () => {
+      const liveRegion = document.querySelector('.sbb-live-announcer-element')!;
+      element.open();
+      await waitForCondition(() => announceSpy.called);
+      expect(liveRegion.textContent).to.equal('');
+
+      // Wait for the announcement delay to pass
+      await aTimeout(101);
+      element.close();
+
+      expect(liveRegion.textContent).to.equal('');
+    });
+
+    it('should abort native opening when synchronously closed', () => {
+      element.addEventListener('open', () => element.close(), { once: true });
+
+      element.showPopover();
+
+      expect(element).to.match(':state(state-closed)');
+      expect(element).not.to.match(':popover-open');
     });
   });
 
@@ -574,6 +655,119 @@ describe('sbb-dialog', () => {
       expect(element.isOpen).to.be.false;
       expect(document.activeElement).not.to.be.equal(trigger);
     });
+  });
+
+  describe('with commandfor', () => {
+    let dialog: SbbDialogElement;
+    let openButton: HTMLButtonElement,
+      closeButton: HTMLButtonElement,
+      sbbDialogCloseButton: SbbDialogCloseButtonElement;
+
+    beforeEach(async function (this: Context) {
+      const root = await fixture(html`
+        <div>
+          <button type="button" commandfor="commandfor-dialog" command="show-popover">
+            Open dialog
+          </button>
+          <sbb-dialog id="commandfor-dialog">
+            <sbb-dialog-title>Title</sbb-dialog-title>
+            <sbb-dialog-close-button></sbb-dialog-close-button>
+            <sbb-dialog-content>Dialog content</sbb-dialog-content>
+            <sbb-dialog-actions>
+              <button type="button" commandfor="commandfor-dialog" command="hide-popover">
+                Close
+              </button>
+            </sbb-dialog-actions>
+          </sbb-dialog>
+        </div>
+      `);
+      dialog = root.querySelector('sbb-dialog')!;
+      openButton = root.querySelector<HTMLButtonElement>('[command="show-popover"]')!;
+      closeButton = dialog.querySelector<HTMLButtonElement>('[command="hide-popover"]')!;
+      sbbDialogCloseButton = dialog.querySelector('sbb-dialog-close-button')!;
+    });
+
+    for (const cycles of [1, 2]) {
+      it(`opens and closes using native commands${cycles > 1 ? ' repeatedly' : ''}`, async () => {
+        const openSpy = new EventSpy(SbbDialogElement.events.open, dialog);
+        const closeSpy = new EventSpy(SbbDialogElement.events.close, dialog);
+        expect(dialog).to.match(':state(state-closed)');
+        expect(dialog).not.to.match(':popover-open');
+
+        for (let cycle = 1; cycle <= cycles; cycle++) {
+          openButton.click();
+          await openSpy.calledTimes(cycle);
+          expect(dialog).to.match(':state(state-opened)');
+          expect(dialog).to.match(':popover-open');
+
+          closeButton.click();
+          await closeSpy.calledTimes(cycle);
+          expect(dialog).to.match(':state(state-closed)');
+          expect(dialog).not.to.match(':popover-open');
+        }
+
+        expect(openSpy.count).to.equal(cycles);
+        expect(closeSpy.count).to.equal(cycles);
+      });
+
+      it(`opens and closes using native and Lyne commands mixed ${cycles > 1 ? ' repeatedly' : ''}`, async () => {
+        const openSpy = new EventSpy(SbbDialogElement.events.open, dialog);
+        const closeSpy = new EventSpy(SbbDialogElement.events.close, dialog);
+        expect(dialog).to.match(':state(state-closed)');
+        expect(dialog).not.to.match(':popover-open');
+
+        for (let cycle = 1; cycle <= cycles; cycle++) {
+          openButton.click();
+          await openSpy.calledTimes(cycle);
+          expect(dialog).to.match(':state(state-opened)');
+          expect(dialog).to.match(':popover-open');
+
+          sbbDialogCloseButton.click();
+          await closeSpy.calledTimes(cycle);
+          expect(dialog).to.match(':state(state-closed)');
+          expect(dialog).not.to.match(':popover-open');
+        }
+
+        expect(openSpy.count).to.equal(cycles);
+        expect(closeSpy.count).to.equal(cycles);
+      });
+    }
+  });
+
+  describe('title-dependent layout', () => {
+    for (const wrapped of [false, true]) {
+      it(`updates the layout states when the title changes${wrapped ? ' in a wrapper' : ''}`, async () => {
+        const content = html`<sbb-dialog-content>Content</sbb-dialog-content>`;
+        const dialog = await fixture<SbbDialogElement>(html`
+          <sbb-dialog>${wrapped ? html`<div>${content}</div>` : content}</sbb-dialog>
+        `);
+        const layout = wrapped ? dialog.firstElementChild! : dialog;
+
+        expect(dialog.matches(':state(has-intermediate-element)')).to.equal(wrapped);
+        expect(dialog).not.to.match(':state(has-title)');
+
+        const title = document.createElement('sbb-dialog-title');
+        title.textContent = 'Title';
+        title.visualLevel = '3';
+        layout.prepend(title);
+        await waitForLitRender(title);
+
+        expect(dialog).to.match(':state(has-title)');
+        expect(dialog).to.match(':state(title-level-3)');
+        expect(dialog).not.to.match(':state(title-level-5)');
+
+        title.visualLevel = '5';
+        await waitForLitRender(title);
+        expect(dialog).not.to.match(':state(title-level-3)');
+        expect(dialog).to.match(':state(title-level-5)');
+
+        title.remove();
+        await waitForLitRender(dialog);
+        expect(dialog).not.to.match(':state(has-title)');
+        expect(dialog).not.to.match(':state(title-level-3)');
+        expect(dialog).not.to.match(':state(title-level-5)');
+      });
+    }
   });
 
   describe('with long content', () => {
@@ -886,6 +1080,77 @@ describe('sbb-dialog', () => {
       expect(nestedDialog, 'nested dialog').to.match(':state(state-closed)');
       expect(dialog, 'outer dialog').to.match(':state(state-closed)');
     });
+
+    it('rejects a native reopen of a nested dialog after its parent has closed', async () => {
+      openButton.click();
+      await openSpy.calledOnce();
+
+      nestedDialog.showPopover();
+      await nestedOpenSpy.calledOnce();
+      expect(nestedDialog).to.match(':popover-open');
+
+      nestedCloseButton.click();
+      await nestedCloseSpy.calledOnce();
+      closeButton.click();
+      await closeSpy.calledOnce();
+
+      nestedDialog.showPopover();
+
+      expect(nestedDialog).to.match(':state(state-closed)');
+      expect(nestedDialog).not.to.match(':popover-open');
+    });
+
+    it('should not finish closing parent dialog on nested animationend', async () => {
+      (globalThis as { disableAnimation?: boolean }).disableAnimation = false;
+
+      dialog.style.setProperty('--sbb-dialog-animation-duration', '10ms');
+      nestedDialog.style.setProperty('--sbb-dialog-animation-duration', '10ms');
+
+      await aTimeout(0);
+
+      await openDialog(dialog);
+      await openDialog(nestedDialog);
+
+      // Start closing both overlays.
+      dialog.close();
+      nestedDialog.close();
+
+      expect(dialog).to.match(':state(state-closing)');
+      expect(nestedDialog).to.match(':state(state-closing)');
+
+      // Simulate the nested dialog's animation ending.
+      nestedDialog.dispatchEvent(
+        new AnimationEvent('animationend', {
+          bubbles: true,
+          animationName: 'close',
+        }),
+      );
+
+      // The parent must not finish closing because of the child's animation.
+      expect(dialog).to.match(':state(state-closing)');
+      expect(nestedDialog).to.match(':state(state-closed)');
+    });
+
+    it('should close nested dialog when clicking its backdrop over the parent dialog', async () => {
+      await setViewport({ width: sbbBreakpointLargeMinPx, height: 600 });
+
+      await openDialog(dialog);
+      await openDialog(nestedDialog);
+
+      // Click inside outerDialog's bounds (top-left corner + 10px), which is outside innerDialog
+      // so outerDialog (:popover-open) is in event.composedPath() and outerDialog.contains(innerDialog) is true.
+      const outerRect = dialog.getBoundingClientRect();
+      await sendMouse({
+        type: 'click',
+        position: [Math.round(outerRect.left + 10), Math.round(outerRect.top + 10)],
+      });
+      await nestedCloseSpy.calledOnce();
+
+      expect(nestedDialog).to.match(':state(state-closed)');
+      expect(nestedDialog).not.to.match(':popover-open');
+      expect(dialog).to.match(':state(state-opened)');
+      expect(dialog).to.match(':popover-open');
+    });
   });
 
   describe('with menu', () => {
@@ -947,20 +1212,18 @@ describe('sbb-dialog', () => {
     content.appendChild(button);
     const element = document.createElement('sbb-dialog');
     element.appendChild(content);
-    document.body.appendChild(element);
 
+    document.body.appendChild(element);
     element.open();
 
     await waitForLitRender(element);
-    expect(element.shadowRoot?.querySelector('.sbb-screen-reader-only')).to.have.trimmed.text(
-      'Dialog',
-    );
+    await waitForCondition(() => announceSpy.called);
+    expect(announceSpy).to.have.been.calledWith(`${i18nDialog.en}`);
 
     // Wait until setTimeout of overlay base kicks in.
     await aTimeout(0);
 
     expect(document.activeElement).to.be.equal(button);
-
     element.remove();
   });
 
@@ -1106,6 +1369,69 @@ describe('sbb-dialog', () => {
       const event = closeSpy.lastEvent as SbbDialogCloseEvent;
       expect(event).to.be.instanceOf(SbbDialogCloseEvent);
       expect(event.result).to.deep.equal({ custom: 'result' });
+    });
+  });
+
+  describe('with toast', () => {
+    let element: SbbDialogElement;
+    let toast: SbbToastElement;
+
+    beforeEach(async () => {
+      await setViewport({ width: sbbBreakpointLargeMinPx, height: 600 });
+      const root = await fixture(html`
+        <div>
+          <sbb-dialog>
+            <sbb-dialog-title>Dialog title</sbb-dialog-title>
+            <sbb-dialog-content>Dialog content</sbb-dialog-content>
+          </sbb-dialog>
+          <sbb-toast>Toast content</sbb-toast>
+        </div>
+      `);
+
+      element = root.querySelector('sbb-dialog')!;
+      toast = root.querySelector('sbb-toast')!;
+
+      await openDialog(element);
+      toast.open();
+      await waitForLitRender(toast);
+    });
+
+    it('should not close when interacting with a toast outside the dialog', async () => {
+      const toastPosition = toast.shadowRoot!.querySelector('.sbb-toast')!.getBoundingClientRect();
+      await sendMouse({
+        type: 'click',
+        position: [Math.floor(toastPosition.x + 10), Math.floor(toastPosition.y + 10)],
+      });
+
+      expect(element).to.match(':state(state-opened)');
+      expect(element).to.match(':popover-open');
+      expect(toast).to.match(':popover-open');
+    });
+
+    it('should close when clicking on the backdrop while a toast is open', async () => {
+      const closeSpy = new EventSpy(SbbDialogElement.events.close, element);
+
+      // Backdrop click outside dialog and toast
+      await sendMouse({ type: 'click', position: [10, 10] });
+      await closeSpy.calledOnce();
+
+      expect(element).to.match(':state(state-closed)');
+      expect(element).not.to.match(':popover-open');
+      expect(toast).to.match(':popover-open');
+    });
+
+    it('should not close when dragging from inside the toast onto the backdrop', async () => {
+      const toastPosition = toast.shadowRoot!.querySelector('.sbb-toast')!.getBoundingClientRect();
+      await sendMouse({
+        type: 'move',
+        position: [Math.floor(toastPosition.x + 10), Math.floor(toastPosition.y + 10)],
+      });
+      await sendMouse({ type: 'down' });
+      await sendMouse({ type: 'move', position: [10, 10] });
+      await sendMouse({ type: 'up' });
+
+      expect(element).to.match(':state(state-opened)');
+      expect(element).to.match(':popover-open');
     });
   });
 });

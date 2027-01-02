@@ -1,4 +1,4 @@
-import { type CSSResultGroup, type PropertyValues, type TemplateResult, unsafeCSS } from 'lit';
+import { type CSSResultGroup, type TemplateResult, unsafeCSS } from 'lit';
 import { property } from 'lit/decorators.js';
 import { ref } from 'lit/directives/ref.js';
 import { html } from 'lit/static-html.js';
@@ -14,11 +14,7 @@ import {
   scrollbarStyles,
 } from '../core.ts';
 
-import {
-  overlayRefs,
-  SbbOverlayBaseElement,
-  SbbOverlayCloseEvent,
-} from './overlay-base-element.ts';
+import { SbbOverlayBaseElement, SbbOverlayCloseEvent } from './overlay-base-element.ts';
 import style from './overlay.scss?inline';
 
 /**
@@ -61,47 +57,13 @@ export class SbbOverlayElement extends SbbOverlayBaseElement {
   protected closeAttribute: string = 'sbb-overlay-close';
   private _overlayContentElement: HTMLElement | null = null;
 
-  protected override firstUpdated(changedProperties: PropertyValues<this>): void {
-    super.firstUpdated(changedProperties);
-
-    // If the component is already open on firstUpdate, announce the title
-    if (this.isOpen) {
-      this.setAriaLiveRefContent();
-    }
-  }
-
   protected isZeroAnimationDuration(): boolean {
     return isZeroAnimationDuration(this, '--sbb-overlay-animation-duration');
   }
 
-  protected handleOpening(): void {
-    this.state = 'opened';
-    this.inertController.activate();
-    this.focusTrapController.focusInitialElement();
-    // Use timeout to read label after focused element
-    setTimeout(() => this.setAriaLiveRefContent(this.accessibilityLabel));
-    this.focusTrapController.enabled = true;
-    this.dispatchOpenEvent();
-  }
-
   protected override handleClosing(): void {
     this._overlayContentElement?.scrollTo(0, 0);
-    this.state = 'closed';
-    this.hidePopover?.();
-    this.inertController.deactivate();
-    if (!this.skipFocusRestoration) {
-      // Manually focus last focused element
-      this.lastFocusedElement?.focus();
-    }
-    this.openOverlayController?.abort();
-    this.focusTrapController.enabled = false;
-    this.removeInstanceFromGlobalCollection();
-    // Enable scrolling for content below the overlay if no overlay is open
-    if (!overlayRefs.length) {
-      this.scrollHandler.enableScroll();
-    }
-    this.escapableOverlayController.disconnect();
-    this.dispatchCloseEvent();
+    super.handleClosing();
   }
 
   protected override dispatchBeforeCloseEvent(): boolean {
@@ -129,43 +91,29 @@ export class SbbOverlayElement extends SbbOverlayBaseElement {
 
   protected override render(): TemplateResult {
     return html`
-      <div class="sbb-overlay__container" @animationend=${this.onOverlayAnimationEnd}>
-        <div class="sbb-overlay">
-          <div
-            @click=${(event: Event) => this.closeOnSbbOverlayCloseClick(event)}
-            class="sbb-overlay__wrapper"
-          >
-            <div class="sbb-overlay__header">
-              <sbb-secondary-button
-                class="sbb-overlay__close"
-                aria-label="${
-                  this.accessibilityCloseLabel || i18nCloseDialog[this.language.current]
-                }"
-                ?negative=${this.negative}
-                size="m"
-                icon-name="cross-small"
-                sbb-overlay-close
-              ></sbb-secondary-button>
-            </div>
-            <div
-              class="sbb-overlay__content ${
-                this.negative ? 'sbb-scrollbar-negative' : 'sbb-scrollbar'
-              }"
-              ${ref((el?: Element) => (this._overlayContentElement = el as HTMLDivElement))}
-              @scroll=${(e: Event) => forwardEvent(e, document)}
-            >
-              <sbb-container
-                class="sbb-overlay__content-container"
-                ?expanded=${this.expanded}
-                color="transparent"
-              >
-                <slot></slot>
-              </sbb-container>
-            </div>
-          </div>
-        </div>
+      <div class="sbb-overlay__header">
+        <sbb-secondary-button
+          class="sbb-overlay__close"
+          aria-label="${this.accessibilityCloseLabel || i18nCloseDialog[this.language.current]}"
+          ?negative=${this.negative}
+          size="m"
+          icon-name="cross-small"
+          sbb-overlay-close
+        ></sbb-secondary-button>
       </div>
-      <span class="sbb-screen-reader-only" aria-live="polite"></span>
+      <div
+        class="sbb-overlay__content ${this.negative ? 'sbb-scrollbar-negative' : 'sbb-scrollbar'}"
+        ${ref((el?: Element) => (this._overlayContentElement = el as HTMLDivElement))}
+        @scroll=${(e: Event) => forwardEvent(e, document)}
+      >
+        <sbb-container
+          class="sbb-overlay__content-container"
+          ?expanded=${this.expanded}
+          color="transparent"
+        >
+          <slot></slot>
+        </sbb-container>
+      </div>
     `;
   }
 }

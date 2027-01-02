@@ -50,6 +50,16 @@ describe(`sbb-autocomplete`, () => {
       expect(input).to.have.attribute('aria-expanded', 'false');
     });
 
+    it('opens as a native popover via showPopover()', async () => {
+      const openSpy = new EventSpy(SbbAutocompleteElement.events.open, element);
+
+      element.showPopover();
+
+      await openSpy.calledOnce();
+      expect(element).to.match(':state(state-opened)');
+      expect(element).to.match(':popover-open');
+    });
+
     it('removes attributes on trigger disconnection', async () => {
       const openSpy = new EventSpy(SbbAutocompleteElement.events.open, element);
 

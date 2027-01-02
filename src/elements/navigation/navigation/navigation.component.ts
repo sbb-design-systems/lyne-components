@@ -91,6 +91,7 @@ export class SbbNavigationElement extends SbbUpdateSchedulerMixin(SbbOpenCloseBa
 
   private _navigation!: HTMLDivElement;
   private _triggerElement: HTMLElement | null = null;
+  private _openSource?: HTMLElement;
   private _triggerAbortController!: AbortController;
   private _language = new SbbLanguageController(this);
   private _inertController = new SbbInertController(this);
@@ -129,13 +130,14 @@ export class SbbNavigationElement extends SbbUpdateSchedulerMixin(SbbOpenCloseBa
     );
   }
 
-  /** Opens the navigation. */
-  public open(): void {
-    if (this.state !== 'closed' || !this.hasUpdated || !this.dispatchBeforeOpenEvent()) {
+  /** Opens the navigation. Focus returns to the source, or to the trigger if omitted. */
+  public override open(source?: HTMLElement): void {
+    if (this.state !== 'closed' || !this.hasUpdated || !this.requestOpen()) {
       return;
     }
 
-    this.showPopover?.();
+    this._openSource = source;
+    this.showPopoverInternal({ source: source ?? this._triggerElement ?? undefined });
     this.state = 'opening';
     this._checkActiveActions();
     this._checkActiveSection();
@@ -170,7 +172,7 @@ export class SbbNavigationElement extends SbbUpdateSchedulerMixin(SbbOpenCloseBa
 
   /** Closes the navigation. */
   public close(): void {
-    if (this.state !== 'opened' || !this.dispatchBeforeCloseEvent()) {
+    if (!this.requestClose(() => this.state === 'opened' && this.dispatchBeforeCloseEvent())) {
       return;
     }
 
@@ -193,10 +195,11 @@ export class SbbNavigationElement extends SbbUpdateSchedulerMixin(SbbOpenCloseBa
 
   private _handleClosing(): void {
     this.state = 'closed';
-    this.hidePopover?.();
+    this.hidePopoverInternal();
     this.navigationContent?.scrollTo(0, 0);
     this._inertController.deactivate();
-    this._triggerElement?.focus();
+    (this._openSource ?? this._triggerElement)?.focus();
+    this._openSource = undefined;
     this._escapableOverlayController.disconnect();
     this.dispatchCloseEvent();
     this._navigationResizeObserver.unobserve(this);
@@ -324,6 +327,7 @@ export class SbbNavigationElement extends SbbUpdateSchedulerMixin(SbbOpenCloseBa
   public override disconnectedCallback(): void {
     super.disconnectedCallback();
     this._triggerElement = null;
+    this._openSource = undefined;
     this._triggerAbortController?.abort();
     this._scrollHandler.enableScroll();
   }

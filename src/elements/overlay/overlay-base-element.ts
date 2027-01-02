@@ -11,6 +11,7 @@ import {
   SbbFocusTrapController,
   SbbInertController,
   SbbLanguageController,
+  sbbLiveAnnouncer,
   SbbNegativeMixin,
   SbbOpenCloseBaseElement,
   SbbScrollController,
@@ -101,33 +102,41 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
   protected inertController = new SbbInertController(this);
   protected escapableOverlayController = new SbbEscapableOverlayController(this);
 
-  private _ariaLiveRefToggle = false;
-  private _ariaLiveRef?: HTMLElement;
   private _triggerElement: HTMLElement | null = null;
   private _triggerAbortController?: AbortController;
 
+  /** Whether the title was announced. Helps to avoid clearing too many times. */
+  private _announced = false;
+  private _announcedAbortController?: AbortController;
   protected abstract closeAttribute: string;
   protected closeTag?: string;
-  protected abstract handleOpening(): void;
-  protected abstract handleClosing(): void;
-  protected abstract isZeroAnimationDuration(): boolean;
-  protected abstract override dispatchBeforeCloseEvent(): boolean;
-  protected abstract override dispatchCloseEvent(): boolean;
 
-  /** Opens the component. */
-  public open(): void {
-    if (
-      this.state === 'opening' ||
-      this.state === 'opened' ||
-      this._hasClosedParent() ||
-      !this.dispatchBeforeOpenEvent()
-    ) {
+  public constructor() {
+    super();
+
+    this.addEventListener('animationend', (e) => {
+      if (e.target === this) {
+        this.onOverlayAnimationEnd(e);
+      }
+    });
+    this.addEventListener('click', (event: Event) => this.closeOnSbbOverlayCloseClick(event));
+  }
+
+  protected override requestOpen(): boolean {
+    return !this._hasClosedParent() && super.requestOpen();
+  }
+
+  protected abstract isZeroAnimationDuration(): boolean;
+
+  /** Opens the component. Focus returns to the source, or to the trigger if omitted. */
+  public override open(source?: HTMLElement): void {
+    if (!this.requestOpen()) {
       return;
     }
 
-    this.lastFocusedElement = document.activeElement as HTMLElement;
+    this.lastFocusedElement = (source ?? (document.activeElement as HTMLElement)) || undefined;
 
-    this.showPopover?.();
+    this.showPopoverInternal({ source: this.lastFocusedElement });
     this.state = 'opening';
 
     if (this._triggerElement) {
@@ -139,6 +148,12 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
 
     this.scrollHandler.disableScroll();
     this.escapableOverlayController.connect();
+    this.inertController.activate();
+
+    // Focus the initial element as a first attempt to avoid that focus lands on body when the overlay is opened. This is especially important for screen readers.
+    // In handleOpening() we will retry focusing the initial element in case it was not focusable on the first attempt (like for late rendering).
+    this.focusTrapController.focusInitialElement();
+    this.focusTrapController.enabled = true;
     this.attachOpenOverlayEvents();
 
     // If the animation duration is zero, the animationend event is not always fired reliably.
@@ -148,19 +163,27 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
     }
   }
 
-  /** Closes the component. */
-  public close(result?: any): void {
-    this._close(result, undefined);
+  protected handleOpening(): void {
+    this.state = 'opened';
+
+    // Retry focusing the initial element in case it was not focusable on the first attempt.
+    this.focusTrapController.focusInitialElement();
+
+    // Use timeout to read label after focused element
+    setTimeout(() => this.announceTitle());
+
+    this.dispatchOpenEvent();
   }
 
-  private _close(result: any, target: HTMLElement | undefined): void {
+  /** Closes the component. */
+  public override close(result?: any, target?: HTMLElement): void {
     if (this.state === 'closing' || this.state === 'closed') {
       return;
     }
-
     this.lastResult = result ?? null;
     this.lastClosedTarget = target;
-    if (!this.dispatchBeforeCloseEvent()) {
+
+    if (!this.requestClose()) {
       return;
     }
     this.state = 'closing';
@@ -168,13 +191,36 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
     if (this._triggerElement) {
       this._triggerElement.ariaExpanded = 'false';
     }
-    this.removeAriaLiveRefContent();
 
     // If the animation duration is zero, the animationend event is not always fired reliably.
     // In this case we directly set the `closed` state.
     if (this.isZeroAnimationDuration()) {
       this.handleClosing();
     }
+  }
+
+  protected handleClosing(): void {
+    this.state = 'closed';
+    this.hidePopoverInternal();
+
+    this.openOverlayController?.abort();
+    this.focusTrapController.enabled = false;
+    this.inertController.deactivate();
+    this.escapableOverlayController.disconnect();
+
+    this.removeInstanceFromGlobalCollection();
+
+    // Enable scrolling for content below the dialog if no dialog is open
+    if (!overlayRefs.length) {
+      this.scrollHandler.enableScroll();
+    }
+
+    if (!this.skipFocusRestoration) {
+      // Manually focus last focused element
+      this.lastFocusedElement?.focus();
+    }
+
+    this.dispatchCloseEvent();
   }
 
   /**
@@ -213,19 +259,24 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
 
     setAriaOverlayTriggerProperties(this, this._triggerElement, 'dialog', this.state);
     this._triggerAbortController = new AbortController();
-    this._triggerElement.addEventListener('click', () => this.open(), {
-      signal: this._triggerAbortController.signal,
-    });
+    this._triggerElement.addEventListener(
+      'click',
+      (event) => this.open(event.currentTarget as HTMLElement),
+      {
+        signal: this._triggerAbortController.signal,
+      },
+    );
   }
 
   protected override firstUpdated(changedProperties: PropertyValues<this>): void {
     super.firstUpdated(changedProperties);
 
-    this._ariaLiveRef = this.shadowRoot!.querySelector<HTMLElement>('.sbb-screen-reader-only')!;
     this._configureTrigger();
 
     // If the component is already open on firstUpdate, fix the focus
     if (this.isOpen) {
+      this.announceTitle();
+
       // TODO: find better solution
       // Problem: content's shadow DOM not yet ready, so focusing is impossible.
       setTimeout(() => {
@@ -257,19 +308,6 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
 
   protected attachOpenOverlayEvents(): void {
     this.openOverlayController = new AbortController();
-    // Remove overlay label as soon as it is not needed any more to prevent accessing it with browse mode.
-    window.addEventListener(
-      'keydown',
-      () => {
-        this.removeAriaLiveRefContent();
-      },
-      {
-        signal: this.openOverlayController.signal,
-      },
-    );
-    window.addEventListener('click', () => this.removeAriaLiveRefContent(), {
-      signal: this.openOverlayController.signal,
-    });
   }
 
   protected removeInstanceFromGlobalCollection(): void {
@@ -297,29 +335,64 @@ export abstract class SbbOverlayBaseElement extends SbbNegativeMixin(SbbOpenClos
     }
 
     if (overlayRefs.length) {
-      overlayRefs[overlayRefs.length - 1]._close(null, overlayCloseElement);
+      overlayRefs[overlayRefs.length - 1].close(null, overlayCloseElement);
     }
   }
 
+  protected announceTitle(label?: string): void {
+    const resolvedLabel = this.accessibilityLabel || label;
+    const insertedInDom = sbbLiveAnnouncer.announce(
+      `${i18nDialog[this.language.current]}${resolvedLabel ? `, ${resolvedLabel}` : ''}`,
+    );
+
+    this._announcedAbortController?.abort();
+    const announcedAbortController = (this._announcedAbortController = new AbortController());
+
+    insertedInDom.then(() => {
+      if (this._announcedAbortController !== announcedAbortController) {
+        return;
+      }
+
+      this._announced = true;
+
+      if (!this.openOverlayController || this.openOverlayController.signal.aborted) {
+        this._clearTitle();
+        return;
+      }
+
+      // Remove overlay label as soon as it is not needed anymore to prevent accessing it with browse mode.
+      // Ensure it's called only once.
+      const signal = AbortSignal.any([
+        this.openOverlayController.signal,
+        announcedAbortController.signal,
+      ]);
+
+      const listener = (): void => {
+        this._clearTitle();
+        announcedAbortController.abort();
+      };
+
+      signal.addEventListener('abort', listener, { once: true });
+      window.addEventListener('keydown', listener, { signal });
+      window.addEventListener('click', listener, { signal });
+    });
+  }
+
+  private _clearTitle(): void {
+    if (this._announced) {
+      sbbLiveAnnouncer.clear();
+    }
+    this._announced = false;
+  }
+
+  /** @deprecated will be removed with next major version. */
   protected removeAriaLiveRefContent(): void {
-    if (!this._ariaLiveRef) {
-      return;
-    }
-    this._ariaLiveRef.textContent = '';
+    // no-op
   }
 
-  protected setAriaLiveRefContent(label?: string): void {
-    if (!this._ariaLiveRef) {
-      return;
-    }
-
-    this._ariaLiveRefToggle = !this._ariaLiveRefToggle;
-
-    // If the text content remains the same, on VoiceOver the aria-live region is not announced a second time.
-    // In order to support reading on every opening, we toggle an invisible space.
-    this._ariaLiveRef.textContent = `${i18nDialog[this.language.current]}${
-      label ? `, ${label}` : ''
-    }${this._ariaLiveRefToggle ? ' ' : ''}`;
+  /** @deprecated will be removed with next major version. */
+  protected setAriaLiveRefContent(_label?: string): void {
+    // no-op
   }
 
   // Wait for dialog transition to complete.

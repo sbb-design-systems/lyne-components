@@ -2,11 +2,12 @@ import { assert, aTimeout, expect, fixture } from '@open-wc/testing';
 import { sendKeys, setViewport } from '@web/test-runner-commands';
 import { html } from 'lit/static-html.js';
 import type { Context } from 'mocha';
+import { type SinonSpy, spy } from 'sinon';
 
 import type { SbbButtonElement } from '../button.ts';
 import { sbbBreakpointLargeMinPx, tabKey } from '../core/testing/private.ts';
 import { EventSpy, waitForCondition, waitForLitRender } from '../core/testing.ts';
-import { i18nDialog } from '../core.ts';
+import { i18nDialog, sbbLiveAnnouncer } from '../core.ts';
 
 import { assignOverlayResult, SbbOverlayCloseEvent } from './overlay-base-element.ts';
 import { SbbOverlayElement } from './overlay.component.ts';
@@ -32,8 +33,20 @@ async function openOverlay(element: SbbOverlayElement): Promise<void> {
 }
 
 describe('sbb-overlay', () => {
+  let announceSpy: SinonSpy, announceClearSpy: SinonSpy;
+
+  beforeEach(() => {
+    announceSpy = spy(sbbLiveAnnouncer, 'announce');
+    announceClearSpy = spy(sbbLiveAnnouncer, 'clear');
+  });
+
+  afterEach(() => {
+    announceSpy?.restore();
+    announceClearSpy?.restore();
+  });
+
   describe('basic', () => {
-    let element: SbbOverlayElement, ariaLiveRef: HTMLElement;
+    let element: SbbOverlayElement;
 
     beforeEach(async () => {
       await setViewport({ width: sbbBreakpointLargeMinPx, height: 600 });
@@ -45,7 +58,6 @@ describe('sbb-overlay', () => {
           <p>Overlay content</p>
         </sbb-overlay>
       `);
-      ariaLiveRef = element.shadowRoot!.querySelector('.sbb-screen-reader-only')!;
     });
 
     it('renders', () => {
@@ -78,8 +90,9 @@ describe('sbb-overlay', () => {
       const closeSpy = new EventSpy(SbbOverlayElement.events.close, element);
 
       await openOverlay(element);
+      await waitForCondition(() => announceSpy.called);
 
-      await waitForCondition(() => ariaLiveRef.textContent!.trim() === `${i18nDialog.en}, Label`);
+      expect(announceSpy).to.have.been.calledWith(`${i18nDialog.en}, Label`);
 
       element.close();
       await waitForLitRender(element);
@@ -91,7 +104,7 @@ describe('sbb-overlay', () => {
       expect(closeSpy.count).to.be.equal(1);
       expect(element).to.match(':state(state-closed)');
       expect(element).not.to.match(':popover-open');
-      expect(ariaLiveRef.textContent).to.be.equal('');
+      expect(announceClearSpy).to.have.been.calledOnce;
     });
 
     it('opens and closes the overlay with non-zero animation duration', async () => {
@@ -108,6 +121,32 @@ describe('sbb-overlay', () => {
       await closeSpy.calledOnce();
       expect(closeSpy.count).to.be.equal(1);
       expect(element).to.match(':state(state-closed)');
+    });
+
+    it('preserves the first close result and target during the closing animation', async () => {
+      const beforeCloseSpy = new EventSpy<SbbOverlayCloseEvent>(
+        SbbOverlayElement.events.beforeclose,
+        element,
+      );
+      const closeSpy = new EventSpy<SbbOverlayCloseEvent>(SbbOverlayElement.events.close, element);
+      const closeButton = document.createElement('button');
+      element.append(closeButton);
+      await openOverlay(element);
+
+      (globalThis as { disableAnimation?: boolean }).disableAnimation = false;
+      element.style.setProperty('--sbb-overlay-animation-duration', '100ms');
+
+      element.close('saved', closeButton);
+      expect(element).to.match(':state(state-closing)');
+      element.close();
+
+      const beforeCloseEvent = await beforeCloseSpy.calledOnce();
+      expect(beforeCloseEvent.result).to.equal('saved');
+      expect(beforeCloseEvent.closeTarget).to.equal(closeButton);
+
+      const closeEvent = await closeSpy.calledOnce();
+      expect(closeEvent.result).to.equal('saved');
+      expect(closeEvent.closeTarget).to.equal(closeButton);
     });
 
     it('does not close the overlay if prevented', async () => {
@@ -233,38 +272,63 @@ describe('sbb-overlay', () => {
       expect(element).to.match(':state(state-closed)');
     });
 
-    it('should remove ariaLiveRef content on any keyboard interaction', async () => {
+    it('should clear the announcement on keyboard interaction', async () => {
       await openOverlay(element);
 
-      await waitForCondition(() => ariaLiveRef.textContent!.trim() === `${i18nDialog.en}, Label`);
+      await waitForCondition(() => announceSpy.called);
+      expect(announceSpy).to.have.been.calledWith(`${i18nDialog.en}, Label`);
 
       await sendKeys({ press: tabKey });
       await waitForLitRender(element);
 
-      expect(ariaLiveRef.textContent!.trim()).to.be.equal('');
+      expect(announceClearSpy).to.have.been.calledOnce;
     });
 
-    it('should remove ariaLiveRef content on any click interaction', async () => {
+    it('should clear the announcement on click interaction', async () => {
       await openOverlay(element);
 
-      await waitForCondition(() => ariaLiveRef.textContent!.trim() === `${i18nDialog.en}, Label`);
+      await waitForCondition(() => announceSpy.called);
+      expect(announceSpy).to.have.been.calledWith(`${i18nDialog.en}, Label`);
 
       element.click();
       await waitForLitRender(element);
 
-      expect(ariaLiveRef.textContent).to.be.equal('');
+      expect(announceClearSpy).to.have.been.calledOnce;
     });
 
-    it('should announce accessibility label in ariaLiveRef if explicitly set', async () => {
+    it('should announce accessibility label if explicitly set', async () => {
       element.accessibilityLabel = 'Special Overlay';
 
       await openOverlay(element);
+      await waitForCondition(() => announceSpy.called);
 
-      await waitForCondition(
-        () => ariaLiveRef.textContent!.trim() === `${i18nDialog.en}, Special Overlay`,
-      );
+      expect(announceSpy).to.have.been.calledWith(`${i18nDialog.en}, Special Overlay`);
+    });
 
-      expect(ariaLiveRef.textContent!.trim()).to.be.equal(`${i18nDialog.en}, Special Overlay`);
+    it(`does not announce the title after close during the announcement delay`, async () => {
+      const liveRegion = document.querySelector('.sbb-live-announcer-element')!;
+      element.open();
+      await waitForCondition(() => announceSpy.called);
+      expect(liveRegion.textContent).to.equal('');
+
+      element.close();
+
+      // Wait for the announcement delay to pass
+      await aTimeout(101);
+      expect(liveRegion.textContent).to.equal('');
+    });
+
+    it(`it clears announced text on close`, async () => {
+      const liveRegion = document.querySelector('.sbb-live-announcer-element')!;
+      element.open();
+      await waitForCondition(() => announceSpy.called);
+      expect(liveRegion.textContent).to.equal('');
+
+      // Wait for the announcement delay to pass
+      await aTimeout(101);
+      element.close();
+
+      expect(liveRegion.textContent).to.equal('');
     });
 
     it('does forward scroll event to document', async () => {
@@ -283,6 +347,15 @@ describe('sbb-overlay', () => {
 
       await scrollSpy.calledOnce();
       expect(scrollSpy.count).to.be.equal(1);
+    });
+
+    it('should abort native opening when synchronously closed', () => {
+      element.addEventListener('open', () => element.close(), { once: true });
+
+      element.showPopover();
+
+      expect(element).to.match(':state(state-closed)');
+      expect(element).not.to.match(':popover-open');
     });
   });
 
@@ -494,6 +567,37 @@ describe('sbb-overlay', () => {
       await closeSpy.calledOnce();
       expect(nestedOverlay, 'nested overlay').to.match(':state(state-closed)');
       expect(overlay, 'outer overlay').to.match(':state(state-closed)');
+    });
+
+    it('should not finish closing parent overlay on nested animationend', async () => {
+      (globalThis as { disableAnimation?: boolean }).disableAnimation = false;
+
+      overlay.style.setProperty('--sbb-overlay-animation-duration', '10ms');
+      nestedOverlay.style.setProperty('--sbb-overlay-animation-duration', '10ms');
+
+      await aTimeout(0);
+
+      await openOverlay(overlay);
+      await openOverlay(nestedOverlay);
+
+      // Start closing both overlays.
+      overlay.close();
+      nestedOverlay.close();
+
+      expect(overlay).to.match(':state(state-closing)');
+      expect(nestedOverlay).to.match(':state(state-closing)');
+
+      // Simulate the nested overlay's animation ending.
+      nestedOverlay.dispatchEvent(
+        new AnimationEvent('animationend', {
+          bubbles: true,
+          animationName: 'close',
+        }),
+      );
+
+      // The parent must not finish closing because of the child's animation.
+      expect(overlay).to.match(':state(state-closing)');
+      expect(nestedOverlay).to.match(':state(state-closed)');
     });
   });
 
